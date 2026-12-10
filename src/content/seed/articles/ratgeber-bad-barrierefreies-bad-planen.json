@@ -1,0 +1,131 @@
+{
+  "slug": "ratgeber/bad/barrierefreies-bad-planen",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "Barrierefreies Bad planen: Maße nach DIN 18040-2 | Axtner",
+  "description": "Bewegungsflächen, Türbreiten, WC- und Waschtischhöhen: So planen Sie ein barrierefreies Bad nach DIN 18040-2 – mit Maßtabelle und Checkliste zum Abhaken.",
+  "h1": "Barrierefreies Bad planen: Maße nach DIN 18040-2",
+  "navLabel": "Barrierefreies Bad planen",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Wenn Sie ein barrierefreies Bad planen, brauchen Sie nach DIN 18040-2 vor allem Platz: Bewegungsflächen von {{f:din18040-flaeche}} vor Dusche, WC und Waschtisch, eine Tür mit {{f:din18040-tuer}} und einen Duschplatz ohne Schwelle. Die Norm unterscheidet zwischen „barrierefrei nutzbar“ und dem strengeren Standard „rollstuhlgerecht“. Hier finden Sie alle wichtigen Maße in einer Tabelle und erfahren, wie Sie sie im Grundriss umsetzen.",
+  "primaryKeyword": "barrierefreies Bad planen",
+  "secondaryKeywords": ["DIN 18040-2 Bad Maße", "altersgerechtes Bad Maße", "rollstuhlgerechtes Bad"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-barrierefreies-bad-planen", "alt": "Barrierefreies Bad mit bodengleicher Dusche, Klappsitz, Stützklappgriffen am WC und unterfahrbarem Waschtisch" },
+  "body": [
+    { "type": "h2", "id": "zwei-standards", "text": "Barrierefrei oder rollstuhlgerecht?" },
+    { "type": "p", "text": "Die DIN 18040-2 regelt barrierefreie Wohnungen. Für das Bad unterscheidet sie zwei Stufen. In den Tabellen dieses Artikels steht „R“ für Anforderungen, die nur beim rollstuhlgerechten Standard gelten." },
+    { "type": "table", "caption": "Die zwei Standards der DIN 18040-2", "head": ["Standard", "Für wen", "Kennzeichen"], "rows": [
+      ["Barrierefrei nutzbar", "Menschen mit Gehhilfe oder Rollator, ältere Menschen, vorausschauende Planung", "kleinere Bewegungsflächen, bodengleiche Dusche, nachrüstbare Griffe"],
+      ["Rollstuhlgerecht (R)", "Menschen, die einen Rollstuhl nutzen", "größere Bewegungsflächen, seitlich anfahrbares WC, unterfahrbarer Waschtisch"]
+    ], "note": "Werte nach DIN 18040-2, Zusammenfassung nullbarriere.de. Maßgeblich ist der Normtext." },
+    { "type": "p", "text": "Für ein Einfamilienhaus ist die Norm nicht verpflichtend. Sie ist aber die beste Orientierung, wenn Sie heute für später planen. Ob Sie den vollen Standard brauchen, hängt davon ab, wer das Bad nutzt. Oft reicht es, die Grundlagen jetzt umzusetzen und Details wie Griffe so vorzubereiten, dass sie später ohne Umbau montiert werden können. Hinweis: {{f:din18040-neufassung}}." },
+
+    { "type": "h2", "id": "masstabelle", "text": "Die wichtigsten Maße auf einen Blick" },
+    { "type": "table", "caption": "Maße für das barrierefreie Bad nach DIN 18040-2", "head": ["Bereich", "Anforderung"], "rows": [
+      ["Bewegungsfläche vor WC, Waschtisch und Dusche", "{{f:din18040-flaeche}}"],
+      ["Überlagerung", "{{f:din18040-ueberlagerung}}"],
+      ["Tür", "{{f:din18040-tuer}}; {{f:din18040-tuer-aufschlag}}"],
+      ["Duschplatz", "{{f:din18040-dusche-niveau}}"],
+      ["Bodenbelag im Duschbereich", "rutschhemmend, empfohlen {{f:din18040-rutsch}}"],
+      ["WC: seitliche Flächen", "{{f:din18040-wc-seite}}"],
+      ["WC: Sitzhöhe (R)", "{{f:din18040-wc-hoehe}}"],
+      ["WC: Tiefe (R)", "{{f:din18040-wc-tiefe}}"],
+      ["Stützklappgriffe am WC (R)", "{{f:din18040-griffe}}"],
+      ["Waschtisch (R)", "{{f:din18040-waschtisch}}"],
+      ["Spiegel", "{{f:din18040-spiegel}}"],
+      ["Wände", "so ausgebildet, dass Stütz- und Haltegriffe neben WC, Dusche und Wanne nachgerüstet werden können"]
+    ], "note": "Zusammenfassung nach nullbarriere.de, Stand 12/2026. Maßgeblich ist der Normtext der DIN 18040-2." },
+
+    { "type": "h2", "id": "bewegungsflaechen", "text": "Bewegungsflächen: das Herz der Planung" },
+    { "type": "p", "text": "Bewegungsflächen sind die freien Flächen, die man braucht, um ein Objekt zu nutzen und sich zu drehen – mit Rollator oder Rollstuhl. Sie bestimmen die Mindestgröße des Bades. Wer sie früh in den Grundriss zeichnet, sieht sofort, ob das vorhandene Bad reicht oder ob es vergrößert werden muss." },
+    { "type": "ul", "items": [
+      "**Überlagerung nutzen:** Die Bewegungsflächen vor WC, Waschtisch und Dusche dürfen sich überlagern. Ein niveaugleicher Duschplatz zählt dabei mit.",
+      "**Tür nicht in die Fläche schwenken lassen:** Eine Tür, die ins Bad aufschlägt, blockiert im Notfall den Zugang. Schiebetüren oder nach außen öffnende Türen lösen das.",
+      "**Keine Hindernisse in der Fläche:** Wandhängende Möbel und Heizkörper dürfen nicht in die Bewegungsfläche ragen.",
+      "**Rollstuhl: Wendekreis prüfen:** Beim rollstuhlgerechten Standard muss sich der Rollstuhl vor jedem Objekt einmal drehen lassen."
+    ] },
+    { "type": "callout", "variant": "tip", "title": "Im 3D-Planer prüfen", "text": "Zeichnen Sie Ihr Bad im [3D-Badplaner](/leistungen/planungshilfen/3d-planer) mit den echten Maßen und legen Sie Quadrate in der Größe der Bewegungsflächen – {{f:din18040-flaeche}} – vor die Objekte. So sehen Sie auf einen Blick, wo es eng wird." },
+
+    { "type": "h2", "id": "dusche", "text": "Dusche: schwellenlos, rutschhemmend, mit Sitz" },
+    { "type": "p", "text": "Der Duschplatz ist der wichtigste Bereich im barrierefreien Bad. Er muss stufenlos begehbar sein; eine Badewanne ersetzt den barrierefreien Duschplatz nicht. Wie Aufbau, Gefälle und Abdichtung einer schwellenlosen Dusche funktionieren, erklärt der Artikel [Bodengleiche Dusche: Aufbau, Gefälle, Kosten](/ratgeber/bad/bodengleiche-dusche)." },
+    { "type": "checklist", "title": "Duschplatz barrierefrei planen", "items": [
+      "Duschfläche so groß wie die Bewegungsfläche: {{f:din18040-flaeche}}",
+      "Kein Absatz, höchstens die zulässige Absenkung mit abgeschrägtem Übergang",
+      "Rutschhemmende Fliesen, empfohlen {{f:din18040-rutsch}}",
+      "Klappsitz oder Platz für einen Duschhocker, Wand dafür tragfähig",
+      "Haltegriffe senkrecht und waagerecht oder Wandverstärkung für späteren Einbau",
+      "Thermostatarmatur mit Verbrühschutz, im Sitzen erreichbar",
+      "Handbrause an einer Stange, in der Höhe verstellbar",
+      "Abtrennung mit Pendeltüren oder offen, damit eine Hilfsperson Platz hat"
+    ] },
+    { "type": "p", "text": "Warum Thermostate und begrenzte Warmwassertemperaturen am Duschplatz wichtig sind, beschreibt der Artikel [Warmwasserbereitung](/ratgeber/haustechnik/warmwasserbereitung)." },
+
+    { "type": "h2", "id": "wc", "text": "WC: Höhe, Abstände, Griffe" },
+    { "type": "p", "text": "Ein Wand-WC an einer Vorwand lässt sich bei der Montage frei in der Höhe setzen. Für ältere Menschen ist eine höhere Sitzhöhe meist bequemer als die übliche, weil das Aufstehen leichter fällt. Für Rollstuhlnutzer nennt die Norm {{f:din18040-wc-hoehe}} – die passende Höhe sollte aber immer mit den Nutzern abgestimmt werden." },
+    { "type": "ul", "items": [
+      "**Seitliche Anfahrt (R):** {{f:din18040-wc-seite}}",
+      "**Stützklappgriffe (R):** {{f:din18040-griffe}}. Sie lassen sich hochklappen, wenn der Platz zum Umsetzen gebraucht wird.",
+      "**Rückenstütze (R):** Sie gibt beim Sitzen Halt, weil das Wand-WC weiter vor der Wand sitzt.",
+      "**Spülung:** Betätigung so anordnen, dass sie im Sitzen erreichbar ist, alternativ berührungslos.",
+      "**Dusch-WC:** Eine Reinigung mit Wasser unterstützt die Selbstständigkeit. Planen Sie den Stromanschluss am WC mit ein."
+    ] },
+    { "type": "p", "text": "Welche WC-Bauformen es gibt und welche sich für ein barrierefreies Bad eignen, vergleicht der Artikel [WC-Arten im Vergleich](/ratgeber/bad/wc-arten)." },
+
+    { "type": "h2", "id": "waschtisch", "text": "Waschtisch, Spiegel und Armaturen" },
+    { "type": "p", "text": "Beim rollstuhlgerechten Standard muss der Waschtisch unterfahrbar sein: {{f:din18040-waschtisch}}. Das gelingt mit flachen Waschtischen und einem Unterputz- oder Flachaufputz-Siphon, der den Beinraum nicht einschränkt. Ein Unterschrank ist dann nicht möglich; Stauraum entsteht seitlich oder in einem Hochschrank." },
+    { "type": "ul", "items": [
+      "**Spiegel:** {{f:din18040-spiegel}}, damit er im Stehen und im Sitzen nutzbar ist.",
+      "**Armatur:** Einhebelmischer mit langem Hebel oder berührungslose Armatur, gut erreichbar.",
+      "**Ablage und Handtuchhalter:** In Griffweite vom Waschtisch; ein stabiler Handtuchhalter kann zugleich als Haltegriff dienen.",
+      "**Licht:** Helles, blendfreies Licht am Spiegel von vorne, Schalter gut erreichbar."
+    ] },
+
+    { "type": "h2", "id": "grundriss", "text": "Vom Maß zum Grundriss" },
+    { "type": "p", "text": "Ob die Maße in Ihr Bad passen, zeigt erst der Grundriss. Gehen Sie in dieser Reihenfolge vor:" },
+    { "type": "steps", "items": [
+      { "title": "Bestand aufnehmen", "text": "Raummaße, Tür, Fenster, Fallrohr und Bodenaufbau notieren. Prüfen, ob eine Wand versetzt oder die Tür verbreitert werden kann." },
+      { "title": "Standard festlegen", "text": "Barrierefrei nutzbar oder rollstuhlgerecht? Das bestimmt die Größe der Bewegungsflächen." },
+      { "title": "Bewegungsflächen einzeichnen", "text": "Flächen vor Dusche, WC und Waschtisch so legen, dass sie sich möglichst überlagern." },
+      { "title": "Objekte setzen", "text": "WC nah am Fallrohr, Dusche bodengleich, Waschtisch mit Beinfreiraum, falls nötig." },
+      { "title": "Wände vorbereiten", "text": "Verstärkungen für Griffe und Klappsitz einzeichnen, Steckdose am WC vorsehen." }
+    ] },
+    { "type": "p", "text": "Allgemeine Höhen und Abstände für jedes Bad finden Sie im Artikel [Maße im Bad](/ratgeber/bad/masse-im-bad), alle weiteren Planungsfragen in der [Checkliste Badplanung](/ratgeber/bad/badplanung-checkliste). Ob in Ihrem Fall Wanne oder Dusche sinnvoll ist, hilft der Artikel [Badewanne oder Dusche](/ratgeber/bad/badewanne-oder-dusche) zu entscheiden. Für rutschhemmende Beläge lohnt der Blick in den Artikel [Badfliesen auswählen](/ratgeber/bad/fliesen-auswahl)." },
+    { "type": "praxis", "text": null },
+
+    { "type": "h2", "id": "foerderung", "text": "Förderung: vor Baubeginn klären" },
+    { "type": "p", "text": "Für barrierereduzierende Umbauten gibt es Zuschüsse und Kredite. Wichtig ist die Reihenfolge: Anträge werden in der Regel vor Beginn der Arbeiten gestellt." },
+    { "type": "programs", "ids": ["pflegekasse-40", "kfw-455b", "kfw-159"] },
+    { "type": "p", "text": "Bei anerkanntem Pflegegrad zahlt die Pflegekasse {{f:pflege-40}}; leben mehrere Pflegebedürftige zusammen, {{f:pflege-40-mehrere}}. Der KfW-Zuschuss 455-B ist derzeit nicht verfügbar: {{f:kfw-455b}}. Voraussetzungen, Antrag und Kombinationsmöglichkeiten erklärt die Seite [Zuschuss für das barrierefreie Bad](/foerderung/zuschuss-barrierefreies-bad)." },
+    { "type": "p", "text": "Wenn Sie den Umbau nicht selbst planen möchten: Wie wir Bäder im Unterallgäu barrierefrei umbauen, beschreibt die Seite [Barrierefreies Bad](/leistungen/bad/barrierefreies-bad). Den Gesamtüberblick bietet der [Ratgeber Badsanierung](/ratgeber/bad)." }
+  ],
+  "faq": [
+    { "question": "Wie groß muss ein barrierefreies Bad sein?", "answer": "Eine feste Mindestgröße nennt die DIN 18040-2 nicht. Die Größe ergibt sich aus den Bewegungsflächen von {{f:din18040-flaeche}} vor den Objekten, die sich überlagern dürfen, plus den Objekten selbst. Ein Grundriss mit eingezeichneten Flächen zeigt, ob Ihr Bad reicht." },
+    { "question": "Welche Türbreite braucht ein barrierefreies Bad?", "answer": "Nach DIN 18040-2 {{f:din18040-tuer}}. Die Tür darf nicht in den Sanitärraum aufschlagen und muss von außen entriegelbar sein. Schiebetüren sind eine platzsparende Lösung." },
+    { "question": "Wie hoch sollte ein WC im barrierefreien Bad sein?", "answer": "Für den rollstuhlgerechten Standard nennt die Norm {{f:din18040-wc-hoehe}}. Für Menschen ohne Rollstuhl ist eine Sitzhöhe über dem Standard oft angenehmer, weil das Aufstehen leichter fällt. Mit einem Wand-WC lässt sich die Höhe individuell festlegen." },
+    { "question": "Muss ich die DIN 18040-2 im eigenen Haus einhalten?", "answer": "Im privaten Einfamilienhaus ist sie nicht verpflichtend. Sie ist aber die anerkannte Planungsgrundlage, und Förderprogramme orientieren sich teilweise an ihren Anforderungen. Prüfen Sie die Bedingungen des jeweiligen Programms vor der Planung." },
+    { "question": "Kann ich ein bestehendes Bad barrierefrei umbauen?", "answer": "Oft ja, zumindest barrierearm. Typische Maßnahmen sind eine bodengleiche Dusche statt Wanne, eine breitere Tür, ein höheres Wand-WC und Haltegriffe. Ob die Bewegungsflächen erreicht werden, hängt vom Grundriss ab." },
+    { "question": "Gibt es Zuschüsse für ein barrierefreies Bad?", "answer": "Bei anerkanntem Pflegegrad zahlt die Pflegekasse {{f:pflege-40}}. Der KfW-Zuschuss 455-B ist derzeit gestoppt, der KfW-Kredit 159 bleibt möglich. Anträge gehören vor den Baubeginn." }
+  ],
+  "sources": [
+    { "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen", "url": "https://nullbarriere.de/din18040-2-bad.htm", "accessedOn": "2026-12-07" },
+    { "title": "nullbarriere.de: DIN 18040-2 – Barrierefreies Bauen, Wohnungen", "url": "https://nullbarriere.de/din18040-2.htm", "accessedOn": "2026-12-07" },
+    { "title": "Bundesgesundheitsministerium: Zuschüsse zur Wohnungsanpassung", "url": "https://www.bundesgesundheitsministerium.de/pflege-zu-hause/zuschuesse-zur-wohnungsanpassung.html", "accessedOn": "2026-12-07" },
+    { "title": "KfW: Altersgerecht Umbauen – Barrierereduzierung (455-B)", "url": "https://www.kfw.de/455-b", "accessedOn": "2026-12-07" },
+    { "title": "Verbraucherzentrale: Badezimmer – Platz gewinnen und Barrieren abbauen", "url": "https://www.verbraucherzentrale.de/wissen/energie/energetische-sanierung/badezimmer-platz-gewinnen-und-barrieren-abbauen-54769", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Barrierefreies Bad umbauen lassen", "href": "/leistungen/bad/barrierefreies-bad", "text": "Umbau vom Fachbetrieb im Unterallgäu" },
+    { "label": "Zuschuss für das barrierefreie Bad", "href": "/foerderung/zuschuss-barrierefreies-bad", "text": "Pflegekasse und KfW" },
+    { "label": "Bodengleiche Dusche", "href": "/ratgeber/bad/bodengleiche-dusche", "text": "Aufbau, Gefälle und Abdichtung" },
+    { "label": "Maße im Bad", "href": "/ratgeber/bad/masse-im-bad", "text": "Höhen und Abstände auf einen Blick" },
+    { "label": "3D-Badplaner", "href": "/leistungen/planungshilfen/3d-planer", "text": "Bewegungsflächen im Grundriss prüfen" }
+  ],
+  "cta": "3d-planer",
+  "disclaimer": true,
+  "noindex": false
+}

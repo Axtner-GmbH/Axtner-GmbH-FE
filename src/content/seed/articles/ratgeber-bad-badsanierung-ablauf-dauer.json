@@ -1,0 +1,118 @@
+{
+  "slug": "ratgeber/bad/badsanierung-ablauf-dauer",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "Badsanierung: Ablauf & Dauer Schritt für Schritt | Axtner",
+  "description": "In welcher Reihenfolge ein Bad saniert wird, wie lange jede Phase vom Rückbau bis zur Abnahme dauert und wie Sie die Zeit ohne Bad gut überbrücken.",
+  "h1": "Badsanierung: Ablauf und Dauer",
+  "navLabel": "Ablauf und Dauer",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Für Ablauf und Dauer Ihrer Badsanierung gilt: Bei einer Komplettsanierung rechnen Sie meist mit zwei bis vier Wochen Bauzeit, bei einer Teilsanierung wie dem Tausch der Wanne gegen eine Dusche oft mit ein bis zwei Wochen. Die Reihenfolge ist immer gleich: Rückbau, Rohinstallation, Wände und Boden mit Abdichtung, Fliesen, Endmontage. Wie lange Sie ohne Bad sind, hängt vor allem von Trocknungszeiten und einer guten Abstimmung der Gewerke ab.",
+  "primaryKeyword": "Badsanierung Ablauf",
+  "secondaryKeywords": ["Badsanierung Dauer", "Bad renovieren Reihenfolge", "wie lange dauert eine Badsanierung"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-badsanierung-ablauf-dauer", "alt": "Badezimmer während der Sanierung mit abgedichteten Wänden, Vorwandinstallation und abgedecktem Boden" },
+  "body": [
+    { "type": "h2", "id": "ueberblick", "text": "Der Ablauf im Überblick" },
+    { "type": "p", "text": "Bei einer Komplettsanierung arbeiten mehrere Gewerke im selben kleinen Raum: Installateur, Elektriker, Trockenbauer, gegebenenfalls Estrichleger, Fliesenleger, Maler und Glaser. Jedes Gewerk baut auf dem vorherigen auf. Wird die Reihenfolge nicht eingehalten oder wartet ein Gewerk auf das andere, verlängert sich die Bauzeit sofort." },
+    { "type": "table", "caption": "Typischer Ablauf einer Komplettsanierung", "head": ["Zeitraum", "Phase", "Wer arbeitet"], "rows": [
+      ["vor Baubeginn", "Planung, Aufmaß, Auswahl, Angebot, Bestellung", "Planer, Sie als Bauherr"],
+      ["Woche 1", "Rückbau, Leitungen prüfen, Untergrund vorbereiten", "Installateur, Abbruch"],
+      ["Woche 2", "Neue Leitungen, Vorwandinstallation, Elektro, Abdichtung", "Installateur, Elektriker, Trockenbauer"],
+      ["Woche 3", "Fliesen oder fugenlose Oberflächen, Decke und Wände", "Fliesenleger, Maler"],
+      ["Woche 4", "Sanitärobjekte, Möbel, Armaturen, Licht, Abnahme", "Installateur, Elektriker, Glaser"]
+    ], "note": "Typischer Ablauf; der Zeitplan für Ihr Bad richtet sich nach Umfang, Estrich und Lieferzeiten." },
+
+    { "type": "h2", "id": "vor-baubeginn", "text": "Vor dem ersten Hammerschlag: Planung und Vorlauf" },
+    { "type": "p", "text": "Die Planungsphase entscheidet, ob die Bauzeit kurz bleibt. Rechnen Sie für Beratung, Aufmaß, Auswahl der Ausstattung und Angebot mit mehreren Wochen Vorlauf [PRÜFEN: typischer Vorlauf bis Baubeginn bei Axtner]. Hinzu kommen Lieferzeiten für Sanitärobjekte, Fliesen und Maßanfertigungen wie Glasabtrennungen." },
+    { "type": "checklist", "title": "Bevor der Termin feststeht", "items": [
+      "Grundriss mit allen Objekten festgelegt – am besten im 3D-Planer visualisiert",
+      "Ausstattung ausgewählt: WC, Waschtisch, Dusche oder Wanne, Armaturen, Fliesen",
+      "Lieferzeiten der gewählten Produkte geklärt",
+      "Förderanträge gestellt, falls Sie Zuschüsse nutzen wollen – vor Baubeginn",
+      "Bei Eigentumswohnungen: Zustimmung der Eigentümergemeinschaft für Eingriffe in Gemeinschaftseigentum",
+      "Ersatzlösung für WC und Dusche während der Bauzeit organisiert"
+    ] },
+    { "type": "p", "text": "Welche Fragen Sie vor dem Angebot beantworten sollten, finden Sie vollständig in der [Checkliste Badplanung](/ratgeber/bad/badplanung-checkliste). Ihren Entwurf können Sie im [3D-Badplaner](/leistungen/planungshilfen/3d-planer) vorbereiten." },
+
+    { "type": "h2", "id": "phasen", "text": "Die Phasen im Detail" },
+    { "type": "p", "text": "Die folgenden Phasen beschreiben eine Komplettsanierung. Die Zeitangaben orientieren sich an einem Bad mittlerer Größe; die tatsächliche Dauer jeder Phase hängt vom Bestand ab [PRÜFEN: Phasendauern mit Axtner-Erfahrungswerten abgleichen]." },
+    { "type": "steps", "items": [
+      { "title": "Baustelle einrichten und Rückbau", "duration": "Woche 1", "text": "Laufwege und angrenzende Räume werden abgedeckt, Wasser wird abgesperrt. Dann kommen Sanitärobjekte, Fliesen und je nach Zustand der Estrich heraus. Das ist die lauteste und staubigste Phase. Danach liegt der Bestand offen: Jetzt zeigt sich, ob Leitungen, Fallrohr und Untergrund in Ordnung sind." },
+      { "title": "Rohinstallation", "duration": "Woche 2", "text": "Neue Trinkwasser- und Abwasserleitungen werden verlegt, Vorwandelemente für WC und Waschtisch gesetzt, der Elektriker verlegt Leitungen für Licht, Spiegel, Lüfter und Steckdosen. Bevor etwas verschlossen wird, prüft der Installateur die Leitungen auf Dichtheit." },
+      { "title": "Wände, Boden und Abdichtung", "duration": "Woche 2", "text": "Vorwände werden beplankt, Wände verputzt oder ausgeglichen, bei Bedarf neuer Estrich eingebracht. Anschließend werden alle Nassbereiche abgedichtet: Boden und Wände der Dusche, Anschlüsse an Abläufe und Rohrdurchführungen. Die Abdichtung braucht je nach System Trocknungszeit, bevor gefliest werden kann." },
+      { "title": "Fliesen und Oberflächen", "duration": "Woche 3", "text": "Wand- und Bodenfliesen werden verlegt und verfugt, oder fugenlose Oberflächen aufgebracht. Großformatige Fliesen brauchen mehr Zeit für einen ebenen Untergrund. Danach werden Decke und Wandflächen außerhalb der Fliesen gestrichen." },
+      { "title": "Endmontage", "duration": "Woche 4", "text": "WC, Waschtisch, Armaturen, Duschabtrennung, Möbel, Spiegel, Badheizkörper und Leuchten werden montiert. Zum Schluss kommen die Silikonfugen und die Feinreinigung." },
+      { "title": "Abnahme und Einweisung", "duration": "Woche 4", "text": "Gemeinsam gehen Sie das Bad durch, prüfen Funktion und Oberflächen und halten offene Punkte im Abnahmeprotokoll fest. Sie erhalten Bedienungs- und Pflegehinweise sowie die Unterlagen der Hersteller." }
+    ] },
+
+    { "type": "h2", "id": "zeitfresser", "text": "Was die Bauzeit verlängert" },
+    { "type": "p", "text": "Die meisten Verzögerungen sind vorhersehbar. Wer sie kennt, kann sie in der Planung abfangen:" },
+    { "type": "table", "caption": "Typische Zeitfresser und wie Sie gegensteuern", "head": ["Ursache", "Was passiert", "Gegenmittel"], "rows": [
+      ["Neuer Estrich", "Zementestrich muss vor dem Fliesen ausreichend trocknen [PRÜFEN: Trocknungszeit je cm Estrichdicke als Faustregel]", "Schnellestrich oder Trockenestrich prüfen, wenn es zum Untergrund passt"],
+      ["Überraschungen im Bestand", "Morsche Leitungen, feuchte Wände oder ein beschädigtes Fallrohr", "Bestand vor dem Angebot so gut wie möglich prüfen lassen"],
+      ["Lieferzeiten", "Maßgefertigte Glasabtrennung oder Möbel kommen später als geplant", "Früh bestellen; Glas wird oft erst nach dem Fliesen aufgemessen"],
+      ["Änderungswünsche", "Ein Objekt wird während der Bauzeit versetzt", "Grundriss vorher verbindlich festlegen"],
+      ["Gewerke nicht abgestimmt", "Der Fliesenleger kommt, die Vorwand ist noch nicht beplankt", "Ein Ansprechpartner, der alle Gewerke koordiniert"]
+    ] },
+    { "type": "callout", "variant": "tip", "title": "Glasabtrennung einplanen", "text": "Eine Duschabtrennung nach Maß kann meist erst aufgemessen werden, wenn die Fliesen liegen. Die Dusche ist dann schon benutzbar, die Abtrennung folgt einige Tage oder Wochen später [PRÜFEN: übliche Lieferzeit Glas nach Aufmaß]. Klären Sie das vorher, damit Sie nicht überrascht sind." },
+
+    { "type": "h2", "id": "teilsanierung", "text": "Teilsanierung: schneller, wenn der Bestand mitspielt" },
+    { "type": "p", "text": "Sind Leitungen und Abdichtung in gutem Zustand, muss nicht das ganze Bad heraus. Teilsanierungen wie der Tausch der Wanne gegen eine Dusche sind oft in ein bis zwei Wochen erledigt, eine Einzelmaßnahme manchmal in wenigen Tagen. Voraussetzung ist, dass der vorhandene Ablauf für die neue Dusche ausreicht und passende Ergänzungsfliesen gefunden werden – oder Sie bewusst einen Kontrast setzen. Was bei einer bodengleichen Dusche technisch zu beachten ist, beschreibt der Artikel [Bodengleiche Dusche: Aufbau, Gefälle, Kosten](/ratgeber/bad/bodengleiche-dusche)." },
+
+    { "type": "h2", "id": "ohne-bad", "text": "Die Zeit ohne Bad überbrücken" },
+    { "type": "p", "text": "Am belastendsten ist für die meisten die Zeit, in der das Bad nicht nutzbar ist. Ein paar Vorbereitungen machen sie deutlich leichter:" },
+    { "type": "ul", "items": [
+      "**Zweites WC oder Dusche im Haus?** Dann ist die Bauzeit meist gut auszuhalten. Prüfen Sie vorher, ob es funktioniert und ausreichend Warmwasser liefert.",
+      "**Kein zweites Bad?** Fragen Sie nach, ob das WC möglichst lange angeschlossen bleiben oder früh wieder provisorisch montiert werden kann.",
+      "**Mobile Lösungen:** Bei längeren Sanierungen kommen Mietcontainer mit Dusche und WC infrage, wenn Platz und Anschluss vorhanden sind.",
+      "**Familie und Nachbarn:** Viele überbrücken die Wochen mit Duschen bei Angehörigen, im Fitnessstudio oder im Schwimmbad.",
+      "**Lärm und Staub:** Der Rückbau ist laut, danach wird es deutlich ruhiger. Wer im Homeoffice arbeitet, plant die erste Woche am besten anders."
+    ] },
+    { "type": "p", "text": "In einem kleinen Bad oder Gäste-WC sind die Wege kurz und die Bauzeit kürzer. Ideen für wenig Fläche finden Sie im Artikel [kleines Bad gestalten](/ratgeber/bad/kleines-bad-gestalten)." },
+    { "type": "praxis", "text": null },
+
+    { "type": "h2", "id": "abnahme", "text": "Abnahme: worauf Sie achten sollten" },
+    { "type": "p", "text": "Mit der Abnahme bestätigen Sie, dass die Leistung im Wesentlichen vertragsgemäß erbracht ist. Ab diesem Zeitpunkt beginnt die Gewährleistungsfrist. Nehmen Sie sich dafür Zeit und gehen Sie das Bad systematisch durch:" },
+    { "type": "checklist", "title": "Checkliste für die Abnahme", "items": [
+      "Läuft das Wasser in der Dusche zügig und ohne Pfützen zum Ablauf?",
+      "Sind Fugen gleichmäßig, Silikonfugen sauber und geschlossen?",
+      "Haben Fliesen Risse, Kantenabplatzungen oder deutliche Höhenversätze?",
+      "Funktionieren Armaturen, Spülung, Lüfter, Licht und Steckdosen?",
+      "Sitzen Waschtisch, WC und Möbel fest und gerade?",
+      "Schließt die Duschabtrennung dicht und lässt sie sich leicht bewegen?",
+      "Haben Sie Pflegehinweise, Herstellerunterlagen und Rechnungen erhalten?"
+    ] },
+    { "type": "p", "text": "Mängel, die Ihnen auffallen, gehören ins Abnahmeprotokoll. Die Verbraucherzentrale empfiehlt außerdem, die Schlussrechnung Position für Position mit dem Angebot abzugleichen, bevor Sie zahlen." },
+
+    { "type": "h2", "id": "aus-einer-hand", "text": "Warum ein Ansprechpartner Zeit spart" },
+    { "type": "p", "text": "Die Bauzeit wird nicht von einem Gewerk bestimmt, sondern von den Übergaben dazwischen. Koordiniert ein Betrieb alle Gewerke, steht der Fliesenleger am Tag nach der Abdichtung bereit und nicht eine Woche später. Bei Axtner erhalten Sie vor Baubeginn einen Ablaufplan mit allen Gewerken und dem Termin der Übergabe – mehr dazu auf der Seite [Badmodernisierung](/leistungen/bad/badmodernisierung). Wie viel die einzelnen Phasen kosten, erklärt der Artikel [Kosten einer Badsanierung](/ratgeber/bad/badsanierung-kosten); den Gesamtüberblick bietet der [Ratgeber Badsanierung](/ratgeber/bad). Wenn Sie während der Sanierung auch das Raumklima verbessern wollen, lohnt ein Blick auf die [kontrollierte Wohnraumlüftung](/ratgeber/haustechnik/kontrollierte-wohnraumlueftung)." }
+  ],
+  "faq": [
+    { "question": "Wie lange dauert eine Badsanierung?", "answer": "Eine Komplettsanierung dauert meist zwei bis vier Wochen Bauzeit, eine Teilsanierung oft ein bis zwei Wochen. Davor kommen Planung, Auswahl und Lieferzeiten. Am meisten Zeit kosten Estrich- und Trocknungszeiten sowie Gewerke, die aufeinander warten." },
+    { "question": "In welcher Reihenfolge wird ein Bad saniert?", "answer": "Rückbau, Rohinstallation von Wasser, Abwasser und Elektro, Vorwand und Trockenbau, gegebenenfalls Estrich, Abdichtung, Fliesen, Malerarbeiten und zum Schluss die Endmontage von Sanitärobjekten, Möbeln, Glas und Licht." },
+    { "question": "Kann ich während der Badsanierung im Haus wohnen bleiben?", "answer": "Ja, in den allermeisten Fällen. Laut und staubig ist vor allem der Rückbau in der ersten Woche. Klären Sie vorher, wo Sie in der Bauzeit duschen und auf die Toilette gehen können." },
+    { "question": "Warum kommt die Glasabtrennung erst nach dem Bad?", "answer": "Eine Abtrennung nach Maß wird auf die fertig verfliesten Wände angepasst und deshalb oft erst nach dem Fliesen aufgemessen. Bis zur Lieferung lässt sich die Dusche meist schon benutzen." },
+    { "question": "Wann sollte ich Förderanträge stellen?", "answer": "Vor Beginn der Arbeiten. Zuschüsse wie der der Pflegekasse müssen in der Regel vor Auftragsbeginn beantragt werden. Planen Sie die Bearbeitungszeit in Ihren Zeitplan ein." }
+  ],
+  "sources": [
+    { "title": "Verbraucherzentrale: Handwerker – was bei einem Auftrag zu beachten ist", "url": "https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/handwerker-was-bei-einem-auftrag-zu-beachten-ist-12762", "accessedOn": "2026-12-07" },
+    { "title": "Verbraucherzentrale: Handwerker finden – so vermeiden Sie böse Überraschungen", "url": "https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/handwerker-finden-so-vermeiden-sie-boese-ueberraschungen-13664", "accessedOn": "2026-12-07" },
+    { "title": "Bundesgesundheitsministerium: Zuschüsse zur Wohnungsanpassung", "url": "https://www.bundesgesundheitsministerium.de/pflege-zu-hause/zuschuesse-zur-wohnungsanpassung.html", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Badsanierung: Kosten", "href": "/ratgeber/bad/badsanierung-kosten", "text": "Alle Kostenbausteine im Überblick" },
+    { "label": "Checkliste Badplanung", "href": "/ratgeber/bad/badplanung-checkliste", "text": "Alle Entscheidungen vor dem Baubeginn" },
+    { "label": "Bodengleiche Dusche", "href": "/ratgeber/bad/bodengleiche-dusche", "text": "Aufbau, Gefälle und Abdichtung" },
+    { "label": "Badmodernisierung mit Axtner", "href": "/leistungen/bad/badmodernisierung", "text": "Ein Ansprechpartner für alle Gewerke" },
+    { "label": "Bad-Budgetkalkulator", "href": "/leistungen/planungshilfen/bad-budgetkalkulator", "text": "Kostenrahmen in wenigen Schritten" }
+  ],
+  "cta": "bad-budget",
+  "disclaimer": false,
+  "noindex": false,
+  "haeufig": true
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "redaktion",
+    "name": "Redaktion Axtner GmbH",
+    "type": "Organization",
+    "role": "Fachredaktion Heizung, Bad und Haustechnik",
+    "qualification": null,
+    "bio": "Die Ratgeber entstehen im SHK-Fachbetrieb Axtner GmbH in Bad Wörishofen, der seit 1975 Heizungen, Bäder und Haustechnik plant und einbaut.",
+    "confirmed": true
+  },
+  {
+    "id": "fachpruefer",
+    "name": "[PRÜFEN: Name des Fachprüfers]",
+    "type": "Person",
+    "role": "[PRÜFEN: Funktion bei Axtner]",
+    "qualification": "[PRÜFEN: Qualifikation, z. B. Installateur- und Heizungsbauermeister]",
+    "bio": "Platzhalter bis Axtner die fachliche Prüfung einer namentlich genannten Person zuordnet.",
+    "confirmed": false
+  }
+]

@@ -1,0 +1,731 @@
+# Image requests
+
+Queue: Claude adds requests as `- [ ]`, Gemini generates the image, saves it to the given path (`.webp`) and changes it to `- [x]`.
+Follow the brand style in `AGENTS.md`. Format:
+
+```
+- [ ] *<id>* → /public/images/<file>.webp
+  - Ratio: <w:h> · Min width: <px> · Used in: <file> <Component />
+  - Alt (German): <alt text used in code>
+  - Prompt: <description>
+```
+
+## Open
+
+## Done
+
+- [x] *bad-budget* → /public/images/bad-budget.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/leistungen/planungshilfen/bad-budgetkalkulator/page.tsx
+  - Alt (German): Helles, modernes Bad mit bodengleicher Dusche und Holzwaschtisch
+  - Prompt: Helles, modernes Bad mit bodengleicher Dusche und Holzwaschtisch. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *badinspiration* → /public/images/badinspiration.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/pages/bad.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Designbad mit freistehender Badewanne in warmem Licht
+  - Prompt: Designbad mit freistehender Badewanne in warmem Licht. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *aktuelles* → /public/images/aktuelles.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/ueber-uns/aktuelles/page.tsx, src/content/pages/misc.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Detailaufnahme einer modernen Armatur mit Wasserstrahl
+  - Prompt: Detailaufnahme einer modernen Armatur mit Wasserstrahl. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *badmodernisierung* → /public/images/badmodernisierung.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/pages/bad.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Modernisiertes Bad mit großformatigen Fliesen
+  - Prompt: Modernisiertes Bad mit großformatigen Fliesen. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *badsanierung-hand* → /public/images/badsanierung-hand.webp
+  - Ratio: 4:3 · Min width: 1440px · Used in: src/content/pages/bad.ts
+  - Alt (German): Installateur montiert eine Armatur an einer Vorwand
+  - Prompt: Installateur montiert eine Armatur an einer Vorwand. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1440x1080
+- [x] *balkonkraftwerk* → /public/images/balkonkraftwerk.webp
+  - Ratio: 4:3 · Min width: 1440px · Used in: src/content/pages/haustechnik.ts
+  - Alt (German): Balkonkraftwerk an einem Balkongeländer
+  - Prompt: Balkonkraftwerk an einem Balkongeländer. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1440x1080
+- [x] *barrierefrei-beratung* → /public/images/barrierefrei-beratung.webp
+  - Ratio: 4:3 · Min width: 1440px · Used in: src/content/pages/bad.ts
+  - Alt (German): Ausmessen eines Badezimmers mit Zollstock
+  - Prompt: Ausmessen eines Badezimmers mit Zollstock. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1440x1080
+- [x] *home-hero* → /public/images/home-hero.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/page.tsx
+  - Alt (German): Warm beleuchtetes, modernes Badezimmer mit Naturstein und freistehender Badewanne
+  - Prompt: Warm beleuchtetes, modernes Badezimmer mit Naturstein und freistehender Badewanne. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *barrierefrei-dusche* → /public/images/barrierefrei-dusche.webp
+  - Ratio: 4:3 · Min width: 1440px · Used in: src/content/pages/bad.ts
+  - Alt (German): Bodengleiche Dusche mit Klappsitz
+  - Prompt: Bodengleiche Dusche mit Klappsitz. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1440x1080
+- [x] *barrierefreies-bad* → /public/images/barrierefreies-bad.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/pages/bad.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Barrierefreies Bad mit bodengleicher Dusche und Haltegriffen
+  - Prompt: Barrierefreies Bad mit bodengleicher Dusche und Haltegriffen. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *enthaertung* → /public/images/enthaertung.webp
+  - Ratio: 4:3 · Min width: 1440px · Used in: src/content/pages/haustechnik.ts
+  - Alt (German): Wasserenthärtungsanlage im Hauswirtschaftsraum
+  - Prompt: Wasserenthärtungsanlage im Hauswirtschaftsraum. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1440x1080
+- [x] *foerderung-heizung* → /public/images/foerderung-heizung.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/pages/heizung.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Unterlagen und Taschenrechner auf einem Holztisch
+  - Prompt: Unterlagen und Taschenrechner auf einem Holztisch. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *fugenloses-bad* → /public/images/fugenloses-bad.webp
+  - Ratio: 4:3 · Min width: 1440px · Used in: src/content/pages/bad.ts
+  - Alt (German): Fugenloses Bad mit mineralischer Oberfläche in Sandtönen
+  - Prompt: Fugenloses Bad mit mineralischer Oberfläche in Sandtönen. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1440x1080
+- [x] *gasheizung-technik* → /public/images/gasheizung-technik.webp
+  - Ratio: 4:3 · Min width: 1440px · Used in: src/content/pages/heizung.ts
+  - Alt (German): Technikraum mit Gas-Brennwerttherme und Speicher
+  - Prompt: Technikraum mit Gas-Brennwerttherme und Speicher. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1440x1080
+- [x] *gebaeudemanagement* → /public/images/gebaeudemanagement.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/pages/haustechnik.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Technikzentrale eines Mehrfamilienhauses
+  - Prompt: Technikzentrale eines Mehrfamilienhauses. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *heizen-mit-gas* → /public/images/heizen-mit-gas.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/pages/heizung.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Gas-Brennwertkessel an einer Wand
+  - Prompt: Gas-Brennwertkessel an einer Wand. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *heizung-zeitpunkt* → /public/images/heizung-zeitpunkt.webp
+  - Ratio: 4:3 · Min width: 1440px · Used in: src/content/pages/heizung.ts
+  - Alt (German): Alter Heizkessel im Keller
+  - Prompt: Alter Heizkessel im Keller. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1440x1080
+- [x] *heizungsanfrage* → /public/images/heizungsanfrage.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/leistungen/planungshilfen/heizungsanfrage-assistent/page.tsx
+  - Alt (German): Moderner Heizungsraum mit Wärmepumpen-Inneneinheit und gedämmten Leitungen
+  - Prompt: Moderner Heizungsraum mit Wärmepumpen-Inneneinheit und gedämmten Leitungen. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *heizungsmodernisierung* → /public/images/heizungsmodernisierung.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/pages/heizung.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Neue Heizungsanlage im Technikraum
+  - Prompt: Neue Heizungsanlage im Technikraum. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *jobs* → /public/images/jobs.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/ueber-uns/jobs/page.tsx, src/components/jobs/JobView.tsx, src/content/pages/misc.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Team-Fahrzeug und Werkzeugkoffer vor einer Werkstatt
+  - Prompt: Team-Fahrzeug und Werkzeugkoffer vor einer Werkstatt. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *inspiration-barrierefrei* → /public/images/inspiration-barrierefrei.webp
+  - Ratio: 4:5 · Min width: 1080px · Used in: src/content/pages/bad.ts
+  - Alt (German): Barrierefreies Bad in hellen Holztönen
+  - Prompt: Barrierefreies Bad in hellen Holztönen. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1080x1350
+- [x] *inspiration-designbad* → /public/images/inspiration-designbad.webp
+  - Ratio: 4:5 · Min width: 1080px · Used in: src/content/pages/bad.ts
+  - Alt (German): Designbad in Anthrazit mit Messingarmaturen
+  - Prompt: Designbad in Anthrazit mit Messingarmaturen. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1080x1350
+- [x] *inspiration-duschbad* → /public/images/inspiration-duschbad.webp
+  - Ratio: 4:5 · Min width: 1080px · Used in: src/content/pages/bad.ts
+  - Alt (German): Kompaktes Duschbad mit Glaswand
+  - Prompt: Kompaktes Duschbad mit Glaswand. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1080x1350
+- [x] *inspiration-familienbad* → /public/images/inspiration-familienbad.webp
+  - Ratio: 4:5 · Min width: 1080px · Used in: src/content/pages/bad.ts
+  - Alt (German): Familienbad mit Doppelwaschtisch und Badewanne
+  - Prompt: Familienbad mit Doppelwaschtisch und Badewanne. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1080x1350
+- [x] *inspiration-loftbad* → /public/images/inspiration-loftbad.webp
+  - Ratio: 4:5 · Min width: 1080px · Used in: src/content/pages/bad.ts
+  - Alt (German): Loftbad mit Sichtbeton und großem Fenster
+  - Prompt: Loftbad mit Sichtbeton und großem Fenster. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1080x1350
+- [x] *inspiration-luxusbad* → /public/images/inspiration-luxusbad.webp
+  - Ratio: 4:5 · Min width: 1080px · Used in: src/content/pages/bad.ts
+  - Alt (German): Luxusbad mit Naturstein und freistehender Wanne
+  - Prompt: Luxusbad mit Naturstein und freistehender Wanne. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1080x1350
+- [x] *inspiration-wannenbad* → /public/images/inspiration-wannenbad.webp
+  - Ratio: 4:5 · Min width: 1080px · Used in: src/content/pages/bad.ts
+  - Alt (German): Wannenbad mit Fensterblick
+  - Prompt: Wannenbad mit Fensterblick. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1080x1350
+- [x] *klima-schlafzimmer* → /public/images/klima-schlafzimmer.webp
+  - Ratio: 4:3 · Min width: 1440px · Used in: src/content/pages/misc.ts
+  - Alt (German): Ruhiges Schlafzimmer am Abend mit Wandklimagerät
+  - Prompt: Ruhiges Schlafzimmer am Abend mit Wandklimagerät. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1440x1080
+- [x] *kontakt* → /public/images/kontakt.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/kontakt/page.tsx
+  - Alt (German): Empfangstheke eines Handwerksbetriebs mit Pflanzen und warmem Licht
+  - Prompt: Empfangstheke eines Handwerksbetriebs mit Pflanzen und warmem Licht. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *leistungen-bad* → /public/images/leistungen-bad.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/page.tsx, src/content/pages/bad.ts, src/content/pages/haustechnik.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Helles, modernes Badezimmer mit bodengleicher Dusche und Holzwaschtisch
+  - Prompt: Helles, modernes Badezimmer mit bodengleicher Dusche und Holzwaschtisch. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *leistungen-haustechnik* → /public/images/leistungen-haustechnik.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/page.tsx, src/content/pages/haustechnik.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Moderne Haustechnik mit Rohrleitungen und Verteilern
+  - Prompt: Moderne Haustechnik mit Rohrleitungen und Verteilern. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *leistungen-heizung* → /public/images/leistungen-heizung.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/page.tsx, src/content/pages/haustechnik.ts, src/content/pages/heizung.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Moderne Wärmepumpe vor einem Einfamilienhaus
+  - Prompt: Moderne Wärmepumpe vor einem Einfamilienhaus. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *leistungen-hero* → /public/images/leistungen-hero.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/pages/haustechnik.ts
+  - Alt (German): Fachbetrieb-Werkstatt mit Werkzeug und Rohrsystemen
+  - Prompt: Fachbetrieb-Werkstatt mit Werkzeug und Rohrsystemen. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *leistungen-lueftung* → /public/images/leistungen-lueftung.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/pages/haustechnik.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Wandklimagerät in einem hellen Wohnzimmer
+  - Prompt: Wandklimagerät in einem hellen Wohnzimmer. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *materialien* → /public/images/materialien.webp
+  - Ratio: 4:3 · Min width: 1440px · Used in: src/content/pages/bad.ts
+  - Alt (German): Fliesen- und Holzmuster auf einem Tisch
+  - Prompt: Fliesen- und Holzmuster auf einem Tisch. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1440x1080
+- [x] *news-barrierefrei* → /public/images/news-barrierefrei.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/news.ts
+  - Alt (German): Barrierefreies Bad mit bodengleicher Dusche in Holz und Weiß
+  - Prompt: Barrierefreies Bad mit bodengleicher Dusche in Holz und Weiß. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *news-caluna* → /public/images/news-caluna.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/news.ts
+  - Alt (German): Badkeramik mit feinen Linien in hellem Bad
+  - Prompt: Badkeramik mit feinen Linien in hellem Bad. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *news-doppelwaschtisch* → /public/images/news-doppelwaschtisch.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/news.ts
+  - Alt (German): Doppelwaschtischschale auf einem Holzwaschtisch
+  - Prompt: Doppelwaschtischschale auf einem Holzwaschtisch. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *news-dusch-wc* → /public/images/news-dusch-wc.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/news.ts
+  - Alt (German): Wandhängendes Dusch-WC in einem hellen Bad
+  - Prompt: Wandhängendes Dusch-WC in einem hellen Bad. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *news-froeling* → /public/images/news-froeling.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/news.ts
+  - Alt (German): Holzscheite und Pellets neben einem modernen Heizkessel
+  - Prompt: Holzscheite und Pellets neben einem modernen Heizkessel. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *news-gas-hybrid* → /public/images/news-gas-hybrid.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/news.ts
+  - Alt (German): Wärmepumpe und Gasheizung in einem Technikraum
+  - Prompt: Wärmepumpe und Gasheizung in einem Technikraum. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *news-grohe-blue* → /public/images/news-grohe-blue.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/news.ts
+  - Alt (German): Glas mit sprudelndem Wasser unter einer Küchenarmatur
+  - Prompt: Glas mit sprudelndem Wasser unter einer Küchenarmatur. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *news-kit65* → /public/images/news-kit65.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/news.ts
+  - Alt (German): Hydraulikmodul zwischen Kessel und Wärmepumpe
+  - Prompt: Hydraulikmodul zwischen Kessel und Wärmepumpe. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *news-kuechenarmaturen* → /public/images/news-kuechenarmaturen.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/news.ts
+  - Alt (German): Moderne Küchenarmatur über einer Spüle aus Naturstein
+  - Prompt: Moderne Küchenarmatur über einer Spüle aus Naturstein. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *news-schwarze-armaturen* → /public/images/news-schwarze-armaturen.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/news.ts
+  - Alt (German): Mattschwarze Waschtischarmatur vor heller Wand
+  - Prompt: Mattschwarze Waschtischarmatur vor heller Wand. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *news-sunshower* → /public/images/news-sunshower.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/news.ts
+  - Alt (German): Warm beleuchtete Dusche mit Wellness-Licht
+  - Prompt: Warm beleuchtete Dusche mit Wellness-Licht. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *news-vigour-smart* → /public/images/news-vigour-smart.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/news.ts
+  - Alt (German): Digitales Duschbedienfeld an einer gefliesten Wand
+  - Prompt: Digitales Duschbedienfeld an einer gefliesten Wand. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *news-waermepumpe-eco1* → /public/images/news-waermepumpe-eco1.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/news.ts
+  - Alt (German): Monoblock-Wärmepumpe neben einer Hauswand
+  - Prompt: Monoblock-Wärmepumpe neben einer Hauswand. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *news-waterchampion* → /public/images/news-waterchampion.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/news.ts
+  - Alt (German): Multifunktionale Küchenarmatur in heller Küche
+  - Prompt: Multifunktionale Küchenarmatur in heller Küche. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *partner* → /public/images/partner.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/ueber-uns/partner/page.tsx, src/content/pages/misc.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Großhandelslager mit Sanitärprodukten
+  - Prompt: Großhandelslager mit Sanitärprodukten. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *photovoltaik* → /public/images/photovoltaik.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/pages/haustechnik.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Photovoltaikanlage auf einem Einfamilienhaus im Allgäu
+  - Prompt: Photovoltaikanlage auf einem Einfamilienhaus im Allgäu. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *planungshilfen* → /public/images/planungshilfen.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/pages/misc.ts
+  - Alt (German): Tablet mit 3D-Badplanung auf einem Holztisch
+  - Prompt: Tablet mit 3D-Badplanung auf einem Holztisch. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *produkte* → /public/images/produkte.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/produkte/page.tsx
+  - Alt (German): Ausstellungsfläche mit Waschtischen und Armaturen in warmem Licht
+  - Prompt: Ausstellungsfläche mit Waschtischen und Armaturen in warmem Licht. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *regenerativ-heizen* → /public/images/regenerativ-heizen.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/pages/heizung.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Wärmepumpe im Garten mit Solardach
+  - Prompt: Wärmepumpe im Garten mit Solardach. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *samsung-klimaanlage* → /public/images/samsung-klimaanlage.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/pages/haustechnik.ts, src/content/pages/misc.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Wandklimagerät über einem Bett in einem ruhigen Schlafzimmer
+  - Prompt: Wandklimagerät über einem Bett in einem ruhigen Schlafzimmer. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *sanitaerinstallation* → /public/images/sanitaerinstallation.webp
+  - Ratio: 4:3 · Min width: 1440px · Used in: src/content/pages/haustechnik.ts
+  - Alt (German): Neue Trinkwasserleitungen in einer Vorwand
+  - Prompt: Neue Trinkwasserleitungen in einer Vorwand. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1440x1080
+- [x] *showroom* → /public/images/showroom.webp
+  - Ratio: 4:3 · Min width: 1440px · Used in: src/app/(site)/page.tsx
+  - Alt (German): Badausstellung mit mehreren Musterbädern in warmem Licht
+  - Prompt: Badausstellung mit mehreren Musterbädern in warmem Licht. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1440x1080
+- [x] *showroom-virtuell* → /public/images/showroom-virtuell.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/leistungen/planungshilfen/elements-plus/page.tsx
+  - Alt (German): Großzügiges Bad in warmem Abendlicht mit Naturstein und Holz
+  - Prompt: Großzügiges Bad in warmem Abendlicht mit Naturstein und Holz. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *solarthermie* → /public/images/solarthermie.webp
+  - Ratio: 4:3 · Min width: 1440px · Used in: src/content/pages/heizung.ts
+  - Alt (German): Solarthermie-Kollektoren auf einem Ziegeldach
+  - Prompt: Solarthermie-Kollektoren auf einem Ziegeldach. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1440x1080
+- [x] *stil-abwechslungsreich* → /public/images/stil-abwechslungsreich.webp
+  - Ratio: 4:5 · Min width: 1080px · Used in: src/app/(site)/leistungen/planungshilfen/elements-plus/page.tsx
+  - Alt (German): Bad mit grünen Wandfliesen, Terrazzo-Boden und Messingarmaturen
+  - Prompt: Bad mit grünen Wandfliesen, Terrazzo-Boden und Messingarmaturen. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1080x1350
+- [x] *stil-klassisch* → /public/images/stil-klassisch.webp
+  - Ratio: 4:5 · Min width: 1080px · Used in: src/app/(site)/leistungen/planungshilfen/elements-plus/page.tsx
+  - Alt (German): Klassisches Bad mit freistehender Wanne und hellen Wandpaneelen
+  - Prompt: Klassisches Bad mit freistehender Wanne und hellen Wandpaneelen. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1080x1350
+- [x] *stil-modern* → /public/images/stil-modern.webp
+  - Ratio: 4:5 · Min width: 1080px · Used in: src/app/(site)/leistungen/planungshilfen/elements-plus/page.tsx
+  - Alt (German): Modernes Bad mit großformatigen grauen Fliesen und schwarzen Armaturen
+  - Prompt: Modernes Bad mit großformatigen grauen Fliesen und schwarzen Armaturen. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1080x1350
+- [x] *stil-natuerlich* → /public/images/stil-natuerlich.webp
+  - Ratio: 4:5 · Min width: 1080px · Used in: src/app/(site)/leistungen/planungshilfen/elements-plus/page.tsx
+  - Alt (German): Bad mit Eichenholz-Waschtisch, Natursteinfliesen und Pflanzen
+  - Prompt: Bad mit Eichenholz-Waschtisch, Natursteinfliesen und Pflanzen. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1080x1350
+- [x] *stromspeicher* → /public/images/stromspeicher.webp
+  - Ratio: 4:3 · Min width: 1440px · Used in: src/content/pages/haustechnik.ts
+  - Alt (German): Batteriespeicher im Hauswirtschaftsraum
+  - Prompt: Batteriespeicher im Hauswirtschaftsraum. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1440x1080
+- [x] *foerderung* → /public/images/foerderung.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/foerderung/page.tsx, src/components/content/ArticleView.tsx, src/content/seed/articles/foerderung.json
+  - Alt (German): Förderunterlagen, Taschenrechner und Grundriss auf einem hellen Holztisch
+  - Prompt: Förderunterlagen, Taschenrechner und ein Grundriss auf einem hellen Eichen-Küchentisch eines bewohnten Hauses, daneben eine Kaffeetasse und eine Lesebrille; Dokumente ohne lesbaren Text, keine erkennbaren Gesichter. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber* → /public/images/ratgeber.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/ratgeber/page.tsx
+  - Alt (German): Aufgeschlagener Ordner mit Grundriss und Fliesenmustern auf einem Holztisch
+  - Prompt: Ruhige Planungsszene: aufgeschlagener Ordner mit Grundriss, einige Fliesen- und Holzmuster und eine Tasse Tee auf einem Eichentisch am Fenster eines bewohnten Wohnzimmers; Papiere ohne lesbaren Text. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad* → /public/images/ratgeber-bad.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad.json, src/components/content/ArticleView.tsx, src/app/(site)/ratgeber/page.tsx
+  - Alt (German): Helles, frisch saniertes Bad mit bodengleicher Dusche, Holzwaschtisch und großformatigen Fliesen
+  - Prompt: Ruhiges, frisch saniertes Bad in einem bewohnten Einfamilienhaus mit bodengleicher Dusche hinter Glas, Waschtisch aus Eichenholz und großformatigen Fliesen in Sand- und Greigetönen, ein Handtuch und eine Pflanze als Alltagsdetails. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-haustechnik* → /public/images/ratgeber-haustechnik.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-haustechnik.json, src/components/content/ArticleView.tsx, src/app/(site)/ratgeber/page.tsx
+  - Alt (German): Technikraum eines Einfamilienhauses mit Wasserfilter, Lüftungsgerät und sauber verlegten Leitungen
+  - Prompt: Aufgeräumter Technikraum eines Einfamilienhauses mit Wasserfilter an der Hauswasserstation, wandhängendem Lüftungsgerät mit gedämmten Luftkanälen und sauber verlegten, gedämmten Leitungen vor heller Wand. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-heizung* → /public/images/ratgeber-heizung.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-heizung.json, src/components/content/ArticleView.tsx, src/app/(site)/ratgeber/page.tsx
+  - Alt (German): Aufgeräumter Heizungsraum mit neuem Wärmeerzeuger, Speicher und gedämmten Rohrleitungen
+  - Prompt: Moderner, aufgeräumter Heizungsraum im Keller eines Einfamilienhauses mit neuem weißen Wärmeerzeuger, Warmwasserspeicher und sauber gedämmten Rohrleitungen, helle Wände und ein kleines Fenster mit Tageslicht. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-waermepumpe* → /public/images/ratgeber-waermepumpe.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-waermepumpe.json, src/components/content/ArticleView.tsx, src/app/(site)/ratgeber/page.tsx
+  - Alt (German): Außeneinheit einer Luft-Wasser-Wärmepumpe neben einem Einfamilienhaus im Abendlicht
+  - Prompt: Außeneinheit einer Luft-Wasser-Wärmepumpe auf einem Kiesstreifen neben einem bewohnten Einfamilienhaus im Allgäu mit Holzfassade und Garten, im warmen Abendlicht, Voralpen-Hügel unscharf im Hintergrund. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ueber-uns* → /public/images/ueber-uns.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/pages/misc.ts
+  - Alt (German): Werkstatt eines Handwerksbetriebs mit Werkbank und Rohrmaterial
+  - Prompt: Werkstatt eines Handwerksbetriebs mit Werkbank und Rohrmaterial. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ueber-uns-werkstatt* → /public/images/ueber-uns-werkstatt.webp
+  - Ratio: 4:5 · Min width: 1080px · Used in: src/app/(site)/page.tsx, src/content/pages/misc.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Hände eines Installateurs beim Verpressen eines Rohrs
+  - Prompt: Hände eines Installateurs beim Verpressen eines Rohrs. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1080x1350
+- [x] *waermepumpe* → /public/images/waermepumpe.webp
+  - Ratio: 4:3 · Min width: 1440px · Used in: src/content/pages/heizung.ts
+  - Alt (German): Außeneinheit einer Luft-Wasser-Wärmepumpe
+  - Prompt: Außeneinheit einer Luft-Wasser-Wärmepumpe. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1440x1080
+- [x] *waermepumpe-pv* → /public/images/waermepumpe-pv.webp
+  - Ratio: 4:3 · Min width: 1440px · Used in: src/content/pages/heizung.ts
+  - Alt (German): Haus mit Photovoltaikanlage und Wärmepumpe
+  - Prompt: Haus mit Photovoltaikanlage und Wärmepumpe. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1440x1080
+- [x] *wartung-service* → /public/images/wartung-service.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/pages/heizung.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Techniker prüft eine Heizungsanlage
+  - Prompt: Techniker prüft eine Heizungsanlage. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+## Badsanierung in fünf Etappen (Fotoserie, gleiche Kamera)
+All five images show the SAME bathroom from the SAME fixed camera position (tripod, eye level, slight wide angle, wall with basin on the left, shower/tub zone on the right, window light from the left). Only the state of the room changes. Generate image 5 first, then derive 1–4 from it (image-to-image), so walls, window and proportions match exactly.
+- [x] *bad-ablauf-1* → /public/images/bad-ablauf-1.webp
+  - Ratio: 16:10 · Min width: 1920px · Used in: src/components/signature/BadVerwandlung.tsx <BadVerwandlung />
+  - Alt (German): Altes Bad vor der Sanierung
+  - Prompt: The bathroom before renovation: dated small beige-brown tiles from the 1980s, old built-in bathtub with shower curtain, old pedestal basin, small mirror cabinet, slightly yellowed joints. Clean but worn. Photorealistic, soft daylight. No text, logos, brand names; no people.
+  - Done: 1920x1200
+- [x] *bad-ablauf-2* → /public/images/bad-ablauf-2.webp
+  - Ratio: 16:10 · Min width: 1920px · Used in: src/components/signature/BadVerwandlung.tsx <BadVerwandlung />
+  - Alt (German): Bad nach dem Rückbau
+  - Prompt: Same room, same camera: stripped out. Tiles removed, bare masonry and plaster, old pipe stubs capped, floor down to raw screed, dust sheet at the door, a few tidy buckets of rubble. Orderly German building site. Photorealistic. No text, logos; no people.
+  - Done: 1920x1200
+- [x] *bad-ablauf-3* → /public/images/bad-ablauf-3.webp
+  - Ratio: 16:10 · Min width: 1920px · Used in: src/components/signature/BadVerwandlung.tsx <BadVerwandlung />
+  - Alt (German): Bad mit neuer Rohinstallation
+  - Prompt: Same room, same camera: rough-in. New multilayer water pipes (generic, unbranded) run along the wall, grey drain pipe, pre-wall installation frame for a wall-hung WC and for the basin, electrical conduits. Clean, professional. Photorealistic. No text, logos, brand names; no people.
+  - Done: 1920x1200
+- [x] *bad-ablauf-4* → /public/images/bad-ablauf-4.webp
+  - Ratio: 16:10 · Min width: 1920px · Used in: src/components/signature/BadVerwandlung.tsx <BadVerwandlung />
+  - Alt (German): Abgedichtetes und teilweise gefliestes Bad
+  - Prompt: Same room, same camera: pre-wall boarded, shower zone coated with blue-grey waterproofing and sealing tape in the corners, large-format warm greige tiles already laid on half the wall and floor, tile spacers visible, tools neatly on the side. Photorealistic. No text, logos; no people.
+  - Done: 1920x1200
+- [x] *bad-ablauf-5* → /public/images/bad-ablauf-5.webp
+  - Ratio: 16:10 · Min width: 1920px · Used in: src/components/signature/BadVerwandlung.tsx <BadVerwandlung />
+  - Alt (German): Fertig saniertes Bad
+  - Prompt: Same room, same camera: finished. Large-format warm greige tiles, wall-hung oak vanity with white basin, round backlit mirror, matt black fittings, wall-hung WC, level-access walk-in shower with clear glass panel and rain head. Warm evening light plus daylight, premium and calm, lived-in (one towel, one plant). Photorealistic editorial interior photography. No text, logos, brand names; no people.
+  - Done: 1920x1200
+## Video (Gemini / Veo)
+- [ ] *bad-ablauf-film* → /public/videos/bad-ablauf.mp4
+  - Ratio: 16:10 (or 16:9) · Min width: 1920px · Length: 8–12 s · H.264 MP4, no audio, under 8 MB · Used in: src/components/signature/BadVerwandlung.tsx <BadVerwandlung /> (button "Film ansehen" appears automatically once the file exists)
+  - Prompt: Time-lapse from a locked-off camera of the bathroom renovation above, using bad-ablauf-1 as first frame and bad-ablauf-5 as last frame: old bath → strip-out → new pipes and pre-wall frame → waterproofing → tiling → fixtures installed → finished bathroom with lights coming on. Smooth, realistic construction time-lapse; workers only as soft motion blur, never recognisable. No text, logos or brand names.
+- [x] *wasser-trinkwasser* → /public/images/wasser-trinkwasser.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/pages/haustechnik.ts (also shown cropped as 4:3: keep the subject centred)
+  - Alt (German): Glas Wasser unter einer modernen Küchenarmatur
+  - Prompt: Glas Wasser unter einer modernen Küchenarmatur. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-bad-ohne-fliesen* → /public/images/ratgeber-bad-bad-ohne-fliesen.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-bad-ohne-fliesen.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Fugenloses Bad mit warmgrauer Spachteloberfläche an Wand und Boden, Holzwaschtisch und bodengleicher Dusche mit Glaswand
+  - Prompt: Fugenloses Bad mit warmgrauer Spachteloberfläche an Wand und Boden, Holzwaschtisch und bodengleicher Dusche mit Glaswand. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-badbeleuchtung-planen* → /public/images/ratgeber-bad-badbeleuchtung-planen.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-badbeleuchtung-planen.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Bad am Abend mit seitlich beleuchtetem Spiegel, indirektem Licht in einer Wandnische und warmem Grundlicht
+  - Prompt: Bad am Abend mit seitlich beleuchtetem Spiegel, indirektem Licht in einer Wandnische und warmem Grundlicht. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-badewanne-oder-dusche* → /public/images/ratgeber-bad-badewanne-oder-dusche.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-badewanne-oder-dusche.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Helles Bad mit freistehender Badewanne vor dem Fenster und bodengleicher Dusche mit Glaswand im Hintergrund
+  - Prompt: Helles Bad mit freistehender Badewanne vor dem Fenster und bodengleicher Dusche mit Glaswand im Hintergrund. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-badheizkoerper* → /public/images/ratgeber-bad-badheizkoerper.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-badheizkoerper.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Schlanker anthrazitfarbener Handtuchheizkörper mit gefalteten Handtüchern neben einem Waschtisch aus Eiche
+  - Prompt: Schlanker anthrazitfarbener Handtuchheizkörper mit gefalteten Handtüchern neben einem Waschtisch aus Eiche. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-badmoebel-auswahl* → /public/images/ratgeber-bad-badmoebel-auswahl.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-badmoebel-auswahl.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Wandhängender Waschtischunterschrank in Eiche mit zwei Schubladen, heller Keramikwaschtisch und beleuchteter Spiegel in einem ruhigen Bad
+  - Prompt: Wandhängender Waschtischunterschrank in Eiche mit zwei Schubladen, heller Keramikwaschtisch und beleuchteter Spiegel in einem ruhigen Bad. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-badplanung-checkliste* → /public/images/ratgeber-bad-badplanung-checkliste.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-badplanung-checkliste.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Grundrissskizze eines Badezimmers mit Zollstock, Fliesenmustern und Stift auf einem Holztisch
+  - Prompt: Grundrissskizze eines Badezimmers mit Zollstock, Fliesenmustern und Stift auf einem Holztisch. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-badsanierung-ablauf-dauer* → /public/images/ratgeber-bad-badsanierung-ablauf-dauer.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-badsanierung-ablauf-dauer.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Badezimmer während der Sanierung mit abgedichteten Wänden, Vorwandinstallation und abgedecktem Boden
+  - Prompt: Badezimmer während der Sanierung mit abgedichteten Wänden, Vorwandinstallation und abgedecktem Boden. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-badsanierung-kosten* → /public/images/ratgeber-bad-badsanierung-kosten.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-badsanierung-kosten.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Rohbauzustand eines Badezimmers mit neuen Wasserleitungen und Vorwandelementen vor dem Fliesen
+  - Prompt: Rohbauzustand eines Badezimmers mit neuen Wasserleitungen und Vorwandelementen vor dem Fliesen. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-badtrends* → /public/images/ratgeber-bad-badtrends.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-badtrends.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Modernes Bad mit bodengleicher Dusche, Waschtisch aus warmem Holz, matten dunklen Armaturen und fugenloser Wand in Sandton
+  - Prompt: Modernes Bad mit bodengleicher Dusche, Waschtisch aus warmem Holz, matten dunklen Armaturen und fugenloser Wand in Sandton. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-barrierefreies-bad-planen* → /public/images/ratgeber-bad-barrierefreies-bad-planen.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-barrierefreies-bad-planen.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Barrierefreies Bad mit bodengleicher Dusche, Klappsitz, Stützklappgriffen am WC und unterfahrbarem Waschtisch
+  - Prompt: Barrierefreies Bad mit bodengleicher Dusche, Klappsitz, Stützklappgriffen am WC und unterfahrbarem Waschtisch. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-bodengleiche-dusche* → /public/images/ratgeber-bad-bodengleiche-dusche.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-bodengleiche-dusche.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Bodengleiche Dusche mit großformatigen Bodenfliesen, Duschrinne an der Wand und Klarglas-Abtrennung
+  - Prompt: Bodengleiche Dusche mit großformatigen Bodenfliesen, Duschrinne an der Wand und Klarglas-Abtrennung. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-fliesen-auswahl* → /public/images/ratgeber-bad-fliesen-auswahl.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-fliesen-auswahl.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Großformatige, matte Bodenfliesen in warmem Greige neben einer Wand mit kleinformatigen, glasierten Fliesen in Sandtönen
+  - Prompt: Großformatige, matte Bodenfliesen in warmem Greige neben einer Wand mit kleinformatigen, glasierten Fliesen in Sandtönen. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-gaeste-wc-gestalten* → /public/images/ratgeber-bad-gaeste-wc-gestalten.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-gaeste-wc-gestalten.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Schmales Gäste-WC mit dunkelgrüner Wand, wandhängendem WC, kleinem Steinwaschbecken und warmer Spiegelbeleuchtung
+  - Prompt: Schmales Gäste-WC mit dunkelgrüner Wand, wandhängendem WC, kleinem Steinwaschbecken und warmer Spiegelbeleuchtung. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-kleines-bad-gestalten* → /public/images/ratgeber-bad-kleines-bad-gestalten.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-kleines-bad-gestalten.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Kleines helles Bad mit bodengleicher Dusche hinter Glas, wandhängendem WC und schmalem Holzwaschtisch
+  - Prompt: Kleines helles Bad mit bodengleicher Dusche hinter Glas, wandhängendem WC und schmalem Holzwaschtisch. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-lueftung-schimmel-im-bad* → /public/images/ratgeber-bad-lueftung-schimmel-im-bad.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-lueftung-schimmel-im-bad.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Helles Bad mit gekipptem Fenster, Glasduschwand und Abzieher an der Wand nach dem Duschen
+  - Prompt: Helles Bad mit gekipptem Fenster, Glasduschwand und Abzieher an der Wand nach dem Duschen. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-masse-im-bad* → /public/images/ratgeber-bad-masse-im-bad.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-masse-im-bad.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Helles Bad mit wandhängendem WC, Waschtisch mit Unterschrank und bodengleicher Dusche, aufgenommen in ruhiger Frontalansicht
+  - Prompt: Helles Bad mit wandhängendem WC, Waschtisch mit Unterschrank und bodengleicher Dusche, aufgenommen in ruhiger Frontalansicht. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-vorwandinstallation* → /public/images/ratgeber-bad-vorwandinstallation.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-vorwandinstallation.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Halbhohe, geflieste Vorwand mit wandhängendem WC und schmaler Ablage in einem hellen Bad
+  - Prompt: Halbhohe, geflieste Vorwand mit wandhängendem WC und schmaler Ablage in einem hellen Bad. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-bad-wc-arten* → /public/images/ratgeber-bad-wc-arten.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-bad-wc-arten.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Wandhängendes weißes WC vor einer gefliesten Vorwand in warmem Tageslicht
+  - Prompt: Wandhängendes weißes WC vor einer gefliesten Vorwand in warmem Tageslicht. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-waermepumpe-altbau* → /public/images/ratgeber-waermepumpe-altbau.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-waermepumpe-altbau.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Älteres Einfamilienhaus mit Satteldach und Außeneinheit einer Wärmepumpe im Garten bei Winterlicht
+  - Prompt: Älteres Einfamilienhaus mit Satteldach und Außeneinheit einer Wärmepumpe im Garten bei Winterlicht. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-waermepumpe-jaz-cop-erklaert* → /public/images/ratgeber-waermepumpe-jaz-cop-erklaert.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-waermepumpe-jaz-cop-erklaert.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Display einer Wärmepumpen-Regelung mit Verbrauchs- und Wärmemengenanzeige im Hauswirtschaftsraum
+  - Prompt: Display einer Wärmepumpen-Regelung mit Verbrauchs- und Wärmemengenanzeige im Hauswirtschaftsraum. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-waermepumpe-kosten* → /public/images/ratgeber-waermepumpe-kosten.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-waermepumpe-kosten.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Heizungsfachmann bespricht mit Hauseigentümern ein Angebot für eine Wärmepumpe am Esstisch
+  - Prompt: Heizungsfachmann bespricht mit Hauseigentümern ein Angebot für eine Wärmepumpe am Esstisch. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-waermepumpe-lautstaerke-abstand* → /public/images/ratgeber-waermepumpe-lautstaerke-abstand.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-waermepumpe-lautstaerke-abstand.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Außeneinheit einer Wärmepumpe mit Abstand zur Grundstücksgrenze, im Hintergrund eine Hecke und das Nachbarhaus in der Dämmerung
+  - Prompt: Außeneinheit einer Wärmepumpe mit Abstand zur Grundstücksgrenze, im Hintergrund eine Hecke und das Nachbarhaus in der Dämmerung. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-waermepumpe-luft-wasser* → /public/images/ratgeber-waermepumpe-luft-wasser.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-waermepumpe-luft-wasser.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Außeneinheit einer Luft-Wasser-Wärmepumpe auf einem Betonsockel neben einer hellen Hauswand mit Kiesstreifen
+  - Prompt: Außeneinheit einer Luft-Wasser-Wärmepumpe auf einem Betonsockel neben einer hellen Hauswand mit Kiesstreifen. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-waermepumpe-mit-heizkoerpern* → /public/images/ratgeber-waermepumpe-mit-heizkoerpern.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-waermepumpe-mit-heizkoerpern.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Großer weißer Flachheizkörper unter einem Fenster in einem hellen Wohnzimmer mit Eichenparkett
+  - Prompt: Großer weißer Flachheizkörper unter einem Fenster in einem hellen Wohnzimmer mit Eichenparkett. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-waermepumpe-mit-photovoltaik* → /public/images/ratgeber-waermepumpe-mit-photovoltaik.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-waermepumpe-mit-photovoltaik.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Einfamilienhaus mit Photovoltaikmodulen auf dem Dach und Wärmepumpen-Außeneinheit im Garten bei Sonnenschein
+  - Prompt: Einfamilienhaus mit Photovoltaikmodulen auf dem Dach und Wärmepumpen-Außeneinheit im Garten bei Sonnenschein. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-waermepumpe-sole-wasser-erdwaerme* → /public/images/ratgeber-waermepumpe-sole-wasser-erdwaerme.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-waermepumpe-sole-wasser-erdwaerme.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Bohrgerät für eine Erdwärmesonde im Garten eines Einfamilienhauses an einem bewölkten Tag
+  - Prompt: Bohrgerät für eine Erdwärmesonde im Garten eines Einfamilienhauses an einem bewölkten Tag. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-waermepumpe-stromverbrauch-stromtarif* → /public/images/ratgeber-waermepumpe-stromverbrauch-stromtarif.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-waermepumpe-stromverbrauch-stromtarif.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Stromzähler im Zählerschrank eines Einfamilienhauses neben der Inneneinheit einer Wärmepumpe
+  - Prompt: Stromzähler im Zählerschrank eines Einfamilienhauses neben der Inneneinheit einer Wärmepumpe. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *ratgeber-waermepumpe-wartung* → /public/images/ratgeber-waermepumpe-wartung.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/content/seed/articles/ratgeber-waermepumpe-wartung.json (ArticleView hero; also 16:9 cards on /ratgeber and pillar pages)
+  - Alt (German): Fachhandwerker prüft die geöffnete Außeneinheit einer Luft-Wasser-Wärmepumpe an einem Herbsttag
+  - Prompt: Fachhandwerker prüft die geöffnete Außeneinheit einer Luft-Wasser-Wärmepumpe an einem Herbsttag. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *rechner* → /public/images/rechner.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/rechner/page.tsx <PageHero /> (also OG image)
+  - Alt (German): Taschenrechner, Zollstock und Grundriss auf einem Eichentisch neben einem Fenster
+  - Prompt: Taschenrechner, Zollstock und ein ausgedruckter Grundriss auf einem hellen Eichentisch neben einem Fenster in einem bewohnten Haus, daneben eine Tasse Kaffee; Papiere ohne lesbaren Text. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *rechner-waermepumpe* → /public/images/rechner-waermepumpe.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/rechner/waermepumpe-kosten/page.tsx <RechnerPage /> hero, 16:9 card on /rechner (src/lib/rechner/katalog.ts)
+  - Alt (German): Außeneinheit einer Wärmepumpe an einem verputzten Einfamilienhaus im Abendlicht
+  - Prompt: Generische, markenlose Außeneinheit einer Luft-Wasser-Wärmepumpe auf einem Kiesstreifen vor der hell verputzten Wand eines bewohnten Einfamilienhauses, Garten im Vordergrund leicht unscharf, Abendlicht. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *rechner-heizkosten* → /public/images/rechner-heizkosten.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/rechner/heizkostenvergleich/page.tsx <RechnerPage /> hero, 16:9 card on /rechner (src/lib/rechner/katalog.ts)
+  - Alt (German): Heizkörperthermostat vor einem Fenster in einem warm beleuchteten Wohnzimmer
+  - Prompt: Nahaufnahme eines schlichten weißen Heizkörpers mit generischem Thermostatkopf unter einem Fenster, dahinter ein warm beleuchtetes Wohnzimmer mit Eichenboden und Wolldecke auf dem Sofa, Winterdämmerung draußen. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *rechner-fliesen* → /public/images/rechner-fliesen.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/rechner/fliesenbedarf/page.tsx <RechnerPage /> hero, 16:9 card on /rechner (src/lib/rechner/katalog.ts)
+  - Alt (German): Gestapelte großformatige Fliesen und Zollstock auf einem Badboden
+  - Prompt: Ein kleiner Stapel großformatiger, steingrauer Feinsteinzeugfliesen und ein aufgeklappter Zollstock auf dem Estrich eines Badezimmers im Umbau, im Hintergrund eine frisch verputzte Wand und Tageslicht durch ein Fenster. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *rechner-heizlast* → /public/images/rechner-heizlast.webp
+  - Ratio: 16:9 · Min width: 1920px · Used in: src/app/(site)/rechner/heizlast-schaetzung/page.tsx <RechnerPage /> hero, 16:9 card on /rechner (src/lib/rechner/katalog.ts)
+  - Alt (German): Gedämmtes Einfamilienhaus im Winter mit warm erleuchteten Fenstern
+  - Prompt: Modernisiertes, schlicht verputztes Einfamilienhaus im Allgäuer Voralpenland an einem Winterabend, leichter Schnee im Garten, warm erleuchtete Fenster, kalter blauer Himmel. Used as a full-width hero behind white text: calm, darker area in the lower left third. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German home or workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), at most a tiny red accent. Soft natural daylight or warm evening light (2700–3500 K), gentle shadows, shallow depth of field where it helps. Generic, unbranded fixtures and devices. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1920x1080
+- [x] *story-gruendung* → /public/images/story-gruendung.webp
+  - Ratio: 4:5 · Min width: 1200px · Used in: src/content/home.ts (story.milestones[0].image) → src/components/home/story/Chronik.tsx <Chronik /> (currently shows ueber-uns.webp; switch the path in home.ts once this exists)
+  - Alt (German): Alte Werkbank mit Rohrzange, Kupferrohren und Lötwerkzeug in einer Handwerkerwerkstatt
+  - Prompt: Close view of a well-used wooden workbench in a small plumbing and heating workshop: a worn pipe wrench, short copper pipe sections, brass fittings and a soldering torch, sawdust and patina, a small window with soft morning light behind. Timeless, could be decades old, but NOT a fake archive photo: no sepia filter, no film scratches, no date stamps. Portrait format, the main subject in the upper two thirds. Photorealistic editorial interior/architecture photography, premium, architectural, warm and calm; a real, lived-in German workshop, not a showroom. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), copper tones, at most a tiny red accent. Soft natural daylight, gentle shadows, shallow depth of field. Generic, unbranded tools. No text, logos, brand names or watermarks; no people.
+  - Done: 1200x1500
+- [x] *story-generationen* → /public/images/story-generationen.webp
+  - Ratio: 4:5 · Min width: 1200px · Used in: src/content/home.ts (story.milestones[1].image) → src/components/home/story/Chronik.tsx <Chronik /> (currently shows ueber-uns-werkstatt.webp; switch the path in home.ts once this exists)
+  - Alt (German): Zwei Handwerker übergeben sich ein Werkzeug über einer Werkbank, nur die Hände sind zu sehen
+  - Prompt: Two pairs of hands over a workbench, an older weathered hand passing a pipe press tool to a younger hand; only hands and forearms in dark work clothing are visible, no faces. Copper pipes and fittings blurred on the bench, warm workshop light from the side. Portrait format. Photorealistic editorial photography, premium, warm and calm; a real German workshop. Palette: near-black, white and warm neutrals (sand, greige, oak, stone), copper tones, at most a tiny red accent. Warm light (2700–3500 K), gentle shadows, shallow depth of field. Generic, unbranded tools. No text, logos, brand names or watermarks; no recognisable people.
+  - Done: 1200x1500
+
+## Startseite: weitere Ansichten je Badstil (Auswahl „Badstile zum Weiterplanen“)
+Je Stil eine Gesamtansicht (der ganze Raum ist zu sehen) und ein Detail, im selben Raum, mit denselben Materialien und demselben Licht wie das vorhandene `inspiration-*.webp`. Sobald eine Datei da ist, zeigt die Startseite sie automatisch als weitere Ansicht.
+
+- [x] *stil-familienbad-raum* → /public/images/stil-familienbad-raum.webp
+  - Ratio: 4:5 · Min width: 1400 · Used in: src/components/home/StilWahl.tsx <StilWahl />
+  - Alt (German): Familienbad in der Gesamtansicht mit Doppelwaschtisch, Wanne und Dusche
+  - Prompt: Wide-angle view of the whole bathroom from the doorway, every fixture visible, so the layout of this style is clear at a glance. Familienbad in der Gesamtansicht mit Doppelwaschtisch, Wanne und Dusche. Same room, materials and light as the existing style image of this style. Photorealistic editorial interior photography, soft natural daylight, warm neutrals; no text, logos or people.
+  - Done: 1400x1750
+- [x] *stil-familienbad-detail* → /public/images/stil-familienbad-detail.webp
+  - Ratio: 4:5 · Min width: 1400 · Used in: src/components/home/StilWahl.tsx <StilWahl />
+  - Alt (German): Waschtischunterschrank mit Auszügen und Handtüchern im Familienbad
+  - Prompt: Close detail of the feature that defines this style, shallow depth of field. Waschtischunterschrank mit Auszügen und Handtüchern im Familienbad. Same room, materials and light as the existing style image of this style. Photorealistic editorial interior photography, soft natural daylight, warm neutrals; no text, logos or people.
+  - Done: 1400x1750
+- [x] *stil-barrierefrei-raum* → /public/images/stil-barrierefrei-raum.webp
+  - Ratio: 4:5 · Min width: 1400 · Used in: src/components/home/StilWahl.tsx <StilWahl />
+  - Alt (German): Barrierefreies Bad in der Gesamtansicht mit bodengleicher Dusche und freier Bewegungsfläche
+  - Prompt: Wide-angle view of the whole bathroom from the doorway, every fixture visible, so the layout of this style is clear at a glance. Barrierefreies Bad in der Gesamtansicht mit bodengleicher Dusche und freier Bewegungsfläche. Same room, materials and light as the existing style image of this style. Photorealistic editorial interior photography, soft natural daylight, warm neutrals; no text, logos or people.
+  - Done: 1400x1750
+- [x] *stil-barrierefrei-detail* → /public/images/stil-barrierefrei-detail.webp
+  - Ratio: 4:5 · Min width: 1400 · Used in: src/components/home/StilWahl.tsx <StilWahl />
+  - Alt (German): Haltegriff und Klappsitz in einer bodengleichen Dusche
+  - Prompt: Close detail of the feature that defines this style, shallow depth of field. Haltegriff und Klappsitz in einer bodengleichen Dusche. Same room, materials and light as the existing style image of this style. Photorealistic editorial interior photography, soft natural daylight, warm neutrals; no text, logos or people.
+  - Done: 1400x1750
+- [x] *stil-duschbad-raum* → /public/images/stil-duschbad-raum.webp
+  - Ratio: 4:5 · Min width: 1400 · Used in: src/components/home/StilWahl.tsx <StilWahl />
+  - Alt (German): Kleines Duschbad in der Gesamtansicht mit Glaswand, Waschtisch und WC
+  - Prompt: Wide-angle view of the whole bathroom from the doorway, every fixture visible, so the layout of this style is clear at a glance. Kleines Duschbad in der Gesamtansicht mit Glaswand, Waschtisch und WC. Same room, materials and light as the existing style image of this style. Photorealistic editorial interior photography, soft natural daylight, warm neutrals; no text, logos or people.
+  - Done: 1400x1750
+- [x] *stil-duschbad-detail* → /public/images/stil-duschbad-detail.webp
+  - Ratio: 4:5 · Min width: 1400 · Used in: src/components/home/StilWahl.tsx <StilWahl />
+  - Alt (German): Regenbrause und Ablaufrinne einer bodengleichen Dusche
+  - Prompt: Close detail of the feature that defines this style, shallow depth of field. Regenbrause und Ablaufrinne einer bodengleichen Dusche. Same room, materials and light as the existing style image of this style. Photorealistic editorial interior photography, soft natural daylight, warm neutrals; no text, logos or people.
+  - Done: 1400x1750
+- [x] *stil-luxusbad-raum* → /public/images/stil-luxusbad-raum.webp
+  - Ratio: 4:5 · Min width: 1400 · Used in: src/components/home/StilWahl.tsx <StilWahl />
+  - Alt (German): Großes Luxusbad in der Gesamtansicht mit freistehender Wanne und Regendusche
+  - Prompt: Wide-angle view of the whole bathroom from the doorway, every fixture visible, so the layout of this style is clear at a glance. Großes Luxusbad in der Gesamtansicht mit freistehender Wanne und Regendusche. Same room, materials and light as the existing style image of this style. Photorealistic editorial interior photography, soft natural daylight, warm neutrals; no text, logos or people.
+  - Done: 1400x1750
+- [x] *stil-luxusbad-detail* → /public/images/stil-luxusbad-detail.webp
+  - Ratio: 4:5 · Min width: 1400 · Used in: src/components/home/StilWahl.tsx <StilWahl />
+  - Alt (German): Freistehende Wanne mit Standarmatur vor einer Natursteinwand
+  - Prompt: Close detail of the feature that defines this style, shallow depth of field. Freistehende Wanne mit Standarmatur vor einer Natursteinwand. Same room, materials and light as the existing style image of this style. Photorealistic editorial interior photography, soft natural daylight, warm neutrals; no text, logos or people.
+  - Done: 1400x1750
+- [x] *bad-vorher* → /public/images/bad-vorher.webp
+  - Ratio: 16:9 · Min width: 1920 · Used in: src/components/hero/ModernisierungHero.tsx <ModernisierungHero /> (before/after slider, left side)
+  - Alt (German): Altes Badezimmer mit kleinen, farbigen Fliesen, Duschtasse und älteren Armaturen
+  - Prompt: The SAME bathroom as /public/images/badmodernisierung.webp, same camera position, lens, room shape and window, but before the renovation, around 1990: small square wall tiles in a dated pastel tone with dark grout, a raised shower tray with a framed shower door, a pedestal washbasin with chrome two-handle taps, a plain mirror cabinet, vinyl or small floor tiles, slightly yellowish ceiling light. Clean and lived-in, not dirty or broken. Photorealistic editorial interior photography, soft daylight; no text, logos, brand names or people. The two images must line up so a before/after slider works.
+  - Done: 1920x1080
+
+## Haustechnik: Wasser / Trinkwasser
+- [x] *regenwasser-nutzung* → /public/images/regenwasser-nutzung.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/content/pages/haustechnik.ts <TextImage /> ("Regen- und Grauwasser sinnvoll nutzen")
+  - Alt (German): Regenwassertank mit Pumpe und getrennt gekennzeichneten Leitungen im Hauswirtschaftsraum
+  - Prompt: Clean, calm utility room in a lived-in German single-family home: a compact rainwater storage tank or rainwater module with a small pump unit, neatly run pipes with plain coloured (unlabelled) marking bands showing a separate pipe network next to the drinking-water installation, light plastered wall, oak shelf with a folded linen towel, soft natural daylight from a small window, warm neutrals (sand, greige, stone). Photorealistic editorial interior photography, gentle shadows, shallow depth of field on the pipework. No text, labels, logos, brand names, watermarks or people; no copies of real manufacturer products.
+  - Done: 1440x1080
+
+## Heizung: Regenerativ heizen – Solarenergie, Holz und Pellets
+Drei Karten im Block „Heizen mit Solarenergie, Holz und Pellets“. Bewusst andere Motive als im Hero-Fächer der Seite (`solarthermie.webp`, `news-froeling.webp`), damit kein Motiv doppelt wirkt.
+
+- [x] *heizung-solarthermie-detail* → /public/images/heizung-solarthermie-detail.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/content/pages/heizung.ts (regenerativ-heizen) <PhotoCards />
+  - Alt (German): Solarkollektoren auf einem Ziegeldach in der Nahaufnahme
+  - Prompt: Close, slightly low-angle detail of two or three flat-plate solar thermal collectors (glass panels with fine absorber fins and slim aluminium frames, NOT photovoltaic cells) mounted on a red-brown clay tile roof of an Allgäu house, a strip of blue sky and soft late-afternoon sun, warm reflections on the glass, shallow depth of field. Generic unbranded collectors. Photorealistic editorial architecture photography; no text, logos, brand names or people.
+  - Done: 1440x1080
+- [x] *heizung-pellet-lager* → /public/images/heizung-pellet-lager.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/content/pages/heizung.ts (regenerativ-heizen) <PhotoCards />
+  - Alt (German): Pelletkessel mit Vorratsbehälter in einem trockenen Heizraum
+  - Prompt: A clean, dry basement boiler room with a modern pellet boiler (plain greige/white casing) and its attached pellet storage hopper, a short transparent feed hose, a few wood pellets visible through a small inspection window, light plaster walls, grey stone floor, warm soft light from a small window. Calm and tidy, lived-in German home, not a showroom; no firewood stack, no stove with a visible flame. Generic, unbranded appliance. Photorealistic editorial interior photography; no text, logos, brand names or people.
+  - Done: 1440x1080
+- [x] *heizung-scheitholz-kessel* → /public/images/heizung-scheitholz-kessel.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/content/pages/heizung.ts (regenerativ-heizen) <PhotoCards />
+  - Alt (German): Gestapeltes Scheitholz vor einem Holzschuppen im Garten
+  - Prompt: Neatly stacked split firewood under the roof of an open timber woodshed beside a traditional Allgäu house, oak and spruce logs with visible end grain, a meadow and hills softly blurred in the background, warm early-evening light (about 3000 K), gentle shadows. Rural, calm, real; no people, no axes in use. Photorealistic editorial photography; no text, logos, brand names or watermarks.
+  - Done: 1440x1080
+
+## Über uns – „So arbeiten wir“ (Zeitleiste, 4 Schritte)
+Eigene Motive für die vier Schritte. Bis die Bilder da sind, zeigt die Seite vorhandene Fotos anderer Seiten (`barrierefrei-beratung`, `sanitaerinstallation`, `foerderung`, `wartung-service`); danach tauscht Claude die Pfade in `src/content/pages/misc.ts`.
+
+- [x] *ueber-uns-beratung* → /public/images/ueber-uns-beratung.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/content/pages/misc.ts (ueber-uns) <Ablauf layout="zeitleiste" />
+  - Alt (German): Handwerker und Hausbesitzerin besprechen am Küchentisch einen Grundriss
+  - Prompt: Over-the-shoulder view at a wooden kitchen table in a lived-in German home: a craftsman's hands in a dark work jacket point at a printed floor plan, a homeowner's hands hold a coffee cup on the other side, a folding rule and a few tile samples on the table. Faces out of frame or softly blurred, never recognisable. Soft natural daylight from a window, warm neutrals (oak, sand, greige). Photorealistic editorial interior photography, shallow depth of field. No text, logos, brand names or watermarks.
+  - Done: 1440x1080
+- [x] *ueber-uns-koordination* → /public/images/ueber-uns-koordination.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/content/pages/misc.ts (ueber-uns) <Ablauf layout="zeitleiste" />
+  - Alt (German): Bad im Umbau mit neuer Vorwand, Rohrleitungen und Werkzeug auf dem Boden
+  - Prompt: A bathroom mid-renovation in a German house: stripped walls, a new pre-wall frame with fresh copper and multilayer pipes, a toolbox, a spirit level and a bucket on a protected floor, daylight from a small window, dust-free and orderly. No people. Calm, honest construction photography, warm neutrals and stone grey. Photorealistic editorial photography; no text, logos, brand names or watermarks.
+  - Done: 1440x1080
+- [x] *ueber-uns-foerderung* → /public/images/ueber-uns-foerderung.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/content/pages/misc.ts (ueber-uns) <Ablauf layout="zeitleiste" />
+  - Alt (German): Angebot und Antragsunterlagen in einem Ordner auf einem Schreibtisch im Büro
+  - Prompt: A tidy small office desk in a craft business: an open ring binder with printed forms (illegible, no readable text), a pen, a calculator and a mug, oak desk, warm late-afternoon light through a window, a shelf with binders softly blurred behind. No people, no screens with content. Photorealistic editorial photography, shallow depth of field; no readable text, logos, brand names or watermarks.
+  - Done: 1440x1080
+- [x] *ueber-uns-betreuung* → /public/images/ueber-uns-betreuung.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/content/pages/misc.ts (ueber-uns) <Ablauf layout="zeitleiste" />
+  - Alt (German): Servicetechniker prüft den Druck an einer Heizungsanlage im Keller
+  - Prompt: Close view of a service technician's hands checking the pressure gauge of a modern heating system in a clean basement utility room, copper pipes and insulated lines, a small service case open on the floor. Face out of frame. Soft warm light (about 3000 K), stone and greige tones. Generic unbranded equipment. Photorealistic editorial photography; no text, logos, brand names or watermarks.
+  - Done: 1440x1080
+
+## Planungshilfen – „Von der Idee zum Angebot“ (Bühne, 4 Schritte)
+Eigene Motive für die vier Schritte. Bis die Bilder da sind, zeigt die Seite `showroom-virtuell`, `ratgeber-bad-badplanung-checkliste`, `bad-budget` und `kontakt`; danach tauscht Claude die Pfade in `src/content/pages/misc.ts`. Dunkle Bühne: Motive mit ruhigem, eher dunklem Rand wirken am besten.
+
+- [x] *planungshilfen-ideen* → /public/images/planungshilfen-ideen.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/content/pages/misc.ts (leistungen/planungshilfen) <Ablauf layout="buehne" />
+  - Alt (German): Laptop mit Badbildern auf dem Sofa, daneben eine Tasse Tee
+  - Prompt: Evening scene on a linen sofa in a lived-in German living room: an open laptop showing a soft, out-of-focus grid of bathroom photos (no readable UI, no logos), a cup of tea and a knitted blanket beside it, warm lamp light (about 2700 K), dark calm background. No people. Photorealistic editorial interior photography, shallow depth of field; no text, logos, brand names or watermarks.
+  - Done: 1440x1080
+- [x] *planungshilfen-3d* → /public/images/planungshilfen-3d.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/content/pages/misc.ts (leistungen/planungshilfen) <Ablauf layout="buehne" />
+  - Alt (German): Bildschirm mit einer 3D-Ansicht eines geplanten Badezimmers
+  - Prompt: A desk with a monitor showing a clean, generic 3D render of a planned bathroom (walk-in shower, oak vanity, large-format stone tiles) seen from above at an angle, no interface text or logos on screen; a hand on a mouse at the edge of frame, warm desk lamp, dark room around it. Original design, not a copy of any real planner software. Photorealistic editorial photography; no readable text, logos, brand names or watermarks.
+  - Done: 1440x1080
+- [x] *planungshilfen-budget* → /public/images/planungshilfen-budget.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/content/pages/misc.ts (leistungen/planungshilfen) <Ablauf layout="buehne" />
+  - Alt (German): Smartphone, Fliesenmuster und Notizblock auf einem Holztisch
+  - Prompt: Top-down view of an oak table: a smartphone with a blank, softly lit screen (no UI, no text), three tile samples in sand, greige and stone, a pencil and a plain notepad with a few illegible pencil marks, warm daylight with gentle shadows. No people. Photorealistic editorial still life; no readable text, logos, brand names or watermarks.
+  - Done: 1440x1080
+- [x] *planungshilfen-anfrage* → /public/images/planungshilfen-anfrage.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/content/pages/misc.ts (leistungen/planungshilfen) <Ablauf layout="buehne" />
+  - Alt (German): Fachmann misst ein Badezimmer für das Angebot aus
+  - Prompt: A tradesman in a dark work jacket measures a bathroom wall with a laser distance meter, seen from behind and the side (face not visible), an older but clean bathroom with beige tiles, a clipboard with blank sheets on the windowsill, soft daylight, calm muted tones. Generic unbranded tools. Photorealistic editorial photography; no text, logos, brand names or watermarks.
+  - Done: 1440x1080
+
+## Startseite – Hero „Bad | Heizung“ (geteiltes Bild mit Ventil-Regler)
+- [ ] *home-hero-heizung* → /public/images/home-hero-heizung.webp
+  - Ratio: 16:9 · Min width: 1920 · Used in: src/app/(site)/page.tsx <HeroVentil /> (right half, next to home-hero.webp)
+  - Alt (German): Wohnraum am Abend mit warmem Licht und flachem Heizkörper unter dem Fenster
+  - Prompt: The same mood as home-hero.webp (evening, 2700–3000 K, dark and calm): a lived-in German living room at dusk, a slim white flat-panel radiator under a large window with a deep blue evening sky outside, a wooden bench with a folded wool blanket, oak floor, limestone-coloured walls lit by a single warm lamp. The radiator and the warm light sit in the right half of the frame; the left third is dark and quiet. Photorealistic editorial interior photography, shallow depth of field. Generic, unbranded radiator and fittings. No text, logos, brand names or watermarks; no people.

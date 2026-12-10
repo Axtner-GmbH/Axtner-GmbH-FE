@@ -1,0 +1,100 @@
+{
+  "slug": "ratgeber/bad/badtrends",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "Badtrends: Farben, Materialien & Technik | Axtner",
+  "description": "Matte Armaturen, warme Hölzer, fugenlose Wände und smarte Duschen: Welche Badtrends wirklich alltagstauglich sind – eingeordnet vom Fachbetrieb.",
+  "h1": "Badtrends: was bleibt, was kommt",
+  "navLabel": "Badtrends",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Ein Bad wird für 20 Jahre oder länger gebaut – deshalb lohnt es sich, Badtrends danach zu sortieren, ob sie den Alltag leichter machen oder nur gut aussehen. Dauerhaft bewährt haben sich bodengleiche Duschen, große Flächen mit wenig Fugen, wandhängende Objekte und ein durchdachtes Lichtkonzept. Modische Farben und Oberflächen setzen Sie am besten dort ein, wo sie sich später ohne Baustelle wieder tauschen lassen.",
+  "primaryKeyword": "Badtrends",
+  "secondaryKeywords": ["Badtrends 2027", "moderne Bäder Trends", "Badgestaltung modern", "Bad Ideen modern"],
+  "intent": "inspirational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-badtrends", "alt": "Modernes Bad mit bodengleicher Dusche, Waschtisch aus warmem Holz, matten dunklen Armaturen und fugenloser Wand in Sandton" },
+  "body": [
+    { "type": "h2", "id": "einordnung", "text": "Trend oder Dauerlösung? Unser Maßstab" },
+    { "type": "p", "text": "Wir ordnen Badtrends nicht danach, was gerade auf Messen oder in sozialen Medien zu sehen ist, sondern nach drei Fragen aus der Praxis: Macht es die Nutzung leichter? Ist es pflegeleicht? Lässt es sich später ändern, ohne das Bad aufzubrechen? Was alle drei Fragen mit Ja beantwortet, ist meist mehr als ein Trend." },
+    { "type": "table", "caption": "Gestaltungstrends im Bad, alltagstauglich eingeordnet", "head": ["Trend", "Was dahintersteckt", "Alltag und Pflege", "Später änderbar?"], "rows": [
+      ["Bodengleiche Walk-in-Dusche", "Dusche ohne Wanne und Stufe, oft mit fester Glaswand", "sehr gut, auch im Alter; Glas abziehen", "nein – Teil des Bodenaufbaus"],
+      ["Große Formate und fugenlose Flächen", "Fliesen im Großformat, Paneele oder Spachteltechnik", "weniger Fugen, leichter zu reinigen", "nur mit Aufwand"],
+      ["Warme Hölzer und Naturtöne", "Holzoptik oder echtes Holz an Möbeln, Sand- und Greigetöne", "Echtholz braucht geeignete Oberflächen", "Möbel ja, Fliesen kaum"],
+      ["Matte und farbige Armaturen", "Schwarz, gebürstetes Messing, Edelstahl matt", "Kalk und Fingerabdrücke je nach Oberfläche sichtbar", "ja, Armaturen lassen sich tauschen"],
+      ["Schwebende Möbel und Wand-WC", "Objekte an der Wand, Boden frei", "sehr gut zu reinigen", "nein – braucht Vorwand"],
+      ["Licht als Gestaltungselement", "Nischen-, Spiegel- und indirektes Licht", "Komfort und Stimmung", "nur, wenn Anschlüsse vorbereitet sind"],
+      ["Smarte Technik", "Thermostate, Dusch-WC, Sensorarmaturen, Lichtszenen", "Komfort, teils Wassersparen", "wenn Strom und Leerrohre vorhanden sind"]
+    ] },
+
+    { "type": "h2", "id": "bodengleiche-dusche", "text": "Bodengleiche Duschen: vom Trend zum Standard" },
+    { "type": "p", "text": "Die bodengleiche Dusche ist in vielen Sanierungen heute die erste Wahl. Sie wirkt großzügig, ist leicht zu reinigen und bleibt nutzbar, wenn das Gehen schwerer fällt. Entscheidend ist die Technik darunter: Gefälle, Ablauf und Abdichtung müssen stimmen, und im Altbau ist die Aufbauhöhe oft die Herausforderung. Alles dazu lesen Sie im Ratgeber [bodengleiche Dusche](/ratgeber/bad/bodengleiche-dusche)." },
+    { "type": "p", "text": "**Unsere Einordnung:** bleibt. Wer ohnehin saniert, sollte die bodengleiche Dusche ernsthaft prüfen – auch mit Blick auf ein [barrierefreies Bad](/ratgeber/bad/barrierefreies-bad-planen)." },
+
+    { "type": "h2", "id": "flaechen", "text": "Große Flächen, wenige Fugen" },
+    { "type": "p", "text": "Großformatige Fliesen, Wandpaneele und fugenlose Spachteltechniken lassen Bäder ruhiger und größer wirken. Weniger Fugen bedeuten außerdem weniger Stellen, an denen sich Kalk und Schmutz festsetzen. Großformate brauchen allerdings einen sehr ebenen Untergrund und erfahrene Verleger; fugenlose Oberflächen brauchen eine sorgfältige Abdichtung darunter." },
+    { "type": "p", "text": "**Unsere Einordnung:** alltagstauglich, wenn die Ausführung stimmt. Welche Formate und Oberflächen sich eignen, vergleichen die Ratgeber [Fliesen auswählen](/ratgeber/bad/fliesen-auswahl) und [Bad ohne Fliesen](/ratgeber/bad/bad-ohne-fliesen). Wandverkleidungen als Alternative zur Fliese zeigt auch unser Beitrag zu [individuellen Wandverkleidungen](/news/vigour_individual_wandverkleidungen)." },
+
+    { "type": "h2", "id": "holz-naturtoene", "text": "Warme Hölzer und natürliche Farben" },
+    { "type": "p", "text": "Statt kühlem Weiß und Chrom setzen viele Bauherren auf warme, natürliche Töne: Eiche, Sand, Greige, Stein. Das Bad rückt damit näher an den Wohnbereich heran. Holz verträgt Feuchtigkeit, wenn Oberfläche und Lüftung stimmen; direkt im Spritzwasser der Dusche ist es dagegen anspruchsvoll. Holzoptik in Fliesen oder Möbelfronten bietet die Wirkung ohne diese Pflege." },
+    { "type": "p", "text": "**Unsere Einordnung:** gut kombinierbar und zeitlos, wenn die großen Flächen ruhig bleiben und die Farbe über Möbel und Textilien kommt. Wie dieser Stil im Ganzen aussieht, zeigt die Seite [Japandi-Bad](/badinspiration/japandi). Welche Materialien Feuchtigkeit vertragen, steht im Ratgeber [Badmöbel auswählen](/ratgeber/bad/badmoebel-auswahl)." },
+
+    { "type": "h2", "id": "armaturen", "text": "Matte und farbige Armaturen" },
+    { "type": "p", "text": "Armaturen in mattem Schwarz, gebürstetem Messing oder Edelstahl sind ein schneller Weg, einem Bad Charakter zu geben. Praktisch zu wissen: Auf dunklen, matten Flächen sind Kalkflecken bei hartem Wasser sichtbarer, und manche Oberflächen vertragen keine scheuernden oder säurehaltigen Reiniger. Lesen Sie die Pflegehinweise des Herstellers vor dem Kauf." },
+    { "type": "p", "text": "**Unsere Einordnung:** ein guter Ort für Mode, weil sich Armaturen später ohne Fliesenarbeiten tauschen lassen. Bei hartem Wasser lohnt der Blick auf das Thema Enthärtung – mehr dazu im Ratgeber [Warmwasserbereitung](/ratgeber/haustechnik/warmwasserbereitung). Eine Auswahl finden Sie unter [Armaturen](/produkte/armaturen)." },
+
+    { "type": "h2", "id": "schwebend", "text": "Schwebende Möbel, Wand-WC und freier Boden" },
+    { "type": "p", "text": "Wandhängende Waschtische, Unterschränke und WCs lassen den Boden durchlaufen. Das Bad wirkt größer, und der Boden ist mit einem Wisch sauber. Voraussetzung ist eine tragfähige Wand oder eine [Vorwandinstallation](/ratgeber/bad/vorwandinstallation), in der Spülkasten und Leitungen verschwinden. Welche WC-Bauarten es gibt, vergleicht der Ratgeber [WC-Arten](/ratgeber/bad/wc-arten)." },
+    { "type": "p", "text": "**Unsere Einordnung:** bleibt – vor allem wegen der Reinigung und weil Höhen bei der Montage auf die Nutzer abgestimmt werden können." },
+
+    { "type": "h2", "id": "licht-technik", "text": "Licht und smarte Technik" },
+    { "type": "p", "text": "Licht wird im Bad zunehmend als Gestaltungsmittel geplant: indirekt in Nischen, unter dem schwebenden Waschtisch, seitlich am Spiegel. Dazu kommen Thermostatarmaturen, die die Wassertemperatur halten, Dusch-WCs und Leuchten mit einstellbarer Lichtfarbe. Wie Sie Licht in Ebenen und nach den Schutzbereichen planen, erklärt der Ratgeber [Badbeleuchtung planen](/ratgeber/bad/badbeleuchtung-planen)." },
+    { "type": "p", "text": "**Unsere Einordnung:** Technik altert schneller als Fliesen. Legen Sie deshalb lieber Leerrohre, Strom und Anschlüsse großzügig an und entscheiden Sie bei den Geräten selbst, was Sie wirklich nutzen. Elektroarbeiten im Bad übernimmt eine Elektrofachkraft." },
+
+    { "type": "h2", "id": "wohnlich-zukunftssicher", "text": "Wohnlich und zukunftssicher zugleich" },
+    { "type": "p", "text": "Viele Bauherren wünschen sich ein Bad, das sich weniger nach Nasszelle und mehr nach Wohnraum anfühlt: mit Platz für einen Hocker oder eine Bank, offenen Regalen, Pflanzen, gedimmtem Licht und einem warmen Boden. Gleichzeitig soll das Bad auch in zwanzig Jahren noch funktionieren, wenn Beweglichkeit nachlässt. Beides lässt sich gut verbinden." },
+    { "type": "ul", "items": [
+      "**Bewegungsfläche statt Möbelfülle:** Ein freier Bereich vor Waschtisch und Dusche wirkt großzügig und erleichtert später die Nutzung mit Gehhilfe.",
+      "**Unsichtbare Vorbereitung:** Verstärkungen in der Wand für spätere Haltegriffe kosten bei der Sanierung wenig und bleiben unsichtbar, bis sie gebraucht werden.",
+      "**Warme Flächen:** Eine Fußbodenheizung oder ein großzügiger [Badheizkörper](/ratgeber/bad/badheizkoerper) machen das Bad zum Raum, in dem man sich gern aufhält.",
+      "**Sitzplatz in der Dusche:** Eine gemauerte Bank oder ein Klappsitz ist bequem und im Alter eine echte Hilfe."
+    ] },
+    { "type": "p", "text": "**Unsere Einordnung:** bleibt, weil es zwei Bedürfnisse zugleich erfüllt. Ideen für eine entspannte Atmosphäre zeigt die Seite [Spa-Bad zuhause](/badinspiration/spa-wellness)." },
+
+    { "type": "h2", "id": "checkliste", "text": "So prüfen Sie einen Trend für Ihr Bad" },
+    { "type": "checklist", "title": "Fünf Fragen vor der Entscheidung", "items": [
+      "Würde mir das in zehn Jahren noch gefallen – oder lässt es sich dann einfach tauschen?",
+      "Wie viel Pflege braucht die Oberfläche bei unserem Wasser und unserem Alltag?",
+      "Passt es zu den Nutzern: Kinder, ältere Menschen, Gäste?",
+      "Was bedeutet es für Bodenaufbau, Vorwand, Abdichtung und Elektro?",
+      "Wie wirkt es im Budget im Vergleich zu einer klassischen Lösung?"
+    ] },
+    { "type": "p", "text": "Unsere Empfehlung aus der Praxis: Bauen Sie die Teile, die im Boden und in der Wand verschwinden, langlebig und solide. Mode darf über Armaturen, Spiegel, Leuchten, Möbelfronten, Farbe und Textilien kommen. Die vollständige Planungsliste finden Sie in der [Checkliste Badplanung](/ratgeber/bad/badplanung-checkliste)." },
+    { "type": "praxis", "text": null },
+    { "type": "p", "text": "Wie sich Ihre Wünsche auf Kosten und Bauzeit auswirken, lesen Sie in den Ratgebern [Badsanierung Kosten](/ratgeber/bad/badsanierung-kosten) und [Ablauf und Dauer einer Badsanierung](/ratgeber/bad/badsanierung-ablauf-dauer). Ausprobieren können Sie Stile und Materialien im [3D-Planer](/leistungen/planungshilfen/3d-planer); den Gesamtüberblick gibt der [Ratgeber Badsanierung](/ratgeber/bad)." }
+  ],
+  "faq": [
+    { "question": "Welche Badtrends sind zeitlos?", "answer": "Bodengleiche Duschen, große ruhige Flächen mit wenig Fugen, wandhängende Objekte und ein gutes Lichtkonzept. Sie machen das Bad leichter nutzbar und pflegeleichter und wirken deshalb auch in vielen Jahren nicht veraltet." },
+    { "question": "Sind schwarze Armaturen pflegeintensiv?", "answer": "Auf dunklen, matten Oberflächen sind Kalk und Wasserflecken bei hartem Wasser sichtbarer. Mit regelmäßigem Abwischen und den vom Hersteller empfohlenen Reinigern bleiben sie schön. Scheuernde oder säurehaltige Mittel sollten Sie vermeiden." },
+    { "question": "Ist Holz im Bad eine gute Idee?", "answer": "Ja, bei Möbeln und Ablagen mit geeigneter, feuchtigkeitsbeständiger Oberfläche und guter Lüftung. Direkt im Duschbereich ist Echtholz anspruchsvoll; dort bieten Fliesen oder Paneele in Holzoptik die Wirkung ohne Pflegeaufwand." },
+    { "question": "Wie kann ich ein Bad modern gestalten, ohne komplett zu sanieren?", "answer": "Über die Teile, die sich ohne Fliesenarbeiten tauschen lassen: Armaturen, Spiegel, Leuchten, Möbel, Accessoires und Wandfarbe außerhalb der Spritzwasserbereiche. Größere Veränderungen wie eine bodengleiche Dusche brauchen dagegen einen Eingriff in Boden und Leitungen." },
+    { "question": "Lohnt sich smarte Technik im Bad?", "answer": "Thermostatarmaturen, Dusch-WC oder automatisches Licht bringen echten Komfort. Wichtiger als das einzelne Gerät ist die Vorbereitung: Strom, Leerrohre und Anschlüsse, die bei der Sanierung gelegt werden, machen spätere Nachrüstungen einfach." }
+  ],
+  "sources": [
+    { "title": "licht.de: Bad – Gesundheit und Pflege", "url": "https://www.licht.de/de/lichtanwendungen/bereich/4-gesundheit-und-pflege/22-bad", "accessedOn": "2026-12-07" },
+    { "title": "nullbarriere.de: DIN 18040-2 – Barrierefreies Bauen, Wohnungen", "url": "https://nullbarriere.de/din18040-2.htm", "accessedOn": "2026-12-07" },
+    { "title": "BauNetz Wissen: Vorwandinstallation", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/wcs---urinale/vorwandinstallation-172762", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Ratgeber Badsanierung", "href": "/ratgeber/bad", "text": "Planung, Kosten und Ablauf im Überblick" },
+    { "label": "Checkliste Badplanung", "href": "/ratgeber/bad/badplanung-checkliste", "text": "Alle Fragen vor dem Angebot" },
+    { "label": "Japandi-Bad", "href": "/badinspiration/japandi", "text": "Ruhe aus Japan und Skandinavien" },
+    { "label": "3D-Badplaner", "href": "/leistungen/planungshilfen/3d-planer", "text": "Stile auf Ihrem Grundriss ausprobieren" },
+    { "label": "Badmodernisierung mit Axtner", "href": "/leistungen/bad/badmodernisierung", "text": "Planung, Gewerke und Montage aus einer Hand" }
+  ],
+  "cta": "3d-planer",
+  "disclaimer": false,
+  "noindex": false
+}

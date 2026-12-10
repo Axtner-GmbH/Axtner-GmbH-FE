@@ -1,0 +1,120 @@
+{
+  "slug": "ratgeber/waermepumpe/altbau",
+  "kind": "cluster",
+  "cluster": "waermepumpe",
+  "title": "Wärmepumpe im Altbau: Wann lohnt sie sich? | Axtner",
+  "description": "Funktioniert eine Wärmepumpe im Altbau? Wie Sie Vorlauftemperatur, Heizkörper und Dämmung prüfen und wann eine Hybridlösung die bessere Wahl ist.",
+  "h1": "Wärmepumpe im Altbau: Wann sie sich lohnt",
+  "navLabel": "Altbau",
+  "eyebrow": "Ratgeber · Wärmepumpe",
+  "lead": "Eine Wärmepumpe im Altbau lohnt sich, wenn Ihr Haus an den kältesten Tagen mit einer Vorlauftemperatur von {{f:wp-vorlauf}} oder weniger warm wird – das Baujahr allein entscheidet nicht. Feldmessungen in Bestandsgebäuden zeigen für Luft-Wasser-Wärmepumpen Jahresarbeitszahlen von {{f:wp-jaz-bestand}}. Reicht die Temperatur nicht, helfen oft schon einzelne größere Heizkörper oder ein hydraulischer Abgleich; bei sehr hohem Wärmebedarf ist eine Hybridlösung die sichere Wahl.",
+  "primaryKeyword": "Wärmepumpe Altbau",
+  "secondaryKeywords": ["Wärmepumpe unsaniertes Haus", "Wärmepumpe Altbau Erfahrungen"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-waermepumpe-altbau", "alt": "Älteres Einfamilienhaus mit Satteldach und Außeneinheit einer Wärmepumpe im Garten bei Winterlicht" },
+  "body": [
+    { "type": "h2", "id": "entscheidend", "text": "Worauf es im Altbau wirklich ankommt" },
+    { "type": "p", "text": "Ein Altbau ist für die Wärmepumpe kein Ausschlusskriterium. Entscheidend sind drei Größen, die Sie in jedem Haus messen oder berechnen können: die **Vorlauftemperatur**, die **Heizlast** und die **Heizflächen**." },
+    { "type": "ul", "items": [
+      "**Vorlauftemperatur:** Die [Vorlauftemperatur](/glossar/vorlauftemperatur) ist die Temperatur des Heizungswassers, das zu den Heizkörpern fließt. Je niedriger sie sein darf, desto weniger Strom braucht die Wärmepumpe. Jedes Grad weniger verbessert die Effizienz.",
+      "**Heizlast:** Sie gibt an, wie viel Heizleistung Ihr Haus am kältesten Tag braucht. Davon hängt die Größe der Wärmepumpe ab – und ob ein Gerät allein reicht.",
+      "**Heizflächen:** Große Heizkörper oder eine Fußbodenheizung geben bei niedriger Temperatur genug Wärme ab. Kleine Heizkörper brauchen heißeres Wasser."
+    ] },
+    { "type": "p", "text": "Viele Altbauten wurden über die Jahre teilweise modernisiert: neue Fenster, gedämmtes Dach, eine gedämmte Kellerdecke. Dadurch sind die Heizkörper oft größer, als das Haus heute braucht. Genau das ist eine gute Voraussetzung für eine Wärmepumpe – auch wenn die Heizung bisher mit hoher Temperatur lief." },
+
+    { "type": "h2", "id": "heizkurven-test", "text": "Der Heizkurven-Test: Vorlauftemperatur selbst prüfen" },
+    { "type": "p", "text": "Ob Ihr Haus mit niedriger Vorlauftemperatur auskommt, zeigt ein einfacher Versuch mit Ihrer bestehenden Heizung. Er funktioniert mit den meisten Gas- und Ölkesseln, deren Heizkurve sich einstellen lässt." },
+    { "type": "steps", "items": [
+      { "title": "Ausgangswert notieren", "duration": "1 Tag", "text": "Lesen Sie an einem kalten Tag die aktuelle Vorlauftemperatur am Kessel ab und fotografieren Sie die Einstellung der Heizkurve, damit Sie zurückstellen können." },
+      { "title": "Heizkurve absenken", "duration": "je Stufe 2–3 Tage", "text": "Senken Sie die Heizkurve in kleinen Schritten ab. Öffnen Sie dabei alle Thermostatventile vollständig, damit die Räume nicht über das Ventil, sondern über die Vorlauftemperatur geregelt werden." },
+      { "title": "Räume beobachten", "duration": "laufend", "text": "Notieren Sie, welche Räume noch die gewünschte Temperatur erreichen und welche nicht. Meist sind es ein oder zwei Räume mit zu kleinen Heizkörpern." },
+      { "title": "Ergebnis festhalten", "duration": "am Ende", "text": "Halten Sie die niedrigste Vorlauftemperatur fest, bei der das Haus an einem frostigen Tag warm blieb, und die Liste der kritischen Räume. Diese Werte helfen bei der Planung." }
+    ] },
+    { "type": "callout", "variant": "tip", "title": "Tipp: Der Test braucht Frost", "text": "Aussagekräftig ist der Test nur bei niedrigen Außentemperaturen. Bei mildem Wetter wirkt fast jedes Haus wärmepumpentauglich. Wer im Frühjahr plant, kann zusätzlich die Verbrauchsdaten und eine Heizlastberechnung heranziehen." },
+
+    { "type": "h2", "id": "heizlast", "text": "Heizlast aus dem Verbrauch abschätzen" },
+    { "type": "p", "text": "Für eine erste Einschätzung reicht Ihr Verbrauch der letzten Jahre. Aus der Gas- oder Ölmenge lässt sich der Wärmebedarf ableiten; davon ziehen Sie den Anteil für Warmwasser ab. Eine grobe Orientierung gibt unser Rechner zur [Heizlast-Schätzung](/rechner/heizlast-schaetzung)." },
+    { "type": "p", "text": "Für die Auslegung der Wärmepumpe genügt das nicht. Dafür ist eine raumweise Heizlastberechnung nach DIN EN 12831 nötig, die jeden Raum mit Fenstern, Wänden und Lüftung erfasst. Sie zeigt auch, welche Heizkörper zu klein sind. Wie das abläuft, erklärt der Artikel [Heizlast berechnen](/ratgeber/heizung/heizlast-berechnen)." },
+    { "type": "callout", "variant": "warn", "title": "Nicht die alte Kesselleistung übernehmen", "text": "Alte Öl- und Gaskessel sind häufig deutlich größer als nötig. Wer die Wärmepumpe nach der Leistung des alten Kessels auswählt, kauft zu groß ein. Ein überdimensioniertes Gerät taktet häufiger, verschleißt schneller und arbeitet weniger effizient." },
+
+    { "type": "h2", "id": "massnahmen", "text": "Diese Maßnahmen senken die Vorlauftemperatur" },
+    { "type": "p", "text": "Wenn Ihr Haus heute mehr als {{f:wp-vorlauf}} braucht, ist das selten das Ende der Überlegung. Oft reichen gezielte Eingriffe. Sinnvoll ist die Reihenfolge vom günstigsten zum aufwendigsten Schritt:" },
+    { "type": "table", "caption": "Maßnahmen, die eine Wärmepumpe im Altbau effizienter machen", "head": ["Maßnahme", "Wirkung", "Aufwand", "Förderung"], "rows": [
+      ["[Hydraulischer Abgleich](/ratgeber/heizung/hydraulischer-abgleich)", "gleichmäßige Wärmeverteilung, oft niedrigere Vorlauftemperatur möglich", "gering, 1–2 Tage", "Heizungsoptimierung: {{f:beg-heizungsoptimierung}}"],
+      ["Einzelne Heizkörper tauschen", "mehr Heizfläche in kritischen Räumen", "gering bis mittel, je Raum etwa ein Tag", "als Umfeldmaßnahme des Heizungstauschs [PRÜFEN: Förderfähigkeit nach Neufassung]"],
+      ["Gebläseunterstützte Heizkörper", "hohe Leistung bei niedriger Temperatur auf kleiner Fläche", "mittel, Stromanschluss nötig", "wie Heizkörpertausch"],
+      ["Fenster erneuern", "geringere Heizlast, weniger Zugluft", "mittel bis hoch", "Gebäudehülle: {{f:beg-em-huelle}}"],
+      ["Oberste Geschossdecke oder Kellerdecke dämmen", "spürbar geringere Heizlast bei überschaubaren Kosten", "mittel", "Gebäudehülle: {{f:beg-em-huelle}}"],
+      ["[Fußbodenheizung nachrüsten](/ratgeber/heizung/fussbodenheizung-nachruesten)", "große Heizfläche, sehr niedrige Vorlauftemperatur", "hoch, meist im Zuge einer Renovierung", "[PRÜFEN: Förderfähigkeit als Umfeldmaßnahme]"]
+    ], "note": "Fördersätze ohne Gewähr; aktueller Stand und Bedingungen unter Heizungsförderung." },
+    { "type": "p", "text": "Wie Sie Ihre Heizkörper prüfen und welche einzeln getauscht werden sollten, erklärt der Artikel [Wärmepumpe mit Heizkörpern](/ratgeber/waermepumpe/mit-heizkoerpern)." },
+
+    { "type": "h2", "id": "reihenfolge", "text": "Erst dämmen oder erst die Wärmepumpe?" },
+    { "type": "p", "text": "Sie müssen Ihr Haus nicht komplett sanieren, bevor eine Wärmepumpe einzieht. Eine Komplettsanierung vorab ist teuer und oft gar nicht nötig. Häufig ist es sinnvoller, die Wärmepumpe jetzt einzubauen und die Gebäudehülle in den kommenden Jahren Schritt für Schritt zu verbessern." },
+    { "type": "p", "text": "Wichtig ist dabei die Planung: Eine modulierende Wärmepumpe passt ihre Leistung an den Bedarf an. Wird das Haus später gedämmt, läuft sie dann einfach in einem niedrigeren Leistungsbereich – und noch effizienter. Steht eine große Dämmmaßnahme ohnehin in den nächsten ein bis zwei Jahren an, sollte sie in die Auslegung einfließen." },
+    { "type": "callout", "variant": "info", "title": "Der Sanierungsfahrplan ordnet die Schritte", "text": "Ein individueller Sanierungsfahrplan (iSFP) von einem Energieberater zeigt, welche Maßnahmen in welcher Reihenfolge sinnvoll sind. Die Beratung wird mit {{f:isfp-zuschuss}} bezuschusst, und Maßnahmen an der Gebäudehülle erhalten mit iSFP einen Bonus." },
+
+    { "type": "h2", "id": "bauart", "text": "Welche Wärmepumpe passt in den Altbau?" },
+    { "type": "p", "text": "Im Bestand wird meist eine [Luft-Wasser-Wärmepumpe](/ratgeber/waermepumpe/luft-wasser) eingebaut, weil sie ohne Bohrung auskommt. Wichtig sind eine Leistung nach Heizlastberechnung, ein modulierender Verdichter und ein Kältemittel, das die nötige Vorlauftemperatur effizient erreicht. Geräte mit Propan (R290) schaffen höhere Vorlauftemperaturen als viele ältere Modelle [PRÜFEN: typische maximale Vorlauftemperatur von R290-Geräten nach Herstellerangaben]." },
+    { "type": "p", "text": "Eine [Erdwärmepumpe](/ratgeber/waermepumpe/sole-wasser-erdwaerme) arbeitet bei hohem Wärmebedarf besonders effizient, weil die Wärmequelle auch im Winter gleichmäßig warm bleibt. Sie lohnt sich vor allem, wenn das Grundstück Platz für eine Bohrung bietet. In dicht bebauten Altbaugebieten ist zudem der Aufstellort des Außengeräts entscheidend – mehr dazu unter [Lautstärke und Abstand](/ratgeber/waermepumpe/lautstaerke-abstand)." },
+
+    { "type": "h2", "id": "hybrid", "text": "Wann eine Hybridlösung die bessere Wahl ist" },
+    { "type": "p", "text": "Eine Hybridheizung kombiniert eine Wärmepumpe mit einem Brennwertgerät. Die Wärmepumpe übernimmt den größten Teil des Jahres; erst unterhalb einer bestimmten Außentemperatur, dem [Bivalenzpunkt](/glossar/bivalenzpunkt), springt der Kessel ein oder übernimmt ganz. So erreicht das System an sehr kalten Tagen auch hohe Vorlauftemperaturen." },
+    { "type": "ul", "items": [
+      "**Sinnvoll,** wenn der Heizkurven-Test hohe Temperaturen in vielen Räumen zeigt und eine Sanierung in naher Zukunft nicht geplant ist.",
+      "**Sinnvoll,** wenn der vorhandene Brennwertkessel noch jung und gut in Schuss ist.",
+      "**Weniger sinnvoll,** wenn das Haus schon heute mit niedriger Vorlauftemperatur auskommt – dann sind zwei Wärmeerzeuger unnötiger Aufwand."
+    ] },
+    { "type": "p", "text": "Als Richtwert für eine Hybridlösung gilt {{f:preis-hybrid}}. Für die Förderung zählen nur bestimmte Teile des Systems [PRÜFEN: Förderfähigkeit von Hybridheizungen nach der Neufassung von KfW 458]. Alle Details erklärt der Artikel [Hybridheizung](/ratgeber/heizung/hybridheizung)." },
+
+    { "type": "h2", "id": "grenzen", "text": "Wann es im Altbau schwierig wird" },
+    { "type": "p", "text": "Ehrlich gesagt gibt es Häuser, in denen eine reine Wärmepumpe ohne vorherige Arbeiten nicht die beste Lösung ist. Typische Hürden sind:" },
+    { "type": "ul", "items": [
+      "Sehr hohe Vorlauftemperaturen in fast allen Räumen und kein Spielraum für größere Heizkörper.",
+      "Eine alte Einrohrheizung, bei der die Heizkörper hintereinander geschaltet sind und die letzten Räume nur mit hoher Temperatur warm werden.",
+      "Kein geeigneter Platz für das Außengerät mit ausreichendem Abstand zu Nachbarfenstern.",
+      "Ein zu schwacher Hausanschluss, der erst vom Netzbetreiber verstärkt werden muss.",
+      "Denkmalschutz, der Außengeräte an der Fassade oder sichtbare Eingriffe einschränkt."
+    ] },
+    { "type": "p", "text": "Keiner dieser Punkte schließt eine Wärmepumpe grundsätzlich aus, aber jeder kostet Planung und Geld. Ob gesetzliche Vorgaben für Ihre bestehende Heizung gelten, erklärt der Artikel zum [Heizungsgesetz](/ratgeber/heizung/heizungsgesetz-geg)." },
+    { "type": "praxis", "text": null },
+
+    { "type": "h2", "id": "vorgehen", "text": "So gehen Sie vor" },
+    { "type": "checklist", "title": "In fünf Schritten zur Entscheidung", "items": [
+      "Verbrauch der letzten drei Jahre heraussuchen und den Heizkurven-Test im Winter durchführen.",
+      "Kritische Räume notieren und Heizkörpergrößen fotografieren.",
+      "Raumweise Heizlastberechnung und Prüfung der Heizflächen beauftragen.",
+      "Entscheiden: reine Wärmepumpe, Wärmepumpe mit einzelnen Maßnahmen oder Hybridlösung.",
+      "Förderung klären und Antrag vor Beginn der Arbeiten stellen."
+    ] },
+    { "type": "p", "text": "Wie wir Wärmepumpen im Bestand planen und einbauen, lesen Sie auf unserer Seite [Regenerativ heizen](/leistungen/heizung/regenerativ-heizen). Mit dem [Heizungsanfrage-Assistenten](/leistungen/planungshilfen/heizungsanfrage-assistent) schicken Sie uns die wichtigsten Daten Ihres Hauses. Den Gesamtüberblick bietet der [Wärmepumpen-Ratgeber](/ratgeber/waermepumpe), die Kosten im Detail der Artikel [Wärmepumpe: Kosten](/ratgeber/waermepumpe/kosten)." }
+  ],
+  "faq": [
+    { "question": "Funktioniert eine Wärmepumpe in einem unsanierten Altbau?", "answer": "Oft ja, wenn das Haus an kalten Tagen mit einer Vorlauftemperatur von {{f:wp-vorlauf}} oder weniger warm wird. Bei einem unsanierten Haus mit kleinen Heizkörpern ist das seltener der Fall. Dann helfen größere Heizkörper in einzelnen Räumen, ein hydraulischer Abgleich oder eine Hybridlösung." },
+    { "question": "Muss ich mein Haus vor dem Einbau einer Wärmepumpe dämmen?", "answer": "Nein, nicht zwingend. Eine Komplettsanierung vorab ist selten nötig. Häufig ist es sinnvoller, die Wärmepumpe jetzt einzubauen und die Gebäudehülle schrittweise zu verbessern. Eine modulierende Wärmepumpe arbeitet nach späterer Dämmung einfach mit geringerer Leistung und noch effizienter." },
+    { "question": "Brauche ich im Altbau eine Fußbodenheizung für die Wärmepumpe?", "answer": "Nein. Viele Altbauten werden mit Heizkörpern betrieben. Entscheidend ist, dass die Heizkörper groß genug sind, um die Räume bei niedriger Vorlauftemperatur zu wärmen. Oft reicht es, zwei oder drei Heizkörper gegen größere Modelle zu tauschen." },
+    { "question": "Wie finde ich heraus, ob mein Altbau für eine Wärmepumpe geeignet ist?", "answer": "Senken Sie im Winter schrittweise die Heizkurve Ihrer bestehenden Heizung und beobachten Sie, welche Räume warm bleiben. Ergänzend schätzen Sie die Heizlast aus Ihrem Verbrauch. Für die Auslegung ist eine raumweise Heizlastberechnung durch den Fachbetrieb nötig." },
+    { "question": "Ist eine Hybridheizung im Altbau besser als eine reine Wärmepumpe?", "answer": "Nur in bestimmten Fällen: wenn viele Räume hohe Vorlauftemperaturen brauchen und keine Sanierung geplant ist oder wenn der vorhandene Brennwertkessel noch jung ist. Kommt das Haus mit niedriger Temperatur aus, ist eine reine Wärmepumpe meist einfacher und günstiger im Betrieb." }
+  ],
+  "sources": [
+    { "title": "Fraunhofer ISE: Wärmepumpen in Bestandsgebäuden (Feldmessungen)", "url": "https://www.ise.fraunhofer.de/de/forschungsprojekte/wpsmart-im-bestand.html", "accessedOn": "2026-12-07" },
+    { "title": "KfW: Heizungsförderung für Privatpersonen (458)", "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/", "accessedOn": "2026-12-07" },
+    { "title": "BAFA: Bundesförderung für effiziente Gebäude, Einzelmaßnahmen", "url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/effiziente_gebaeude_node.html", "accessedOn": "2026-12-07" },
+    { "title": "BAFA: Energieberatung für Wohngebäude (iSFP)", "url": "https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_Wohngebaeude/energieberatung_wohngebaeude_node.html", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Wärmepumpe: der große Ratgeber", "href": "/ratgeber/waermepumpe", "text": "Technik, Eignung, Förderung im Überblick" },
+    { "label": "Wärmepumpe mit Heizkörpern", "href": "/ratgeber/waermepumpe/mit-heizkoerpern", "text": "Welche Heizkörper getauscht werden sollten" },
+    { "label": "Hybridheizung", "href": "/ratgeber/heizung/hybridheizung", "text": "Wärmepumpe und Brennwertgerät kombiniert" },
+    { "label": "Heizlast berechnen", "href": "/ratgeber/heizung/heizlast-berechnen", "text": "Grundlage jeder Auslegung" },
+    { "label": "Regenerativ heizen mit Axtner", "href": "/leistungen/heizung/regenerativ-heizen", "text": "Wärmepumpe im Bestand planen lassen" }
+  ],
+  "cta": "heizung-assistent",
+  "disclaimer": true,
+  "noindex": false,
+  "haeufig": true
+}

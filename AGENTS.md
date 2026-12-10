@@ -1,3 +1,32 @@
+# Project rules (shared by Claude + Gemini)
+- Project: new website + 3D bathroom/room planner for Axtner GmbH (Heizung & Bad, Bad Wörishofen, since 1975).
+- Brief: `docs/Axtner-Website-Planner-Prompt.md` · Audit (source of truth for pages/URLs/forms): `docs/Axtner-GmbH-Website-Dokumentation.pdf` · Plan: `docs/PLAN.md`
+- Stack: Next.js App Router, Tailwind, Frappe backend (current phase: frontend only, mock data in `src/content/`)
+- All website text is German.
+- Images live in `/public/images`, format `.webp`
+- Brand style for images:
+  - Mood: premium, architectural, warm, calm. Real, lived-in German homes, not showroom kitsch.
+  - Colours: near-black `#070604`, red accent `#CB241E` (sparingly), white, warm neutrals (sand, greige, oak, stone).
+  - Light: soft natural daylight or warm evening light (2700–3500 K), gentle shadows.
+  - Look: photorealistic, editorial interior/architecture photography, shallow depth of field where it helps.
+  - Never: text, logos, brand names or watermarks in the image; recognisable real people or celebrities; copies of real manufacturer products or of ELEMENTS / elements-show.de imagery.
+
+## Roles
+- Claude = lead: code, components, structure. Never generates images.
+  When a component needs an image, add a request to `.ai/image-requests.md`
+  and use the planned path in `next/image` right away.
+- Gemini = images: process open requests in `.ai/image-requests.md`,
+  save to the given path as `.webp` in the given ratio and minimum width, then mark the request `[x]`.
+  Do not change code files.
+
+## Image request format (in `.ai/image-requests.md`)
+```
+- [ ] *<id>* → /public/images/<file>.webp
+  - Ratio: <w:h> · Min width: <px> · Used in: <file> <Component />
+  - Alt (German): <alt text used in code>
+  - Prompt: <description, following the brand style above>
+```
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

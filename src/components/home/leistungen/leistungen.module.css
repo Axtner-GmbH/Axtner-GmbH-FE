@@ -1,0 +1,104 @@
+/* Home › Leistungen: three material layers. All layers sit between the photo gradient and the text
+   (the panel is `isolate`), never take pointer events and only animate transform / opacity. */
+
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: -5;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* keeps the lower part of the panel calm for the text */
+.fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 15%, transparent 62%);
+  mask-image: linear-gradient(to bottom, #000 15%, transparent 62%);
+}
+
+/* Material tint over the photo, one per trade (text sits on the dark lower part) */
+.tint { position: absolute; inset: 0; z-index: -10; pointer-events: none; }
+.tintBad { background: linear-gradient(to top, rgb(7 6 4 / 0.92), rgb(12 38 40 / 0.5) 55%, rgb(7 6 4 / 0.05)); }
+.tintHeizung { background: linear-gradient(to top, rgb(7 6 4 / 0.92), rgb(52 24 10 / 0.5) 55%, rgb(7 6 4 / 0.05)); }
+.tintHaustechnik { background: linear-gradient(to top, rgb(7 6 4 / 0.92), rgb(34 36 33 / 0.55) 55%, rgb(7 6 4 / 0.05)); }
+
+/* ───────── Bad: ceramic tiles ─────────
+   A fixed grid (16 × 9 tiles) anchored top-left; the panel clips it. The grout lines are the static texture,
+   the tiles themselves are invisible until a wave flips them (Web Animations API, see FliesenWelle.tsx). */
+.fliesen {
+  --t: 4.5rem;
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  grid-template-columns: repeat(16, var(--t));
+  grid-auto-rows: var(--t);
+  perspective: 900px;
+  background-image:
+    linear-gradient(to right, rgb(248 247 244 / 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(248 247 244 / 0.16) 1px, transparent 1px);
+  background-size: var(--t) var(--t);
+}
+.fliese {
+  opacity: 0;
+  backface-visibility: visible;
+  background: linear-gradient(135deg, rgb(248 247 244 / 0.96), rgb(221 232 231 / 0.9) 55%, rgb(44 106 110 / 0.55));
+  box-shadow: inset 0 0 0 1px rgb(7 6 4 / 0.18);
+}
+
+/* ───────── Heizung: copper pipe ───────── */
+.rohr {
+  position: absolute;
+  left: 0;
+  top: 1.25rem;
+  max-width: none;
+  overflow: visible;
+}
+.warm {
+  opacity: 0;
+  transition: opacity var(--duration-long, 700ms) var(--ease-flow, ease-out);
+}
+.heat {
+  opacity: 0;
+  stroke-dasharray: var(--l) 3;
+  stroke-dashoffset: calc(var(--l) / 2 + 0.08);
+  transition: opacity var(--duration-short, 240ms) linear;
+}
+[data-gewerk]:hover .warm,
+[data-gewerk]:focus-within .warm { opacity: 1; }
+/* touch: the pipe is warm while the panel is on screen */
+@media (hover: none) {
+  [data-inview="true"] .warm { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* mouse: the glow travels for as long as the panel is hovered; keyboard focus gives two passes */
+  @media (hover: hover) {
+    [data-gewerk]:focus-within .heat { animation: heat 2.2s linear 2, heat-show 4.4s linear 1; }
+    [data-gewerk]:hover .heat { opacity: 1; animation: heat 2.4s linear infinite; }
+  }
+  /* touch: two passes when the panel scrolls into view, then it rests (nothing moves on its own for more than 5 s) */
+  @media (hover: none) {
+    [data-inview="true"] .heat { animation: heat 2.2s linear 2, heat-show 4.4s linear 1; }
+  }
+}
+@keyframes heat {
+  from { stroke-dashoffset: calc(var(--l) / 2 + 0.08); }
+  to { stroke-dashoffset: calc(var(--l) / 2 - 1.08); }
+}
+@keyframes heat-show { 0%, 100% { opacity: 0; } 6%, 94% { opacity: 1; } }
+
+/* ───────── Haustechnik: stone and air ───────── */
+.stein {
+  background-image:
+    radial-gradient(rgb(248 247 244 / 0.13) 1px, transparent 1.5px),
+    radial-gradient(rgb(7 6 4 / 0.3) 1px, transparent 1.6px),
+    linear-gradient(112deg, transparent 38%, rgb(248 247 244 / 0.07) 38.6%, transparent 40.5%),
+    linear-gradient(96deg, transparent 63%, rgb(248 247 244 / 0.05) 63.4%, transparent 64.6%);
+  background-size: 13px 13px, 19px 19px, 100% 100%, 100% 100%;
+  background-position: 0 0, 7px 11px, 0 0, 0 0;
+}
+.luft {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

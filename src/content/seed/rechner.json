@@ -1,0 +1,583 @@
+{
+  "stand": "12/2026",
+  "parameters": [
+    {
+      "id": "beg-grundfoerderung",
+      "label": "Grundförderung Heizungstausch (KfW 458)",
+      "value": 30,
+      "unit": "%",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+        "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+      },
+      "note": "Spiegelt facts.json „beg-heizung-grund“. Mehrere Quellen nennen ab 2027 abweichende Sätze für Wärmepumpen (15 % + 15 % EU-Bonus). Prüfen."
+    },
+    {
+      "id": "beg-klimabonus",
+      "label": "Klimageschwindigkeitsbonus (nur selbst nutzende Eigentümer)",
+      "value": 16,
+      "unit": "%",
+      "stand": "12/2026",
+      "verified": false,
+      "validUntil": "2027-01-31",
+      "source": {
+        "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+        "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+      },
+      "note": "Spiegelt facts.json „beg-heizung-klimabonus“. Vor der Reform 20 %. Laut Fachportalen bis 31.01.2027, danach schrittweise sinkend; der Satz danach ist nicht hinterlegt. Prüfen."
+    },
+    {
+      "id": "beg-klimabonus-mindestalter",
+      "label": "Mindestalter einer Gas- oder Biomasseheizung für den Klimageschwindigkeitsbonus",
+      "value": 20,
+      "unit": "Jahre",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+        "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+      },
+      "note": "Bedingung aus der Richtlinie vor der Reform (Öl-, Kohle-, Gasetagen- und Nachtspeicherheizungen unabhängig vom Alter; Gas- und Biomasseheizungen ab 20 Jahren). Gegen die geltende Richtlinie prüfen."
+    },
+    {
+      "id": "beg-einkommensbonus-1",
+      "label": "Einkommensbonus Stufe 1 (zu versteuerndes Haushaltseinkommen bis Grenze 1)",
+      "value": 40,
+      "unit": "%",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+        "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+      },
+      "note": "Spiegelt facts.json „beg-heizung-einkommensbonus“ (Staffel laut Fachportalen). Grenzen mit Kindern höher. Prüfen."
+    },
+    {
+      "id": "beg-einkommensgrenze-1",
+      "label": "Einkommensgrenze Stufe 1",
+      "value": 30000,
+      "unit": "€",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+        "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+      },
+      "note": "Laut Fachportalen; Grenzen mit Kindern höher. Prüfen."
+    },
+    {
+      "id": "beg-einkommensbonus-2",
+      "label": "Einkommensbonus Stufe 2",
+      "value": 30,
+      "unit": "%",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+        "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+      },
+      "note": "Laut Fachportalen. Prüfen."
+    },
+    {
+      "id": "beg-einkommensgrenze-2",
+      "label": "Einkommensgrenze Stufe 2",
+      "value": 40000,
+      "unit": "€",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+        "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+      },
+      "note": "Laut Fachportalen. Prüfen."
+    },
+    {
+      "id": "beg-einkommensbonus-3",
+      "label": "Einkommensbonus Stufe 3",
+      "value": 10,
+      "unit": "%",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+        "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+      },
+      "note": "Laut Fachportalen. Prüfen."
+    },
+    {
+      "id": "beg-einkommensgrenze-3",
+      "label": "Einkommensgrenze Stufe 3",
+      "value": 50000,
+      "unit": "€",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+        "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+      },
+      "note": "Laut Fachportalen. Prüfen."
+    },
+    {
+      "id": "beg-hoechstfoerdersatz",
+      "label": "Höchstfördersatz Heizungstausch",
+      "value": 70,
+      "unit": "%",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+        "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+      },
+      "note": "Spiegelt facts.json „beg-heizung-max-quote“. Quellen widersprechen sich (70 % / 80 % bei sehr niedrigem Einkommen). Prüfen."
+    },
+    {
+      "id": "beg-kosten-max",
+      "label": "Förderfähige Kosten Heizungstausch, erste Wohneinheit",
+      "value": 28000,
+      "unit": "€",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+        "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+      },
+      "note": "Spiegelt facts.json „beg-heizung-kosten-max“. Vor der Reform 30.000 €. Prüfen."
+    },
+    {
+      "id": "beg-effizienzbonus",
+      "label": "Effizienzbonus Wärmepumpe (natürliches Kältemittel oder Erdreich/Wasser/Abwasser als Wärmequelle)",
+      "value": null,
+      "unit": "%",
+      "stand": "12/2026",
+      "verified": false,
+      "source": null,
+      "note": "Vor der Reform 5 %. Ob und in welcher Höhe er nach der Reform gilt, ist nicht belegt. Bis zur Prüfung rechnet der Rechner ohne Effizienzbonus."
+    },
+    {
+      "id": "angebotspreis",
+      "label": "Kosten der neuen Heizung inkl. Einbau (Angebotspreis)",
+      "value": null,
+      "unit": "€",
+      "stand": "12/2026",
+      "verified": false,
+      "source": null,
+      "note": "Bewusst kein Richtwert: Nutzer tragen ihren Angebotspreis ein. Axtner-Preisdaten (facts.json „preis-waermepumpe“) fehlen noch."
+    },
+    {
+      "id": "strompreis",
+      "label": "Strompreis (Arbeitspreis)",
+      "value": null,
+      "unit": "ct/kWh",
+      "stand": "12/2026",
+      "verified": false,
+      "source": null,
+      "note": "Kein Durchschnittspreis hinterlegt: Nutzer tragen den Arbeitspreis ihres (Wärmepumpen-)Tarifs ein."
+    },
+    {
+      "id": "gaspreis",
+      "label": "Gaspreis (Arbeitspreis, kWh laut Abrechnung)",
+      "value": null,
+      "unit": "ct/kWh",
+      "stand": "12/2026",
+      "verified": false,
+      "source": null,
+      "note": "Kein Durchschnittspreis hinterlegt: Nutzer tragen den Arbeitspreis aus ihrer Gasrechnung ein."
+    },
+    {
+      "id": "heizoelpreis",
+      "label": "Heizölpreis",
+      "value": null,
+      "unit": "€/100 l",
+      "stand": "12/2026",
+      "verified": false,
+      "source": null,
+      "note": "Kein Durchschnittspreis hinterlegt: Nutzer tragen den Preis ihrer letzten Lieferung ein."
+    },
+    {
+      "id": "pelletpreis",
+      "label": "Pelletpreis",
+      "value": null,
+      "unit": "€/t",
+      "stand": "12/2026",
+      "verified": false,
+      "source": null,
+      "note": "Kein Durchschnittspreis hinterlegt: Nutzer tragen den Preis ihrer letzten Lieferung ein."
+    },
+    {
+      "id": "jaz-luft-mittel",
+      "label": "Jahresarbeitszahl Luft-Wasser-Wärmepumpe im Bestand, Mittelwert Feldtest",
+      "value": 3.3,
+      "unit": "",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "Fraunhofer ISE – Wärmepumpenfeldtest: Zwischenergebnisse bestätigen effizienten Betrieb auch im Altbau (2024)",
+        "url": "https://www.ise.fraunhofer.de/de/presse-und-medien/news/2024/waermepumpenfeldstest-zwischenergebnisse-bestaetigen-effizienten-betrieb-auch-im-altbau.html"
+      },
+      "note": "22 Außenluft-Wärmepumpen, Messjahr 09/2022–08/2023. facts.json „wp-jaz-bestand“ nennt „rund 3 bis 3,5“. Gegen den Abschlussbericht WP-QS im Bestand prüfen."
+    },
+    {
+      "id": "jaz-luft-min",
+      "label": "Jahresarbeitszahl Luft-Wasser-Wärmepumpe, niedrigster Wert im Feldtest",
+      "value": 2.4,
+      "unit": "",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "Fraunhofer ISE – Wärmepumpenfeldtest: Zwischenergebnisse bestätigen effizienten Betrieb auch im Altbau (2024)",
+        "url": "https://www.ise.fraunhofer.de/de/presse-und-medien/news/2024/waermepumpenfeldstest-zwischenergebnisse-bestaetigen-effizienten-betrieb-auch-im-altbau.html"
+      },
+      "note": "Bandbreite 2,4 bis 4,0. Prüfen."
+    },
+    {
+      "id": "jaz-luft-max",
+      "label": "Jahresarbeitszahl Luft-Wasser-Wärmepumpe, höchster Wert im Feldtest",
+      "value": 4.0,
+      "unit": "",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "Fraunhofer ISE – Wärmepumpenfeldtest: Zwischenergebnisse bestätigen effizienten Betrieb auch im Altbau (2024)",
+        "url": "https://www.ise.fraunhofer.de/de/presse-und-medien/news/2024/waermepumpenfeldstest-zwischenergebnisse-bestaetigen-effizienten-betrieb-auch-im-altbau.html"
+      },
+      "note": "Bandbreite 2,4 bis 4,0. Prüfen."
+    },
+    {
+      "id": "jaz-erdreich-min",
+      "label": "Jahresarbeitszahl Sole-Wasser-Wärmepumpe (Erdsonde), niedrigster Wert im Feldtest",
+      "value": 3.6,
+      "unit": "",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "Fraunhofer ISE – Wärmepumpenfeldtest: Zwischenergebnisse bestätigen effizienten Betrieb auch im Altbau (2024)",
+        "url": "https://www.ise.fraunhofer.de/de/presse-und-medien/news/2024/waermepumpenfeldstest-zwischenergebnisse-bestaetigen-effizienten-betrieb-auch-im-altbau.html"
+      },
+      "note": "10 Anlagen mit Erdsonde, Bandbreite 3,6 bis 5,2, kein Mittelwert veröffentlicht. Der Rechner startet vorsichtig mit dem unteren Wert. Prüfen."
+    },
+    {
+      "id": "jaz-erdreich-max",
+      "label": "Jahresarbeitszahl Sole-Wasser-Wärmepumpe (Erdsonde), höchster Wert im Feldtest",
+      "value": 5.2,
+      "unit": "",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "Fraunhofer ISE – Wärmepumpenfeldtest: Zwischenergebnisse bestätigen effizienten Betrieb auch im Altbau (2024)",
+        "url": "https://www.ise.fraunhofer.de/de/presse-und-medien/news/2024/waermepumpenfeldstest-zwischenergebnisse-bestaetigen-effizienten-betrieb-auch-im-altbau.html"
+      },
+      "note": "Bandbreite 3,6 bis 5,2. Prüfen."
+    },
+    {
+      "id": "nutzungsgrad-gas-brennwert",
+      "label": "Jahresnutzungsgrad neuer Gas-Brennwertkessel (bezogen auf den Brennwert), unteres Ende der Spanne",
+      "value": 85,
+      "unit": "%",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "EnergieSchweiz / Bundesamt für Energie BFE – Ermittlung der Wärmeerzeugerleistung (12/2015)",
+        "url": "https://pubdb.bfe.admin.ch/de/publication/download/2781"
+      },
+      "note": "Spanne 85 bis 95 %; Schweizer Quelle. Deutsche Quelle (z. B. Feldmessung) ergänzen. Prüfen."
+    },
+    {
+      "id": "nutzungsgrad-gas-alt",
+      "label": "Jahresnutzungsgrad alter Gaskessel ohne Brennwerttechnik (bezogen auf den Brennwert), unteres Ende der Spanne",
+      "value": 80,
+      "unit": "%",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "EnergieSchweiz / Bundesamt für Energie BFE – Ermittlung der Wärmeerzeugerleistung (12/2015)",
+        "url": "https://pubdb.bfe.admin.ch/de/publication/download/2781"
+      },
+      "note": "Spanne 80 bis 85 %. Prüfen."
+    },
+    {
+      "id": "nutzungsgrad-oel-brennwert",
+      "label": "Jahresnutzungsgrad neuer Öl-Brennwertkessel (bezogen auf den Brennwert), unteres Ende der Spanne",
+      "value": 85,
+      "unit": "%",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "EnergieSchweiz / Bundesamt für Energie BFE – Ermittlung der Wärmeerzeugerleistung (12/2015)",
+        "url": "https://pubdb.bfe.admin.ch/de/publication/download/2781"
+      },
+      "note": "Spanne 85 bis 95 %. Prüfen."
+    },
+    {
+      "id": "nutzungsgrad-oel-alt",
+      "label": "Jahresnutzungsgrad alter Ölkessel ohne Brennwerttechnik (bezogen auf den Brennwert), unteres Ende der Spanne",
+      "value": 75,
+      "unit": "%",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "EnergieSchweiz / Bundesamt für Energie BFE – Ermittlung der Wärmeerzeugerleistung (12/2015)",
+        "url": "https://pubdb.bfe.admin.ch/de/publication/download/2781"
+      },
+      "note": "Spanne 75 bis 80 %. Prüfen."
+    },
+    {
+      "id": "nutzungsgrad-pellet",
+      "label": "Jahresnutzungsgrad Pelletkessel (bezogen auf den Brennwert), unteres Ende der Spanne",
+      "value": 65,
+      "unit": "%",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "EnergieSchweiz / Bundesamt für Energie BFE – Ermittlung der Wärmeerzeugerleistung (12/2015)",
+        "url": "https://pubdb.bfe.admin.ch/de/publication/download/2781"
+      },
+      "note": "Spanne 65 bis 75 % (neue und alte Kessel). Moderne Pelletkessel können darüber liegen: aktuelle Quelle ergänzen. Prüfen."
+    },
+    {
+      "id": "brennwert-heizoel",
+      "label": "Brennwert Heizöl EL",
+      "value": 10.5,
+      "unit": "kWh/l",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "EnergieSchweiz / Bundesamt für Energie BFE – Ermittlung der Wärmeerzeugerleistung (12/2015)",
+        "url": "https://pubdb.bfe.admin.ch/de/publication/download/2781"
+      },
+      "note": "Prüfen."
+    },
+    {
+      "id": "brennwert-pellets",
+      "label": "Brennwert Holzpellets, unteres Ende der Spanne",
+      "value": 5.2,
+      "unit": "kWh/kg",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "EnergieSchweiz / Bundesamt für Energie BFE – Ermittlung der Wärmeerzeugerleistung (12/2015)",
+        "url": "https://pubdb.bfe.admin.ch/de/publication/download/2781"
+      },
+      "note": "Spanne 5,2 bis 5,5 kWh/kg. Prüfen."
+    },
+    {
+      "id": "volllaststunden-heizung",
+      "label": "Jährliche Volllaststunden eines Wärmeerzeugers nur für Heizung (Standorthöhe bis 800 m)",
+      "value": 2300,
+      "unit": "h/a",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "EnergieSchweiz / Bundesamt für Energie BFE – Ermittlung der Wärmeerzeugerleistung (12/2015)",
+        "url": "https://pubdb.bfe.admin.ch/de/publication/download/2781"
+      },
+      "note": "Vereinfachte Regel nach SIA 384/1 (Schweiz); über 800 m plus 300 h. Deutsche Quelle (z. B. VDI 2067) ergänzen. Prüfen."
+    },
+    {
+      "id": "volllaststunden-heizung-ww",
+      "label": "Jährliche Volllaststunden eines Wärmeerzeugers für Heizung und Warmwasser (Standorthöhe bis 800 m)",
+      "value": 2700,
+      "unit": "h/a",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "EnergieSchweiz / Bundesamt für Energie BFE – Ermittlung der Wärmeerzeugerleistung (12/2015)",
+        "url": "https://pubdb.bfe.admin.ch/de/publication/download/2781"
+      },
+      "note": "Vereinfachte Regel nach SIA 384/1 (Schweiz). Prüfen."
+    },
+    {
+      "id": "heizlast-bestand-schlecht-min",
+      "label": "Spezifische Heizleistung bestehender, schlecht wärmegedämmter Wohnhäuser (Kontrollwert, unteres Ende)",
+      "value": 50,
+      "unit": "W/m²",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "EnergieSchweiz / Bundesamt für Energie BFE – Ermittlung der Wärmeerzeugerleistung (12/2015)",
+        "url": "https://pubdb.bfe.admin.ch/de/publication/download/2781"
+      },
+      "note": "Kontrollwert 50 bis 70 W/m² je m² Energiebezugsfläche (Schweiz). Deutsche Quelle ergänzen. Prüfen."
+    },
+    {
+      "id": "heizlast-bestand-schlecht-max",
+      "label": "Spezifische Heizleistung bestehender, schlecht wärmegedämmter Wohnhäuser (Kontrollwert, oberes Ende)",
+      "value": 70,
+      "unit": "W/m²",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "EnergieSchweiz / Bundesamt für Energie BFE – Ermittlung der Wärmeerzeugerleistung (12/2015)",
+        "url": "https://pubdb.bfe.admin.ch/de/publication/download/2781"
+      },
+      "note": "Prüfen."
+    },
+    {
+      "id": "heizlast-bestand-gut-min",
+      "label": "Spezifische Heizleistung bestehender, gut wärmegedämmter Wohnhäuser (Kontrollwert, unteres Ende)",
+      "value": 40,
+      "unit": "W/m²",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "EnergieSchweiz / Bundesamt für Energie BFE – Ermittlung der Wärmeerzeugerleistung (12/2015)",
+        "url": "https://pubdb.bfe.admin.ch/de/publication/download/2781"
+      },
+      "note": "Kontrollwert 40 bis 50 W/m². Prüfen."
+    },
+    {
+      "id": "heizlast-bestand-gut-max",
+      "label": "Spezifische Heizleistung bestehender, gut wärmegedämmter Wohnhäuser (Kontrollwert, oberes Ende)",
+      "value": 50,
+      "unit": "W/m²",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "EnergieSchweiz / Bundesamt für Energie BFE – Ermittlung der Wärmeerzeugerleistung (12/2015)",
+        "url": "https://pubdb.bfe.admin.ch/de/publication/download/2781"
+      },
+      "note": "Prüfen."
+    },
+    {
+      "id": "heizlast-neubau-min",
+      "label": "Spezifische Heizleistung von Neubauten nach damals geltenden Vorschriften (Kontrollwert, unteres Ende)",
+      "value": 25,
+      "unit": "W/m²",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "EnergieSchweiz / Bundesamt für Energie BFE – Ermittlung der Wärmeerzeugerleistung (12/2015)",
+        "url": "https://pubdb.bfe.admin.ch/de/publication/download/2781"
+      },
+      "note": "Kontrollwert 25 bis 40 W/m² (Schweizer Vorschriften Stand 2015). Prüfen."
+    },
+    {
+      "id": "heizlast-neubau-max",
+      "label": "Spezifische Heizleistung von Neubauten nach damals geltenden Vorschriften (Kontrollwert, oberes Ende)",
+      "value": 40,
+      "unit": "W/m²",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "EnergieSchweiz / Bundesamt für Energie BFE – Ermittlung der Wärmeerzeugerleistung (12/2015)",
+        "url": "https://pubdb.bfe.admin.ch/de/publication/download/2781"
+      },
+      "note": "Prüfen."
+    },
+    {
+      "id": "heizlast-passivhaus-max",
+      "label": "Höchstwert der Heizlast im Passivhaus",
+      "value": 10,
+      "unit": "W/m²",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "Baunetz Wissen – Heizlast im Niedrigenergie- und Passivhaus",
+        "url": "https://www.baunetzwissen.de/heizung/fachwissen/waermebedarf/heizlast-im-niedrigenergie--und-passivhaus-161080"
+      },
+      "note": "Kriterium „Heizwärmelast max. 10 W/m²“ (bezogen auf die Wohnfläche nach PHPP). Gegen Passivhaus Institut prüfen."
+    },
+    {
+      "id": "co2-preis",
+      "label": "CO₂-Preis nach Brennstoffemissionshandelsgesetz, Mindestpreis 2026/2027",
+      "value": 55,
+      "unit": "€/t",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "§ 10 BEHG (gesetze-im-internet.de)",
+        "url": "https://www.gesetze-im-internet.de/behg/__10.html"
+      },
+      "note": "Für 2026 und 2027 Preiskorridor 55 bis 65 € je Zertifikat (1 t CO₂). Der Rechner startet mit dem Mindestpreis. Prüfen."
+    },
+    {
+      "id": "co2-faktor-erdgas",
+      "label": "CO₂-Faktor Erdgas (bezogen auf den Heizwert)",
+      "value": 0.201,
+      "unit": "kg/kWh",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "KfW/BAFA – Infoblatt CO₂-Faktoren (EEW), Stand 06/2026, Tabelle 2",
+        "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000004912_Infoblatt_295_CO2_Faktoren.pdf"
+      },
+      "note": "Faktor aus dem Förderprogramm für Unternehmen (EEW). Für die CO₂-Bepreisung gelten die Standardwerte der EBeV 2030; Übereinstimmung prüfen."
+    },
+    {
+      "id": "co2-faktor-heizoel",
+      "label": "CO₂-Faktor Heizöl leicht (bezogen auf den Heizwert)",
+      "value": 0.266,
+      "unit": "kg/kWh",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "KfW/BAFA – Infoblatt CO₂-Faktoren (EEW), Stand 06/2026, Tabelle 2",
+        "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000004912_Infoblatt_295_CO2_Faktoren.pdf"
+      },
+      "note": "Wie Erdgas: gegen EBeV 2030 prüfen."
+    },
+    {
+      "id": "umrechnung-hs-hi-erdgas",
+      "label": "Umrechnungsfaktor Brennwert → Heizwert, Erdgas",
+      "value": 0.906,
+      "unit": "",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "KfW/BAFA – Infoblatt CO₂-Faktoren (EEW), Stand 06/2026, Tabelle 3",
+        "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000004912_Infoblatt_295_CO2_Faktoren.pdf"
+      },
+      "note": "Die EBeV 2030 nennt für die Heizkostenabrechnung laut Versorgern 0,903. Prüfen."
+    },
+    {
+      "id": "umrechnung-hs-hi-heizoel",
+      "label": "Umrechnungsfaktor Brennwert → Heizwert, Heizöl leicht",
+      "value": 0.938,
+      "unit": "",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "KfW/BAFA – Infoblatt CO₂-Faktoren (EEW), Stand 06/2026, Tabelle 3",
+        "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000004912_Infoblatt_295_CO2_Faktoren.pdf"
+      },
+      "note": "Prüfen."
+    },
+    {
+      "id": "co2-behg-pellets",
+      "label": "Nationaler CO₂-Preis auf Holzpellets (BEHG)",
+      "value": 0,
+      "unit": "€/t",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "BEHG, Anlage 1 – Brennstoffe (gesetze-im-internet.de)",
+        "url": "https://www.gesetze-im-internet.de/behg/anlage_1.html"
+      },
+      "note": "Annahme: feste Biomasse trägt keinen nationalen CO₂-Preis (nachhaltige Biomasse mit Emissionsfaktor null). Gegen BEHG/EBeV 2030 prüfen."
+    },
+    {
+      "id": "co2-behg-strom",
+      "label": "Nationaler CO₂-Preis auf Strom (BEHG)",
+      "value": 0,
+      "unit": "€/t",
+      "stand": "12/2026",
+      "verified": false,
+      "source": {
+        "title": "BEHG, Anlage 1 – Brennstoffe (gesetze-im-internet.de)",
+        "url": "https://www.gesetze-im-internet.de/behg/anlage_1.html"
+      },
+      "note": "Strom ist kein Brennstoff nach BEHG; Kraftwerke fallen unter den EU-Emissionshandel, dessen Kosten im Strompreis enthalten sind. Prüfen."
+    },
+    {
+      "id": "fliesen-verschnitt",
+      "label": "Verschnittzuschlag Fliesen (Orientierungswert)",
+      "value": 10,
+      "unit": "%",
+      "stand": "12/2026",
+      "verified": false,
+      "source": null,
+      "note": "Kein belegter Normwert: Orientierungswert für gerade Verlegung. Axtner prüft und ergänzt Erfahrungswerte (z. B. diagonal, Großformat)."
+    }
+  ]
+}

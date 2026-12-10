@@ -1,0 +1,170 @@
+{
+  "vde701-bereich-0": {
+    "value": "Innenraum der Bade- oder Duschwanne; bei Duschen ohne Wanne entfällt Bereich 0 bzw. gilt die nasse Bodenfläche bis 5 cm Höhe",
+    "label": "Schutzbereich 0 im Bad (DIN VDE 0100-701)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "licht.de: Installation im Bad", "url": "https://www.licht.de/de/lichtplanung/normen-und-vorschriften/installation-im-bad" },
+    "note": "licht.de und BauNetz Wissen beschreiben die Fassung 2008-10. Laut DIN gilt inzwischen DIN VDE 0100-701:2025-06; prüfen, ob sich Abmessungen geändert haben. Die 5-cm-Regel für Duschen ohne Wanne nur aus Sekundärquelle."
+  },
+  "vde701-bereich-1": {
+    "value": "senkrecht über Wanne oder Duschtasse bis 2,25 m über dem Fußboden; bei Duschen ohne Wanne im Radius von 1,20 m um den festen Wasseraustritt",
+    "label": "Schutzbereich 1 im Bad (DIN VDE 0100-701)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "licht.de: Installation im Bad", "url": "https://www.licht.de/de/lichtplanung/normen-und-vorschriften/installation-im-bad" },
+    "note": "Am 07.12.2026 auf licht.de nachgelesen (bezogen auf Fassung 2008-10). Gegen DIN VDE 0100-701:2025-06 prüfen."
+  },
+  "vde701-bereich-2": {
+    "value": "60 cm breiter Streifen neben Bereich 1, bis 2,25 m Höhe",
+    "label": "Schutzbereich 2 im Bad (DIN VDE 0100-701)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "licht.de: Installation im Bad", "url": "https://www.licht.de/de/lichtplanung/normen-und-vorschriften/installation-im-bad" },
+    "note": "Bei Duschen ohne Wanne gibt es laut BauNetz Wissen keinen Bereich 2, nur den vergrößerten Bereich 1. Gegen Fassung 2025-06 prüfen."
+  },
+  "vde701-ip": {
+    "value": "Bereich 0 mindestens IPX7, Bereiche 1 und 2 mindestens IPX4, bei Strahlwasser (z. B. Massagedüsen, Reinigung mit Wasserstrahl) IPX5",
+    "label": "Mindest-Schutzarten für Leuchten und Geräte in den Schutzbereichen",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "licht.de: Installation im Bad", "url": "https://www.licht.de/de/lichtplanung/normen-und-vorschriften/installation-im-bad" },
+    "note": "BauNetz Wissen nennt für Bereich 1 IPX5 – Widerspruch zwischen Sekundärquellen; Normtext prüfen."
+  },
+  "vde701-spannung-bereich-0": {
+    "value": "Schutzkleinspannung bis 12 V Wechselspannung bzw. 30 V Gleichspannung",
+    "label": "Zulässige Spannung für Leuchten in Schutzbereich 0",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "licht.de: Installation im Bad", "url": "https://www.licht.de/de/lichtplanung/normen-und-vorschriften/installation-im-bad" },
+    "note": "Am 07.12.2026 auf licht.de nachgelesen."
+  },
+  "vde701-rcd": {
+    "value": "Fehlerstrom-Schutzeinrichtung (RCD) mit höchstens 30 mA Bemessungsdifferenzstrom für die Stromkreise im Bad",
+    "label": "Zusätzlicher Schutz durch RCD in Räumen mit Badewanne oder Dusche",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "BauNetz Wissen: Strom in Bädern – DIN VDE 0100-701 und DIN VDE 0100-702", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/regelwerke/strom-in-baedern---din-vde-0100-701-und-din-vde-0100-702-172848" },
+    "note": "Fachwissen, nicht auf der Quellseite wörtlich bestätigt; Normtext bzw. Elektrofachkraft prüfen lassen."
+  },
+  "lichtde-bad-lux": {
+    "value": "mindestens 300 Lux",
+    "label": "Empfohlene Beleuchtungsstärke der Allgemeinbeleuchtung im Bad (licht.de)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "licht.de: Bad – Gesundheit und Pflege", "url": "https://www.licht.de/de/lichtanwendungen/bereich/4-gesundheit-und-pflege/22-bad" },
+    "note": "Am 07.12.2026 auf licht.de nachgelesen."
+  },
+  "lichtde-spiegel-ra": {
+    "value": "mindestens Ra 80, besser über 90",
+    "label": "Empfohlene Farbwiedergabe der Spiegelbeleuchtung (licht.de)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "licht.de: Bad – Gesundheit und Pflege", "url": "https://www.licht.de/de/lichtanwendungen/bereich/4-gesundheit-und-pflege/22-bad" },
+    "note": "Am 07.12.2026 auf licht.de nachgelesen."
+  },
+  "lichtfarbe-bereiche": {
+    "value": "warmweiß bis 3.300 K, neutralweiß 3.300 bis 5.300 K, tageslichtweiß ab 5.300 K",
+    "label": "Lichtfarben nach Farbtemperatur",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "licht.de: Bad – Gesundheit und Pflege", "url": "https://www.licht.de/de/lichtanwendungen/bereich/4-gesundheit-und-pflege/22-bad" },
+    "note": "licht.de nennt die Grenzwerte 3.300 K und 5.300 K; Einteilung in drei Gruppen entspricht der üblichen Lichtfarben-Einteilung."
+  },
+  "uba-luftfeuchte": {
+    "value": "40 bis 60 %",
+    "label": "Empfohlene relative Luftfeuchte in Wohnräumen zur Schimmelvorbeugung (Umweltbundesamt)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "Umweltbundesamt: Wie lüfte ich richtig? Tipps und Tricks zur Schimmelvermeidung", "url": "https://www.umweltbundesamt.de/themen/gesundheit/umwelteinfluesse-auf-den-menschen/schimmel/wie-luefte-ich-richtig-tipps-tricks-zur" },
+    "note": "Am 07.12.2026 auf der UBA-Seite nachgelesen."
+  },
+  "uba-stosslueften": {
+    "value": "in der Heizperiode zwei- bis dreimal täglich etwa 5 Minuten je Raum, im Sommer 10 bis 20 Minuten",
+    "label": "Empfohlene Dauer für Stoßlüften (Umweltbundesamt)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "Umweltbundesamt: Wie lüfte ich richtig? Tipps und Tricks zur Schimmelvermeidung", "url": "https://www.umweltbundesamt.de/themen/gesundheit/umwelteinfluesse-auf-den-menschen/schimmel/wie-luefte-ich-richtig-tipps-tricks-zur" },
+    "note": "Am 07.12.2026 auf der UBA-Seite nachgelesen."
+  },
+  "uba-schimmel-selbst": {
+    "value": "kleiner, nur oberflächlicher Befall, etwa unter 0,5 m²",
+    "label": "Schimmelbefall, den Laien laut Umweltbundesamt selbst entfernen können (ohne Allergie, Atemwegserkrankung oder Immunschwäche)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "Umweltbundesamt: Häufige Fragen bei Schimmelbefall", "url": "https://www.umweltbundesamt.de/themen/gesundheit/umwelteinfluesse-auf-den-menschen/schimmel/haeufige-fragen-bei-schimmelbefall" },
+    "note": "Aus UBA-Suchtreffer; Seite direkt prüfen."
+  },
+  "din18017-abluft-bad": {
+    "value": "40 m³/h im Dauerbetrieb (mindestens 12 Stunden am Tag) oder 60 m³/h im Bedarfsbetrieb; für reine WC-Räume die Hälfte",
+    "label": "Abluftvolumenstrom für Bäder ohne Außenfenster (DIN 18017-3)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "BauNetz Wissen: Geforderte Mindestvolumenströme für Bäder", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/heizung---lueftung/geforderte-mindestvolumenstroeme-fuer-baeder-172824" },
+    "note": "Werte aus Sekundärquellen; geltende Fassung (DIN 18017-3:2022-05?) prüfen."
+  },
+  "din1946-6-lueftungskonzept": {
+    "value": "bei Neubau und bei Modernisierung, wenn mehr als ein Drittel der Fenster ersetzt wird (im Einfamilienhaus auch bei Abdichtung von mehr als einem Drittel der Dachfläche)",
+    "label": "Anlässe für ein Lüftungskonzept nach DIN 1946-6",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "Verbraucherzentrale: Was müssen Sie für die Planung einer Lüftungsanlage wissen?", "url": "https://www.verbraucherzentrale.de/wissen/energie/energetische-sanierung/was-muessen-sie-fuer-die-planung-einer-lueftungsanlage-wissen-5411" },
+    "note": "Verbraucherzentrale nennt nur allgemein Neubau und umfangreiche Sanierung; Drittel-Regel nur aus Fachportalen. Normtext DIN 1946-6:2019-12 prüfen."
+  },
+  "din12831-bad-temperatur": {
+    "value": "24 °C",
+    "label": "Norm-Innentemperatur für Bäder in der Heizlastberechnung (DIN EN 12831)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "BauNetz Wissen: Raumtemperatur und Feuchtigkeit im Bad", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/heizung---lueftung/raumtemperatur-und-feuchtigkeit-im-bad-172684" },
+    "note": "Quellseite nennt 22 bis 24 °C als bewährt; 24 °C als Norm-Innentemperatur in DIN EN 12831 Beiblatt 1 / DIN/TS 12831-1 prüfen."
+  },
+  "en442-normleistung": {
+    "value": "75/65/20 °C (Vorlauf/Rücklauf/Raumluft)",
+    "label": "Prüfbedingungen für die Norm-Wärmeleistung von Heizkörpern nach DIN EN 442",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Fachwissen; offizielle Quelle (DIN Media) ergänzen."
+  },
+  "din18040-wc-sitzhoehe": {
+    "value": "46 bis 48 cm einschließlich Sitz",
+    "label": "Sitzhöhe des WCs im rollstuhlgerechten Bad nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "nullbarriere.de: DIN 18040-2", "url": "https://nullbarriere.de/din18040-2.htm" },
+    "note": "Auf nullbarriere.de prüfen."
+  },
+  "uba-wc-anteil-wasser": {
+    "value": "rund 30 %",
+    "label": "Anteil der Toilettenspülung am Trinkwasserverbrauch im Haushalt (Umweltbundesamt)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "Umweltbundesamt: Wassersparen in Privathaushalten (Hintergrundpapier)", "url": "https://www.umweltbundesamt.de/system/files/medien/479/publikationen/hgp_wassersparen_in_privathaushalten_web.pdf" },
+    "note": "Wert aus Suchtreffer, im Dokument prüfen; aktuellere UBA-Zahl suchen."
+  },
+  "preis-vorwand-wc": {
+    "value": null,
+    "label": "Richtwert Vorwandinstallation mit Wand-WC inkl. Montage (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Aus Axtner Budget Rule übernehmen."
+  },
+  "preis-dusch-wc": {
+    "value": null,
+    "label": "Richtwert Dusch-WC inkl. Montage und Anschluss (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Aus Axtner Budget Rule übernehmen."
+  },
+  "preis-badheizkoerper": {
+    "value": null,
+    "label": "Richtwert Badheizkörper (Handtuchheizkörper) inkl. Montage (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Aus Axtner Budget Rule übernehmen, getrennt nach wassergeführt, Mischbetrieb und elektrisch."
+  }
+}

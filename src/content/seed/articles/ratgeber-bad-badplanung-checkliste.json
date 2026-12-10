@@ -1,0 +1,154 @@
+{
+  "slug": "ratgeber/bad/badplanung-checkliste",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "Badplanung Checkliste: an alles gedacht? | Axtner",
+  "description": "Die Checkliste für Ihre Badplanung: Maße, Anschlüsse, Licht, Stauraum und Barrierefreiheit – zum Abhaken und mit Link zum 3D-Planer für Ihren Entwurf.",
+  "h1": "Badplanung: die Checkliste",
+  "navLabel": "Checkliste Badplanung",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Für eine gute Badplanung sollten vor dem Angebot sieben Fragen beantwortet sein – wer nutzt das Bad, was muss hinein, wo liegen die Anschlüsse, wie viel Platz braucht jedes Objekt, wie wird das Bad beleuchtet, belüftet und beheizt und was darf es kosten. Mit dieser Checkliste gehen Sie die Punkte der Reihe nach durch. Am Ende haben Sie einen Entwurf, den Sie im 3D-Planer prüfen und mit einem Fachbetrieb besprechen können.",
+  "primaryKeyword": "Badplanung Checkliste",
+  "secondaryKeywords": ["Bad planen Tipps", "Badplanung worauf achten", "Bad planen Reihenfolge"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-badplanung-checkliste", "alt": "Grundrissskizze eines Badezimmers mit Zollstock, Fliesenmustern und Stift auf einem Holztisch" },
+  "body": [
+    { "type": "h2", "id": "bedarf", "text": "1. Bedarf: Wer nutzt das Bad – heute und später?" },
+    { "type": "p", "text": "Ein Bad wird für 20 bis 30 Jahre gebaut. Planen Sie deshalb nicht nur für Ihre heutige Situation. Ein Paar, dessen Kinder bald ausziehen, braucht später vielleicht keine Wanne mehr, dafür eine bequeme Dusche ohne Schwelle." },
+    { "type": "checklist", "title": "Nutzung", "items": [
+      "Wie viele Personen nutzen das Bad morgens gleichzeitig?",
+      "Gibt es Kinder, ältere Menschen oder Personen mit Einschränkungen im Haushalt?",
+      "Ist es das Hauptbad, ein zweites Bad oder ein Gäste-WC?",
+      "Soll das Bad auch im Alter ohne Umbau nutzbar sein?",
+      "Wird das Bad zum Entspannen genutzt (Wanne, Licht, Musik) oder vor allem funktional?"
+    ] },
+
+    { "type": "h2", "id": "ausstattung", "text": "2. Ausstattung: Was muss hinein?" },
+    { "type": "checklist", "title": "Objekte und Ausstattung", "items": [
+      "Dusche, Badewanne oder beides? Soll die Dusche bodengleich sein?",
+      "Ein Waschbecken oder ein Doppelwaschtisch?",
+      "Wand-WC mit Vorwand, spülrandloses WC, Dusch-WC oder Anschluss zum Nachrüsten?",
+      "Urinal, Bidet oder separates WC gewünscht?",
+      "Platz für Waschmaschine oder Trockner im Bad?",
+      "Wie viel Stauraum wird gebraucht: Unterschrank, Hochschrank, Spiegelschrank, Nischen?",
+      "Badheizkörper zum Handtuchtrocknen, Fußbodenheizung oder beides?"
+    ] },
+    { "type": "p", "text": "Die großen Entscheidungen beeinflussen den Grundriss am stärksten. Ob Wanne oder Dusche besser passt, hängt von Platz, Alltag und Nutzern ab – die Abwägung finden Sie im Artikel [Badewanne oder Dusche](/ratgeber/bad/badewanne-oder-dusche). Welche Varianten es bei einer schwellenlosen Dusche gibt, erklärt der Beitrag [Bodengleiche Dusche: Aufbau, Gefälle, Kosten](/ratgeber/bad/bodengleiche-dusche)." },
+
+    { "type": "h2", "id": "bestand", "text": "3. Bestand: Was ist da, was muss raus?" },
+    { "type": "p", "text": "Vor der Planung lohnt ein ehrlicher Blick auf den Bestand. Er entscheidet, ob eine Teilsanierung reicht oder alles erneuert werden sollte." },
+    { "type": "checklist", "title": "Bestandsaufnahme", "items": [
+      "Alter des Bades und der Leitungen (verzinkte Stahlrohre, Bleirohre?)",
+      "Lage von Fallrohr, Wasseranschlüssen und Heizungsleitungen",
+      "Zustand von Fliesen, Fugen und Silikon; Hinweise auf Feuchtigkeit oder Schimmel",
+      "Fenster vorhanden oder innenliegendes Bad mit Lüfter?",
+      "Bodenaufbau: Wie viel Höhe steht für einen Duschablauf zur Verfügung?",
+      "Tragfähigkeit der Wände für Vorwand, Hängeschränke und spätere Haltegriffe",
+      "Bei Eigentumswohnungen: Was ist Gemeinschaftseigentum (Fallrohr, Abdichtung)?"
+    ] },
+    { "type": "callout", "variant": "tip", "title": "Anschlüsse bestimmen den Preis", "text": "Bleiben WC, Dusche und Waschtisch in der Nähe ihrer bisherigen Anschlüsse, sparen Sie spürbar Kosten. Vor allem das WC ist an das Fallrohr gebunden. Wie stark das Versetzen ins Gewicht fällt, zeigt der Artikel [Kosten einer Badsanierung](/ratgeber/bad/badsanierung-kosten)." },
+
+    { "type": "h2", "id": "masse", "text": "4. Maße: Passt alles hinein?" },
+    { "type": "p", "text": "Messen Sie Länge und Breite des Raumes, die Raumhöhe, Lage und Breite von Tür und Fenster sowie die Brüstungshöhe des Fensters. Dann prüfen Sie, ob jedes Objekt genügend Bewegungsfläche davor hat. Diese Orientierungswerte helfen beim ersten Entwurf:" },
+    { "type": "table", "caption": "Orientierungswerte für die Badplanung", "head": ["Objekt", "Orientierungswert", "Hinweis"], "rows": [
+      ["Waschtisch (Oberkante)", "85 bis 90 cm", "nach Körpergröße der Hauptnutzer anpassen"],
+      ["WC (Sitzhöhe)", "40 bis 42 cm, komfortabel 46 bis 48 cm", "beim Wand-WC frei wählbar"],
+      ["Duschfläche", "mindestens 90 × 90 cm, besser 100 × 120 cm", "bodengleiche Duschen größer planen"],
+      ["Seitlicher Abstand WC", "{{f:din18040-wc-seite}}", "Wert aus DIN 18040-2"],
+      ["Bewegungsfläche vor Objekten (barrierefrei)", "{{f:din18040-flaeche}}", "nach DIN 18040-2"]
+    ], "note": "Orientierungswerte aus der Planungspraxis; für barrierefreie Bäder gelten die Werte der DIN 18040-2." },
+    { "type": "p", "text": "Alle Höhen und Abstände mit Erklärung finden Sie im Artikel [Maße im Bad](/ratgeber/bad/masse-im-bad). Wenn der Raum knapp ist, zeigt der Beitrag [kleines Bad gestalten](/ratgeber/bad/kleines-bad-gestalten) passende Grundrisse." },
+
+    { "type": "h2", "id": "zukunft", "text": "5. Barrierefreiheit: an später denken" },
+    { "type": "p", "text": "Viele barrierefreie Details kosten bei der Sanierung wenig, lassen sich später aber nur mit großem Aufwand nachrüsten. Auch wenn niemand im Haushalt Einschränkungen hat, sollten Sie diese Punkte prüfen:" },
+    { "type": "checklist", "title": "Zukunftssicher planen", "items": [
+      "Dusche ohne Schwelle, mit rutschhemmendem Boden",
+      "Bewegungsfläche vor Dusche, WC und Waschtisch von {{f:din18040-flaeche}} möglich?",
+      "Tür mit {{f:din18040-tuer}}, möglichst nach außen öffnend oder als Schiebetür",
+      "Wandverstärkungen für spätere Haltegriffe und Klappsitz",
+      "Armaturen gut erreichbar, Einhebelmischer oder Thermostat"
+    ] },
+    { "type": "p", "text": "Wie Sie ein Bad konkret nach der Norm planen, erklärt der Artikel [Barrierefreies Bad planen: Maße nach DIN 18040-2](/ratgeber/bad/barrierefreies-bad-planen)." },
+
+    { "type": "h2", "id": "technik", "text": "6. Technik: Licht, Strom, Lüftung, Wärme" },
+    { "type": "checklist", "title": "Haustechnik", "items": [
+      "Mindestens zwei Lichtebenen: blendfreies Licht am Spiegel und eine Grundbeleuchtung",
+      "Steckdosen am Waschtisch, für Rasierer, Föhn, elektrische Zahnbürste",
+      "Stromanschluss am WC, falls ein Dusch-WC jetzt oder später kommen soll",
+      "Lüfter mit Feuchtesteuerung, im innenliegenden Bad Pflicht",
+      "Badheizkörper passend zur Heizung, bei Wärmepumpe auf niedrige Vorlauftemperatur ausgelegt",
+      "Schutzbereiche für elektrische Geräte in der Nähe von Wanne und Dusche beachten",
+      "Wasserenthärtung oder Filter, wenn das Wasser sehr hart ist"
+    ] },
+    { "type": "p", "text": "Bei sehr hartem Wasser verkalken Armaturen, Glas und Duschköpfe schnell. Ob sich eine Enthärtungsanlage lohnt, beschreibt der Artikel [Wasserenthärtung](/ratgeber/haustechnik/wasserenthaertung)." },
+
+    { "type": "h2", "id": "gestaltung", "text": "7. Gestaltung: Materialien, Farben, Stil" },
+    { "type": "checklist", "title": "Gestaltung", "items": [
+      "Stilrichtung festlegen: modern, natürlich, klassisch, minimalistisch",
+      "Fliesenformat und Oberfläche: matt oder glänzend, rutschhemmend am Boden",
+      "Wandflächen außerhalb der Dusche: Fliesen, Putz, Farbe oder Paneele?",
+      "Farbe von Armaturen und Accessoires: Chrom, Schwarz matt, Edelstahl, Messing",
+      "Möbelmaterial, das Feuchtigkeit verträgt",
+      "Fliesenmenge mit Verschnitt berechnen"
+    ] },
+    { "type": "p", "text": "Wie viele Fliesen Sie inklusive Verschnitt brauchen, rechnet der [Fliesenbedarfsrechner](/rechner/fliesenbedarf) aus." },
+
+    { "type": "h2", "id": "budget", "text": "8. Budget und Zeitplan" },
+    { "type": "checklist", "title": "Budget, Förderung, Termine", "items": [
+      "Kostenrahmen festlegen und Prioritäten setzen: Wo ist Ihnen Qualität wichtig?",
+      "Puffer für Überraschungen im Bestand einplanen",
+      "Förderung prüfen: Pflegekasse bei Pflegegrad, Steuerbonus für Handwerkerleistungen",
+      "Förderanträge vor Baubeginn stellen",
+      "Wunschtermin und Ausweichlösung für WC und Dusche während der Bauzeit",
+      "Ansprechpartner klären: einzelne Gewerke oder ein Betrieb, der alles koordiniert?"
+    ] },
+    { "type": "p", "text": "Einen ersten Kostenrahmen berechnet der [Bad-Budgetkalkulator](/leistungen/planungshilfen/bad-budgetkalkulator). Wie lange die einzelnen Phasen dauern, erklärt der Artikel [Badsanierung: Ablauf und Dauer](/ratgeber/bad/badsanierung-ablauf-dauer)." },
+
+    { "type": "h2", "id": "planungsfehler", "text": "Die häufigsten Planungsfehler" },
+    { "type": "p", "text": "Viele Ärgernisse im neuen Bad entstehen nicht auf der Baustelle, sondern weil ein Detail in der Planung gefehlt hat. Diese Fehler begegnen in der Praxis immer wieder:" },
+    { "type": "table", "caption": "Typische Fehler und wie Sie sie vermeiden", "head": ["Fehler", "Folge", "Besser"], "rows": [
+      ["Tür schlägt nach innen auf", "Tür stößt an WC oder Waschtisch, im Notfall blockiert", "nach außen öffnende Tür oder Schiebetür"],
+      ["Zu wenige Steckdosen", "Verlängerungskabel am Waschtisch", "Steckdosen für alle Geräte und eine Reserve einplanen"],
+      ["Kein Ablagenplatz in der Dusche", "Flaschen stehen auf dem Boden", "Nische in der Vorwand oder Ablage mitplanen"],
+      ["Spiegellicht nur von oben", "Schatten im Gesicht", "Licht von vorne oder seitlich am Spiegel"],
+      ["Handtuchheizkörper zu weit von der Dusche", "nasse Wege über den Boden", "Heizkörper in Griffweite der Dusche"]
+    ] },
+
+    { "type": "h2", "id": "3d-planer", "text": "Vom Abhaken zum Entwurf" },
+    { "type": "p", "text": "Wenn die Checkliste ausgefüllt ist, wird es konkret: Zeichnen Sie den Grundriss mit den gemessenen Maßen, setzen Sie Dusche, Waschtisch und WC hinein und prüfen Sie die Abstände. Mit dem [3D-Badplaner](/leistungen/planungshilfen/3d-planer) geht das ohne Anmeldung im Browser; Sie sehen Ihr Bad sofort räumlich und können Varianten vergleichen." },
+    { "type": "steps", "items": [
+      { "title": "Raum zeichnen", "text": "Wände, Tür, Fenster und Dachschrägen mit Ihren Maßen eintragen." },
+      { "title": "Objekte setzen", "text": "Dusche, Wanne, WC und Waschtisch platzieren, möglichst nah an den vorhandenen Anschlüssen." },
+      { "title": "Varianten vergleichen", "text": "Zwei oder drei Grundrisse anlegen und Bewegungsflächen prüfen." },
+      { "title": "Entwurf besprechen", "text": "Den Entwurf mit einem Fachbetrieb durchgehen, der ihn beim Aufmaß auf technische Machbarkeit prüft." }
+    ] },
+    { "type": "praxis", "text": null },
+    { "type": "p", "text": "Wie wir aus Ihrem Entwurf ein fertiges Bad machen, beschreibt die Seite [Badmodernisierung](/leistungen/bad/badmodernisierung). Den Gesamtüberblick über alle Themen rund ums Bad bietet der [Ratgeber Badsanierung](/ratgeber/bad)." }
+  ],
+  "faq": [
+    { "question": "Womit fange ich bei der Badplanung an?", "answer": "Mit dem Bedarf: Wer nutzt das Bad, heute und in 15 Jahren? Danach folgen Ausstattung, Bestand, Maße und Technik. Erst wenn diese Punkte geklärt sind, lohnt sich ein Grundrissentwurf und ein Angebot." },
+    { "question": "Wie viel Platz braucht eine Dusche?", "answer": "Als Orientierung mindestens 90 × 90 cm, bequemer sind 100 × 120 cm oder mehr. Für barrierefreie Bäder nennt die DIN 18040-2 Bewegungsflächen von {{f:din18040-flaeche}}." },
+    { "question": "Sollte ich jetzt schon an ein barrierefreies Bad denken?", "answer": "Ja, zumindest an die Grundlagen: eine Dusche ohne Schwelle, ausreichend Bewegungsfläche und Wandverstärkungen für spätere Haltegriffe. Das kostet bei der Sanierung wenig und erspart später einen zweiten Umbau." },
+    { "question": "Brauche ich für die Planung einen Fachbetrieb?", "answer": "Den ersten Entwurf können Sie selbst machen, etwa im 3D-Planer. Ob Ablaufhöhen, Fallrohr, Abdichtung und Elektro so funktionieren, sollte ein Fachbetrieb beim Aufmaß prüfen." },
+    { "question": "Wie plane ich die Beleuchtung im Bad?", "answer": "Mit mindestens zwei Lichtebenen: helles, blendfreies Licht am Spiegel von vorne oder seitlich und eine gedämpfte Grundbeleuchtung. In der Nähe von Dusche und Wanne gelten Schutzbereiche für elektrische Geräte." }
+  ],
+  "sources": [
+    { "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen", "url": "https://nullbarriere.de/din18040-2-bad.htm", "accessedOn": "2026-12-07" },
+    { "title": "Verbraucherzentrale: Badezimmer – Platz gewinnen und Barrieren abbauen", "url": "https://www.verbraucherzentrale.de/wissen/energie/energetische-sanierung/badezimmer-platz-gewinnen-und-barrieren-abbauen-54769", "accessedOn": "2026-12-07" },
+    { "title": "Verbraucherzentrale: Handwerker – was bei einem Auftrag zu beachten ist", "url": "https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/handwerker-was-bei-einem-auftrag-zu-beachten-ist-12762", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "3D-Badplaner", "href": "/leistungen/planungshilfen/3d-planer", "text": "Ihren Entwurf in 3D prüfen" },
+    { "label": "Maße im Bad", "href": "/ratgeber/bad/masse-im-bad", "text": "Höhen und Abstände auf einen Blick" },
+    { "label": "Barrierefreies Bad planen", "href": "/ratgeber/bad/barrierefreies-bad-planen", "text": "Maße nach DIN 18040-2" },
+    { "label": "Kleines Bad gestalten", "href": "/ratgeber/bad/kleines-bad-gestalten", "text": "Ideen mit Platzgewinn" },
+    { "label": "Badmodernisierung mit Axtner", "href": "/leistungen/bad/badmodernisierung", "text": "Vom Entwurf zum fertigen Bad" }
+  ],
+  "cta": "3d-planer",
+  "disclaimer": false,
+  "noindex": false
+}

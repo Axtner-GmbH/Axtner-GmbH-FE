@@ -1,0 +1,140 @@
+{
+  "slug": "ratgeber/waermepumpe",
+  "kind": "pillar",
+  "cluster": "waermepumpe",
+  "title": "Wärmepumpe: Kosten, Altbau, Förderung erklärt | Axtner",
+  "description": "Wie funktioniert eine Wärmepumpe, was kostet sie und lohnt sie sich im Altbau? Unser Ratgeber erklärt Technik, Kosten, Förderung und Planung.",
+  "h1": "Wärmepumpe: der große Ratgeber",
+  "navLabel": "Wärmepumpe",
+  "eyebrow": "Ratgeber · Wärmepumpe",
+  "lead": "Eine Wärmepumpe gewinnt Heizwärme aus Luft, Erdreich oder Grundwasser und braucht dafür nur einen Teil der Energie als Strom. In den meisten Bestandsgebäuden arbeitet sie wirtschaftlich, wenn die Heizung an den kältesten Tagen mit einer Vorlauftemperatur von {{f:wp-vorlauf}} oder weniger auskommt. Ob das für Ihr Haus gilt, lässt sich mit wenigen Prüfungen klären – dieser Ratgeber zeigt, welche.",
+  "primaryKeyword": "Wärmepumpe",
+  "secondaryKeywords": ["Wärmepumpe Kosten", "Wärmepumpe Altbau", "Wärmepumpe Vor- und Nachteile", "Wärmepumpe Förderung", "wie funktioniert eine Wärmepumpe"],
+  "intent": "informational (Pillar)",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-waermepumpe", "alt": "Außeneinheit einer Luft-Wasser-Wärmepumpe neben einem Einfamilienhaus im Abendlicht" },
+  "body": [
+    { "type": "h2", "id": "funktion", "text": "So funktioniert eine Wärmepumpe" },
+    { "type": "p", "text": "Eine Wärmepumpe ist eine Heizung, die Wärme nicht durch Verbrennung erzeugt, sondern aus der Umgebung „hochpumpt“. Das Prinzip kennen Sie vom Kühlschrank: Er entzieht dem Innenraum Wärme und gibt sie hinten am Gitter ab. Die Wärmepumpe macht dasselbe in umgekehrter Richtung – sie entzieht der Außenluft, dem Erdreich oder dem Grundwasser Wärme und gibt sie an Ihr Heizungswasser ab." },
+    { "type": "p", "text": "Herzstück ist ein geschlossener Kreislauf mit einem Kältemittel, das schon bei sehr niedrigen Temperaturen verdampft. Vier Bauteile arbeiten zusammen:" },
+    { "type": "diagram", "name": "waermepumpe-kreislauf", "caption": "Der Kältekreis: Umweltwärme wird aufgenommen, durch Verdichtung auf ein nutzbares Temperaturniveau gebracht und an die Heizung abgegeben." },
+    { "type": "ol", "items": [
+      "**Verdampfer:** Das flüssige Kältemittel nimmt Wärme aus Luft, Erde oder Wasser auf und verdampft – auch dann, wenn es draußen frostig ist.",
+      "**Verdichter:** Ein elektrisch angetriebener Kompressor verdichtet den Dampf. Dabei steigen Druck und Temperatur deutlich an.",
+      "**Verflüssiger:** Das heiße Gas gibt seine Wärme über einen Wärmetauscher an das Heizungswasser ab und wird wieder flüssig.",
+      "**Expansionsventil:** Der Druck wird abgebaut, das Kältemittel kühlt stark ab und kann erneut Umweltwärme aufnehmen."
+    ] },
+    { "type": "p", "text": "Der Strom treibt also nur den Verdichter, die Pumpen und die Regelung an. Den größeren Teil der Heizwärme liefert die Umwelt kostenlos. Wie gut dieses Verhältnis ausfällt, beschreibt die Jahresarbeitszahl – dazu unten mehr." },
+
+    { "type": "h2", "id": "arten", "text": "Welche Wärmepumpe passt zu Ihrem Haus?" },
+    { "type": "p", "text": "Wärmepumpen werden nach ihrer Wärmequelle und nach dem Medium benannt, an das sie die Wärme abgeben. In Einfamilienhäusern sind vier Bauarten üblich. Die Luft-Wasser-Wärmepumpe ist mit Abstand am häufigsten, weil sie ohne Bohrung oder Brunnen auskommt." },
+    { "type": "table", "caption": "Wärmepumpen-Arten im Vergleich", "head": ["Bauart", "Wärmequelle", "Effizienz im Bestand", "Platz und Genehmigung", "Typischer Einsatz"], "rows": [
+      ["[Luft-Wasser](/ratgeber/waermepumpe/luft-wasser)", "Außenluft", "gut; JAZ {{f:wp-jaz-bestand}}", "Außengerät mit Abstand zu Nachbarn; meist genehmigungsfrei", "Standardlösung für Neubau und Sanierung"],
+      ["[Sole-Wasser (Erdwärme)](/ratgeber/waermepumpe/sole-wasser-erdwaerme)", "Erdreich über Sonde oder Kollektor", "sehr gut; JAZ {{f:wp-jaz-erdwaerme}}", "Bohrung oder große Kollektorfläche; wasserrechtliche Erlaubnis nötig", "Grundstücke mit Platz, Neubau, hoher Wärmebedarf"],
+      ["Wasser-Wasser", "Grundwasser über zwei Brunnen", "sehr gut, wenn Wasserqualität und Menge passen", "Brunnenbohrung, Wasseranalyse und Genehmigung", "selten; nur bei geeignetem Grundwasser"],
+      ["Luft-Luft", "Außenluft, Abgabe als warme Raumluft", "gut für einzelne Räume", "Split-Geräte innen und außen", "gut gedämmte Häuser, Ergänzung, Kühlung; kein Warmwasser"]
+    ], "note": "JAZ = Jahresarbeitszahl. Werte aus Feldmessungen in Bestandsgebäuden; Ihr Ergebnis hängt von Gebäude, Heizflächen und Einstellung ab." },
+    { "type": "p", "text": "Für die meisten Bestandshäuser läuft die Entscheidung auf Luft-Wasser oder Sole-Wasser hinaus. Die Erdwärmepumpe arbeitet effizienter, weil das Erdreich auch im Winter gleichmäßig temperiert ist. Dafür kostet die Erschließung deutlich mehr. Ob sich der Aufpreis über niedrigere Stromkosten zurückholt, hängt vor allem vom Wärmebedarf ab: Je mehr Wärme Ihr Haus braucht, desto eher lohnt sich die Bohrung." },
+
+    { "type": "h2", "id": "eignung", "text": "Eignet sich mein Haus für eine Wärmepumpe?" },
+    { "type": "p", "text": "Die verbreitete Annahme, eine Wärmepumpe funktioniere nur im Neubau mit Fußbodenheizung, stimmt nicht. Entscheidend ist nicht das Baujahr, sondern welche Vorlauftemperatur Ihr Haus an kalten Tagen braucht. Je niedriger sie ist, desto effizienter arbeitet die Wärmepumpe. Mit diesen fünf Punkten schätzen Sie die Eignung selbst ein:" },
+    { "type": "checklist", "title": "Selbstcheck: Wärmepumpe im Bestand", "items": [
+      "**Vorlauftemperatur:** Reicht Ihrer Heizung an kalten Tagen ein Vorlauf von {{f:wp-vorlauf}} oder weniger? Testen Sie es im Winter, indem Sie die Vorlauftemperatur schrittweise senken und prüfen, ob alle Räume warm bleiben.",
+      "**Heizlast:** Kennen Sie Ihren Wärmebedarf? Ein guter Anhaltspunkt ist der Verbrauch der letzten Jahre. Für die Auslegung ist eine raumweise [Heizlastberechnung](/ratgeber/heizung/heizlast-berechnen) nach DIN EN 12831 nötig.",
+      "**Heizflächen:** Sind die Heizkörper ausreichend groß? Einzelne zu kleine Heizkörper lassen sich gezielt tauschen – siehe [Wärmepumpe mit Heizkörpern](/ratgeber/waermepumpe/mit-heizkoerpern).",
+      "**Stromanschluss:** Ist der Hausanschluss ausreichend und ist Platz im Zählerschrank? Das klärt der Elektrofachbetrieb mit dem Netzbetreiber.",
+      "**Aufstellort:** Gibt es draußen einen Platz für das Außengerät mit ausreichendem Abstand zu Schlafzimmerfenstern und Nachbarn?"
+    ] },
+    { "type": "p", "text": "Wenn drei oder mehr Punkte zutreffen, ist eine Wärmepumpe in der Regel gut machbar. Wenn die Vorlauftemperatur deutlich höher liegen muss, ist das kein Ausschlusskriterium: Oft reichen ein [hydraulischer Abgleich](/ratgeber/heizung/hydraulischer-abgleich), größere Heizkörper in zwei oder drei Räumen oder neue Fenster, um die Temperatur zu senken. Mehr dazu im Artikel [Wärmepumpe im Altbau](/ratgeber/waermepumpe/altbau)." },
+    { "type": "callout", "variant": "tip", "title": "Tipp: erst messen, dann entscheiden", "text": "Viele Heizungen laufen mit einer höheren Vorlauftemperatur, als das Haus braucht – einfach weil sie nie optimiert wurden. Ein Heizwinter mit abgesenkter Heizkurve zeigt besser als jede Faustformel, wie gut Ihr Haus für eine Wärmepumpe geeignet ist." },
+
+    { "type": "h2", "id": "kosten", "text": "Was kostet eine Wärmepumpe?" },
+    { "type": "p", "text": "Die Kosten einer Wärmepumpe setzen sich aus Gerät, Montage, Erschließung der Wärmequelle, Elektroarbeiten und gegebenenfalls Anpassungen an Heizkörpern und Warmwasserspeicher zusammen. Seriöse Preise lassen sich erst nach einer Besichtigung nennen, weil diese Positionen von Haus zu Haus stark schwanken." },
+    { "type": "table", "caption": "Richtwerte für eine Wärmepumpe im Einfamilienhaus, inklusive Montage", "head": ["Bauart", "Richtwert vor Förderung", "Größte Kostentreiber"], "rows": [
+      ["Luft-Wasser-Wärmepumpe", "{{f:preis-waermepumpe}}", "Leistung, Aufstellort, Fundament, Leitungswege, Speicher"],
+      ["Sole-Wasser-Wärmepumpe", "{{f:preis-erdwaermepumpe}}", "Bohrtiefe und Bodenbeschaffenheit oder Kollektorfläche, Genehmigung"],
+      ["Hybridlösung (Wärmepumpe plus Brennwertgerät)", "{{f:preis-hybrid}}", "Weiterverwendung des vorhandenen Kessels, Regelung"]
+    ], "note": "Richtwerte aus Axtner-Projekten; Stand siehe „Zuletzt aktualisiert“. Ein verbindliches Angebot erhalten Sie nach der Besichtigung." },
+    { "type": "p", "text": "Zu den Anschaffungskosten kommen die Betriebskosten. Sie lassen sich einfach abschätzen: Teilen Sie den jährlichen Wärmebedarf durch die Jahresarbeitszahl und multiplizieren Sie das Ergebnis mit Ihrem Strompreis. Ein Beispiel: Ein Haus mit 20.000 kWh Wärmebedarf und einer JAZ von 3,2 braucht rund 6.250 kWh Strom im Jahr. Wie hoch Ihre Stromrechnung damit ausfällt, hängt von Ihrem Tarif ab – siehe [Stromverbrauch und Stromtarif](/ratgeber/waermepumpe/stromverbrauch-stromtarif)." },
+    { "type": "p", "text": "Eine ausführliche Aufstellung aller Positionen finden Sie im Artikel [Wärmepumpe: Kosten im Detail](/ratgeber/waermepumpe/kosten). Mit dem [Wärmepumpen-Kostenrechner](/rechner/waermepumpe-kosten) rechnen Sie Ihr eigenes Haus durch." },
+
+    { "type": "h2", "id": "effizienz", "text": "Effizienz verstehen: JAZ, COP und SCOP" },
+    { "type": "p", "text": "Die **Jahresarbeitszahl (JAZ)** gibt an, wie viel Wärme eine Wärmepumpe über ein ganzes Jahr pro Kilowattstunde Strom liefert. Eine JAZ von 3,5 bedeutet: Aus einer Kilowattstunde Strom werden 3,5 Kilowattstunden Wärme. Sie ist die wichtigste Kennzahl, weil sie den realen Betrieb in Ihrem Haus abbildet." },
+    { "type": "p", "text": "Der **COP** (Coefficient of Performance) ist dagegen ein Momentwert, gemessen auf dem Prüfstand unter festgelegten Bedingungen. Der **SCOP** ist ein rechnerischer Jahreswert nach Norm und eignet sich gut, um Geräte miteinander zu vergleichen. In Prospekten stehen meist COP oder SCOP; für Ihre Stromrechnung zählt die JAZ." },
+    { "type": "p", "text": "Feldmessungen in Bestandsgebäuden zeigen für Luft-Wasser-Wärmepumpen Jahresarbeitszahlen von {{f:wp-jaz-bestand}}, für Erdwärmepumpen von {{f:wp-jaz-erdwaerme}}. Den größten Einfluss haben eine niedrige Vorlauftemperatur, eine richtig ausgelegte Leistung und eine sorgfältige Einstellung. Alles Wichtige zu den Kennzahlen erklärt der Artikel [JAZ, COP und SCOP erklärt](/ratgeber/waermepumpe/jaz-cop-erklaert)." },
+
+    { "type": "h2", "id": "foerderung", "text": "Förderung für die Wärmepumpe" },
+    { "type": "p", "text": "Der Bund fördert den Tausch einer alten Heizung gegen eine Wärmepumpe über das KfW-Programm 458. Die Förderung wurde zum {{f:beg-reform-datum}} neu gefasst. Sie setzt sich aus einer Grundförderung und Boni zusammen:" },
+    { "type": "programs", "ids": ["kfw-458"] },
+    { "type": "p", "text": "Wichtig ist die Reihenfolge: Den Antrag stellen Sie, nachdem Sie einen Liefer- und Leistungsvertrag mit uns geschlossen haben, aber bevor die Arbeiten beginnen. Der Vertrag enthält dafür eine auflösende Bedingung – wird die Förderung nicht bewilligt, können Sie zurücktreten. Für die Kombination mit einem hydraulischen Abgleich oder neuen Heizkörpern kommen weitere Zuschüsse infrage. Alle Programme im Überblick finden Sie unter [Förderung für Heizung und Bad](/foerderung), Details unter [Heizungsförderung](/foerderung/heizungsfoerderung)." },
+    { "type": "callout", "variant": "info", "title": "Wir übernehmen den Förderteil", "text": "Als ausführender Fachbetrieb erstellen wir das förderfähige Angebot, die Bestätigung zum Antrag und nach dem Einbau die Nachweise. Mehr dazu auf unserer Seite [Förderung Heizung](/leistungen/heizung/foerderung-heizung)." },
+
+    { "type": "h2", "id": "strom", "text": "Strom: Verbrauch, Tarif und Photovoltaik" },
+    { "type": "p", "text": "Weil eine Wärmepumpe mit Strom arbeitet, lohnt sich ein Blick auf den Tarif. Viele Energieversorger bieten eigene Wärmepumpentarife an, die einen zweiten Zähler oder ein steuerbares Messkonzept voraussetzen. Seit 2024 müssen neue Wärmepumpen in der Regel steuerbar sein: Der Netzbetreiber darf ihre Leistung bei drohender Überlastung kurzzeitig begrenzen und gewährt dafür reduzierte Netzentgelte [PRÜFEN: aktuelle Regelung nach § 14a EnWG und Module der Netzentgeltreduzierung]. Ihr Haus bleibt dabei warm, weil eine Mindestleistung immer erhalten bleibt." },
+    { "type": "p", "text": "Mit einer Photovoltaikanlage auf dem Dach betreiben Sie die Wärmepumpe teilweise mit eigenem Strom. Im Sommer deckt die Anlage den Warmwasserbedarf oft vollständig; im Winter, wenn die Wärmepumpe am meisten Strom braucht, liefert sie weniger. Eine gute Regelung legt die Warmwasserbereitung und das Aufheizen des Pufferspeichers deshalb gezielt in sonnige Stunden. Mehr dazu in [Wärmepumpe mit Photovoltaik](/ratgeber/waermepumpe/mit-photovoltaik) und auf unserer Seite [Photovoltaik](/leistungen/haustechnik/photovoltaik)." },
+
+    { "type": "h2", "id": "lautstaerke", "text": "Lautstärke und Aufstellung" },
+    { "type": "p", "text": "Moderne Luft-Wasser-Wärmepumpen sind deutlich leiser als frühere Gerätegenerationen. Trotzdem gehört die Wahl des Aufstellorts zu den wichtigsten Planungsschritten. Maßgeblich für Nachbarn sind die Immissionsrichtwerte der TA Lärm: {{f:ta-laerm-wohngebiet}}, gemessen vor dem nächstgelegenen Fenster eines schutzbedürftigen Raums." },
+    { "type": "ul", "items": [
+      "Das Außengerät nicht in eine Ecke oder Nische zwischen zwei Wänden stellen – Schall wird dort reflektiert und verstärkt.",
+      "Ausblasrichtung weg von Schlafzimmern und Nachbargrundstücken planen.",
+      "Geräte mit Nachtabsenkung (Flüstermodus) wählen und auf schwingungsentkoppelte Montage achten.",
+      "Abstände nach den Vorgaben des Herstellers und der Landesbauordnung einhalten [PRÜFEN: Regelung zu Wärmepumpen in Abstandsflächen je Bundesland]."
+    ] },
+    { "type": "p", "text": "Wir prüfen den Schall schon bei der Planung mit einer Schallberechnung. Die Details erklärt der Artikel [Lautstärke und Abstand](/ratgeber/waermepumpe/lautstaerke-abstand)." },
+
+    { "type": "h2", "id": "ablauf", "text": "Ablauf: vom Check bis zur Inbetriebnahme" },
+    { "type": "steps", "items": [
+      { "title": "Erstgespräch und Besichtigung", "duration": "1 Termin", "text": "Wir sehen uns Heizraum, Heizkörper, Verbrauchsdaten und möglichen Aufstellort an und klären Ihre Ziele." },
+      { "title": "Heizlast und Auslegung", "duration": "1–2 Wochen", "text": "Raumweise Heizlastberechnung, Prüfung der Heizflächen und Auswahl der passenden Wärmepumpe mit Speicher." },
+      { "title": "Angebot und Förderantrag", "duration": "2–4 Wochen", "text": "Sie erhalten ein förderfähiges Angebot. Nach Vertragsschluss stellen Sie den Antrag bei der KfW; wir liefern die nötigen Bestätigungen." },
+      { "title": "Vorbereitung", "duration": "je nach Liefertermin", "text": "Fundament oder Wandkonsole, Elektroanschluss, gegebenenfalls Tausch einzelner Heizkörper und hydraulischer Abgleich." },
+      { "title": "Einbau", "duration": "meist 2–5 Arbeitstage", "text": "Demontage der alten Anlage, Montage von Außen- und Innengerät, Anschluss an Heizung und Warmwasser." },
+      { "title": "Inbetriebnahme und Einregulierung", "duration": "1 Tag plus Nachjustierung", "text": "Heizkurve einstellen, Einweisung, Übergabe der Unterlagen für die Förderung. Nach den ersten Wochen prüfen wir die Einstellungen erneut." }
+    ] },
+    { "type": "p", "text": "Wie wir Wärmepumpen im Unterallgäu planen und einbauen, lesen Sie auf unserer Seite [Regenerativ heizen](/leistungen/heizung/regenerativ-heizen)." },
+    { "type": "praxis", "text": null },
+
+    { "type": "h2", "id": "alternativen", "text": "Wann eine andere Heizung besser passt" },
+    { "type": "p", "text": "Wir bauen Wärmepumpen, Pelletheizungen, Hybridsysteme und Gas-Brennwertgeräte ein. Deshalb sagen wir es offen: Nicht jedes Haus ist sofort ein guter Kandidat für eine reine Wärmepumpe." },
+    { "type": "ul", "items": [
+      "**Sehr hoher Wärmebedarf, kein Sanierungsbudget:** Eine [Hybridheizung](/ratgeber/heizung/hybridheizung) aus Wärmepumpe und Brennwertgerät deckt den Großteil des Jahres mit der Wärmepumpe ab; nur an den kältesten Tagen hilft der Kessel.",
+      "**Viel Platz, Zugang zu Holz:** Eine [Pelletheizung](/ratgeber/heizung/pelletheizung) erreicht auch hohe Vorlauftemperaturen und ist förderfähig.",
+      "**Wärmenetz in der Straße geplant:** Dann kann es sinnvoll sein, die kommunale Wärmeplanung abzuwarten und die alte Anlage bis dahin zu optimieren."
+    ] },
+    { "type": "p", "text": "Einen neutralen Vergleich aller Systeme finden Sie im Ratgeber [Neue Heizung](/ratgeber/heizung)." },
+
+    { "type": "h2", "id": "wartung", "text": "Wartung und Lebensdauer" },
+    { "type": "p", "text": "Eine Wärmepumpe braucht weniger Wartung als eine Öl- oder Gasheizung: Es gibt keinen Brenner, keinen Schornstein und keine Abgasmessung. Trotzdem empfehlen wir eine regelmäßige Inspektion. Dabei prüfen wir unter anderem den Verdampfer auf Verschmutzung, den Kältekreis auf Dichtheit, den Druck im Heizkreis, Filter und Schmutzfänger sowie die Regelung. Je nach Kältemittelmenge schreibt die F-Gase-Verordnung zudem regelmäßige Dichtheitskontrollen vor [PRÜFEN: Schwellenwerte der F-Gase-Verordnung für Wärmepumpen]." },
+    { "type": "p", "text": "Mehr dazu im Artikel [Wärmepumpe warten](/ratgeber/waermepumpe/wartung) und auf unserer Seite [Wartung und Service](/leistungen/heizung/wartung-und-service)." }
+  ],
+  "faq": [
+    { "question": "Funktioniert eine Wärmepumpe auch mit normalen Heizkörpern?", "answer": "Ja, in vielen Häusern. Entscheidend ist, ob die Heizkörper das Haus bei einer Vorlauftemperatur von {{f:wp-vorlauf}} oder weniger warm bekommen. Oft genügt es, zwei oder drei zu kleine Heizkörper gegen größere Modelle zu tauschen. Eine Fußbodenheizung ist nicht zwingend nötig." },
+    { "question": "Wie hoch sind die Stromkosten einer Wärmepumpe?", "answer": "Teilen Sie Ihren jährlichen Wärmebedarf durch die Jahresarbeitszahl und multiplizieren Sie mit Ihrem Strompreis. Bei 20.000 kWh Wärmebedarf und einer JAZ von 3,2 sind es rund 6.250 kWh Strom. Ein Wärmepumpentarif und eigener Solarstrom senken die Kosten." },
+    { "question": "Ist eine Wärmepumpe im Winter bei Frost effizient genug?", "answer": "Ja. Luft-Wasser-Wärmepumpen arbeiten auch bei zweistelligen Minusgraden, nur mit geringerer Effizienz. Weil solche Tage selten sind, fällt das in der Jahresarbeitszahl wenig ins Gewicht. Für Extremtage ist ein elektrischer Heizstab eingebaut, der richtig ausgelegt kaum läuft." },
+    { "question": "Wie laut ist eine Luft-Wasser-Wärmepumpe?", "answer": "Moderne Geräte sind im Normalbetrieb oft kaum lauter als ein leiser Kühlschrank in einigen Metern Abstand. Wichtig sind der Aufstellort, die Ausblasrichtung und ein Nachtmodus. Am Nachbarfenster müssen die Richtwerte der TA Lärm eingehalten werden; das prüfen wir bei der Planung." },
+    { "question": "Wie lange dauert der Einbau einer Wärmepumpe?", "answer": "Der eigentliche Einbau dauert meist zwei bis fünf Arbeitstage. Mit Besichtigung, Heizlastberechnung, Förderantrag und Lieferzeit sollten Sie von der ersten Anfrage bis zur Inbetriebnahme mehrere Wochen bis wenige Monate einplanen." },
+    { "question": "Brauche ich für eine Wärmepumpe einen Pufferspeicher?", "answer": "Nicht immer. Viele moderne Wärmepumpen arbeiten ohne großen Pufferspeicher, wenn die Heizung genug Wasservolumen hat. Ein Speicher kann sinnvoll sein, um Abtauvorgänge abzusichern oder Solarstrom zu nutzen. Wir legen das im Einzelfall aus." },
+    { "question": "Lohnt sich eine Wärmepumpe im Altbau?", "answer": "Häufig ja, wenn die nötige Vorlauftemperatur niedrig genug ist oder sich mit überschaubaren Maßnahmen senken lässt. Ein unsanierter Altbau mit sehr hohem Wärmebedarf ist dagegen oft mit einer Hybridheizung besser bedient. Eine Heizlastberechnung schafft Klarheit." }
+  ],
+  "sources": [
+    { "title": "Fraunhofer ISE: Wärmepumpen in Bestandsgebäuden (Feldmessungen)", "url": "https://www.ise.fraunhofer.de/de/forschungsprojekte/wpsmart-im-bestand.html", "accessedOn": "2026-12-07" },
+    { "title": "KfW: Heizungsförderung für Privatpersonen (458)", "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/", "accessedOn": "2026-12-07" },
+    { "title": "Umweltbundesamt: TA Lärm", "url": "https://www.umweltbundesamt.de/themen/verkehr-laerm/gewerbe-anlagenlaerm/ta-laerm", "accessedOn": "2026-12-07" },
+    { "title": "Bundesnetzagentur: Steuerbare Verbrauchseinrichtungen (§ 14a EnWG)", "url": "https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/start.html", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Wärmepumpe im Altbau", "href": "/ratgeber/waermepumpe/altbau", "text": "Wann es ohne Komplettsanierung funktioniert" },
+    { "label": "Wärmepumpe: Kosten im Detail", "href": "/ratgeber/waermepumpe/kosten", "text": "Alle Positionen von Gerät bis Elektro" },
+    { "label": "Neue Heizung: der große Ratgeber", "href": "/ratgeber/heizung", "text": "Alle Heizsysteme im Vergleich" },
+    { "label": "Förderung für Heizung und Bad", "href": "/foerderung", "text": "Zuschüsse, Kredite und Steuerbonus" },
+    { "label": "Regenerativ heizen mit Axtner", "href": "/leistungen/heizung/regenerativ-heizen", "text": "Wärmepumpe planen und einbauen lassen" },
+    { "label": "Heizungsanfrage-Assistent", "href": "/leistungen/planungshilfen/heizungsanfrage-assistent", "text": "In drei Schritten zur Anfrage" }
+  ],
+  "cta": "heizung-assistent",
+  "disclaimer": true,
+  "noindex": false
+}

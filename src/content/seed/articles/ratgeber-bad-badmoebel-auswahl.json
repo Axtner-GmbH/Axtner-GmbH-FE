@@ -1,0 +1,109 @@
+{
+  "slug": "ratgeber/bad/badmoebel-auswahl",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "Badmöbel auswählen: Material, Maße, Stauraum | Axtner",
+  "description": "Welches Material Feuchtigkeit verträgt, welche Waschtischhöhe passt und wie Sie Stauraum clever planen – Ratgeber für Badmöbel.",
+  "h1": "Badmöbel auswählen: Material, Maße, Stauraum",
+  "navLabel": "Badmöbel auswählen",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Wenn Sie Badmöbel auswählen, achten Sie auf drei Dinge: ein feuchtebeständiges Material mit rundum geschlossenen Kanten, Maße, die zu Ihrem Raum und Ihrer Körpergröße passen, und einen Stauraum, der zu dem passt, was Sie wirklich im Bad aufbewahren. Wandhängende Unterschränke mit Schubladen sind heute die praktischste Lösung, weil der Boden frei bleibt und Schubladen besser zugänglich sind als Türen. Planen Sie Möbel zusammen mit den Anschlüssen – dann passt der Siphon später in die Schublade und nicht umgekehrt.",
+  "primaryKeyword": "Badmöbel auswählen",
+  "secondaryKeywords": ["Waschtischunterschrank", "Badmöbel Material Feuchtigkeit", "Waschtisch Höhe", "Stauraum Bad"],
+  "intent": "informational/commercial",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-badmoebel-auswahl", "alt": "Wandhängender Waschtischunterschrank in Eiche mit zwei Schubladen, heller Keramikwaschtisch und beleuchteter Spiegel in einem ruhigen Bad" },
+  "body": [
+    { "type": "h2", "id": "material", "text": "Welches Material verträgt Feuchtigkeit?" },
+    { "type": "p", "text": "Im Bad wechseln Wärme, Dampf und Spritzwasser täglich. Schäden entstehen fast immer an derselben Stelle: an Kanten, Bohrungen und Ausschnitten, wo Wasser in das Trägermaterial eindringt und es aufquellen lässt. Die Qualität eines Badmöbels hängt deshalb weniger vom Material allein ab als davon, wie gut alle Kanten und Ausschnitte verschlossen sind." },
+    { "type": "table", "caption": "Materialien für Badmöbel im Vergleich", "head": ["Material", "Stärken", "Schwächen", "Tipp"], "rows": [
+      ["Beschichtete Spanplatte", "große Auswahl an Dekoren, preiswert, pflegeleicht", "quillt auf, wenn Wasser an offene Kanten gelangt", "auf feuchtebeständige Trägerplatte und rundum verschlossene Kanten achten"],
+      ["MDF lackiert", "fugenlose, glatte Fronten, viele Farben, Mattlack oder Hochglanz", "Lackschäden müssen schnell ausgebessert werden", "Lack auch an Rückseiten und Kanten"],
+      ["Echtholzfurnier", "warme Holzoptik bei stabilem Träger", "empfindlich gegen stehendes Wasser", "Oberfläche lackiert oder geölt mit Pflegehinweisen"],
+      ["Massivholz", "natürlich, reparierbar, langlebig", "arbeitet bei Feuchte, braucht Pflege", "nur in gut gelüfteten Bädern, nicht direkt neben der Dusche"],
+      ["Mineralwerkstoff und Keramik (Waschtischplatten)", "fugenlos, robust, Becken teils integriert", "schwer, teurer, nur begrenzt nachträglich änderbar", "ideal als Abdeckplatte über dem Unterschrank"],
+      ["Metall und Glas", "unempfindlich gegen Feuchte, modern", "Fingerabdrücke und Kalkflecken sichtbar", "matte Oberflächen sind pflegeleichter"]
+    ], "note": "Allgemeine Materialeigenschaften; maßgeblich sind die Herstellerangaben zur Eignung für Feuchträume." },
+    { "type": "p", "text": "Hochglanzflächen zeigen Kalk und Fingerabdrücke deutlich. Wenn Ihr Wasser hart ist, sind matte Oberflächen meist die entspanntere Wahl – oder Sie reduzieren den Kalk an der Quelle, wie im Haustechnik-Ratgeber [Wasserenthärtung im Haus](/ratgeber/haustechnik/wasserenthaertung) beschrieben. Entscheidend für die Lebensdauer jedes Möbels ist außerdem eine gute Lüftung, damit Feuchtigkeit nicht im Raum stehen bleibt – siehe [Lüftung und Schimmel im Bad](/ratgeber/bad/lueftung-schimmel-im-bad)." },
+
+    { "type": "h2", "id": "masse", "text": "Die richtigen Maße für Waschtisch und Unterschrank" },
+    { "type": "p", "text": "Die Höhe des Waschtischs entscheidet, ob Sie sich jeden Morgen bücken müssen. Die Fachliteratur nennt für die Oberkante einen {{f:waschtisch-hoehe-richtwert}}. Bei großen Nutzern lohnt sich die obere Grenze; wandhängende Möbel lassen sich bei der Montage frei in der Höhe setzen." },
+    { "type": "table", "caption": "Maße für Waschtisch und Badmöbel (Orientierungswerte)", "head": ["Maß", "Orientierungswert", "Hinweis"], "rows": [
+      ["Oberkante Waschtisch", "85 bis 90 cm, bei großen Nutzern bis etwa 95 cm", "Körpergröße der Hauptnutzer zugrunde legen"],
+      ["Breite Einzelwaschtisch", "ab etwa 60 cm, komfortabel 80 bis 100 cm", "Ablagefläche neben dem Becken einplanen"],
+      ["Breite Doppelwaschtisch", "ab etwa 120 cm, komfortabel 140 cm und mehr", "bei 120 cm stehen zwei Personen eng"],
+      ["Tiefe Unterschrank", "etwa 35 bis 50 cm", "geringe Tiefe in kleinen Bädern und Gäste-WCs"],
+      ["Hochschrank", "Breite etwa 30 bis 40 cm, Tiefe etwa 30 bis 35 cm", "Türanschlag und Bewegungsfläche beachten"],
+      ["Freifläche vor dem Waschtisch", "siehe Maße im Bad", "auch mit geöffneter Schublade"]
+    ], "note": "Orientierungswerte aus der Planungspraxis; übliche Mindestmaße laut Fachliteratur: {{f:objektmasse-sanitaer}}." },
+    { "type": "p", "text": "Alle weiteren Höhen und Bewegungsflächen, etwa vor WC und Dusche, finden Sie im Artikel [Maße im Bad: Höhen und Abstände](/ratgeber/bad/masse-im-bad). Wie ein Unterschrank in Ihrem Raum wirkt, prüfen Sie am besten im [3D-Planer](/leistungen/planungshilfen/3d-planer) – mit geöffneten Schubladen und Tür." },
+
+    { "type": "h2", "id": "bauform", "text": "Wandhängend oder stehend, Schubladen oder Türen?" },
+    { "type": "ul", "items": [
+      "**Wandhängende Möbel:** Der Boden bleibt frei, die Reinigung ist einfach, und der Raum wirkt größer. Voraussetzung ist eine tragfähige Wand oder eine Vorwand mit Befestigungsplatten.",
+      "**Stehende Möbel und Möbel auf Füßen:** Wirken wohnlich und lassen sich auch an Leichtbauwänden aufstellen. Füße erleichtern die Reinigung darunter.",
+      "**Schubladen statt Türen:** In Schubladen sehen Sie alles von oben und erreichen auch Dinge im hinteren Bereich. Türen sind günstiger, aber unpraktischer.",
+      "**Innenorganisation:** Einsätze und Trennwände halten Kleinteile geordnet und verhindern, dass Flaschen beim Öffnen kippen."
+    ] },
+    { "type": "h3", "text": "Siphon und Anschlüsse mitplanen" },
+    { "type": "p", "text": "Der Siphon unter dem Waschbecken nimmt in der oberen Schublade Platz weg. Es gibt Unterschränke mit Ausschnitt für den Siphon und platzsparende Siphons, die flach an der Wand verlaufen. Noch eleganter ist es, die Abwasser- und Wasseranschlüsse bei der Sanierung tiefer oder seitlich zu setzen – das geht am einfachsten mit einer Vorwand. Wie das funktioniert, beschreibt der Artikel [Vorwandinstallation](/ratgeber/bad/vorwandinstallation)." },
+    { "type": "callout", "variant": "tip", "title": "Möbel und Installation zusammen planen", "text": "Legen Sie Breite, Höhe und Schubladenaufteilung des Unterschranks fest, bevor die Leitungen verlegt werden. Dann sitzen Anschlüsse, Steckdosen und Befestigungen genau dort, wo das Möbel sie braucht." },
+
+    { "type": "h2", "id": "stauraum", "text": "Stauraum planen: was wohin gehört" },
+    { "type": "p", "text": "Ein häufiger Planungsfehler: Es wird zu wenig Stauraum eingeplant, und nach kurzer Zeit stehen Flaschen auf jeder freien Fläche. Gehen Sie deshalb vor der Planung einmal durch, was Sie im Bad aufbewahren, und teilen Sie es auf:" },
+    { "type": "table", "caption": "Stauraum im Bad sinnvoll aufteilen", "head": ["Was", "Wo", "Warum"], "rows": [
+      ["Tägliche Pflege: Zahnbürste, Creme, Rasierer", "Spiegelschrank oder obere Schublade", "griffbereit am Waschtisch"],
+      ["Vorräte: Duschgel, Toilettenpapier, Reinigungsmittel", "untere Schublade oder Hochschrank", "selten gebraucht, darf tiefer stehen"],
+      ["Handtücher", "Hochschrank, offenes Regal oder Badheizkörper", "trocken und nah an Dusche oder Wanne"],
+      ["Duschprodukte", "Wandnische in der Dusche", "keine Ablagen, die verkalken"],
+      ["Wäsche", "Wäschefach im Hochschrank oder separater Korb", "nur bei guter Lüftung im Bad lagern"]
+    ] },
+    { "type": "p", "text": "Wandnischen in der Vorwand oder in der Dusche sind ein besonders platzsparender Stauraum, der nicht in den Raum ragt. Ein Spiegelschrank, der bündig in die Wand eingebaut wird, gewinnt zusätzlich Tiefe. In kleinen Bädern hilft es, Stauraum in die Höhe zu verlagern – mehr Ideen im Artikel [Kleines Bad gestalten](/ratgeber/bad/kleines-bad-gestalten)." },
+
+    { "type": "h2", "id": "spiegel-licht", "text": "Spiegel, Licht und Elektrik" },
+    { "type": "p", "text": "Spiegel und Spiegelschrank brauchen meist einen Stromanschluss für Beleuchtung und gegebenenfalls eine Steckdose. Diese Anschlüsse müssen vor dem Fliesen oder Beschichten feststehen und die Schutzbereiche im Bad berücksichtigen; Elektroarbeiten gehören in die Hand eines Elektrofachbetriebs. Für gutes Licht am Spiegel gilt: von vorne und blendfrei, nicht nur von oben. Wie Sie die Lichtebenen im Bad planen, beschreibt [Badbeleuchtung planen](/ratgeber/bad/badbeleuchtung-planen)." },
+
+    { "type": "h2", "id": "zusammenspiel", "text": "Möbel im Zusammenspiel mit WC und Wänden" },
+    { "type": "p", "text": "Badmöbel wirken am besten, wenn sie mit WC, Armaturen und Wandflächen eine Linie bilden. Eine durchgehende Vorwand, die WC und Waschtisch verbindet, schafft eine Ablage und eine ruhige Fläche. Welche WC-Form zu Ihrem Waschtisch passt, zeigt der Artikel [WC-Arten](/ratgeber/bad/wc-arten). Zu fugenlosen Wänden passen grifflose Fronten und Holzoptiken besonders gut – siehe [Bad ohne Fliesen](/ratgeber/bad/bad-ohne-fliesen)." },
+    { "type": "p", "text": "Einen Eindruck vom aktuellen Sortiment geben unsere Beiträge zur [Vorstellung einer neuen Badserie](/news/geberit-caluna) und zur [Doppelwaschtischschale im Badprogramm](/news/vigourvoguedoppelwaschtischschale). Alle Kategorien finden Sie in der [Produktübersicht für Bad und Heizung](/produkte), Möbel direkt unter [Badmöbel](/produkte/badmoebel)." },
+    { "type": "praxis", "text": null },
+
+    { "type": "checklist", "title": "Checkliste Badmöbel", "items": [
+      "Feuchtebeständiges Material mit rundum verschlossenen Kanten wählen",
+      "Waschtischhöhe nach Körpergröße der Hauptnutzer festlegen",
+      "Breite und Tiefe an Raum und Bewegungsfläche anpassen",
+      "Schubladen statt Türen, mit Ausschnitt oder flachem Siphon",
+      "Stauraum nach täglichem Bedarf und Vorräten aufteilen",
+      "Anschlüsse, Steckdosen und Befestigungen vor der Installation festlegen",
+      "Spiegel und Licht gemeinsam mit dem Möbel planen",
+      "Oberfläche passend zur Wasserhärte wählen: matt bei hartem Wasser"
+    ] },
+    { "type": "p", "text": "Bei Axtner planen wir Möbel, Installation und Oberflächen aus einer Hand – als Teil unserer [Badmodernisierung](/leistungen/bad/badmodernisierung). Stilrichtungen und ausgestellte Bäder zeigt die [Badinspiration mit Musterbädern](/leistungen/bad/badinspiration-und-musterbaeder)." }
+  ],
+  "faq": [
+    { "question": "Welches Material ist für Badmöbel am besten?", "answer": "Es gibt kein bestes Material für alle Fälle. Beschichtete Spanplatten auf feuchtebeständigem Träger und lackiertes MDF sind bewährt, wenn alle Kanten verschlossen sind. Massivholz ist schön, braucht aber Pflege und gute Lüftung." },
+    { "question": "Wie hoch sollte ein Waschtisch sein?", "answer": "Die Fachliteratur nennt für die Oberkante: {{f:waschtisch-hoehe-richtwert}}. Größere Nutzer wählen die obere Grenze. Bei wandhängenden Möbeln können Sie die Höhe bei der Montage frei wählen." },
+    { "question": "Sind wandhängende Badmöbel stabil genug?", "answer": "Ja, wenn sie an einer tragfähigen Wand oder an einer Vorwand mit Befestigungsplatten montiert werden. Bei Leichtbauwänden muss die Befestigung vor dem Schließen der Wand eingeplant werden." },
+    { "question": "Wie breit sollte ein Doppelwaschtisch sein?", "answer": "Als Orientierung ab etwa 120 cm. Damit zwei Personen gleichzeitig bequem stehen, sind 140 cm und mehr komfortabler." },
+    { "question": "Was tun, wenn der Siphon in der Schublade stört?", "answer": "Es gibt Unterschränke mit Siphonausschnitt und flache Raumspar-Siphons. Bei einer Sanierung können die Anschlüsse außerdem tiefer oder seitlich gesetzt werden, damit die obere Schublade voll nutzbar bleibt." }
+  ],
+  "sources": [
+    { "title": "Baunetz Wissen: Abmessungen von Sanitärobjekten", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abmessungen-von-sanitaerobjekten-172702", "accessedOn": "2026-12-07" },
+    { "title": "Baunetz Wissen: Abstände von Sanitärobjekten", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abstaende-von-sanitaerobjekten-172700", "accessedOn": "2026-12-07" },
+    { "title": "Verbraucherzentrale: Badezimmer – Platz gewinnen und Barrieren abbauen", "url": "https://www.verbraucherzentrale.de/wissen/energie/energetische-sanierung/badezimmer-platz-gewinnen-und-barrieren-abbauen-54769", "accessedOn": "2026-12-07" },
+    { "title": "Zentralverband Sanitär Heizung Klima (ZVSHK)", "url": "https://www.zvshk.de/", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Badsanierung: der große Ratgeber", "href": "/ratgeber/bad", "text": "Alle Schritte zum neuen Bad" },
+    { "label": "Maße im Bad", "href": "/ratgeber/bad/masse-im-bad", "text": "Höhen und Abstände auf einen Blick" },
+    { "label": "Vorwandinstallation", "href": "/ratgeber/bad/vorwandinstallation", "text": "Anschlüsse und Stauraum in der Wand" },
+    { "label": "Badmöbel im Sortiment", "href": "/produkte/badmoebel", "text": "Unterschränke, Hochschränke, Spiegelschränke" },
+    { "label": "3D-Badplaner", "href": "/leistungen/planungshilfen/3d-planer", "text": "Möbel im eigenen Grundriss testen" }
+  ],
+  "cta": "3d-planer",
+  "disclaimer": false,
+  "noindex": false
+}

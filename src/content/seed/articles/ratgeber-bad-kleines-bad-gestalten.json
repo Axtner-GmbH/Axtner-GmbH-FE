@@ -1,0 +1,109 @@
+{
+  "slug": "ratgeber/bad/kleines-bad-gestalten",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "Kleines Bad gestalten: Ideen & Grundrisse | Axtner",
+  "description": "So wirkt ein kleines Bad größer: Grundrisse, platzsparende Dusch- und WC-Lösungen, Farben und Licht – mit Beispielen und Orientierungsmaßen für die Planung.",
+  "h1": "Kleines Bad gestalten: Ideen mit Platzgewinn",
+  "navLabel": "Kleines Bad",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Ein kleines Bad gestalten Sie optisch größer, wenn der Boden frei bleibt, die Dusche bodengleich und mit Glas abgetrennt ist und Stauraum in der Wand statt davor sitzt. Entscheidend ist der Grundriss: Wer Dusche, WC und Waschtisch geschickt anordnet, gewinnt oft mehr Fläche als durch jede Farbwahl. Hier finden Sie Grundrisse, platzsparende Lösungen und Gestaltungsideen für Bäder ab wenigen Quadratmetern.",
+  "primaryKeyword": "kleines Bad gestalten",
+  "secondaryKeywords": ["kleines Bad Ideen", "kleines Bad mit Dusche", "Mini-Bad"],
+  "intent": "informational/inspirational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-kleines-bad-gestalten", "alt": "Kleines helles Bad mit bodengleicher Dusche hinter Glas, wandhängendem WC und schmalem Holzwaschtisch" },
+  "body": [
+    { "type": "h2", "id": "grundriss", "text": "Der Grundriss entscheidet" },
+    { "type": "p", "text": "In einem kleinen Bad zählt jeder Zentimeter. Bevor Sie über Farben und Fliesen nachdenken, sollte die Anordnung der Objekte stehen. Drei Grundformen kommen in kleinen Bädern am häufigsten vor:" },
+    { "type": "table", "caption": "Typische Grundrisse für kleine Bäder", "head": ["Grundriss", "Anordnung", "Geeignet für"], "rows": [
+      ["Schlauchbad", "Objekte hintereinander an einer Längswand, Dusche quer an der Stirnseite", "schmale Räume, oft ab etwa 1,60 m Breite [PRÜFEN: Mindestbreite Schlauchbad mit Dusche]"],
+      ["Zweiseitig", "WC und Waschtisch gegenüber, Dusche am Ende", "etwas breitere Räume, freie Mitte als Bewegungsfläche"],
+      ["Eckbad", "Dusche in der Ecke, WC und Waschtisch an den angrenzenden Wänden", "nahezu quadratische Räume"],
+      ["Dachschräge", "Dusche dort, wo man stehen kann; WC und Waschtisch unter der Schräge", "Dachgeschosse mit ausreichender Kniestockhöhe"]
+    ], "note": "Welche Variante passt, hängt zusätzlich von Fallrohr, Tür und Fenster ab." },
+    { "type": "p", "text": "Die wichtigste Regel: Das WC bleibt möglichst nah am Fallrohr. Ein WC zu versetzen ist meist der teuerste Eingriff im Grundriss. Dusche und Waschtisch lassen sich leichter verschieben, weil ihre Abwasserleitungen dünner sind." },
+    { "type": "callout", "variant": "tip", "title": "Bewegungsflächen überlagern", "text": "Für barrierefreie Bäder sagt die DIN 18040-2: {{f:din18040-ueberlagerung}}. Dieses Prinzip hilft in jedem kleinen Bad: Die Fläche vor dem Waschtisch ist zugleich die vor dem WC, und eine bodengleiche Dusche wird Teil der freien Fläche. So bleibt mehr Raum für die Objekte selbst." },
+
+    { "type": "h2", "id": "masse", "text": "Mindestmaße als Orientierung" },
+    { "type": "p", "text": "Eine Norm mit Mindestmaßen für jedes Bad gibt es nicht. Diese Orientierungswerte haben sich in der Planung bewährt, damit ein kleines Bad bequem nutzbar bleibt:" },
+    { "type": "table", "caption": "Orientierungsmaße für kleine Bäder", "head": ["Bereich", "Orientierungswert", "Hinweis"], "rows": [
+      ["Duschfläche", "mindestens 90 × 90 cm, besser 100 × 120 cm", "bodengleich wirkt die Fläche größer"],
+      ["Seitlicher Abstand am WC", "{{f:din18040-wc-seite}}", "zu Wand, Dusche oder Waschtisch"],
+      ["Bewegungsfläche vor WC und Waschtisch", "[PRÜFEN: Orientierungswert Tiefe der Bewegungsfläche im Standardbad, z. B. nach VDI 6000]", "kann sich mit anderen Flächen überlagern"],
+      ["Waschtisch-Tiefe", "kompakte Modelle deutlich unter Standardtiefe erhältlich", "für Schlauchbäder und Gäste-WCs"]
+    ], "note": "Orientierungswerte aus der Planungspraxis. Alle Maße mit Erklärung im Artikel Maße im Bad." },
+    { "type": "p", "text": "Eine ausführliche Übersicht über Höhen und Abstände finden Sie im Artikel [Maße im Bad](/ratgeber/bad/masse-im-bad). Soll das Bad auch im Alter ohne Umbau funktionieren, lohnt der Blick in den Beitrag [Barrierefreies Bad planen](/ratgeber/bad/barrierefreies-bad-planen): Manche Anforderungen lassen sich auch auf kleiner Fläche erfüllen." },
+
+    { "type": "h2", "id": "dusche", "text": "Dusche statt Wanne – und richtig abgetrennt" },
+    { "type": "p", "text": "In den meisten kleinen Bädern ist eine großzügige Dusche nützlicher als eine Wanne, die selten benutzt wird. Eine bodengleiche Dusche lässt den Boden durchlaufen; das Auge nimmt die gesamte Fläche als einen Raum wahr. Die Vor- und Nachteile beider Lösungen vergleicht der Artikel [Badewanne oder Dusche](/ratgeber/bad/badewanne-oder-dusche)." },
+    { "type": "ul", "items": [
+      "**Klarglas statt Vorhang:** Eine feste Glaswand oder ein Walk-in lässt den Blick durch und wirkt deutlich offener als Milchglas oder Vorhang.",
+      "**Pendel- oder Falttüren:** Wenn die Tür nach außen schwenken muss, sparen Falttüren Platz vor der Dusche.",
+      "**Duschrinne an der Wand:** Mit einer Rinne an der Wand reicht ein Gefälle in eine Richtung; so lassen sich großformatige Fliesen durchlegen.",
+      "**Nische in der Vorwand:** Shampoo und Seife stehen in der Wand statt auf Ablagen, die in den Raum ragen."
+    ] },
+    { "type": "p", "text": "Was eine bodengleiche Dusche technisch braucht, besonders im Altbau mit geringer Aufbauhöhe, erklärt der Artikel [Bodengleiche Dusche: Aufbau, Gefälle, Kosten](/ratgeber/bad/bodengleiche-dusche)." },
+
+    { "type": "h2", "id": "platzsparer", "text": "Platzsparende Lösungen für WC, Waschtisch und Stauraum" },
+    { "type": "table", "caption": "Lösungen mit Platzgewinn", "head": ["Lösung", "Was sie bringt", "Worauf achten"], "rows": [
+      ["Wand-WC mit Vorwand", "Spülkasten verschwindet in der Wand, Boden bleibt frei", "Vorwand bietet zusätzlich Ablage und Platz für Nischen"],
+      ["Kompakt-WC", "kürzere Ausladung als ein Standard-WC", "Sitzkomfort vorher ausprobieren"],
+      ["Kleiner oder Eck-Waschtisch", "geringere Tiefe, nutzt Ecken", "Spritzbereich und Ablagefläche prüfen"],
+      ["Spiegelschrank in der Wand", "Stauraum ohne vorspringende Möbel", "nur in Vorwand oder ausreichend dicker Wand möglich"],
+      ["Schiebetür", "kein Schwenkbereich ins Bad", "Wandfläche neben der Tür muss frei sein"],
+      ["Wandhängende Möbel", "freier Boden wirkt großzügiger und ist leichter zu reinigen", "Wand muss tragfähig sein"]
+    ] },
+    { "type": "p", "text": "Eine Vorwandinstallation ist im kleinen Bad oft der größte Gewinn: Sie nimmt Leitungen und Spülkasten auf und bildet eine durchgehende Ablage über WC und Waschtisch. Wie sie aufgebaut ist, beschreibt der Artikel [Vorwandinstallation: Aufbau und Vorteile](/ratgeber/bad/vorwandinstallation)." },
+
+    { "type": "h2", "id": "farben-fliesen", "text": "Farben, Fliesen und Oberflächen" },
+    { "type": "p", "text": "Helle Farben reflektieren mehr Licht und lassen den Raum weiter wirken. Das heißt nicht, dass alles weiß sein muss. Warme Neutraltöne wie Sand oder Greige wirken in kleinen Bädern wohnlicher und trotzdem hell. Dunkle Akzente funktionieren gut auf einer einzelnen Wand, etwa hinter dem Waschtisch." },
+    { "type": "ul", "items": [
+      "**Großformatige Fliesen:** Weniger Fugen ergeben eine ruhige Fläche. Auch in kleinen Bädern funktionieren große Formate, wenn der Fliesenspiegel sauber geplant ist.",
+      "**Gleiche Fliese an Boden und Wand:** Ohne Materialwechsel verschwimmen die Raumkanten.",
+      "**Wand nicht überall fliesen:** Außerhalb der Dusche reichen oft Farbe oder Putz. Das wirkt wohnlicher und spart Kosten.",
+      "**Matte Oberflächen:** Sie wirken ruhiger, zeigen weniger Wasserflecken und sind am Boden rutschhemmender."
+    ] },
+    { "type": "p", "text": "Wie viele Fliesen Sie inklusive Verschnitt brauchen, berechnet der [Fliesenbedarfsrechner](/rechner/fliesenbedarf). Ein reduzierter Stil mit wenigen Materialien passt besonders gut zu kleinen Bädern – Beispiele zeigt die Badinspiration [minimalistisch](/badinspiration/minimalistisch)." },
+
+    { "type": "h2", "id": "licht", "text": "Licht: der unterschätzte Raumvergrößerer" },
+    { "type": "p", "text": "Ein kleines Bad mit nur einer Deckenleuchte wirkt eng. Besser sind mehrere Lichtquellen: blendfreies Licht am Spiegel, eine gleichmäßige Grundbeleuchtung und ein indirektes Licht, etwa als LED-Band unter dem Waschtisch oder in der Duschnische. Indirektes Licht an Boden oder Decke lässt Wände zurücktreten. Ein großer Spiegel über die ganze Waschtischbreite verdoppelt optisch die Raumtiefe." },
+    { "type": "p", "text": "In fensterlosen Bädern ist neben dem Licht auch die Lüftung entscheidend: Ein Lüfter mit Feuchtesteuerung hält Spiegel und Wände trocken. Mehr dazu im Artikel [Schimmel im Bad vermeiden](/ratgeber/bad/lueftung-schimmel-im-bad)." },
+    { "type": "praxis", "text": null },
+
+    { "type": "h2", "id": "planen", "text": "Kleines Bad im 3D-Planer ausprobieren" },
+    { "type": "p", "text": "Gerade bei wenig Fläche hilft es, Varianten nebeneinander zu sehen. Im [3D-Badplaner](/leistungen/planungshilfen/3d-planer) zeichnen Sie Ihren Raum mit den echten Maßen, stellen Dusche, WC und Waschtisch hinein und prüfen, ob die Bewegungsflächen reichen. Legen Sie zwei oder drei Grundrisse an und vergleichen Sie, welcher den Raum am offensten wirken lässt." },
+    { "type": "steps", "items": [
+      { "title": "Maße aufnehmen", "text": "Raumlänge, Breite, Höhe, Tür, Fenster und die Lage des Fallrohrs notieren." },
+      { "title": "WC zuerst setzen", "text": "Das WC nah am Fallrohr platzieren, dann Dusche und Waschtisch anordnen." },
+      { "title": "Flächen prüfen", "text": "Bewegungsflächen vor den Objekten einzeichnen und Türschwenk kontrollieren." },
+      { "title": "Gestaltung festlegen", "text": "Fliesen, Farben und Licht wählen und die Wirkung in 3D vergleichen." }
+    ] },
+    { "type": "p", "text": "Was ein neues kleines Bad kostet, zeigt der Artikel [Kosten einer Badsanierung](/ratgeber/bad/badsanierung-kosten). Wie wir Ihren Entwurf umsetzen, beschreibt die Seite [Badmodernisierung](/leistungen/bad/badmodernisierung); alle Themen rund ums Bad bündelt der [Ratgeber Badsanierung](/ratgeber/bad)." }
+  ],
+  "faq": [
+    { "question": "Wie klein darf ein Bad mit Dusche sein?", "answer": "Eine Mindestgröße schreibt keine Norm für jedes Bad vor. Mit einer Dusche von etwa 90 × 90 cm, einem Wand-WC und einem kompakten Waschtisch lassen sich Duschbäder schon auf sehr kleiner Fläche planen. Entscheidend sind die Bewegungsflächen und die Lage des Fallrohrs." },
+    { "question": "Welche Farbe lässt ein kleines Bad größer wirken?", "answer": "Helle, warme Neutraltöne wie Weiß, Sand oder Greige reflektieren viel Licht. Gleiche Fliesen an Boden und Wand und wenige Materialwechsel lassen die Raumkanten verschwimmen. Ein dunkler Akzent auf einer Wand kann trotzdem gut aussehen." },
+    { "question": "Sind große Fliesen im kleinen Bad sinnvoll?", "answer": "Ja. Großformatige Fliesen haben weniger Fugen und wirken ruhig. Wichtig ist ein sauber geplanter Fliesenspiegel, damit keine schmalen Reststücke an sichtbaren Stellen entstehen, und ein ebener Untergrund." },
+    { "question": "Passt eine Badewanne in ein kleines Bad?", "answer": "Manchmal, etwa als kompakte Wanne mit Duschzone. Wird die Wanne selten genutzt, bringt eine großzügige bodengleiche Dusche im Alltag meist mehr Komfort und lässt den Raum größer wirken." },
+    { "question": "Wo bringe ich im kleinen Bad Stauraum unter?", "answer": "In der Wand statt davor: Spiegelschränke und Nischen in der Vorwand, Hochschränke in schmalen Restflächen und wandhängende Unterschränke, die den Boden frei lassen." }
+  ],
+  "sources": [
+    { "title": "Verbraucherzentrale: Badezimmer – Platz gewinnen und Barrieren abbauen", "url": "https://www.verbraucherzentrale.de/wissen/energie/energetische-sanierung/badezimmer-platz-gewinnen-und-barrieren-abbauen-54769", "accessedOn": "2026-12-07" },
+    { "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen", "url": "https://nullbarriere.de/din18040-2-bad.htm", "accessedOn": "2026-12-07" },
+    { "title": "nullbarriere.de: DIN 18040-2 – Barrierefreies Bauen, Wohnungen", "url": "https://nullbarriere.de/din18040-2.htm", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "3D-Badplaner", "href": "/leistungen/planungshilfen/3d-planer", "text": "Grundrisse für Ihr kleines Bad vergleichen" },
+    { "label": "Maße im Bad", "href": "/ratgeber/bad/masse-im-bad", "text": "Höhen und Abstände auf einen Blick" },
+    { "label": "Bodengleiche Dusche", "href": "/ratgeber/bad/bodengleiche-dusche", "text": "Aufbau, Gefälle und Abdichtung" },
+    { "label": "Badewanne oder Dusche?", "href": "/ratgeber/bad/badewanne-oder-dusche", "text": "Die Entscheidungshilfe" },
+    { "label": "Badmodernisierung mit Axtner", "href": "/leistungen/bad/badmodernisierung", "text": "Vom Entwurf zum fertigen Bad" }
+  ],
+  "cta": "3d-planer",
+  "disclaimer": false,
+  "noindex": false
+}

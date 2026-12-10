@@ -1,0 +1,126 @@
+{
+  "slug": "ratgeber/bad/gaeste-wc-gestalten",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "Gäste-WC gestalten: Ideen, Maße & Kosten | Axtner",
+  "description": "Auf wenig Fläche viel Wirkung: Mindestmaße, Handwaschbecken, Farben und Licht für ein Gäste-WC, das Ihre Gäste gern benutzen.",
+  "h1": "Gäste-WC gestalten: Ideen und Maße",
+  "navLabel": "Gäste-WC gestalten",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Ein Gäste-WC gestalten Sie auch auf sehr kleiner Fläche funktional, wenn drei Dinge stimmen: ein kompaktes Wand-WC, ein Handwaschbecken mit geringer Tiefe und eine Tür, die nach außen öffnet. Weil der Raum klein ist und von Besuchern gesehen wird, lohnt sich hier mutige Gestaltung: eine dunkle Akzentwand, eine besondere Leuchte oder eine fugenlose Oberfläche wirken auf wenigen Quadratmetern stark und kosten vergleichsweise wenig.",
+  "primaryKeyword": "Gäste-WC gestalten",
+  "secondaryKeywords": ["Gäste-WC Ideen", "Gäste-WC Mindestmaße", "Gäste-WC mit Dusche", "Handwaschbecken Gäste-WC"],
+  "intent": "informational/inspirational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-gaeste-wc-gestalten", "alt": "Schmales Gäste-WC mit dunkelgrüner Wand, wandhängendem WC, kleinem Steinwaschbecken und warmer Spiegelbeleuchtung" },
+  "body": [
+    { "type": "h2", "id": "masse", "text": "Wie groß muss ein Gäste-WC sein?" },
+    { "type": "p", "text": "Eine feste Mindestgröße für Gäste-WCs in Einfamilienhäusern gibt es nicht. Entscheidend ist, dass WC und Handwaschbecken bequem nutzbar sind und vor dem WC genug Platz zum Hinsetzen und Aufstehen bleibt. Diese Werte haben sich in der Planung bewährt:" },
+    { "type": "table", "caption": "Maße im Gäste-WC (Orientierungswerte)", "head": ["Maß", "Orientierungswert", "Hinweis"], "rows": [
+      ["Raumbreite mit WC", "mindestens etwa 90 cm, besser 100 cm", "unter 90 cm wird es seitlich eng"],
+      ["Raumtiefe mit WC und Waschbecken hintereinander", "etwa 150 bis 180 cm", "abhängig von Ausladung des WCs und Türanschlag"],
+      ["Abstand WC zur Seitenwand", "{{f:wc-abstand-seitlich}}", "gemessen vom Rand des WCs"],
+      ["Freifläche vor dem WC", "mindestens 55 bis 60 cm Tiefe", "nicht von der Tür überstrichen"],
+      ["Handwaschbecken", "ab etwa 40 × 25 cm, üblich ab 50 × 40 cm", "Kompakt- und Eckbecken für sehr schmale Räume"],
+      ["Waschbeckenhöhe", "etwa 85 cm", "wie im Hauptbad, siehe Maße im Bad"]
+    ], "note": "Orientierungswerte aus der Planungspraxis; übliche Objektmaße laut Fachliteratur: {{f:objektmasse-sanitaer}}. Für barrierefreie Gäste-WCs gelten die größeren Bewegungsflächen der DIN 18040-2." },
+    { "type": "p", "text": "Alle Höhen und Abstände für Bad und WC finden Sie gesammelt im Artikel [Maße im Bad](/ratgeber/bad/masse-im-bad). Planen Sie das Gäste-WC so, dass es auch für ältere Besucher nutzbar ist, erklärt [Barrierefreies Bad planen](/ratgeber/bad/barrierefreies-bad-planen), welche Flächen dafür nötig sind." },
+    { "type": "callout", "variant": "tip", "title": "Tür nach außen öffnen", "text": "In kleinen WCs sollte die Tür nach außen aufgehen oder als Schiebetür ausgeführt sein. Das schafft Platz vor dem WC, und im Notfall blockiert eine gestürzte Person die Tür nicht." },
+
+    { "type": "h2", "id": "grundrisse", "text": "Typische Grundrisse und was dort funktioniert" },
+    { "type": "p", "text": "Die meisten Gäste-WCs liegen dort, wo im Haus gerade Platz war: neben der Haustür, unter der Treppe oder in einem schmalen Restraum. Für jede Form gibt es bewährte Lösungen:" },
+    { "type": "table", "caption": "Grundrissformen im Gäste-WC", "head": ["Grundriss", "Typische Anordnung", "Gestaltungstipp"], "rows": [
+      ["Schmal und lang (Schlauch)", "WC an der Stirnwand, Waschbecken an der Längswand nahe der Tür", "flaches Becken mit geringer Ausladung, Spiegel an der Längswand weitet optisch"],
+      ["Nahezu quadratisch", "WC und Waschbecken an zwei Wänden über Eck", "Platz für ein schmales Möbel oder eine Nische mit Ablage"],
+      ["Unter der Treppe", "WC an der hohen Seite, Waschbecken an der niedrigen", "Stehhöhe vor dem Waschbecken und vor dem WC prüfen"],
+      ["Mit Dachschräge", "WC in der Schräge, wenn die Kopfhöhe beim Sitzen reicht", "Licht unter der Schräge verhindert dunkle Ecken"]
+    ] },
+    { "type": "p", "text": "Wie Ihr Raum mit verschiedenen Anordnungen wirkt, testen Sie im [3D-Planer für Bad und WC](/leistungen/planungshilfen/3d-planer): Grundriss zeichnen, WC und Becken platzieren, Tür einzeichnen und in 3D begehen." },
+
+    { "type": "h2", "id": "objekte", "text": "WC und Handwaschbecken: kompakt, aber vollwertig" },
+    { "type": "h3", "text": "Das WC" },
+    { "type": "p", "text": "Im Gäste-WC ist ein wandhängendes WC mit Vorwandinstallation fast immer die beste Wahl. Der Spülkasten verschwindet in der Wand, die Vorwand bietet oben eine Ablage, und der Boden darunter lässt sich leicht reinigen. Es gibt Kompakt-WCs mit kürzerer Ausladung, die vor dem WC einige Zentimeter Bewegungsfläche gewinnen. Spülrandlose Keramik ist im Gäste-WC besonders praktisch, weil sie sich schnell reinigen lässt – mehr dazu im Glossar unter [spülrandlos](/glossar/spuelrandlos). Einen Überblick über alle Bauarten gibt der Artikel [WC-Bauarten und ihre Vorteile](/ratgeber/bad/wc-arten)." },
+    { "type": "h3", "text": "Das Handwaschbecken" },
+    { "type": "p", "text": "Für Gäste genügt ein Handwaschbecken, das zum Händewaschen reicht und nicht spritzt. Achten Sie auf eine ausreichende Beckentiefe: Sehr flache Schalen sehen elegant aus, spritzen aber leicht. In schlauchförmigen Räumen helfen Becken mit seitlicher Ablage oder Eckbecken. Eine Armatur, die direkt aus der Wand kommt, spart Tiefe auf dem Becken." },
+    { "type": "ul", "items": [
+      "**Wandbecken ohne Möbel:** maximal offen, Boden frei, Siphon sichtbar – ein Design-Siphon lohnt sich.",
+      "**Becken mit schmalem Unterschrank:** Platz für Ersatzrollen und Reinigungsmittel, wirkt aufgeräumt.",
+      "**Becken auf Konsole oder Waschtischplatte:** wohnlich, besonders mit Holz oder Naturstein, braucht etwas mehr Tiefe."
+    ] },
+    { "type": "p", "text": "Wie Sie Unterschrank und Material passend wählen, beschreibt der Artikel [Badmöbel richtig auswählen](/ratgeber/bad/badmoebel-auswahl). Eine Auswahl an Becken und WCs zeigen unsere Seiten [Waschtische](/produkte/waschtische) und [WCs](/produkte/wcs)." },
+
+    { "type": "h2", "id": "gestaltung", "text": "Gestaltungsideen: Farbe, Oberfläche, Licht" },
+    { "type": "p", "text": "Das Gäste-WC ist der Raum im Haus, in dem Sie gestalterisch am meisten wagen können. Die Fläche ist klein, Material und Arbeit bleiben überschaubar, und Gäste halten sich nur kurz darin auf." },
+    { "type": "ul", "items": [
+      "**Dunkle Farben:** Ein tiefes Grün, Blau oder Anthrazit lässt die Raumgrenzen verschwimmen und wirkt edel. Wichtig ist dann gutes Licht.",
+      "**Eine Akzentwand:** Die Wand hinter dem WC oder dem Waschbecken in einer besonderen Fliese, Tapete für Feuchträume oder Putz – die übrigen Wände ruhig halten.",
+      "**Wenig Fliesen:** Im Gäste-WC ohne Dusche müssen nur Spritzbereiche geschützt werden. Oft genügt ein Fliesenspiegel hinter dem Becken; der Rest kann gestrichen oder verputzt werden – Alternativen beschreibt [Bad ohne Fliesen](/ratgeber/bad/bad-ohne-fliesen).",
+      "**Großformatige Bodenfliesen:** Wenige Fugen beruhigen den kleinen Boden. Welche Formate und Oberflächen sich eignen, steht im Artikel [Fliesen fürs Bad auswählen](/ratgeber/bad/fliesen-auswahl).",
+      "**Spiegel:** Ein großer Spiegel, gern raumhoch oder über die ganze Breite, verdoppelt den Raum optisch."
+    ] },
+    { "type": "h3", "text": "Licht im Gäste-WC" },
+    { "type": "p", "text": "Eine einzelne Deckenleuchte macht kleine Räume flach. Besser sind zwei Lichtquellen: blendfreies Licht am Spiegel, damit Gäste ihr Gesicht gut sehen, und indirektes Licht als Stimmung, etwa in der Vorwandablage oder hinter dem Spiegel. Ein Bewegungsmelder mit Nachtlicht-Funktion ist praktisch, wenn Gäste nachts den Schalter nicht finden. Mehr zur Lichtplanung im Artikel [Badbeleuchtung planen](/ratgeber/bad/badbeleuchtung-planen)." },
+
+    { "type": "h2", "id": "lueftung", "text": "Lüftung: besonders wichtig ohne Fenster" },
+    { "type": "p", "text": "Viele Gäste-WCs liegen innen und haben kein Fenster. Dann ist ein Abluftventilator nötig, der über den Lichtschalter oder einen Bewegungsmelder startet und mit Nachlauf arbeitet. Für innenliegende Bäder und WCs gelten technische Regeln zur Lüftung [PRÜFEN: Anforderungen nach DIN 18017-3 und Landesbauordnung für innenliegende WCs benennen]. Gibt es im Haus eine zentrale Wohnraumlüftung, kann das Gäste-WC als Abluftraum eingebunden werden – mehr dazu im Haustechnik-Ratgeber [Kontrollierte Wohnraumlüftung](/ratgeber/haustechnik/kontrollierte-wohnraumlueftung)." },
+
+    { "type": "h2", "id": "dusche", "text": "Gäste-WC mit Dusche: wann es sich lohnt" },
+    { "type": "p", "text": "Wer Gäste über Nacht beherbergt, ein Einliegerzimmer hat oder im Alter das Erdgeschoss allein bewohnen möchte, profitiert von einer Dusche im Gäste-WC. Dafür brauchen Sie neben WC und Becken eine Duschfläche von mindestens etwa 80 × 80 cm, besser 90 × 90 cm oder mehr (Orientierungswerte), einen Abfluss mit ausreichendem Gefälle und eine Abdichtung des Duschbereichs. Als grobe Richtung sind dafür rund 3 m² oder mehr nötig, je nach Grundriss." },
+    { "type": "p", "text": "Eine bodengleiche Dusche im Erdgeschoss ist eine sinnvolle Vorsorge für später. Was dafür baulich nötig ist, lesen Sie unter [Bodengleiche Dusche](/ratgeber/bad/bodengleiche-dusche); die Abwägung zwischen Wanne und Dusche im Hauptbad beschreibt [Badewanne oder Dusche](/ratgeber/bad/badewanne-oder-dusche)." },
+
+    { "type": "h2", "id": "kosten", "text": "Was kostet ein neues Gäste-WC?" },
+    { "type": "p", "text": "Die Kosten hängen weniger von der Fläche ab als von den Anschlüssen. Bleiben WC und Becken an ihrer Stelle, ist die Sanierung überschaubar. Muss ein Gäste-WC neu entstehen, etwa in einem Abstellraum, kommen Abwasser, Wasserleitungen, Elektrik und Lüftung hinzu. Richtwert für die Sanierung eines Gäste-WCs: {{f:preis-badsanierung}}." },
+    { "type": "table", "caption": "Kostentreiber im Gäste-WC", "head": ["Faktor", "Günstiger", "Aufwendiger"], "rows": [
+      ["Anschlüsse", "bleiben an ihrer Stelle", "werden versetzt oder neu verlegt"],
+      ["WC-Montage", "Vorwand an bestehender Fallleitung", "neue Fallleitung oder Hebeanlage"],
+      ["Oberflächen", "Fliesenspiegel, Rest gestrichen", "raumhoch gefliest oder Spezialputz"],
+      ["Licht und Lüftung", "Leuchte tauschen, Fenster vorhanden", "neuer Ventilator mit Abluftführung, mehrere Lichtkreise"],
+      ["Dusche", "keine", "Duschfläche mit Abdichtung und Glaswand"]
+    ] },
+    { "type": "p", "text": "Einen Rahmen für Ihr Projekt erhalten Sie mit dem [Kostenrechner für Ihr Bad](/leistungen/planungshilfen/bad-budgetkalkulator). Bei Axtner planen und bauen wir Gäste-WCs als Teil unserer [Badmodernisierung](/leistungen/bad/badmodernisierung) mit allen Gewerken aus einer Hand." },
+    { "type": "praxis", "text": null },
+
+    { "type": "checklist", "title": "Checkliste Gäste-WC", "items": [
+      "Raum ausmessen: Breite, Tiefe, Höhe, Lage von Tür, Fenster und Fallleitung",
+      "Türanschlag prüfen: nach außen oder Schiebetür möglich?",
+      "Wand-WC mit Vorwand und gegebenenfalls kurzer Ausladung einplanen",
+      "Handwaschbecken mit passender Tiefe und spritzarmer Form wählen",
+      "Lüftung klären: Fenster oder Ventilator mit Nachlauf",
+      "Zwei Lichtquellen vorsehen: Spiegellicht und Stimmungslicht",
+      "Ablage für Handtuch, Seife und Ersatzrollen einplanen",
+      "Option Dusche prüfen, wenn Gäste übernachten oder das Erdgeschoss altersgerecht werden soll"
+    ] },
+    { "type": "links", "title": "Ideen und Planung", "items": [
+      { "label": "Badinspiration und Musterbäder", "href": "/leistungen/bad/badinspiration-und-musterbaeder", "text": "Stile und Materialien für Bad und WC" },
+      { "label": "Badsanierung: der große Ratgeber", "href": "/ratgeber/bad", "text": "Planung, Kosten und Ablauf" },
+      { "label": "Minimalistisches Bad", "href": "/badinspiration/minimalistisch", "text": "Ruhige Gestaltung für kleine Räume" }
+    ] }
+  ],
+  "faq": [
+    { "question": "Wie klein darf ein Gäste-WC sein?", "answer": "Eine feste Mindestgröße gibt es für Einfamilienhäuser nicht. Mit einem Wand-WC und einem kompakten Handwaschbecken funktioniert ein Gäste-WC aus der Planungspraxis ab etwa 90 cm Breite und rund 150 cm Tiefe, wenn die Tür nach außen öffnet." },
+    { "question": "Muss ein Gäste-WC ein Fenster haben?", "answer": "Nein. Ohne Fenster braucht es aber eine mechanische Lüftung, in der Regel einen Abluftventilator mit Nachlauf, der über Licht oder Bewegungsmelder startet." },
+    { "question": "Muss das Gäste-WC komplett gefliest werden?", "answer": "Nein. Ohne Dusche genügt es meist, die Spritzbereiche hinter Waschbecken und WC zu schützen. Die übrigen Wände können gestrichen, verputzt oder mit feuchteunempfindlichen Wandbelägen gestaltet werden." },
+    { "question": "Lohnt sich eine Dusche im Gäste-WC?", "answer": "Wenn Gäste übernachten oder das Erdgeschoss später allein bewohnt werden soll, ja. Sie brauchen dafür etwas mehr Fläche, einen geeigneten Abfluss und eine Abdichtung des Duschbereichs. Eine bodengleiche Dusche ist dabei die zukunftssichere Variante." },
+    { "question": "Welche Farbe eignet sich für ein kleines Gäste-WC?", "answer": "Helle Farben lassen den Raum größer wirken, dunkle Töne wie Grün, Blau oder Anthrazit machen ihn edel und gemütlich. Beides funktioniert, wenn das Licht stimmt: Spiegellicht plus indirekte Beleuchtung." },
+    { "question": "Wie viel Zeit braucht die Sanierung eines Gäste-WCs?", "answer": "Bleiben die Anschlüsse an ihrer Stelle, ist die Sanierung meist in ein bis zwei Wochen erledigt, abhängig von Trocknungszeiten und Lieferterminen. Ein neu angelegtes Gäste-WC mit neuen Leitungen dauert länger." }
+  ],
+  "sources": [
+    { "title": "Baunetz Wissen: Abmessungen von Sanitärobjekten", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abmessungen-von-sanitaerobjekten-172702", "accessedOn": "2026-12-07" },
+    { "title": "Baunetz Wissen: Abstände von Sanitärobjekten", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abstaende-von-sanitaerobjekten-172700", "accessedOn": "2026-12-07" },
+    { "title": "Verbraucherzentrale: Badezimmer – Platz gewinnen und Barrieren abbauen", "url": "https://www.verbraucherzentrale.de/wissen/energie/energetische-sanierung/badezimmer-platz-gewinnen-und-barrieren-abbauen-54769", "accessedOn": "2026-12-07" },
+    { "title": "nullbarriere.de: DIN 18040-2 – Barrierefreies Bauen, Wohnungen", "url": "https://nullbarriere.de/din18040-2.htm", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Badsanierung: der große Ratgeber", "href": "/ratgeber/bad", "text": "Alle Schritte zum neuen Bad" },
+    { "label": "WC-Arten im Vergleich", "href": "/ratgeber/bad/wc-arten", "text": "Wand-WC, spülrandlos, Dusch-WC" },
+    { "label": "Kleines Bad gestalten", "href": "/ratgeber/bad/kleines-bad-gestalten", "text": "Platz gewinnen auf wenig Fläche" },
+    { "label": "Badmodernisierung mit Axtner", "href": "/leistungen/bad/badmodernisierung", "text": "Planung und Umbau aus einer Hand" },
+    { "label": "3D-Badplaner", "href": "/leistungen/planungshilfen/3d-planer", "text": "Ihr Gäste-WC selbst in 3D entwerfen" }
+  ],
+  "cta": "3d-planer",
+  "disclaimer": false,
+  "noindex": false
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "ratgeber/waermepumpe/lautstaerke-abstand",
+  "kind": "cluster",
+  "cluster": "waermepumpe",
+  "title": "Wärmepumpe: Lautstärke & Abstand zum Nachbarn | Axtner",
+  "description": "Wie laut ist eine Wärmepumpe, welche Abstände gelten und wie Sie Ärger mit Nachbarn vermeiden – mit Regeln nach TA Lärm und Tipps zur Aufstellung.",
+  "h1": "Wärmepumpe: Lautstärke und Abstand zum Nachbarn",
+  "navLabel": "Lautstärke und Abstand",
+  "eyebrow": "Ratgeber · Wärmepumpe",
+  "lead": "Ob die Lautstärke Ihrer Wärmepumpe am Nachbarhaus die Grenzwerte einhält, hängt vom Schallleistungspegel des Außengeräts, vom Abstand und vom Aufstellort ab. Maßgeblich sind die Immissionsrichtwerte der TA Lärm vor dem nächsten Fenster eines Wohn- oder Schlafraums, nachts {{f:ta-laerm-wohngebiet}}. Einen bundesweit festen Mindestabstand gibt es nicht: Er ergibt sich aus einer Schallberechnung für Ihr Gerät und Ihren Aufstellort.",
+  "primaryKeyword": "Wärmepumpe Lautstärke",
+  "secondaryKeywords": ["Wärmepumpe Abstand Nachbar", "Wärmepumpe Schallschutz"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-waermepumpe-lautstaerke-abstand", "alt": "Außeneinheit einer Wärmepumpe mit Abstand zur Grundstücksgrenze, im Hintergrund eine Hecke und das Nachbarhaus in der Dämmerung" },
+  "body": [
+    { "type": "h2", "id": "schallpegel", "text": "Schallleistung und Schalldruck: zwei Werte, die oft verwechselt werden" },
+    { "type": "p", "text": "Im Datenblatt einer Wärmepumpe finden Sie meist den **Schallleistungspegel**. Er beschreibt, wie viel Schall das Gerät insgesamt abgibt – unabhängig davon, wo Sie stehen. Er eignet sich, um Geräte miteinander zu vergleichen." },
+    { "type": "p", "text": "Was Sie oder Ihr Nachbar hören, ist der **Schalldruckpegel** an einem bestimmten Ort. Er nimmt mit dem Abstand ab, im Freifeld um {{f:schall-abstand-verdopplung}} je Verdopplung der Entfernung, und steigt, wenn Wände den Schall zurückwerfen. Manche Hersteller geben zusätzlich einen Schalldruckpegel in einer bestimmten Entfernung an. Achten Sie darauf, welcher Wert gemeint ist, sonst vergleichen Sie Äpfel mit Birnen." },
+    { "type": "callout", "variant": "info", "title": "Dezibel addieren sich nicht linear", "text": "Die Dezibel-Skala ist logarithmisch. Zwei gleich laute Geräte sind zusammen nicht doppelt so laut, sondern nur um {{f:schall-pegeladdition}} lauter. Umgekehrt ist ein Unterschied von wenigen Dezibel im Datenblatt deutlich hörbar." },
+
+    { "type": "h2", "id": "ta-laerm", "text": "Welche Grenzwerte gelten: die TA Lärm" },
+    { "type": "p", "text": "Wärmepumpen gelten rechtlich als nicht genehmigungsbedürftige Anlagen nach dem Bundes-Immissionsschutzgesetz. Wie laut sie beim Nachbarn sein dürfen, regelt die Technische Anleitung zum Schutz gegen Lärm (TA Lärm). Sie legt Immissionsrichtwerte je nach Gebietsart fest:" },
+    { "type": "table", "caption": "Immissionsrichtwerte der TA Lärm (außen, am Nachbarhaus)", "head": ["Gebietsart", "Richtwerte tags und nachts"], "rows": [
+      ["Reines Wohngebiet", "{{f:ta-laerm-wr}}"],
+      ["Allgemeines Wohngebiet, Kleinsiedlungsgebiet", "{{f:ta-laerm-wa}}"],
+      ["Dorf-, Misch- und Kerngebiet", "{{f:ta-laerm-mi}}"]
+    ], "note": "Die Gebietsart ergibt sich aus dem Bebauungsplan oder, wenn es keinen gibt, aus der tatsächlichen Bebauung. Auskunft gibt das Bauamt." },
+    { "type": "ul", "items": [
+      "**Nachtzeit:** Als Nacht gilt die Zeit von {{f:ta-laerm-nachtzeit}}. Weil Wärmepumpen auch nachts laufen, ist fast immer der Nachtwert die entscheidende Grenze.",
+      "**Messort:** Gemessen wird {{f:ta-laerm-messort}} des nächstgelegenen schutzbedürftigen Raums, etwa eines Schlaf-, Wohn- oder Kinderzimmers. Garagen, Flure oder Abstellräume zählen nicht.",
+      "**Geräuschspitzen:** Einzelne kurze Spitzen dürfen den Richtwert {{f:ta-laerm-spitzen}} überschreiten.",
+      "**Tonhaltigkeit:** Brummt oder pfeift ein Gerät deutlich hörbar, wird bei der Beurteilung ein Zuschlag von {{f:ta-laerm-tonzuschlag}} addiert."
+    ] },
+    { "type": "p", "text": "Weil in Wohngebieten oft schon andere Geräusche vorhanden sind – weitere Wärmepumpen, Klimageräte, Lüftungen –, empfehlen die Länder in ihrem gemeinsamen Leitfaden, dass ein einzelnes Gerät den Richtwert um {{f:lai-unterschreitung}} unterschreitet. Viele Behörden prüfen nach diesem Maßstab." },
+
+    { "type": "h2", "id": "abstand", "text": "Welcher Abstand zum Nachbarn nötig ist" },
+    { "type": "p", "text": "Beim Abstand spielen zwei unterschiedliche Rechtsbereiche zusammen, die oft vermischt werden:" },
+    { "type": "ol", "items": [
+      "**Immissionsschutz:** Der Abstand muss so groß sein, dass am Nachbarfenster die Richtwerte der TA Lärm eingehalten werden. Eine feste Meterzahl gibt es dafür nicht – ein leises Gerät darf näher stehen als ein lautes.",
+      "**Bauordnung:** Die Landesbauordnungen regeln Abstandsflächen zur Grundstücksgrenze. Viele Bundesländer haben Wärmepumpen in den letzten Jahren ausdrücklich in Abstandsflächen oder an der Grenze zugelassen [PRÜFEN: aktuelle Regelung zu Wärmepumpen in Art. 6 BayBO und in den anderen Landesbauordnungen]."
+    ] },
+    { "type": "p", "text": "Den nötigen Abstand aus Schallsicht ermitteln Sie mit dem Schallleistungspegel des Geräts, dem Aufstellort und der Gebietsart. Für eine erste Einschätzung eignen sich der Schallrechner des Bundesverbands Wärmepumpe und die Abstandstabellen im Leitfaden der Bund/Länder-Arbeitsgemeinschaft für Immissionsschutz (LAI). Beide ersetzen kein Gutachten, zeigen aber schnell, ob ein Standort machbar ist. Wir rechnen das bei jeder Planung für Ihren konkreten Aufstellort durch." },
+    { "type": "callout", "variant": "warn", "title": "Auch Ihre eigenen Fenster zählen", "text": "Die TA Lärm schützt Nachbarn. Für Ihr eigenes Schlafzimmer gilt sie nicht – trotzdem sollten Sie das Außengerät nicht direkt darunter stellen. Wer sich nachts selbst gestört fühlt, ärgert sich über die Wärmepumpe, auch wenn sie rechtlich in Ordnung ist." },
+
+    { "type": "h2", "id": "aufstellung", "text": "Aufstellort: So wird es leiser" },
+    { "type": "p", "text": "Der Aufstellort bestimmt die Lautstärke beim Nachbarn oft stärker als die Wahl des Geräts. Reflektierende Flächen erhöhen den Pegel: {{f:schall-richtwirkung}}. Diese Punkte haben sich bewährt:" },
+    { "type": "checklist", "title": "Leise aufstellen", "items": [
+      "Gerät frei aufstellen, nicht in Ecken, Nischen, Durchgängen oder unter Balkonen.",
+      "Ausblasrichtung weg vom Nachbarhaus und von Schlafzimmerfenstern planen.",
+      "Auf ein entkoppeltes Fundament mit Schwingungsdämpfern stellen, damit kein Körperschall ins Haus oder in Mauern übertragen wird.",
+      "Wandmontage nur an Wänden, hinter denen keine Schlafräume liegen.",
+      "Leitungen schwingungsfrei befestigen und flexibel anschließen.",
+      "Ein Schallschutzelement nur nach Herstellerangabe einsetzen – falsch platziert behindert es die Luftführung und verschlechtert die Effizienz.",
+      "Sich nicht auf Hecken verlassen: Bepflanzung verdeckt das Gerät optisch, dämpft den Schall aber kaum."
+    ] },
+    { "type": "p", "text": "Wie Sie den Aufstellort einer Luftwärmepumpe darüber hinaus wählen – Kondensat, Schnee, Schutzbereich bei Propan –, erklärt der Artikel [Luft-Wasser-Wärmepumpe](/ratgeber/waermepumpe/luft-wasser). Ganz ohne Außengerät kommt die [Erdwärmepumpe](/ratgeber/waermepumpe/sole-wasser-erdwaerme) aus." },
+
+    { "type": "h2", "id": "tieffrequent", "text": "Brummen und tieffrequente Geräusche" },
+    { "type": "p", "text": "Beschwerden betreffen häufig nicht die Lautstärke an sich, sondern ein tiefes Brummen. Tieffrequenter Schall breitet sich weit aus, durchdringt Fenster und Wände leichter und wird als besonders lästig empfunden. Das Bayerische Landesamt für Umwelt hat solche Geräusche an Luftwärmepumpen untersucht." },
+    { "type": "p", "text": "Ursachen sind oft Resonanzen: Der Verdichter regt bei bestimmten Drehzahlen das Gehäuse, die Wandkonsole oder starre Leitungen zum Schwingen an. Abhilfe schaffen eine entkoppelte Aufstellung, flexible Anschlüsse und eine Regelung, die kritische Drehzahlbereiche ausspart. Das lässt sich häufig ohne Gerätetausch beheben." },
+
+    { "type": "h2", "id": "nachtbetrieb", "text": "Flüstermodus und Nachtabsenkung" },
+    { "type": "p", "text": "Viele Geräte haben einen Nacht- oder Flüstermodus, der Ventilator und Verdichter in der Nacht drosselt. Das senkt den Pegel spürbar. Der Haken: Die Wärmepumpe liefert in dieser Zeit weniger Leistung. In der Planung muss deshalb feststehen, dass die gedrosselte Leistung an kalten Nächten noch reicht – sonst springt der Heizstab ein." },
+    { "type": "p", "text": "Je niedriger die Vorlauftemperatur Ihres Hauses, desto weniger muss die Wärmepumpe leisten und desto leiser läuft sie. Größere Heizflächen helfen deshalb auch beim Schall; mehr dazu unter [Wärmepumpe mit Heizkörpern](/ratgeber/waermepumpe/mit-heizkoerpern). Wer tagsüber mit eigenem Solarstrom vorheizt und den Speicher lädt, entlastet zusätzlich die Nachtstunden – siehe [Wärmepumpe mit Photovoltaik](/ratgeber/waermepumpe/mit-photovoltaik). Wie sich Betriebszeiten und Tarif auf die Stromkosten auswirken, erklärt der Artikel [Stromverbrauch und Wärmepumpentarif](/ratgeber/waermepumpe/stromverbrauch-stromtarif)." },
+
+    { "type": "h2", "id": "foerderung", "text": "Schall und Förderung" },
+    { "type": "p", "text": "Die Lautstärke spielt auch bei der Förderung eine Rolle. Für den Zuschuss der KfW muss eine Luft-Wasser-Wärmepumpe eine Schallanforderung erfüllen: {{f:beg-wp-schall}}. Diese Anforderung betrifft nur die Förderung. Ob die Wärmepumpe an Ihrem Standort zulässig ist, entscheidet unabhängig davon die TA Lärm." },
+
+    { "type": "h2", "id": "beschwerde", "text": "Wenn sich der Nachbar beschwert" },
+    { "type": "steps", "items": [
+      { "title": "Gespräch suchen", "text": "Fragen Sie, wann und wie die Wärmepumpe stört: tagsüber oder nachts, gleichmäßig oder brummend. Das grenzt die Ursache schnell ein." },
+      { "title": "Einstellungen prüfen", "text": "Ist der Nachtmodus aktiv? Läuft das Gerät oft mit hoher Leistung, etwa wegen einer zu hohen Heizkurve oder häufiger Warmwasserbereitung in der Nacht?" },
+      { "title": "Fachbetrieb einschalten", "text": "Wir prüfen Aufstellung, Entkopplung, Leitungen und Regelung. Viele Probleme lassen sich mit Einstellungen oder kleinen baulichen Änderungen lösen." },
+      { "title": "Messung und Behörde", "text": "Bleibt der Streit bestehen, klärt eine Messung nach TA Lärm die Lage. Zuständig ist in der Regel die Immissionsschutzbehörde beim Landratsamt." }
+    ] },
+    { "type": "praxis", "text": null },
+    { "type": "p", "text": "Wie wir Aufstellort und Schall schon in der Planung berücksichtigen, lesen Sie auf unserer Seite [Regenerativ heizen](/leistungen/heizung/regenerativ-heizen). Über den [Heizungsanfrage-Assistenten](/leistungen/planungshilfen/heizungsanfrage-assistent) können Sie uns Fotos Ihres möglichen Aufstellorts schicken. Den Gesamtüberblick bietet der [Wärmepumpen-Ratgeber](/ratgeber/waermepumpe)." }
+  ],
+  "faq": [
+    { "question": "Wie laut darf eine Wärmepumpe nachts sein?", "answer": "Maßgeblich ist der Pegel vor dem nächsten Fenster eines Wohn- oder Schlafraums beim Nachbarn. Nach TA Lärm gilt nachts {{f:ta-laerm-wohngebiet}}. Die Nacht dauert von {{f:ta-laerm-nachtzeit}}. In Misch- und Dorfgebieten liegen die Werte höher." },
+    { "question": "Welchen Abstand muss eine Wärmepumpe zum Nachbarn haben?", "answer": "Eine bundesweit feste Meterzahl gibt es nicht. Der Abstand muss so groß sein, dass am Nachbarfenster die Richtwerte der TA Lärm eingehalten werden. Zusätzlich regeln die Landesbauordnungen Abstandsflächen. Eine Schallberechnung für Gerät und Aufstellort zeigt, ob der Platz passt." },
+    { "question": "Hilft eine Hecke gegen den Lärm einer Wärmepumpe?", "answer": "Kaum. Eine Hecke verdeckt das Gerät optisch, dämpft den Schall aber nur wenig. Wirksamer sind ein freier Aufstellort ohne reflektierende Wände, eine Ausblasrichtung weg vom Nachbarn, eine entkoppelte Aufstellung und ein Gerät mit niedrigem Schallleistungspegel." },
+    { "question": "Warum brummt meine Wärmepumpe?", "answer": "Meist sind es Resonanzen: Der Verdichter regt bei bestimmten Drehzahlen Gehäuse, Wandkonsole oder starre Leitungen zum Schwingen an. Entkoppelte Füße, flexible Anschlüsse und eine angepasste Regelung beheben das oft ohne Gerätetausch. Ein Fachbetrieb sollte die Ursache prüfen." },
+    { "question": "Ist eine Erdwärmepumpe leiser als eine Luftwärmepumpe?", "answer": "Für die Nachbarn ja, weil sie kein Außengerät hat. Die gesamte Technik steht im Haus. Im Aufstellraum ist der Verdichter hörbar, eine entkoppelte Aufstellung in einem Raum fern von Schlafzimmern reicht aber meist aus." }
+  ],
+  "sources": [
+    { "title": "Umweltbundesamt: TA Lärm", "url": "https://www.umweltbundesamt.de/themen/verkehr-laerm/gewerbe-anlagenlaerm/ta-laerm", "accessedOn": "2026-12-07" },
+    { "title": "LAI: Leitfaden für die Verbesserung des Schutzes gegen Lärm bei stationären Geräten (Kurzfassung)", "url": "https://www.lai-immissionsschutz.de/documents/leitfaden-laerm-bei-stationaeren-geraeten-kurzfassung_1698053205.pdf", "accessedOn": "2026-12-07" },
+    { "title": "Bundesverband Wärmepumpe: Schallrechner", "url": "https://www.waermepumpe.de/schallrechner/", "accessedOn": "2026-12-07" },
+    { "title": "Bayerisches Landesamt für Umwelt: Luftwärmepumpen und Lärm", "url": "https://www.lfu.bayern.de/laerm/gewerbe_anlagen/luftwaermepumpen", "accessedOn": "2026-12-07" },
+    { "title": "KfW: Technische FAQ BEG Einzelmaßnahmen", "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-%28Inlandsf%C3%B6rderung%29/PDF-Dokumente/6000004864_BEG_TFAQ_EM.pdf", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Wärmepumpe: der große Ratgeber", "href": "/ratgeber/waermepumpe", "text": "Technik, Eignung, Förderung im Überblick" },
+    { "label": "Luft-Wasser-Wärmepumpe", "href": "/ratgeber/waermepumpe/luft-wasser", "text": "Bauarten und Aufstellort" },
+    { "label": "Wärmepumpe mit Heizkörpern", "href": "/ratgeber/waermepumpe/mit-heizkoerpern", "text": "Niedrige Vorlauftemperatur, leiserer Betrieb" },
+    { "label": "Stromverbrauch und Wärmepumpentarif", "href": "/ratgeber/waermepumpe/stromverbrauch-stromtarif", "text": "Was der Betrieb kostet" },
+    { "label": "Regenerativ heizen mit Axtner", "href": "/leistungen/heizung/regenerativ-heizen", "text": "Aufstellort und Schall richtig planen" }
+  ],
+  "cta": "heizung-assistent",
+  "disclaimer": true,
+  "noindex": false,
+  "haeufig": true
+}

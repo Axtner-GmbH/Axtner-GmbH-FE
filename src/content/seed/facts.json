@@ -1,0 +1,1476 @@
+{
+  "beg-reform-datum": {
+    "value": "21.07.2026",
+    "label": "Inkrafttreten der neu gefassten Heizungsförderung (BEG EM, KfW 458)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+      "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+    },
+    "note": "Datum nur aus Fachportalen bekannt; gegen die BEG-Richtlinie im Bundesanzeiger prüfen."
+  },
+  "beg-heizung-grund": {
+    "value": "30 %",
+    "label": "Grundförderung Heizungstausch (KfW 458)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+      "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+    },
+    "note": "Mehrere Quellen nennen ab 2027 abweichende Sätze für Wärmepumpen (15 % + 15 % EU-Bonus). Prüfen."
+  },
+  "beg-heizung-klimabonus": {
+    "value": "16 %",
+    "label": "Klimageschwindigkeitsbonus (nur selbst nutzende Eigentümer)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+      "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+    },
+    "note": "Vor der Reform 20 %. Laut Fachportalen bis 31.01.2027, danach schrittweise sinkend. Prüfen."
+  },
+  "beg-heizung-einkommensbonus": {
+    "value": "10 bis 40 %",
+    "label": "Einkommensbonus, gestaffelt nach zu versteuerndem Haushaltseinkommen bis 50.000 €",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+      "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+    },
+    "note": "Fachportale: 40 % bis 30.000 €, 30 % bis 40.000 €, 10 % bis 50.000 €; Grenzen höher mit Kind. Prüfen."
+  },
+  "beg-heizung-max-quote": {
+    "value": "70 %",
+    "label": "Höchstfördersatz Heizungstausch (bei sehr niedrigem Einkommen laut Fachportalen bis 80 %)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+      "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+    },
+    "note": "Quellen widersprechen sich (70 % / 80 %). Prüfen."
+  },
+  "beg-heizung-kosten-max": {
+    "value": "28.000 €",
+    "label": "Förderfähige Kosten Heizungstausch für die erste Wohneinheit",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+      "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+    },
+    "note": "Vor der Reform 30.000 €. Prüfen."
+  },
+  "beg-em-huelle": {
+    "value": "15 % (+ 5 % mit iSFP)",
+    "label": "BAFA-Zuschuss Einzelmaßnahmen an der Gebäudehülle und Anlagentechnik",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "BAFA – Bundesförderung für effiziente Gebäude, Einzelmaßnahmen",
+      "url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/effiziente_gebaeude_node.html"
+    }
+  },
+  "beg-heizungsoptimierung": {
+    "value": "15 % (+ 5 % mit iSFP)",
+    "label": "BAFA-Zuschuss Heizungsoptimierung (z. B. hydraulischer Abgleich)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "BAFA – Bundesförderung für effiziente Gebäude, Einzelmaßnahmen",
+      "url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/effiziente_gebaeude_node.html"
+    }
+  },
+  "beg-em-kosten-max": {
+    "value": "30.000 € je Wohneinheit (60.000 € mit iSFP)",
+    "label": "Förderfähige Kosten BAFA-Einzelmaßnahmen pro Jahr",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "BAFA – Bundesförderung für effiziente Gebäude, Einzelmaßnahmen",
+      "url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/effiziente_gebaeude_node.html"
+    }
+  },
+  "isfp-zuschuss": {
+    "value": "50 % des Beraterhonorars",
+    "label": "Zuschuss Energieberatung für Wohngebäude (iSFP), mit Höchstbetrag je Gebäudetyp",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "BAFA – Energieberatung für Wohngebäude",
+      "url": "https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_Wohngebaeude/energieberatung_wohngebaeude_node.html"
+    },
+    "note": "Höchstbeträge (Ein-/Zweifamilienhaus, Mehrfamilienhaus) ergänzen."
+  },
+  "steuer-35c": {
+    "value": "20 % der Kosten, verteilt auf drei Jahre, höchstens 40.000 € je Objekt",
+    "label": "Steuerermäßigung für energetische Maßnahmen (§ 35c EStG)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "§ 35c EStG (gesetze-im-internet.de)",
+      "url": "https://www.gesetze-im-internet.de/estg/__35c.html"
+    },
+    "note": "Gilt für Maßnahmen, die vor dem 01.01.2030 abgeschlossen werden. Keine Kombination mit BEG für dieselbe Maßnahme."
+  },
+  "steuer-35a": {
+    "value": "20 % der Arbeitskosten, höchstens 1.200 € pro Jahr",
+    "label": "Steuerermäßigung für Handwerkerleistungen (§ 35a Abs. 3 EStG)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "§ 35a EStG (gesetze-im-internet.de)",
+      "url": "https://www.gesetze-im-internet.de/estg/__35a.html"
+    }
+  },
+  "pflege-40": {
+    "value": "bis zu 4.180 € je Maßnahme",
+    "label": "Zuschuss der Pflegekasse für wohnumfeldverbessernde Maßnahmen (§ 40 Abs. 4 SGB XI)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Bundesgesundheitsministerium – Zuschüsse zur Wohnungsanpassung",
+      "url": "https://www.bundesgesundheitsministerium.de/pflege-zu-hause/zuschuesse-zur-wohnungsanpassung.html"
+    },
+    "note": "Ab Pflegegrad 1. Vor 2025 waren es 4.000 €."
+  },
+  "kfw-455b": {
+    "value": "Mittel für 2026 ausgeschöpft, Antragstopp seit 31.07.2026",
+    "label": "KfW-Zuschuss Barrierereduzierung (455-B)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "KfW – Altersgerecht Umbauen, Investitionszuschuss (455-B)",
+      "url": "https://www.kfw.de/455-b"
+    },
+    "note": "Status vor jeder Veröffentlichung neu prüfen; die KfW meldet eine Wiederaufnahme auf der Produktseite."
+  },
+  "kfw-159": {
+    "value": "Kredit bis 50.000 € je Wohneinheit",
+    "label": "KfW-Kredit Altersgerecht Umbauen (159)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "KfW – Altersgerecht Umbauen, Kredit (159)",
+      "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Altersgerecht-Umbauen-(159)/"
+    }
+  },
+  "gesetz-gmodg": {
+    "value": "Gebäudemodernisierungsgesetz (GModG), vom Bundestag am 10.07.2026 beschlossen",
+    "label": "Nachfolger des Gebäudeenergiegesetzes (GEG)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Deutscher Bundestag – Bundestag beschließt Heizungsgesetz-Novelle",
+      "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw28-de-heizungsgesetz-1194534"
+    },
+    "note": "Datum der Verkündung und des Inkrafttretens (Ende Juli 2026) im Bundesgesetzblatt prüfen."
+  },
+  "gesetz-65-regel": {
+    "value": "für neu eingebaute Heizungen gestrichen",
+    "label": "65-Prozent-Vorgabe für erneuerbare Energien beim Heizungseinbau (§ 71 GEG alt)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "GModG-Infoportal des Bundes",
+      "url": "https://www.gmodg.bund.de/GModG/DE/Home/startseite/GModG_News/GModG_News-node.html"
+    },
+    "note": "Laut Fachportalen ersetzt durch eine ab 2029 steigende Beimischungspflicht für Gas und Heizöl. Gesetzestext prüfen."
+  },
+  "gesetz-biotreppe": {
+    "value": "ab 2029 steigender Bio-Anteil in Gas und Heizöl",
+    "label": "Beimischungspflicht für Brennstofflieferanten (sog. Bio-Treppe)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "GModG-Infoportal des Bundes",
+      "url": "https://www.gmodg.bund.de/GModG/DE/Home/startseite/GModG_News/GModG_News-node.html"
+    },
+    "note": "Stufen und Prozentsätze aus dem Gesetzestext ergänzen."
+  },
+  "wp-vorlauf": {
+    "value": "etwa 55 °C",
+    "label": "Vorlauftemperatur am kältesten Tag, bis zu der eine Wärmepumpe im Bestand effizient arbeitet",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Fraunhofer ISE – Wärmepumpen in Bestandsgebäuden (Feldtest)",
+      "url": "https://www.ise.fraunhofer.de/de/forschungsprojekte/wpsmart-im-bestand.html"
+    },
+    "note": "Richtwert aus der Fachpraxis; Quelle mit Zahl belegen."
+  },
+  "wp-jaz-bestand": {
+    "value": "rund 3 bis 3,5",
+    "label": "Typische Jahresarbeitszahl von Luft-Wasser-Wärmepumpen in Bestandsgebäuden",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Fraunhofer ISE – Wärmepumpen in Bestandsgebäuden (Feldtest)",
+      "url": "https://www.ise.fraunhofer.de/de/forschungsprojekte/wpsmart-im-bestand.html"
+    }
+  },
+  "wp-jaz-erdwaerme": {
+    "value": "rund 4",
+    "label": "Typische Jahresarbeitszahl von Sole-Wasser-Wärmepumpen in Bestandsgebäuden",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Fraunhofer ISE – Wärmepumpen in Bestandsgebäuden (Feldtest)",
+      "url": "https://www.ise.fraunhofer.de/de/forschungsprojekte/wpsmart-im-bestand.html"
+    }
+  },
+  "ta-laerm-wohngebiet": {
+    "value": "35 dB(A) nachts im reinen und 40 dB(A) nachts im allgemeinen Wohngebiet",
+    "label": "Immissionsrichtwerte der TA Lärm am Nachbarhaus",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "TA Lärm, Nr. 6.1 (Umweltbundesamt)",
+      "url": "https://www.umweltbundesamt.de/themen/verkehr-laerm/gewerbe-anlagenlaerm/ta-laerm"
+    }
+  },
+  "din18040-flaeche": {
+    "value": "120 × 120 cm (barrierefrei) bzw. 150 × 150 cm (rollstuhlgerecht)",
+    "label": "Bewegungsflächen im Bad nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "DIN 18040-2 (Beuth/DIN Media); Zusammenfassung: nullbarriere.de",
+      "url": "https://nullbarriere.de/din18040-2.htm"
+    }
+  },
+  "din18040-tuer": {
+    "value": "mindestens 80 cm lichte Breite (rollstuhlgerecht 90 cm)",
+    "label": "Türbreite nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "DIN 18040-2 (Beuth/DIN Media); Zusammenfassung: nullbarriere.de",
+      "url": "https://nullbarriere.de/din18040-2.htm"
+    }
+  },
+  "dvgw-w551-temperatur": {
+    "value": "60 °C am Speicheraustritt, Zirkulation nicht unter 55 °C",
+    "label": "Temperaturen in Großanlagen zur Legionellenvorbeugung (DVGW W 551)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "DVGW – Arbeitsblatt W 551",
+      "url": "https://www.dvgw.de/themen/wasser/trinkwasserinstallation/legionellen"
+    }
+  },
+  "trinkwv-legionellen": {
+    "value": "100 KBE je 100 ml",
+    "label": "Technischer Maßnahmenwert für Legionellen (Trinkwasserverordnung)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Trinkwasserverordnung (gesetze-im-internet.de)",
+      "url": "https://www.gesetze-im-internet.de/trinkwv_2023/"
+    }
+  },
+  "wasserhaerte-bereiche": {
+    "value": "weich unter 1,5 mmol/l, mittel 1,5 bis 2,5 mmol/l, hart über 2,5 mmol/l",
+    "label": "Härtebereiche nach Wasch- und Reinigungsmittelgesetz (1 mmol/l ≈ 5,6 °dH)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Wasch- und Reinigungsmittelgesetz § 9 (gesetze-im-internet.de)",
+      "url": "https://www.gesetze-im-internet.de/wrmg/__9.html"
+    }
+  },
+  "preis-badsanierung": {
+    "value": null,
+    "label": "Richtwert Komplettsanierung Bad je Größe und Ausstattung (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner liefert echte Spannen für die Budget Rules; bis dahin keine Zahl veröffentlichen."
+  },
+  "preis-barrierefreies-bad": {
+    "value": null,
+    "label": "Richtwert barrierefreier Badumbau (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null
+  },
+  "preis-waermepumpe": {
+    "value": null,
+    "label": "Richtwert Luft-Wasser-Wärmepumpe inkl. Montage im Einfamilienhaus (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null
+  },
+  "preis-erdwaermepumpe": {
+    "value": null,
+    "label": "Richtwert Sole-Wasser-Wärmepumpe inkl. Erschließung (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null
+  },
+  "preis-gas-brennwert": {
+    "value": null,
+    "label": "Richtwert Gas-Brennwertheizung inkl. Montage (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null
+  },
+  "preis-hybrid": {
+    "value": null,
+    "label": "Richtwert Hybridheizung (Wärmepumpe + Brennwert) inkl. Montage (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null
+  },
+  "preis-pellet": {
+    "value": null,
+    "label": "Richtwert Pelletheizung inkl. Lager und Montage (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null
+  },
+  "preis-wartung-heizung": {
+    "value": null,
+    "label": "Richtwert jährliche Heizungswartung (Axtner-Preisliste)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null
+  },
+  "preis-pv": {
+    "value": null,
+    "label": "Richtwert Photovoltaikanlage Einfamilienhaus je kWp (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null
+  },
+  "preis-enthaertung": {
+    "value": null,
+    "label": "Richtwert Enthärtungsanlage inkl. Einbau (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null
+  },
+  "preis-klima-split": {
+    "value": null,
+    "label": "Richtwert Split-Klimaanlage für einen Raum inkl. Montage (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null
+  },
+  "pv-nullsteuer": {
+    "value": "0 % Umsatzsteuer",
+    "label": "Umsatzsteuer auf Lieferung und Installation von PV-Anlagen bis 30 kWp auf oder an Wohngebäuden (§ 12 Abs. 3 UStG)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "§ 12 UStG (gesetze-im-internet.de)",
+      "url": "https://www.gesetze-im-internet.de/ustg_1980/__12.html"
+    }
+  },
+  "balkonkraftwerk-grenze": {
+    "value": "800 W Wechselrichterleistung",
+    "label": "Grenze für vereinfachte Anmeldung von Steckersolargeräten (Balkonkraftwerken)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Bundesnetzagentur – Marktstammdatenregister: Steckersolargeräte",
+      "url": "https://www.marktstammdatenregister.de/MaStRHilfe/subpages/balkonkraftwerk.html"
+    },
+    "note": "Seit Solarpaket I; Anmeldung nur im Marktstammdatenregister. Prüfen."
+  },
+  "f-gase-pruefung": {
+    "value": "Dichtheitskontrollen ab einer bestimmten Kältemittelmenge (CO₂-Äquivalent)",
+    "label": "Prüfpflichten nach F-Gase-Verordnung für Klimaanlagen und Wärmepumpen",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt – F-Gase-Verordnung",
+      "url": "https://www.umweltbundesamt.de/themen/klima-energie/fluorierte-treibhausgase-fckw/rechtliche-regelungen/eu-verordnung-ueber-fluorierte-treibhausgase"
+    },
+    "note": "Schwellenwerte nach Verordnung (EU) 2024/573 ergänzen."
+  },
+  "preis-bad-gaeste-wc": {
+    "value": null,
+    "label": "Richtwert Sanierung Gäste-WC inkl. Montage (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten"
+  },
+  "preis-bad-bis-8qm": {
+    "value": null,
+    "label": "Richtwert Komplettsanierung Bad bis 8 m² inkl. aller Gewerke (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten"
+  },
+  "preis-bad-8-15qm": {
+    "value": null,
+    "label": "Richtwert Komplettsanierung Bad 8 bis 15 m² inkl. aller Gewerke (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten"
+  },
+  "preis-bad-ueber-15qm": {
+    "value": null,
+    "label": "Richtwert Komplettsanierung Bad über 15 m² inkl. aller Gewerke (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten"
+  },
+  "preis-bad-teilsanierung": {
+    "value": null,
+    "label": "Richtwert Teilsanierung Bad, z. B. Wanne gegen Dusche, Anschlüsse bleiben (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten"
+  },
+  "preis-bad-pro-qm": {
+    "value": null,
+    "label": "Grober Richtwert Komplettsanierung je m² Bodenfläche (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten"
+  },
+  "preis-bad-rueckbau": {
+    "value": null,
+    "label": "Richtwert Rückbau und Entsorgung eines Bades (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten"
+  },
+  "preis-bad-rohinstallation": {
+    "value": null,
+    "label": "Richtwert Rohinstallation Wasser/Abwasser inkl. Vorwandelemente (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten"
+  },
+  "preis-bad-fliesen": {
+    "value": null,
+    "label": "Richtwert Abdichtung und Fliesenarbeiten je m² inkl. Material (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten"
+  },
+  "preis-bad-ausstattung": {
+    "value": null,
+    "label": "Richtwert Sanitärobjekte, Armaturen und Möbel je Ausstattungslinie (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten"
+  },
+  "preis-bodengleiche-dusche": {
+    "value": null,
+    "label": "Richtwert Einbau bodengleiche Dusche inkl. Ablauf, Abdichtung und Fliesen (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten"
+  },
+  "pflege-40-mehrere": {
+    "value": "bis zum Vierfachen des Einzelbetrags je Maßnahme",
+    "label": "Zuschuss der Pflegekasse, wenn mehrere Pflegebedürftige in einer Wohnung leben (§ 40 Abs. 4 SGB XI)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Bundesgesundheitsministerium – Zuschüsse zur Wohnungsanpassung",
+      "url": "https://www.bundesgesundheitsministerium.de/pflege-zu-hause/zuschuesse-zur-wohnungsanpassung.html"
+    },
+    "note": "Beim Stand 4.180 € je Person entspricht das bis zu 16.720 €. Gegen § 40 SGB XI prüfen."
+  },
+  "din18040-ueberlagerung": {
+    "value": "Bewegungsflächen dürfen sich überlagern; ein niveaugleicher Duschplatz darf Teil der Bewegungsfläche sein",
+    "label": "Überlagerung von Bewegungsflächen im Bad nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen",
+      "url": "https://nullbarriere.de/din18040-2-bad.htm"
+    }
+  },
+  "din18040-dusche-niveau": {
+    "value": "stufenlos; Absenkung höchstens 2 cm, nur mit abgeschrägtem Übergang",
+    "label": "Niveaugleicher Duschplatz nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen",
+      "url": "https://nullbarriere.de/din18040-2-bad.htm"
+    }
+  },
+  "din18040-wc-seite": {
+    "value": "rollstuhlgerecht: auf einer Seite 90 cm breit und 70 cm tief, auf der anderen 30 cm; sonst mindestens 20 cm zu Wänden und Objekten",
+    "label": "Seitliche Abstände und Bewegungsflächen am WC nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen",
+      "url": "https://nullbarriere.de/din18040-2-bad.htm"
+    }
+  },
+  "din18040-wc-hoehe": {
+    "value": "46 bis 48 cm einschließlich Sitz",
+    "label": "Sitzhöhe WC im rollstuhlgerechten Bad nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen",
+      "url": "https://nullbarriere.de/din18040-2-bad.htm"
+    },
+    "note": "Wert in der Praxis umstritten; mit Rollstuhlnutzern individuell abstimmen."
+  },
+  "din18040-wc-tiefe": {
+    "value": "70 cm von der Beckenvorderkante bis zur Wand; Rückenstütze 55 cm hinter der Vorderkante",
+    "label": "Tiefe des WC-Beckens und Rückenstütze (rollstuhlgerecht) nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen",
+      "url": "https://nullbarriere.de/din18040-2-bad.htm"
+    }
+  },
+  "din18040-griffe": {
+    "value": "Oberkante 28 cm über Sitzhöhe, lichter Abstand 65 bis 70 cm, belastbar mit 1 kN am Griffende",
+    "label": "Stützklappgriffe am WC (rollstuhlgerecht) nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen",
+      "url": "https://nullbarriere.de/din18040-2-bad.htm"
+    }
+  },
+  "din18040-waschtisch": {
+    "value": "Oberkante höchstens 80 cm, unterfahrbar mit Beinfreiraum",
+    "label": "Waschtisch im rollstuhlgerechten Bad nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen",
+      "url": "https://nullbarriere.de/din18040-2-bad.htm"
+    },
+    "note": "Maße des Beinfreiraums nur in der Normgrafik; aus dem Normtext ergänzen."
+  },
+  "din18040-spiegel": {
+    "value": "mindestens 100 cm hoch, unmittelbar über dem Waschtisch",
+    "label": "Spiegel für Einsicht im Stehen und Sitzen nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen",
+      "url": "https://nullbarriere.de/din18040-2-bad.htm"
+    }
+  },
+  "din18040-rutsch": {
+    "value": "Bewertungsgruppe B (barfuß) bzw. R 10",
+    "label": "Rutschhemmung des Bodens im Duschplatz (Empfehlung zur DIN 18040-2)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen",
+      "url": "https://nullbarriere.de/din18040-2-bad.htm"
+    },
+    "note": "Verweis auf DGUV Information 207-006 und DGUV Regel 108-003; prüfen."
+  },
+  "din18040-tuer-aufschlag": {
+    "value": "nicht in den Sanitärraum aufschlagend und von außen entriegelbar",
+    "label": "Tür von Bad/WC nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen",
+      "url": "https://nullbarriere.de/din18040-2-bad.htm"
+    }
+  },
+  "din18040-neufassung": {
+    "value": "Neufassung DIN 18040-2:2027-01 in Vorbereitung",
+    "label": "Stand der Norm DIN 18040-2 (Barrierefreie Wohnungen)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "nullbarriere.de: DIN 18040-2",
+      "url": "https://nullbarriere.de/din18040-2.htm"
+    },
+    "note": "Prüfen, ob und mit welchen geänderten Maßen die Neufassung erschienen ist."
+  },
+  "din18534-dusche": {
+    "value": "Wassereinwirkungsklasse W2-I (hoch)",
+    "label": "Abdichtung des Bodens einer bodengleichen Dusche im häuslichen Bad nach DIN 18534-1",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Normtext DIN 18534-1 (DIN Media) kostenpflichtig; Zuordnung aus Fachveröffentlichungen. Gegen Norm prüfen."
+  },
+  "gefaelle-dusche": {
+    "value": "meist 1 bis 2 %",
+    "label": "Übliches Gefälle im bodengleichen Duschplatz zum Ablauf",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen",
+      "url": "https://nullbarriere.de/din18040-2-bad.htm"
+    },
+    "note": "nullbarriere nennt 0,5 bis 1,5 %, möglichst nicht deutlich über 2 %. Gegen ZDB-Merkblatt/Herstellerangaben prüfen."
+  },
+  "uba-sparduschkopf": {
+    "value": "6 bis 9 Liter pro Minute statt 12 bis 15 Liter",
+    "label": "Durchfluss eines Sparduschkopfs im Vergleich zu einem herkömmlichen Duschkopf",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt – Bewusster Umgang mit Warmwasser",
+      "url": "https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/bewusster-umgang-warmwasser-schont-umwelt"
+    }
+  },
+  "wasser-vollbad": {
+    "value": "rund 200 Liter",
+    "label": "Wasserbedarf eines Vollbads in der Badewanne (je nach Wannengröße)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt: Pressemitteilung 40/2014 – Wassersparen: sinnvoll, ausgereizt, übertrieben?",
+      "url": "https://www.umweltbundesamt.de/presse/pressemitteilungen/wassersparen-sinnvoll-ausgereizt-uebertrieben"
+    },
+    "note": "UBA-Angabe von 2014. Andere Quellen nennen rund 140 Liter; körpergeformte Sparwannen fassen deutlich weniger, große Wannen mehr. Prüfen, ob eine aktuellere UBA-Zahl vorliegt."
+  },
+  "wasser-dusche-10min": {
+    "value": "im Schnitt rund 100 Liter",
+    "label": "Wasserbedarf beim Duschen von 10 Minuten",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt: Pressemitteilung 40/2014 – Wassersparen: sinnvoll, ausgereizt, übertrieben?",
+      "url": "https://www.umweltbundesamt.de/presse/pressemitteilungen/wassersparen-sinnvoll-ausgereizt-uebertrieben"
+    },
+    "note": "UBA-Angabe von 2014; hängt stark vom Durchfluss der Brause ab."
+  },
+  "duschkopf-durchfluss": {
+    "value": "12 bis 15 Liter pro Minute (herkömmliche Brause), 6 bis 9 Liter pro Minute (Sparbrause)",
+    "label": "Durchfluss von Duschbrausen",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt: Umwelttipps – Warmwasser",
+      "url": "https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/heizen-bauen/warmwasser"
+    },
+    "note": "Laut UBA-Seite, Stand der Seite prüfen."
+  },
+  "dusche-wanne-grenze": {
+    "value": "mehr als 10 Minuten bei 15 Litern pro Minute",
+    "label": "Duschdauer, ab der eine Dusche mehr Wasser verbrauchen kann als ein Wannenbad",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt: Umwelttipps – Warmwasser",
+      "url": "https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/heizen-bauen/warmwasser"
+    }
+  },
+  "sparduschkopf-ersparnis": {
+    "value": "rund 20.000 Liter Wasser pro Jahr im Zwei-Personen-Haushalt",
+    "label": "Einsparung durch einen wassersparenden Duschkopf (Berechnung Öko-Institut, zitiert vom UBA)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt: Umwelttipps – Warmwasser",
+      "url": "https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/heizen-bauen/warmwasser"
+    }
+  },
+  "rutsch-r-klassen": {
+    "value": "R9 bis R13",
+    "label": "Bewertungsgruppen der Rutschhemmung für Bereiche, die mit Schuhen begangen werden (Prüfung auf der schiefen Ebene, DIN 51130); R9 geringste, R13 höchste Rutschhemmung",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Trittsicherheit – Bewertungsklassen",
+      "url": "https://www.baunetzwissen.de/drucken/trittsicherheit-bewertungsklassen-50711"
+    },
+    "note": "Gilt für gewerbliche Arbeitsbereiche; für Privatbäder gibt es keine Pflicht. Prüfnorm DIN 51130 gegen aktuelle Fassung prüfen."
+  },
+  "rutsch-barfuss": {
+    "value": "A, B und C",
+    "label": "Bewertungsgruppen der Rutschhemmung für nassbelastete Barfußbereiche (DGUV Information 207-006, Prüfung nach DIN 51097); Anforderung steigt von A nach C",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "DGUV Information 207-006: Anforderungen an Bodenbeläge in nassbelasteten Barfußbereichen",
+      "url": "https://vorschriften.bgn-branchenwissen.de/daten/dguv/207_006/3.htm"
+    },
+    "note": "Gilt verbindlich für gewerbliche Barfußbereiche (Bäder, Saunen); im Privatbad Orientierung. Aktuelle Ausgabe auf dguv.de prüfen."
+  },
+  "din18534-klassen": {
+    "value": "W0-I (gering) bis W3-I (sehr hoch)",
+    "label": "Wassereinwirkungsklassen für die Abdichtung von Innenräumen nach DIN 18534",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Wassereinwirkungsklassen",
+      "url": "https://www.baunetzwissen.de/drucken/wassereinwirkungsklassen-8432878"
+    },
+    "note": "Normtext DIN 18534-1 (DIN Media) für die verbindliche Einstufung prüfen."
+  },
+  "din18534-beispiele": {
+    "value": "W0-I: Wandflächen außerhalb der Dusche · W1-I: Wände in Duschen und über Badewannen, Badböden ohne hohe Wassereinwirkung aus dem Duschbereich · W2-I: Bodenflächen mit Abläufen oder Rinnen bei häufiger Wassereinwirkung (Einzelfallbewertung)",
+    "label": "Typische Zuordnung der Flächen im Wohnungsbad zu den Wassereinwirkungsklassen nach DIN 18534",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Wassereinwirkungsklassen",
+      "url": "https://www.baunetzwissen.de/drucken/wassereinwirkungsklassen-8432878"
+    },
+    "note": "Zuordnung bodengleicher Duschen (W1-I oder W2-I) wird in Fachquellen unterschiedlich angegeben; im Einzelfall durch den Fachbetrieb festlegen."
+  },
+  "feinsteinzeug-wasseraufnahme": {
+    "value": "höchstens 0,5 %",
+    "label": "Wasseraufnahme trockengepresster Fliesen der Gruppe BIa nach DIN EN 14411 (typisch für Feinsteinzeug)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Wasseraufnahme von Fliesen und Platten",
+      "url": "https://www.baunetzwissen.de/fliesen-und-platten/fachwissen/anforderungen/wasseraufnahme-156831"
+    },
+    "note": "Zuordnung des einzelnen Produkts immer am Herstellerdatenblatt prüfen."
+  },
+  "wc-abstand-seitlich": {
+    "value": "mindestens 20 cm",
+    "label": "Abstand vom Rand des WCs zur nächsten Wand oder zum nächsten Sanitärobjekt",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Abstände von Sanitärobjekten",
+      "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abstaende-von-sanitaerobjekten-172700"
+    },
+    "note": "Planungswert aus der zurückgezogenen DIN 18022, in der Praxis weiter üblich. Herstellermaße beachten."
+  },
+  "bewegungsflaeche-objekte": {
+    "value": "vor dem WC 120 bis 135 cm, vor dem Waschtisch 100 bis 145 cm, vor der Dusche 130 bis 175 cm, vor der Badewanne 120 bis 150 cm",
+    "label": "Bewegungsfläche vor Sanitärobjekten, gemessen ab der Installationswand (Objekt eingeschlossen)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Abstände von Sanitärobjekten",
+      "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abstaende-von-sanitaerobjekten-172700"
+    },
+    "note": "Planungswerte, keine verbindliche Norm (DIN 18022 ersatzlos zurückgezogen). Für barrierefreie Bäder gilt DIN 18040-2."
+  },
+  "objektmasse-sanitaer": {
+    "value": "Handwaschbecken ab 50 × 40 cm, Einzelwaschtisch ab 60 × 55 cm, Doppelwaschtisch ab 120 cm Breite, Duschwanne ab 80 × 80 cm, Badewanne ab 170 × 75 cm",
+    "label": "Übliche Mindestmaße von Sanitärobjekten (Breite × Tiefe)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Abmessungen von Sanitärobjekten",
+      "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abmessungen-von-sanitaerobjekten-172702"
+    },
+    "note": "Richtwerte; es gibt kleinere Sonderformate."
+  },
+  "waschtisch-hoehe-richtwert": {
+    "value": "Richtwert 85 cm, bis 95 cm möglich",
+    "label": "Höhe der Waschtisch-Oberkante für Erwachsene",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Abmessungen von Sanitärobjekten",
+      "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abmessungen-von-sanitaerobjekten-172702"
+    }
+  },
+  "wanne-bewegungsraum": {
+    "value": "mindestens 55 cm, ideal etwa 105 cm",
+    "label": "Bewegungsraum entlang der Einbau-Badewanne",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Abmessungen von Sanitärobjekten",
+      "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abmessungen-von-sanitaerobjekten-172702"
+    }
+  },
+  "preis-wanne-zu-dusche": {
+    "value": null,
+    "label": "Richtwert Umbau Badewanne zu bodengleicher Dusche inkl. Abdichtung und Fliesen (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Aus Axtner Budget Rule übernehmen."
+  },
+  "preis-fliesen-m2": {
+    "value": null,
+    "label": "Richtwert Fliesenarbeiten je m² inkl. Material, nach Format (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Aus Axtner Budget Rule übernehmen; getrennt nach Standardformat und Großformat."
+  },
+  "preis-fugenlos-m2": {
+    "value": null,
+    "label": "Richtwert fugenlose Wandgestaltung (Mikrozement, Paneele, Kalkputz) je m² (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Nur angeben, wenn Axtner diese Oberflächen selbst oder über Partner anbietet."
+  },
+  "vde701-bereich-0": {
+    "value": "Innenraum der Bade- oder Duschwanne; bei Duschen ohne Wanne entfällt Bereich 0 bzw. gilt die nasse Bodenfläche bis 5 cm Höhe",
+    "label": "Schutzbereich 0 im Bad (DIN VDE 0100-701)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "licht.de: Installation im Bad",
+      "url": "https://www.licht.de/de/lichtplanung/normen-und-vorschriften/installation-im-bad"
+    },
+    "note": "licht.de und BauNetz Wissen beschreiben die Fassung 2008-10. Laut DIN gilt inzwischen DIN VDE 0100-701:2025-06; prüfen, ob sich Abmessungen geändert haben. Die 5-cm-Regel für Duschen ohne Wanne nur aus Sekundärquelle."
+  },
+  "vde701-bereich-1": {
+    "value": "senkrecht über Wanne oder Duschtasse bis 2,25 m über dem Fußboden; bei Duschen ohne Wanne im Radius von 1,20 m um den festen Wasseraustritt",
+    "label": "Schutzbereich 1 im Bad (DIN VDE 0100-701)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "licht.de: Installation im Bad",
+      "url": "https://www.licht.de/de/lichtplanung/normen-und-vorschriften/installation-im-bad"
+    },
+    "note": "Am 07.12.2026 auf licht.de nachgelesen (bezogen auf Fassung 2008-10). Gegen DIN VDE 0100-701:2025-06 prüfen."
+  },
+  "vde701-bereich-2": {
+    "value": "60 cm breiter Streifen neben Bereich 1, bis 2,25 m Höhe",
+    "label": "Schutzbereich 2 im Bad (DIN VDE 0100-701)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "licht.de: Installation im Bad",
+      "url": "https://www.licht.de/de/lichtplanung/normen-und-vorschriften/installation-im-bad"
+    },
+    "note": "Bei Duschen ohne Wanne gibt es laut BauNetz Wissen keinen Bereich 2, nur den vergrößerten Bereich 1. Gegen Fassung 2025-06 prüfen."
+  },
+  "vde701-ip": {
+    "value": "Bereich 0 mindestens IPX7, Bereiche 1 und 2 mindestens IPX4, bei Strahlwasser (z. B. Massagedüsen, Reinigung mit Wasserstrahl) IPX5",
+    "label": "Mindest-Schutzarten für Leuchten und Geräte in den Schutzbereichen",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "licht.de: Installation im Bad",
+      "url": "https://www.licht.de/de/lichtplanung/normen-und-vorschriften/installation-im-bad"
+    },
+    "note": "BauNetz Wissen nennt für Bereich 1 IPX5 – Widerspruch zwischen Sekundärquellen; Normtext prüfen."
+  },
+  "vde701-spannung-bereich-0": {
+    "value": "Schutzkleinspannung bis 12 V Wechselspannung bzw. 30 V Gleichspannung",
+    "label": "Zulässige Spannung für Leuchten in Schutzbereich 0",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "licht.de: Installation im Bad",
+      "url": "https://www.licht.de/de/lichtplanung/normen-und-vorschriften/installation-im-bad"
+    },
+    "note": "Am 07.12.2026 auf licht.de nachgelesen."
+  },
+  "vde701-rcd": {
+    "value": "Fehlerstrom-Schutzeinrichtung (RCD) mit höchstens 30 mA Bemessungsdifferenzstrom für die Stromkreise im Bad",
+    "label": "Zusätzlicher Schutz durch RCD in Räumen mit Badewanne oder Dusche",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "BauNetz Wissen: Strom in Bädern – DIN VDE 0100-701 und DIN VDE 0100-702",
+      "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/regelwerke/strom-in-baedern---din-vde-0100-701-und-din-vde-0100-702-172848"
+    },
+    "note": "Fachwissen, nicht auf der Quellseite wörtlich bestätigt; Normtext bzw. Elektrofachkraft prüfen lassen."
+  },
+  "lichtde-bad-lux": {
+    "value": "mindestens 300 Lux",
+    "label": "Empfohlene Beleuchtungsstärke der Allgemeinbeleuchtung im Bad (licht.de)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "licht.de: Bad – Gesundheit und Pflege",
+      "url": "https://www.licht.de/de/lichtanwendungen/bereich/4-gesundheit-und-pflege/22-bad"
+    },
+    "note": "Am 07.12.2026 auf licht.de nachgelesen."
+  },
+  "lichtde-spiegel-ra": {
+    "value": "mindestens Ra 80, besser über 90",
+    "label": "Empfohlene Farbwiedergabe der Spiegelbeleuchtung (licht.de)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "licht.de: Bad – Gesundheit und Pflege",
+      "url": "https://www.licht.de/de/lichtanwendungen/bereich/4-gesundheit-und-pflege/22-bad"
+    },
+    "note": "Am 07.12.2026 auf licht.de nachgelesen."
+  },
+  "lichtfarbe-bereiche": {
+    "value": "warmweiß bis 3.300 K, neutralweiß 3.300 bis 5.300 K, tageslichtweiß ab 5.300 K",
+    "label": "Lichtfarben nach Farbtemperatur",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "licht.de: Bad – Gesundheit und Pflege",
+      "url": "https://www.licht.de/de/lichtanwendungen/bereich/4-gesundheit-und-pflege/22-bad"
+    },
+    "note": "licht.de nennt die Grenzwerte 3.300 K und 5.300 K; Einteilung in drei Gruppen entspricht der üblichen Lichtfarben-Einteilung."
+  },
+  "uba-luftfeuchte": {
+    "value": "40 bis 60 %",
+    "label": "Empfohlene relative Luftfeuchte in Wohnräumen zur Schimmelvorbeugung (Umweltbundesamt)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt: Wie lüfte ich richtig? Tipps und Tricks zur Schimmelvermeidung",
+      "url": "https://www.umweltbundesamt.de/themen/gesundheit/umwelteinfluesse-auf-den-menschen/schimmel/wie-luefte-ich-richtig-tipps-tricks-zur"
+    },
+    "note": "Am 07.12.2026 auf der UBA-Seite nachgelesen."
+  },
+  "uba-stosslueften": {
+    "value": "in der Heizperiode zwei- bis dreimal täglich etwa 5 Minuten je Raum, im Sommer 10 bis 20 Minuten",
+    "label": "Empfohlene Dauer für Stoßlüften (Umweltbundesamt)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt: Wie lüfte ich richtig? Tipps und Tricks zur Schimmelvermeidung",
+      "url": "https://www.umweltbundesamt.de/themen/gesundheit/umwelteinfluesse-auf-den-menschen/schimmel/wie-luefte-ich-richtig-tipps-tricks-zur"
+    },
+    "note": "Am 07.12.2026 auf der UBA-Seite nachgelesen."
+  },
+  "uba-schimmel-selbst": {
+    "value": "kleiner, nur oberflächlicher Befall, etwa unter 0,5 m²",
+    "label": "Schimmelbefall, den Laien laut Umweltbundesamt selbst entfernen können (ohne Allergie, Atemwegserkrankung oder Immunschwäche)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt: Häufige Fragen bei Schimmelbefall",
+      "url": "https://www.umweltbundesamt.de/themen/gesundheit/umwelteinfluesse-auf-den-menschen/schimmel/haeufige-fragen-bei-schimmelbefall"
+    },
+    "note": "Aus UBA-Suchtreffer; Seite direkt prüfen."
+  },
+  "din18017-abluft-bad": {
+    "value": "40 m³/h im Dauerbetrieb (mindestens 12 Stunden am Tag) oder 60 m³/h im Bedarfsbetrieb; für reine WC-Räume die Hälfte",
+    "label": "Abluftvolumenstrom für Bäder ohne Außenfenster (DIN 18017-3)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "BauNetz Wissen: Geforderte Mindestvolumenströme für Bäder",
+      "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/heizung---lueftung/geforderte-mindestvolumenstroeme-fuer-baeder-172824"
+    },
+    "note": "Werte aus Sekundärquellen; geltende Fassung (DIN 18017-3:2022-05?) prüfen."
+  },
+  "din1946-6-lueftungskonzept": {
+    "value": "bei Neubau und bei Modernisierung, wenn mehr als ein Drittel der Fenster ersetzt wird (im Einfamilienhaus auch bei Abdichtung von mehr als einem Drittel der Dachfläche)",
+    "label": "Anlässe für ein Lüftungskonzept nach DIN 1946-6",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Verbraucherzentrale: Was müssen Sie für die Planung einer Lüftungsanlage wissen?",
+      "url": "https://www.verbraucherzentrale.de/wissen/energie/energetische-sanierung/was-muessen-sie-fuer-die-planung-einer-lueftungsanlage-wissen-5411"
+    },
+    "note": "Verbraucherzentrale nennt nur allgemein Neubau und umfangreiche Sanierung; Drittel-Regel nur aus Fachportalen. Normtext DIN 1946-6:2019-12 prüfen."
+  },
+  "din12831-bad-temperatur": {
+    "value": "24 °C",
+    "label": "Norm-Innentemperatur für Bäder in der Heizlastberechnung (DIN EN 12831)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "BauNetz Wissen: Raumtemperatur und Feuchtigkeit im Bad",
+      "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/heizung---lueftung/raumtemperatur-und-feuchtigkeit-im-bad-172684"
+    },
+    "note": "Quellseite nennt 22 bis 24 °C als bewährt; 24 °C als Norm-Innentemperatur in DIN EN 12831 Beiblatt 1 / DIN/TS 12831-1 prüfen."
+  },
+  "en442-normleistung": {
+    "value": "75/65/20 °C (Vorlauf/Rücklauf/Raumluft)",
+    "label": "Prüfbedingungen für die Norm-Wärmeleistung von Heizkörpern nach DIN EN 442",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Fachwissen; offizielle Quelle (DIN Media) ergänzen."
+  },
+  "uba-wc-anteil-wasser": {
+    "value": "rund 30 %",
+    "label": "Anteil der Toilettenspülung am Trinkwasserverbrauch im Haushalt (Umweltbundesamt)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt: Wassersparen in Privathaushalten (Hintergrundpapier)",
+      "url": "https://www.umweltbundesamt.de/system/files/medien/479/publikationen/hgp_wassersparen_in_privathaushalten_web.pdf"
+    },
+    "note": "Wert aus Suchtreffer, im Dokument prüfen; aktuellere UBA-Zahl suchen."
+  },
+  "preis-vorwand-wc": {
+    "value": null,
+    "label": "Richtwert Vorwandinstallation mit Wand-WC inkl. Montage (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Aus Axtner Budget Rule übernehmen."
+  },
+  "preis-dusch-wc": {
+    "value": null,
+    "label": "Richtwert Dusch-WC inkl. Montage und Anschluss (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Aus Axtner Budget Rule übernehmen."
+  },
+  "preis-badheizkoerper": {
+    "value": null,
+    "label": "Richtwert Badheizkörper (Handtuchheizkörper) inkl. Montage (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Aus Axtner Budget Rule übernehmen, getrennt nach wassergeführt, Mischbetrieb und elektrisch."
+  },
+  "preis-wp-elektro": {
+    "value": null,
+    "label": "Richtwert Elektroarbeiten für eine Wärmepumpe inkl. Zählerschrankanpassung (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten. Spanne mit und ohne neuen Zählerschrank angeben."
+  },
+  "preis-wp-aufstellung": {
+    "value": null,
+    "label": "Richtwert Fundament oder Wandkonsole, Kondensatablauf und Leitungen für das Außengerät (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten."
+  },
+  "preis-warmwasserspeicher": {
+    "value": null,
+    "label": "Richtwert Warmwasserspeicher für Wärmepumpe inkl. Einbau (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten."
+  },
+  "preis-heizkoerper-tausch": {
+    "value": null,
+    "label": "Richtwert Tausch eines Heizkörpers inkl. Montage (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten. Pro Heizkörper, ohne Rohrleitungsänderungen."
+  },
+  "preis-hydraulischer-abgleich": {
+    "value": null,
+    "label": "Richtwert hydraulischer Abgleich im Einfamilienhaus (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten. Mit und ohne Tausch der Thermostatventile."
+  },
+  "preis-demontage-altanlage": {
+    "value": null,
+    "label": "Richtwert Demontage und Entsorgung der alten Heizung inkl. Öltank (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten. Getrennt für Gaskessel und Ölkessel mit Tank."
+  },
+  "preis-wp-wartung": {
+    "value": null,
+    "label": "Richtwert jährliche Wartung einer Wärmepumpe (Axtner-Preisliste)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten."
+  },
+  "preis-erdsonde-meter": {
+    "value": null,
+    "label": "Richtwert Erdsondenbohrung je Meter inkl. Sonde und Verfüllung (Preisdaten Bohrpartner/Axtner)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten bzw. Preise des Bohrpartners; regional stark abhängig vom Untergrund."
+  },
+  "preis-flaechenkollektor": {
+    "value": null,
+    "label": "Richtwert Flächenkollektor inkl. Erdarbeiten (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten."
+  },
+  "strompreis-wp-tarif": {
+    "value": null,
+    "label": "Durchschnittlicher Arbeitspreis von Wärmepumpentarifen für Haushalte",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "BDEW – Strompreisanalyse",
+      "url": "https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/"
+    },
+    "note": "Aktuellen Durchschnittswert für Heizstrom/Wärmepumpentarif aus BDEW-Strompreisanalyse oder Bundesnetzagentur-Monitoringbericht eintragen, mit Stand."
+  },
+  "enwg-14a-netzentgelt": {
+    "value": "Modul 1: pauschale Reduzierung des Netzentgelts pro Jahr; Modul 2: um 60 % reduzierter Arbeitspreis des Netzentgelts bei separatem Zähler",
+    "label": "Netzentgeltreduzierung für steuerbare Wärmepumpen nach § 14a EnWG",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Bundesnetzagentur – Steuerbare Verbrauchseinrichtungen (§ 14a EnWG)",
+      "url": "https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/start.html"
+    },
+    "note": "Gilt seit 01.01.2024 für neu angeschlossene Geräte; Modul 3 (zeitvariabel) seit 2025. Höhe der Pauschale je Netzbetreiber prüfen."
+  },
+  "wp-lebensdauer": {
+    "value": "rund 20 Jahre",
+    "label": "Rechnerische Nutzungsdauer einer Wärmepumpe",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Richtwert aus VDI 2067 Blatt 1 (Nutzungsdauer Wärmepumpen 18–20 Jahre). Normtabelle prüfen und Quelle mit URL ergänzen."
+  },
+  "beg-wp-schall": {
+    "value": "Schallleistungspegel des Außengeräts mindestens 10 dB unter dem Grenzwert der Ökodesign-Verordnung (EU) 813/2013",
+    "label": "Schallanforderung der BEG-Heizungsförderung an Luft-Wasser-Wärmepumpen",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "KfW – Technische FAQ BEG Einzelmaßnahmen",
+      "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-%28Inlandsf%C3%B6rderung%29/PDF-Dokumente/6000004864_BEG_TFAQ_EM.pdf"
+    },
+    "note": "Seit 01.01.2026 (vorher 5 dB). Prüfen, ob die Anforderung mit der Neufassung zum 21.07.2026 unverändert gilt und ob Antrags- oder Einbaudatum maßgeblich ist."
+  },
+  "ta-laerm-wr": {
+    "value": "50 dB(A) tags, 35 dB(A) nachts",
+    "label": "Immissionsrichtwerte der TA Lärm im reinen Wohngebiet",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "TA Lärm, Nr. 6.1 (Umweltbundesamt)",
+      "url": "https://www.umweltbundesamt.de/themen/verkehr-laerm/gewerbe-anlagenlaerm/ta-laerm"
+    }
+  },
+  "ta-laerm-wa": {
+    "value": "55 dB(A) tags, 40 dB(A) nachts",
+    "label": "Immissionsrichtwerte der TA Lärm im allgemeinen Wohngebiet und Kleinsiedlungsgebiet",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "TA Lärm, Nr. 6.1 (Umweltbundesamt)",
+      "url": "https://www.umweltbundesamt.de/themen/verkehr-laerm/gewerbe-anlagenlaerm/ta-laerm"
+    }
+  },
+  "ta-laerm-mi": {
+    "value": "60 dB(A) tags, 45 dB(A) nachts",
+    "label": "Immissionsrichtwerte der TA Lärm in Dorf-, Misch- und Kerngebieten",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "TA Lärm, Nr. 6.1 (Umweltbundesamt)",
+      "url": "https://www.umweltbundesamt.de/themen/verkehr-laerm/gewerbe-anlagenlaerm/ta-laerm"
+    },
+    "note": "Urbane Gebiete: 63 dB(A) tags, 45 dB(A) nachts. Prüfen."
+  },
+  "ta-laerm-nachtzeit": {
+    "value": "22 bis 6 Uhr",
+    "label": "Nachtzeit nach TA Lärm (maßgeblich ist die lauteste volle Nachtstunde)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "TA Lärm, Nr. 6.4 (Umweltbundesamt)",
+      "url": "https://www.umweltbundesamt.de/themen/verkehr-laerm/gewerbe-anlagenlaerm/ta-laerm"
+    }
+  },
+  "ta-laerm-spitzen": {
+    "value": "tags um nicht mehr als 30 dB(A), nachts um nicht mehr als 20 dB(A)",
+    "label": "Zulässige Überschreitung des Immissionsrichtwerts durch einzelne kurze Geräuschspitzen (TA Lärm)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "TA Lärm, Nr. 6.1 (Umweltbundesamt)",
+      "url": "https://www.umweltbundesamt.de/themen/verkehr-laerm/gewerbe-anlagenlaerm/ta-laerm"
+    }
+  },
+  "ta-laerm-messort": {
+    "value": "0,5 m vor der Mitte des geöffneten Fensters",
+    "label": "Messort nach TA Lärm am vom Geräusch am stärksten betroffenen schutzbedürftigen Raum",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "TA Lärm, Anhang A.1.3 (Umweltbundesamt)",
+      "url": "https://www.umweltbundesamt.de/themen/verkehr-laerm/gewerbe-anlagenlaerm/ta-laerm"
+    }
+  },
+  "ta-laerm-tonzuschlag": {
+    "value": "3 oder 6 dB",
+    "label": "Zuschlag für ton- oder informationshaltige Geräusche bei der Beurteilung nach TA Lärm",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "TA Lärm, Anhang A.2.5.2 (Umweltbundesamt)",
+      "url": "https://www.umweltbundesamt.de/themen/verkehr-laerm/gewerbe-anlagenlaerm/ta-laerm"
+    }
+  },
+  "lai-unterschreitung": {
+    "value": "mindestens 6 dB unter dem Immissionsrichtwert",
+    "label": "Empfohlene Unterschreitung des Richtwerts durch ein einzelnes Gerät (Berücksichtigung der Vorbelastung)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "LAI – Leitfaden Lärm bei stationären Geräten (Kurzfassung)",
+      "url": "https://www.lai-immissionsschutz.de/documents/leitfaden-laerm-bei-stationaeren-geraeten-kurzfassung_1698053205.pdf"
+    },
+    "note": "Im Leitfaden der LAI (Fassung 2023) prüfen."
+  },
+  "schall-abstand-verdopplung": {
+    "value": "rund 6 dB",
+    "label": "Abnahme des Schalldruckpegels je Verdopplung des Abstands (Punktquelle im Freifeld)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "LAI – Leitfaden Lärm bei stationären Geräten (Kurzfassung)",
+      "url": "https://www.lai-immissionsschutz.de/documents/leitfaden-laerm-bei-stationaeren-geraeten-kurzfassung_1698053205.pdf"
+    }
+  },
+  "schall-pegeladdition": {
+    "value": "rund 3 dB",
+    "label": "Pegelzunahme bei zwei gleich lauten Schallquellen",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "LAI – Leitfaden Lärm bei stationären Geräten (Kurzfassung)",
+      "url": "https://www.lai-immissionsschutz.de/documents/leitfaden-laerm-bei-stationaeren-geraeten-kurzfassung_1698053205.pdf"
+    }
+  },
+  "schall-richtwirkung": {
+    "value": "vor einer Wand etwa +3 dB, in einer Ecke etwa +6 dB, in einer Nische bis etwa +9 dB",
+    "label": "Pegelzuschlag durch Reflexion je nach Aufstellort (Richtwirkungsmaß)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "LAI – Leitfaden Lärm bei stationären Geräten (Kurzfassung)",
+      "url": "https://www.lai-immissionsschutz.de/documents/leitfaden-laerm-bei-stationaeren-geraeten-kurzfassung_1698053205.pdf"
+    }
+  },
+  "kaeltemittel-gwp": {
+    "value": "R290 (Propan): 3 · R32: 675 · R410A: 2.088",
+    "label": "Treibhauspotenzial (GWP) gängiger Kältemittel in Wärmepumpen",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt – EU-Verordnung über fluorierte Treibhausgase",
+      "url": "https://www.umweltbundesamt.de/themen/klima-energie/fluorierte-treibhausgase-fckw/rechtliche-regelungen/eu-verordnung-ueber-fluorierte-treibhausgase"
+    },
+    "note": "Werte nach IPCC AR4 (Bezug VO 517/2014). Prüfen, welche Werte Anhang I der VO (EU) 2024/573 nennt."
+  },
+  "f-gase-monoblock": {
+    "value": "ab 01.01.2027 nur noch Kältemittel mit einem GWP unter 150 in neuen Monoblock-Wärmepumpen",
+    "label": "Inverkehrbringungsverbot nach F-Gase-Verordnung (EU) 2024/573, Anhang IV",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "EU-Kommission – Stationary air conditioning and heat pumps",
+      "url": "https://climate.ec.europa.eu/eu-action/fluorinated-greenhouse-gases/climate-friendly-alternatives-f-gases/air-conditioning_en"
+    },
+    "note": "Quellen widersprechen sich bei der Leistungsklasse (bis 12 kW oder über 12 bis 50 kW). Anhang IV der Verordnung direkt prüfen; Regeln für Split-Geräte ergänzen."
+  },
+  "bergrecht-bohrtiefe": {
+    "value": "Bohrungen tiefer als 100 m",
+    "label": "Anzeigepflicht von Bohrungen bei der Bergbehörde (§ 127 BBergG)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "§ 127 BBergG (gesetze-im-internet.de)",
+      "url": "https://www.gesetze-im-internet.de/bbergg/__127.html"
+    }
+  },
+  "erdsonde-entzugsleistung": {
+    "value": "je nach Untergrund etwa 20 bis 80 W je Meter Sonde",
+    "label": "Spezifische Entzugsleistung von Erdwärmesonden",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Richtwerte aus VDI 4640 Blatt 2; Tabelle prüfen. Für Bayern: LfU-Merkblatt 3.7/2 bzw. Leitfaden Erdwärmesonden in Bayern."
+  },
+  "flaechenkollektor-flaeche": {
+    "value": "etwa das 1,5- bis 2-Fache der beheizten Wohnfläche",
+    "label": "Faustwert für die Fläche eines Erdwärmekollektors",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Faustwert aus der Fachliteratur (VDI 4640 Blatt 2); hängt von Bodenart und Feuchte ab. Prüfen."
+  },
+  "erdreich-temperatur": {
+    "value": "ab etwa 10 bis 15 m Tiefe ganzjährig rund 8 bis 12 °C",
+    "label": "Temperatur des Erdreichs in Mitteleuropa unterhalb der jahreszeitlichen Schwankung",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt – Geothermie",
+      "url": "https://www.umweltbundesamt.de/themen/klima-energie/erneuerbare-energien/geothermie"
+    },
+    "note": "Zahl auf der UBA-Seite oder beim LfU Bayern belegen."
+  },
+  "enwg14a-leistung": {
+    "value": "4,2 kW",
+    "label": "Leistungsgrenze nach § 14a EnWG: steuerbar sind neue Wärmepumpen mit mehr als dieser Bezugsleistung; bei einer Steuerung muss mindestens diese Leistung verfügbar bleiben",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Bundesnetzagentur – Integration von steuerbaren Verbrauchseinrichtungen",
+      "url": "https://www.bundesnetzagentur.de/steuerbare-ve.html"
+    },
+    "note": "Gilt für Geräte mit Inbetriebnahme ab 01.01.2024 am Niederspannungsnetz. Festlegung BK6-22-300 / BK8-22/010-A prüfen."
+  },
+  "enwg14a-modul1": {
+    "value": null,
+    "label": "Modul 1 nach § 14a EnWG: pauschale jährliche Reduzierung des Netzentgelts (Betrag je Netzbetreiber)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Bundesnetzagentur – Reduzierung des Netzentgelts",
+      "url": "https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/Netzentgelt_table.html"
+    },
+    "note": "Betrag unterscheidet sich je Netzgebiet; im Preisblatt des örtlichen Netzbetreibers nachsehen. Keine Zahl ohne Quelle."
+  },
+  "enwg14a-modul2": {
+    "value": "Arbeitspreis des Netzentgelts um 60 % reduziert, separater Zählpunkt nötig",
+    "label": "Modul 2 nach § 14a EnWG: prozentuale Reduzierung des Netzentgelt-Arbeitspreises",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Bundesnetzagentur – Reduzierung des Netzentgelts",
+      "url": "https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/Netzentgelt_table.html"
+    },
+    "note": "60 % aus Fachpresse (topagrar) und BNetzA-Festlegung BK8-22/010-A; Wortlaut auf bundesnetzagentur.de prüfen."
+  },
+  "enwg14a-modul3": {
+    "value": "seit 01.04.2025, nur in Kombination mit Modul 1",
+    "label": "Modul 3 nach § 14a EnWG: zeitvariables Netzentgelt (Hoch-, Standard- und Niedriglastzeiten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Bundesnetzagentur – Reduzierung des Netzentgelts",
+      "url": "https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/Netzentgelt_table.html"
+    },
+    "note": "Voraussetzung intelligentes Messsystem. Zeitfenster und Preise im Preisblatt des Netzbetreibers."
+  },
+  "strompreis-haushalt": {
+    "value": null,
+    "label": "Durchschnittlicher Strompreis für Haushalte (Arbeitspreis in ct/kWh, inkl. Steuern und Abgaben)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "BDEW-Strompreisanalyse",
+      "url": "https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/"
+    },
+    "note": "Aktuellen Durchschnittswert mit Monat eintragen; keine Zahl ohne Quelle."
+  },
+  "pv-ertrag-kwp": {
+    "value": "rund 900 bis 1.100 kWh je kWp und Jahr",
+    "label": "Typischer Jahresertrag einer PV-Anlage in Deutschland je installiertem Kilowatt-Peak (abhängig von Standort, Ausrichtung, Neigung)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Fraunhofer ISE – Aktuelle Fakten zur Photovoltaik in Deutschland",
+      "url": "https://www.ise.fraunhofer.de/de/veroeffentlichungen/studien/aktuelle-fakten-zur-photovoltaik-in-deutschland.html"
+    },
+    "note": "Zahl im Kapitel „Arbeiten PV-Anlagen in Deutschland effizient?“ der aktuellen Fassung prüfen; für Südbayern ggf. regionalen Wert ergänzen."
+  },
+  "pv-einspeiseverguetung": {
+    "value": null,
+    "label": "EEG-Einspeisevergütung für neue PV-Anlagen bis 10 kWp mit Teileinspeisung (ct/kWh)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Bundesnetzagentur – EEG-Förderung und Fördersätze",
+      "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html"
+    },
+    "note": "Sätze sinken halbjährlich; aktuellen Satz mit Gültigkeitszeitraum eintragen."
+  },
+  "pv-solarspitzen": {
+    "value": "neue Anlagen ohne intelligentes Messsystem speisen höchstens 60 % der Modulleistung ein; mit Smart Meter keine Vergütung bei negativen Börsenstrompreisen",
+    "label": "Regeln des Solarspitzengesetzes für PV-Anlagen mit Inbetriebnahme ab 25.02.2025",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "co2online – Das neue Solarspitzengesetz",
+      "url": "https://www.co2online.de/modernisieren-und-bauen/photovoltaik/solarspitzengesetz/"
+    },
+    "note": "Ausnahmen (z. B. Anlagen unter 2 kWp) und Nachholung der Vergütung am Laufzeitende im EEG (§ 51, § 9) prüfen."
+  },
+  "pv-wp-deckungsanteil": {
+    "value": null,
+    "label": "Typischer Anteil des Wärmepumpenstroms, den eine PV-Anlage auf dem Einfamilienhaus übers Jahr deckt",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Belastbare Quelle suchen (z. B. HTW Berlin Solarspeicher/Wärmepumpe, Fraunhofer ISE). Ohne Quelle keine Zahl."
+  },
+  "beg-wp-jaz-min": {
+    "value": "3,0",
+    "label": "Mindest-Jahresarbeitszahl für geförderte Wärmepumpen (BEG, rechnerisch nach VDI 4650)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "KfW – Heizungsförderung für Privatpersonen (458)",
+      "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
+    },
+    "note": "Technische Mindestanforderungen (TMA) der BEG nach der Reform 2026 prüfen."
+  },
+  "wp-cop-pruefpunkt": {
+    "value": "A2/W35 bzw. A7/W35 (Außenluft 2 °C bzw. 7 °C, Heizwasser 35 °C)",
+    "label": "Übliche Prüfbedingungen für den COP von Luft-Wasser-Wärmepumpen nach DIN EN 14511",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Gegen DIN EN 14511 bzw. Herstellerdatenblätter prüfen; Quelle (z. B. BWP-Glossar) ergänzen."
+  },
+  "wp-effizienz-je-kelvin": {
+    "value": "rund 2 bis 3 % je Kelvin",
+    "label": "Effizienzgewinn einer Wärmepumpe je Kelvin niedrigerer Vorlauftemperatur (Faustwert)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Faustwert aus der Fachpraxis; mit Quelle belegen (Fraunhofer ISE, BWP oder Herstellerkennlinien)."
+  },
+  "heizkoerper-leistung-nt": {
+    "value": "bei 55/45 °C rund 50 %, bei 45/35 °C rund 30 % der Normleistung (75/65/20 °C)",
+    "label": "Leistung eines Heizkörpers bei niedrigeren Systemtemperaturen im Verhältnis zur Normleistung",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Berechnet mit logarithmischer Übertemperatur und Heizkörperexponent n = 1,3 (DIN EN 442). Mit Herstellertabellen abgleichen."
+  },
+  "f-gase-schwelle": {
+    "value": "ab 5 t CO₂-Äquivalent Kältemittel (hermetisch geschlossene, gekennzeichnete Geräte ab 10 t)",
+    "label": "Schwelle für Pflicht-Dichtheitskontrollen bei Wärmepumpen nach Art. 5 Verordnung (EU) 2024/573",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt – Wärmepumpen (F-Gase)",
+      "url": "https://www.umweltbundesamt.de/themen/klima-energie/fluorierte-treibhausgase-fckw/anwendungsbereiche-emissionsminderung/waermepumpen"
+    },
+    "note": "Wortlaut von Art. 5 in EUR-Lex prüfen."
+  },
+  "f-gase-intervall": {
+    "value": "mindestens alle 12 Monate, mit Leckage-Erkennungssystem alle 24 Monate",
+    "label": "Intervall der Dichtheitskontrolle bei 5 bis unter 50 t CO₂-Äquivalent (Verordnung (EU) 2024/573)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt – FAQ F-Gas-Verordnung, Abschnitt 2: Dichtheitskontrollen",
+      "url": "https://www.umweltbundesamt.de/themen/klima-energie/fluorierte-treibhausgase-fckw/rechtliche-regelungen/haeufig-gestellte-fragen-zur-f-gas-verordnung/abschnitt-2-dichtheitskontrollen"
+    },
+    "note": "Intervalle aus Art. 5 Abs. 3 prüfen."
+  },
+  "gwp-r32": {
+    "value": "675",
+    "label": "Treibhauspotenzial (GWP) des Kältemittels R32",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Wert aus Anhang I der Verordnung (EU) 2024/573 prüfen und Quelle ergänzen."
+  }
+}

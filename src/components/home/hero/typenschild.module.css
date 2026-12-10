@@ -1,0 +1,112 @@
+/*
+ * Homepage hero "Typenschild": one orchestrated moment on load. The photo opens from the bottom, then the rating
+ * plate is "screwed on": it arrives slightly turned and too high, overshoots and settles (anticipation, follow-through).
+ * The text lines rise one after the other. Only transform, opacity and clip-path. Reduced motion: all there at once.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .photo { animation: open 1200ms var(--ease-flow) 150ms both; }
+  .plate { animation: screw 1100ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) 900ms both; }
+  .line { animation: line 800ms var(--ease-settle) both; animation-delay: calc(var(--i) * 90ms); }
+}
+:global(html[data-quality="reduziert"]) .photo,
+:global(html[data-quality="reduziert"]) .plate,
+:global(html[data-quality="reduziert"]) .line { animation: none; }
+@keyframes open { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes screw { from { opacity: 0; transform: translateY(-2.5rem) rotate(-6deg); } }
+@keyframes line { from { opacity: 0; transform: translateY(1rem); } }
+
+/* brushed metal: fine horizontal grain over a light steel tone, light from the top left */
+.metal {
+  background-color: #e4e2dd;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 40%, rgba(7, 6, 4, 0.05)),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.35) 0 1px, transparent 1px 3px);
+}
+/* a slotted screw head */
+.screw {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #f4f2ee, #9d9a93);
+  box-shadow: inset 0 0 0 1px rgba(7, 6, 4, 0.25);
+  position: relative;
+}
+.screw::after {
+  content: "";
+  position: absolute;
+  inset: 45% 12%;
+  background: rgba(7, 6, 4, 0.45);
+  transform: rotate(var(--r, 35deg));
+}
+
+/* ── headline: the promise builds up letter by letter, each letter rising out of its own line ── */
+.word { display: inline-block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; vertical-align: top; }
+.char { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .char { animation: char 800ms var(--ease-settle) both; animation-delay: calc(250ms + var(--c) * 26ms); }
+}
+:global(html[data-quality="reduziert"]) .char { animation: none; }
+@keyframes char { from { transform: translateY(105%) rotate(8deg); } }
+
+/* ── pointer stage (HeroBuehne sets --px, --py, --on) ── */
+/* the photo: a small shift against the pointer, like looking into the room */
+.view {
+  transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -10px), 0) scale(1.06);
+  will-change: transform;
+}
+/* a warm light that follows the pointer over the photo */
+.glow {
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(circle at center, rgba(255, 205, 140, 0.42), rgba(255, 205, 140, 0) 28%);
+  mix-blend-mode: soft-light;
+  opacity: var(--on);
+  transform: translate3d(calc(var(--px) * 30%), calc(var(--py) * 30%), 0);
+  pointer-events: none;
+}
+/* the rating plate tilts towards the pointer ... */
+.tilt {
+  transform: perspective(900px) rotateY(calc(var(--px) * 12deg)) rotateX(calc(var(--py) * -9deg)) translate3d(calc(var(--px) * 12px), calc(var(--py) * 8px), 0);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+/* ... and its metal catches the light */
+.sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.sheen::before {
+  content: "";
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.75) 50%, transparent 62%);
+  transform: translateX(calc(var(--px) * 45% - 10%));
+  opacity: calc(0.25 + var(--on) * 0.75);
+}
+
+/* ── scroll: the plate lifts off the photo while the hero leaves the screen ── */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lift { animation: lift linear both; animation-timeline: view(); animation-range: exit 0% exit 80%; }
+    .sink { animation: sink linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  }
+}
+@keyframes lift { to { transform: translateY(-5rem); } }
+@keyframes sink { to { transform: translateY(3rem) scale(0.97); } }
+
+/* ── editorial hero: the panorama opens from the left, then drifts with the scroll ── */
+@media (prefers-reduced-motion: no-preference) {
+  .pano { animation: pano 1400ms var(--ease-flow) 500ms both; }
+}
+:global(html[data-quality="reduziert"]) .pano { animation: none; }
+@keyframes pano { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.drift { transform: scale(1.18); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .drift { animation: drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  }
+}
+@keyframes drift { from { transform: scale(1.18) translateY(-7%); } to { transform: scale(1.18) translateY(7%); } }

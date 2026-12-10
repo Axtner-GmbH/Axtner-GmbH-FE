@@ -1,0 +1,198 @@
+{
+  "wasser-vollbad": {
+    "value": "rund 200 Liter",
+    "label": "Wasserbedarf eines Vollbads in der Badewanne (je nach Wannengröße)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt: Pressemitteilung 40/2014 – Wassersparen: sinnvoll, ausgereizt, übertrieben?",
+      "url": "https://www.umweltbundesamt.de/presse/pressemitteilungen/wassersparen-sinnvoll-ausgereizt-uebertrieben"
+    },
+    "note": "UBA-Angabe von 2014. Andere Quellen nennen rund 140 Liter; körpergeformte Sparwannen fassen deutlich weniger, große Wannen mehr. Prüfen, ob eine aktuellere UBA-Zahl vorliegt."
+  },
+  "wasser-dusche-10min": {
+    "value": "im Schnitt rund 100 Liter",
+    "label": "Wasserbedarf beim Duschen von 10 Minuten",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt: Pressemitteilung 40/2014 – Wassersparen: sinnvoll, ausgereizt, übertrieben?",
+      "url": "https://www.umweltbundesamt.de/presse/pressemitteilungen/wassersparen-sinnvoll-ausgereizt-uebertrieben"
+    },
+    "note": "UBA-Angabe von 2014; hängt stark vom Durchfluss der Brause ab."
+  },
+  "duschkopf-durchfluss": {
+    "value": "12 bis 15 Liter pro Minute (herkömmliche Brause), 6 bis 9 Liter pro Minute (Sparbrause)",
+    "label": "Durchfluss von Duschbrausen",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt: Umwelttipps – Warmwasser",
+      "url": "https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/heizen-bauen/warmwasser"
+    },
+    "note": "Laut UBA-Seite, Stand der Seite prüfen."
+  },
+  "dusche-wanne-grenze": {
+    "value": "mehr als 10 Minuten bei 15 Litern pro Minute",
+    "label": "Duschdauer, ab der eine Dusche mehr Wasser verbrauchen kann als ein Wannenbad",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt: Umwelttipps – Warmwasser",
+      "url": "https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/heizen-bauen/warmwasser"
+    }
+  },
+  "sparduschkopf-ersparnis": {
+    "value": "rund 20.000 Liter Wasser pro Jahr im Zwei-Personen-Haushalt",
+    "label": "Einsparung durch einen wassersparenden Duschkopf (Berechnung Öko-Institut, zitiert vom UBA)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt: Umwelttipps – Warmwasser",
+      "url": "https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/heizen-bauen/warmwasser"
+    }
+  },
+  "rutsch-r-klassen": {
+    "value": "R9 bis R13",
+    "label": "Bewertungsgruppen der Rutschhemmung für Bereiche, die mit Schuhen begangen werden (Prüfung auf der schiefen Ebene, DIN 51130); R9 geringste, R13 höchste Rutschhemmung",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Trittsicherheit – Bewertungsklassen",
+      "url": "https://www.baunetzwissen.de/drucken/trittsicherheit-bewertungsklassen-50711"
+    },
+    "note": "Gilt für gewerbliche Arbeitsbereiche; für Privatbäder gibt es keine Pflicht. Prüfnorm DIN 51130 gegen aktuelle Fassung prüfen."
+  },
+  "rutsch-barfuss": {
+    "value": "A, B und C",
+    "label": "Bewertungsgruppen der Rutschhemmung für nassbelastete Barfußbereiche (DGUV Information 207-006, Prüfung nach DIN 51097); Anforderung steigt von A nach C",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "DGUV Information 207-006: Anforderungen an Bodenbeläge in nassbelasteten Barfußbereichen",
+      "url": "https://vorschriften.bgn-branchenwissen.de/daten/dguv/207_006/3.htm"
+    },
+    "note": "Gilt verbindlich für gewerbliche Barfußbereiche (Bäder, Saunen); im Privatbad Orientierung. Aktuelle Ausgabe auf dguv.de prüfen."
+  },
+  "din18534-klassen": {
+    "value": "W0-I (gering) bis W3-I (sehr hoch)",
+    "label": "Wassereinwirkungsklassen für die Abdichtung von Innenräumen nach DIN 18534",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Wassereinwirkungsklassen",
+      "url": "https://www.baunetzwissen.de/drucken/wassereinwirkungsklassen-8432878"
+    },
+    "note": "Normtext DIN 18534-1 (DIN Media) für die verbindliche Einstufung prüfen."
+  },
+  "din18534-beispiele": {
+    "value": "W0-I: Wandflächen außerhalb der Dusche · W1-I: Wände in Duschen und über Badewannen, Badböden ohne hohe Wassereinwirkung aus dem Duschbereich · W2-I: Bodenflächen mit Abläufen oder Rinnen bei häufiger Wassereinwirkung (Einzelfallbewertung)",
+    "label": "Typische Zuordnung der Flächen im Wohnungsbad zu den Wassereinwirkungsklassen nach DIN 18534",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Wassereinwirkungsklassen",
+      "url": "https://www.baunetzwissen.de/drucken/wassereinwirkungsklassen-8432878"
+    },
+    "note": "Zuordnung bodengleicher Duschen (W1-I oder W2-I) wird in Fachquellen unterschiedlich angegeben; im Einzelfall durch den Fachbetrieb festlegen."
+  },
+  "feinsteinzeug-wasseraufnahme": {
+    "value": "höchstens 0,5 %",
+    "label": "Wasseraufnahme trockengepresster Fliesen der Gruppe BIa nach DIN EN 14411 (typisch für Feinsteinzeug)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Wasseraufnahme von Fliesen und Platten",
+      "url": "https://www.baunetzwissen.de/fliesen-und-platten/fachwissen/anforderungen/wasseraufnahme-156831"
+    },
+    "note": "Zuordnung des einzelnen Produkts immer am Herstellerdatenblatt prüfen."
+  },
+  "wc-abstand-seitlich": {
+    "value": "mindestens 20 cm",
+    "label": "Abstand vom Rand des WCs zur nächsten Wand oder zum nächsten Sanitärobjekt",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Abstände von Sanitärobjekten",
+      "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abstaende-von-sanitaerobjekten-172700"
+    },
+    "note": "Planungswert aus der zurückgezogenen DIN 18022, in der Praxis weiter üblich. Herstellermaße beachten."
+  },
+  "bewegungsflaeche-objekte": {
+    "value": "vor dem WC 120 bis 135 cm, vor dem Waschtisch 100 bis 145 cm, vor der Dusche 130 bis 175 cm, vor der Badewanne 120 bis 150 cm",
+    "label": "Bewegungsfläche vor Sanitärobjekten, gemessen ab der Installationswand (Objekt eingeschlossen)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Abstände von Sanitärobjekten",
+      "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abstaende-von-sanitaerobjekten-172700"
+    },
+    "note": "Planungswerte, keine verbindliche Norm (DIN 18022 ersatzlos zurückgezogen). Für barrierefreie Bäder gilt DIN 18040-2."
+  },
+  "objektmasse-sanitaer": {
+    "value": "Handwaschbecken ab 50 × 40 cm, Einzelwaschtisch ab 60 × 55 cm, Doppelwaschtisch ab 120 cm Breite, Duschwanne ab 80 × 80 cm, Badewanne ab 170 × 75 cm",
+    "label": "Übliche Mindestmaße von Sanitärobjekten (Breite × Tiefe)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Abmessungen von Sanitärobjekten",
+      "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abmessungen-von-sanitaerobjekten-172702"
+    },
+    "note": "Richtwerte; es gibt kleinere Sonderformate."
+  },
+  "waschtisch-hoehe-richtwert": {
+    "value": "Richtwert 85 cm, bis 95 cm möglich",
+    "label": "Höhe der Waschtisch-Oberkante für Erwachsene",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Abmessungen von Sanitärobjekten",
+      "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abmessungen-von-sanitaerobjekten-172702"
+    }
+  },
+  "wanne-bewegungsraum": {
+    "value": "mindestens 55 cm, ideal etwa 105 cm",
+    "label": "Bewegungsraum entlang der Einbau-Badewanne",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Abmessungen von Sanitärobjekten",
+      "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abmessungen-von-sanitaerobjekten-172702"
+    }
+  },
+  "vde-schutzbereich-1": {
+    "value": "bis 225 cm Höhe über dem Fußboden; bei Duschen ohne Wanne im Radius von 120 cm um den festen Wasserauslass",
+    "label": "Ausdehnung des Schutzbereichs 1 im Bad nach DIN VDE 0100-701",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Baunetz Wissen: Elektrische Schutzbereiche im Bad",
+      "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/elektroinstallationen/elektrische-schutzbereiche-im-bad-172830"
+    },
+    "note": "Laut DKE ist DIN VDE 0100-701:2025-06 die aktuelle Fassung; Werte gegen die Neuausgabe prüfen. Elektroarbeiten nur durch Elektrofachbetrieb."
+  },
+  "preis-wanne-zu-dusche": {
+    "value": null,
+    "label": "Richtwert Umbau Badewanne zu bodengleicher Dusche inkl. Abdichtung und Fliesen (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Aus Axtner Budget Rule übernehmen."
+  },
+  "preis-fliesen-m2": {
+    "value": null,
+    "label": "Richtwert Fliesenarbeiten je m² inkl. Material, nach Format (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Aus Axtner Budget Rule übernehmen; getrennt nach Standardformat und Großformat."
+  },
+  "preis-fugenlos-m2": {
+    "value": null,
+    "label": "Richtwert fugenlose Wandgestaltung (Mikrozement, Paneele, Kalkputz) je m² (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Nur angeben, wenn Axtner diese Oberflächen selbst oder über Partner anbietet."
+  }
+}

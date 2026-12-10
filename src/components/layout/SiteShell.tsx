@@ -1,0 +1,36 @@
+import { BackToTop } from "@/components/layout/BackToTop";
+import { SideContactBar, SkipLink, TopBar } from "@/components/layout/Chrome";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { MobileDock } from "@/components/layout/MobileDock";
+import { SiteSearch } from "@/components/search/SiteSearch";
+import { Cursor } from "@/components/motion/Cursor";
+import { PageCurtain } from "@/components/motion/PageCurtain";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { legalNav } from "@/content/settings";
+import { getNavigation, getSettings } from "@/lib/data";
+
+/** Header, footer and global helpers of the website (used by the (site) layout and the global 404 page). */
+export async function SiteShell({ children }: { children: React.ReactNode }) {
+  const [settings, nav] = await Promise.all([getSettings(), getNavigation()]);
+  return (
+    <>
+      <SkipLink />
+      <TopBar settings={settings} />
+      <Header nav={nav} settings={settings} />
+      <main id="inhalt" tabIndex={-1} className="outline-none">
+        {children}
+      </main>
+      <Footer settings={settings} legal={legalNav} nav={nav} />
+      {/* room for the mobile dock, so it never covers the last footer line */}
+      <div aria-hidden className="h-16 bg-kalk md:hidden" />
+      <SideContactBar settings={settings} />
+      <MobileDock phoneHref={settings.phoneHref} phone={settings.phone} />
+      <SiteSearch />
+      <BackToTop />
+      <SmoothScroll />
+      <Cursor />
+      <PageCurtain />
+    </>
+  );
+}

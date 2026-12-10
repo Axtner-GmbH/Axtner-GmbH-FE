@@ -1,0 +1,114 @@
+{
+  "slug": "ratgeber/bad/fliesen-auswahl",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "Badfliesen auswählen: Format & Rutschhemmung | Axtner",
+  "description": "Großformat oder Mosaik, matt oder glänzend: So wählen Sie Badfliesen nach Format, Material und Rutschhemmung (R-Klasse) richtig aus.",
+  "h1": "Badfliesen auswählen: Format, Material, Rutschfestigkeit",
+  "navLabel": "Fliesen auswählen",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Wenn Sie Fliesen fürs Bad auswählen, ist glasiertes oder unglasiertes Feinsteinzeug in den meisten Fällen die richtige Wahl: Es nimmt kaum Wasser auf, ist robust und in fast jedem Format erhältlich. Das Format richtet sich nach dem Einsatzort – große Platten für ruhige Wände und Böden, kleinere Formate oder Mosaik dort, wo der Boden Gefälle braucht. Auf dem Boden, besonders in der Dusche, zählt außerdem die Rutschhemmung: Fragen Sie nach einer Barfuß-Klassifizierung, nicht nur nach der R-Klasse.",
+  "primaryKeyword": "Fliesen Bad auswählen",
+  "secondaryKeywords": ["Badfliesen Größe", "Feinsteinzeug Bad", "Rutschhemmung Fliesen", "Fliesen Dusche rutschfest"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-fliesen-auswahl", "alt": "Großformatige, matte Bodenfliesen in warmem Greige neben einer Wand mit kleinformatigen, glasierten Fliesen in Sandtönen" },
+  "body": [
+    { "type": "h2", "id": "material", "text": "Welches Material eignet sich fürs Bad?" },
+    { "type": "p", "text": "Keramische Fliesen unterscheiden sich vor allem darin, wie viel Wasser der Scherben aufnimmt. Je dichter das Material, desto unempfindlicher ist es gegen Feuchtigkeit, Frost und Flecken. Fliesen der Gruppe BIa nach DIN EN 14411, zu der Feinsteinzeug typischerweise gehört, haben eine Wasseraufnahme von {{f:feinsteinzeug-wasseraufnahme}}." },
+    { "type": "table", "caption": "Fliesenmaterialien im Bad im Vergleich", "head": ["Material", "Eigenschaften", "Geeignet für", "Zu beachten"], "rows": [
+      ["Feinsteinzeug", "sehr dicht, hart, kaum Wasseraufnahme", "Boden und Wand, Dusche, große Formate", "harter Scherben, Zuschnitte brauchen Erfahrung"],
+      ["Steingut", "poröser Scherben, immer glasiert, leicht zu schneiden", "Wandflächen", "nicht für Böden; Glasur schützt den Scherben"],
+      ["Steinzeug", "dichter als Steingut, weniger als Feinsteinzeug", "Boden und Wand", "Herstellerangaben zur Wasseraufnahme prüfen"],
+      ["Naturstein", "jede Platte ein Unikat, warme Haptik", "Boden, Waschtischbereich, Akzente", "je nach Gestein empfindlich gegen Säuren und Kalk, Imprägnierung nötig"],
+      ["Glas- und Keramikmosaik", "kleine Steine auf Netz, viele Fugen", "Duschboden mit Gefälle, Nischen, Akzente", "Fugenanteil hoch, Reinigung aufwendiger"]
+    ], "note": "Allgemeine Materialeigenschaften; maßgeblich sind die technischen Angaben im Datenblatt der jeweiligen Fliese." },
+    { "type": "p", "text": "Ob die Fliese glasiert oder unglasiert ist, verändert Optik und Pflege: Glasierte Oberflächen sind farbig und leicht zu reinigen, unglasiertes, durchgefärbtes Feinsteinzeug zeigt Abnutzung und Kanten kaum." },
+
+    { "type": "h2", "id": "format", "text": "Das richtige Format: Großformat, Standard oder Mosaik" },
+    { "type": "p", "text": "Das Fliesenformat prägt die Raumwirkung stärker als die Farbe. Große Platten mit wenigen Fugen wirken ruhig und großzügig, kleine Formate lebendig und handwerklich. Technisch gilt: Je größer die Fliese, desto ebener muss der Untergrund sein und desto aufwendiger ist die Verlegung." },
+    { "type": "table", "caption": "Fliesenformate und ihr Einsatz im Bad (Orientierung)", "head": ["Format", "Wirkung", "Stärken", "Grenzen"], "rows": [
+      ["Mosaik (bis etwa 5 × 5 cm)", "lebendig, kleinteilig", "folgt Gefälle in alle Richtungen, rutschhemmend durch Fugen", "viele Fugen, Pflegeaufwand"],
+      ["Klein- und Mittelformat (10 × 10 bis 30 × 30 cm)", "klassisch, handwerklich", "flexibel bei Gefälle und Ecken", "unruhiger auf großen Flächen"],
+      ["Standard (30 × 60 cm)", "ausgewogen", "vielseitig, gut zu verarbeiten", "wenig – der Allrounder"],
+      ["Großformat (60 × 120 cm und mehr)", "ruhig, fugenarm", "wenige Fugen, leicht zu reinigen", "sehr ebener Untergrund nötig, Gefälle nur in eine Richtung (mit Duschrinne)"],
+      ["Langformat (z. B. 20 × 120 cm, Holzoptik)", "gerichtet, wohnlich", "Raum wirkt länger", "Verlegung mit geringem Versatz, damit sich Kanten nicht abzeichnen"]
+    ], "note": "Formatangaben als Orientierung; Verlegeregeln nach Herstellerangabe." },
+    { "type": "callout", "variant": "tip", "title": "Großformat in der bodengleichen Dusche", "text": "Große Platten lassen sich nur in einer Ebene neigen. Mit einer Duschrinne an der Wand fällt der Boden in eine Richtung ab, und Sie können das Format aus dem Bad in die Dusche weiterführen. Bei einem Punktablauf in der Mitte braucht der Boden ein Gefälle in vier Richtungen – dafür eignen sich kleinere Formate oder Mosaik besser. Mehr dazu im Glossar unter [Duschrinne](/glossar/duschrinne) und im Artikel [Bodengleiche Dusche planen](/ratgeber/bad/bodengleiche-dusche)." },
+    { "type": "p", "text": "In kleinen Bädern gilt: Weniger Fugen beruhigen den Raum. Ein mittleres bis großes Format, an Wand und Boden gleich, lässt Grenzen verschwimmen. Weitere Ideen für wenig Fläche finden Sie im Artikel [Kleines Bad gestalten](/ratgeber/bad/kleines-bad-gestalten)." },
+
+    { "type": "h2", "id": "rutschhemmung", "text": "Rutschhemmung: R-Klasse und Barfuß-Klasse verstehen" },
+    { "type": "p", "text": "Für die Rutschhemmung gibt es zwei Bewertungssysteme, die oft verwechselt werden. Die **R-Klassen** {{f:rutsch-r-klassen}} beschreiben, wie rutschhemmend ein Belag mit Schuhen ist. Für nasse Bereiche, die man barfuß betritt, gibt es eigene Bewertungsgruppen {{f:rutsch-barfuss}}. Beide Systeme stammen aus dem gewerblichen Bereich; für das private Bad schreiben sie nichts vor, sind aber die beste Orientierung." },
+    { "type": "table", "caption": "Rutschhemmung im Privatbad (Orientierung)", "head": ["Bereich", "Worauf achten", "Hinweis"], "rows": [
+      ["Badboden außerhalb der Dusche", "matte oder leicht strukturierte Oberfläche", "Hochglanz wird nass rutschig"],
+      ["Boden der bodengleichen Dusche", "Fliese mit Barfuß-Klassifizierung (A, B oder C)", "Mosaik verbessert die Trittsicherheit durch die vielen Fugen"],
+      ["Bad für ältere Menschen", "höhere Barfuß-Gruppe, kontrastreiche Gestaltung", "siehe Barrierefreies Bad planen"],
+      ["Wandflächen", "keine Anforderung", "Glanz und Struktur frei wählbar"]
+    ], "note": "Orientierungswerte; die Klassifizierung steht im Datenblatt der Fliese. Gewerbliche Anforderungen nach DGUV gelten nicht für Privatbäder." },
+    { "type": "p", "text": "Stärker rutschhemmende Oberflächen sind rauer und brauchen etwas mehr Reinigung. Für die Dusche ist das ein guter Tausch; im übrigen Bad reicht meist eine matte Oberfläche. Wer für das Alter vorsorgt, findet weitere Hinweise im Artikel [Barrierefreies Bad planen](/ratgeber/bad/barrierefreies-bad-planen)." },
+
+    { "type": "h2", "id": "oberflaeche-farbe", "text": "Oberfläche, Farbe und Fuge" },
+    { "type": "ul", "items": [
+      "**Matt oder glänzend:** Matte Oberflächen wirken ruhig und zeigen Wasserflecken weniger. Glänzende Wandfliesen reflektieren Licht und machen dunkle Bäder heller.",
+      "**Farbe:** Helle, warme Töne wie Sand, Greige oder gebrochenes Weiß sind zeitlos. Kräftige Farben wirken am besten als Akzent, etwa in einer Nische oder an einer Wand.",
+      "**Optiken:** Beton-, Stein- und Holzoptik in Feinsteinzeug verbinden die Wirkung des Vorbilds mit der Pflegeleichtigkeit keramischer Fliesen.",
+      "**Fugenfarbe:** Eine Fuge im Ton der Fliese beruhigt die Fläche, eine Kontrastfuge betont das Raster. Helle Bodenfugen verfärben sich schneller.",
+      "**Fugenmaterial:** In stark beanspruchten Bereichen wie der Dusche sind besonders dichte Fugenmörtel sinnvoll. Silikonfugen in Ecken und Anschlüssen sind Wartungsfugen und müssen regelmäßig erneuert werden."
+    ] },
+    { "type": "p", "text": "Wenn Sie sich nicht sicher sind, welcher Stil zu Ihnen passt, hilft ein Blick in unsere [Badinspiration und Musterbäder](/leistungen/bad/badinspiration-und-musterbaeder) oder auf die aktuellen [Badtrends](/ratgeber/bad/badtrends). Nicht jede Wand muss gefliest werden: Welche Flächen auch ohne Fliesen auskommen, beschreibt der Artikel [Bad ohne Fliesen: Alternativen](/ratgeber/bad/bad-ohne-fliesen)." },
+
+    { "type": "h2", "id": "technik", "text": "Was unter der Fliese passiert: Untergrund, Abdichtung, Fußbodenheizung" },
+    { "type": "p", "text": "Fliesen selbst sind wasserdicht, Fugen nicht. Deshalb braucht jeder Nassbereich unter der Fliese eine Abdichtung. Die DIN 18534 teilt die Flächen nach der Wasserbelastung in Wassereinwirkungsklassen ein: {{f:din18534-klassen}}. Im Wohnungsbad gilt typischerweise: {{f:din18534-beispiele}}. Welche Klasse für Ihr Bad gilt, legt der Fachbetrieb fest." },
+    { "type": "ul", "items": [
+      "**Ebenheit:** Großformate brauchen einen sehr ebenen Untergrund. Alte Fliesen oder unebener Estrich müssen vorher ausgeglichen werden.",
+      "**Verlegung auf alten Fliesen:** möglich, wenn der Altbelag fest und tragfähig ist und die Aufbauhöhe passt. Türen, Anschlüsse und Abläufe müssen dazu passen.",
+      "**Fußbodenheizung:** Keramische Fliesen leiten Wärme gut und eignen sich sehr gut. Wie sich eine Fußbodenheizung nachträglich einbauen lässt, erklärt der Heizungsratgeber [Fußbodenheizung nachrüsten](/ratgeber/heizung/fussbodenheizung-nachruesten)."
+    ] },
+    { "type": "p", "text": "Grundlagen zur Abdichtung erklärt unser Glossar unter [Abdichtung im Bad](/glossar/abdichtung-im-bad)." },
+
+    { "type": "h2", "id": "menge-kosten", "text": "Fliesenmenge und Kosten planen" },
+    { "type": "p", "text": "Bestellen Sie Fliesen immer mit Reserve für Zuschnitt und Bruch und heben Sie einige Fliesen für spätere Reparaturen auf – Farbchargen können sich unterscheiden. Als Orientierung aus der Praxis rechnen viele Planer mit rund 10 Prozent Verschnitt bei gerader Verlegung und mehr bei diagonaler Verlegung, kleinen Räumen oder vielen Ecken. Ihren genauen Bedarf inklusive Kleber und Fugenmasse ermitteln Sie mit dem [Fliesenbedarf-Rechner](/rechner/fliesenbedarf)." },
+    { "type": "p", "text": "Die Kosten für Fliesenarbeiten hängen stark von Format, Untergrund und Verlegemuster ab. Großformate und Mosaik sind in der Verlegung aufwendiger als Standardformate. Richtwert: {{f:preis-fliesen-m2}}. Den Kostenrahmen für Ihr ganzes Bad berechnet der [Bad-Budgetkalkulator](/leistungen/planungshilfen/bad-budgetkalkulator)." },
+    { "type": "praxis", "text": null },
+
+    { "type": "checklist", "title": "Checkliste Fliesenauswahl", "items": [
+      "Für Boden und Dusche Feinsteinzeug oder ein Material mit geringer Wasseraufnahme wählen",
+      "Format passend zum Ablauf wählen: Großformat mit Rinne, kleines Format oder Mosaik mit Punktablauf",
+      "Für den Duschboden eine Fliese mit Barfuß-Klassifizierung anfragen",
+      "Matte Oberfläche am Boden, Glanz nur an der Wand",
+      "Fugenfarbe und Fugenmaterial festlegen",
+      "Untergrund und Aufbauhöhe vom Fachbetrieb prüfen lassen",
+      "Menge mit Verschnitt berechnen und Reservefliesen aufbewahren",
+      "Muster vor Ort bei Tages- und Kunstlicht ansehen"
+    ] },
+    { "type": "p", "text": "Bei Axtner planen wir Fliesen als Teil Ihrer [Badmodernisierung](/leistungen/bad/badmodernisierung) – abgestimmt auf Abdichtung, Abläufe und Möbel. Passende Waschtische und Möbel finden Sie in unserer [Produktübersicht](/produkte); worauf es bei der Möbelwahl ankommt, beschreibt [Badmöbel auswählen](/ratgeber/bad/badmoebel-auswahl)." }
+  ],
+  "faq": [
+    { "question": "Welche Fliesen sind am besten fürs Bad?", "answer": "Für Boden und Dusche ist Feinsteinzeug meist die beste Wahl, weil es kaum Wasser aufnimmt und sehr robust ist. An der Wand außerhalb der Dusche eignen sich auch glasierte Steingutfliesen. Naturstein ist möglich, braucht aber mehr Pflege." },
+    { "question": "Welche R-Klasse brauche ich im Bad?", "answer": "Die R-Klassen beschreiben die Rutschhemmung mit Schuhen und sind für gewerbliche Räume gedacht. Für das private Bad gibt es keine Pflicht. Für den Duschboden ist die Barfuß-Klassifizierung A, B oder C aussagekräftiger; im übrigen Bad genügt meist eine matte Oberfläche." },
+    { "question": "Sind große Fliesen im kleinen Bad sinnvoll?", "answer": "Ja, oft sogar besonders. Wenige Fugen beruhigen den Raum und lassen ihn größer wirken. Voraussetzung ist ein sehr ebener Untergrund und genug Fläche, damit nicht zu viele Zuschnitte entstehen." },
+    { "question": "Kann ich große Fliesen in der bodengleichen Dusche verlegen?", "answer": "Ja, wenn das Wasser über eine Duschrinne abläuft. Dann fällt der Boden nur in eine Richtung ab. Bei einem Punktablauf mit Gefälle in vier Richtungen sind kleinere Formate oder Mosaik besser geeignet." },
+    { "question": "Wie viele Fliesen sollte ich als Reserve kaufen?", "answer": "Als Orientierung aus der Praxis werden rund 10 Prozent Verschnitt bei gerader Verlegung eingeplant, bei diagonaler Verlegung oder vielen Ecken mehr. Heben Sie außerdem einige Fliesen derselben Charge für spätere Reparaturen auf." },
+    { "question": "Matte oder glänzende Fliesen im Bad?", "answer": "Am Boden sind matte Fliesen sicherer, weil sie nass weniger rutschig sind und Wasserflecken weniger zeigen. An der Wand können glänzende Fliesen ein dunkles Bad aufhellen." }
+  ],
+  "sources": [
+    { "title": "Fachverband Fliesen und Naturstein im ZDB", "url": "https://www.fachverband-fliesen.de/", "accessedOn": "2026-12-07" },
+    { "title": "Baunetz Wissen: Wasseraufnahme von Fliesen und Platten", "url": "https://www.baunetzwissen.de/fliesen-und-platten/fachwissen/anforderungen/wasseraufnahme-156831", "accessedOn": "2026-12-07" },
+    { "title": "Baunetz Wissen: Trittsicherheit – Bewertungsklassen", "url": "https://www.baunetzwissen.de/drucken/trittsicherheit-bewertungsklassen-50711", "accessedOn": "2026-12-07" },
+    { "title": "DGUV Information 207-006: Bodenbeläge für nassbelastete Barfußbereiche", "url": "https://vorschriften.bgn-branchenwissen.de/daten/dguv/207_006/3.htm", "accessedOn": "2026-12-07" },
+    { "title": "Baunetz Wissen: Wassereinwirkungsklassen nach DIN 18534", "url": "https://www.baunetzwissen.de/drucken/wassereinwirkungsklassen-8432878", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Badsanierung: der große Ratgeber", "href": "/ratgeber/bad", "text": "Alle Schritte zum neuen Bad" },
+    { "label": "Bad ohne Fliesen", "href": "/ratgeber/bad/bad-ohne-fliesen", "text": "Mikrozement, Paneele und Putz im Vergleich" },
+    { "label": "Maße im Bad", "href": "/ratgeber/bad/masse-im-bad", "text": "Höhen und Abstände auf einen Blick" },
+    { "label": "Fliesenbedarf berechnen", "href": "/rechner/fliesenbedarf", "text": "Menge mit Verschnitt, Kleber und Fuge" },
+    { "label": "Badmodernisierung mit Axtner", "href": "/leistungen/bad/badmodernisierung", "text": "Planung und Umbau aus einer Hand" }
+  ],
+  "cta": "bad-budget",
+  "disclaimer": false,
+  "noindex": false
+}

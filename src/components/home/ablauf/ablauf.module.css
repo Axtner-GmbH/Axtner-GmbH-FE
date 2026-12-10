@@ -1,0 +1,11 @@
+/* Blueprint ground: a fine drawing grid that fades out towards the edges. Static. */
+.raster {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(7 6 4 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(7 6 4 / 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}

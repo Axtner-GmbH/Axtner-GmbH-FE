@@ -1,0 +1,110 @@
+[
+  {
+    "id": "kfw-458",
+    "name": "Heizungsförderung für Privatpersonen (KfW 458)",
+    "provider": "KfW",
+    "bundesland": null,
+    "topic": "heizung",
+    "amounts": "Grundförderung {{f:beg-heizung-grund}}, Klimageschwindigkeitsbonus {{f:beg-heizung-klimabonus}}, Einkommensbonus {{f:beg-heizung-einkommensbonus}}; zusammen höchstens {{f:beg-heizung-max-quote}} von förderfähigen Kosten bis {{f:beg-heizung-kosten-max}}.",
+    "conditions": "Neue Heizung auf Basis erneuerbarer Energien (z. B. Wärmepumpe, Biomasse, Solarthermie, Wärmenetzanschluss). Antrag mit unterschriebenem Liefer- und Leistungsvertrag mit auflösender Bedingung vor Beginn der Arbeiten.",
+    "status": "Neu gefasst zum {{f:beg-reform-datum}}",
+    "sourceUrl": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/",
+    "lastVerified": null
+  },
+  {
+    "id": "bafa-em",
+    "name": "Einzelmaßnahmen an Gebäudehülle und Anlagentechnik (BAFA, BEG EM)",
+    "provider": "BAFA",
+    "bundesland": null,
+    "topic": "effizienz",
+    "amounts": "{{f:beg-em-huelle}}; förderfähig {{f:beg-em-kosten-max}}.",
+    "conditions": "Dämmung, Fenster, Lüftungsanlagen und andere Anlagentechnik außer dem Wärmeerzeuger. Für viele Maßnahmen ist ein Energieeffizienz-Experte nötig.",
+    "status": "laufend",
+    "sourceUrl": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/effiziente_gebaeude_node.html",
+    "lastVerified": null
+  },
+  {
+    "id": "bafa-heizungsoptimierung",
+    "name": "Heizungsoptimierung (BAFA, BEG EM)",
+    "provider": "BAFA",
+    "bundesland": null,
+    "topic": "effizienz",
+    "amounts": "{{f:beg-heizungsoptimierung}}",
+    "conditions": "Zum Beispiel hydraulischer Abgleich, Austausch von Heizungspumpen, Einbau von Flächenheizungen oder Niedertemperatur-Heizkörpern.",
+    "status": "laufend",
+    "sourceUrl": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/effiziente_gebaeude_node.html",
+    "lastVerified": null
+  },
+  {
+    "id": "bafa-energieberatung",
+    "name": "Energieberatung für Wohngebäude mit individuellem Sanierungsfahrplan (iSFP)",
+    "provider": "BAFA",
+    "bundesland": null,
+    "topic": "beratung",
+    "amounts": "{{f:isfp-zuschuss}}",
+    "conditions": "Beratung durch einen gelisteten Energieeffizienz-Experten. Ein umgesetzter iSFP erhöht viele BAFA-Zuschüsse um 5 Prozentpunkte.",
+    "status": "laufend",
+    "sourceUrl": "https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_Wohngebaeude/energieberatung_wohngebaeude_node.html",
+    "lastVerified": null
+  },
+  {
+    "id": "pflegekasse-40",
+    "name": "Wohnumfeldverbessernde Maßnahmen der Pflegekasse (§ 40 SGB XI)",
+    "provider": "Pflegekasse",
+    "bundesland": null,
+    "topic": "barrierefrei",
+    "amounts": "{{f:pflege-40}}",
+    "conditions": "Anerkannter Pflegegrad (1 bis 5). Antrag vor Beginn des Umbaus bei der Pflegekasse; mehrere gleichzeitig beantragte Arbeiten gelten als eine Maßnahme.",
+    "status": "laufend",
+    "sourceUrl": "https://www.bundesgesundheitsministerium.de/pflege-zu-hause/zuschuesse-zur-wohnungsanpassung.html",
+    "lastVerified": null
+  },
+  {
+    "id": "kfw-455b",
+    "name": "Altersgerecht Umbauen – Barrierereduzierung, Zuschuss (KfW 455-B)",
+    "provider": "KfW",
+    "bundesland": null,
+    "topic": "barrierefrei",
+    "amounts": "Zuschuss für barrierereduzierende Maßnahmen",
+    "conditions": "Für Eigentümer und Mieter, unabhängig von Alter und Pflegegrad. Steht unter dem Vorbehalt verfügbarer Bundesmittel.",
+    "status": "{{f:kfw-455b}}",
+    "sourceUrl": "https://www.kfw.de/455-b",
+    "lastVerified": null
+  },
+  {
+    "id": "kfw-159",
+    "name": "Altersgerecht Umbauen – Kredit (KfW 159)",
+    "provider": "KfW",
+    "bundesland": null,
+    "topic": "barrierefrei",
+    "amounts": "{{f:kfw-159}}",
+    "conditions": "Zinsgünstiger Kredit über die Hausbank, ebenfalls unabhängig vom Alter. Antrag vor Beginn des Vorhabens.",
+    "status": "laufend",
+    "sourceUrl": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Altersgerecht-Umbauen-(159)/",
+    "lastVerified": null
+  },
+  {
+    "id": "steuer-35c",
+    "name": "Steuerermäßigung für energetische Sanierung (§ 35c EStG)",
+    "provider": "Finanzamt",
+    "bundesland": null,
+    "topic": "steuer",
+    "amounts": "{{f:steuer-35c}}",
+    "conditions": "Selbst genutztes Wohneigentum, mindestens zehn Jahre alt; Ausführung durch ein Fachunternehmen mit Bescheinigung nach amtlichem Muster. Nicht zusätzlich zu BEG-Zuschüssen für dieselbe Maßnahme.",
+    "status": "für Maßnahmen mit Abschluss vor dem 01.01.2030",
+    "sourceUrl": "https://www.gesetze-im-internet.de/estg/__35c.html",
+    "lastVerified": null
+  },
+  {
+    "id": "steuer-35a",
+    "name": "Steuerermäßigung für Handwerkerleistungen (§ 35a EStG)",
+    "provider": "Finanzamt",
+    "bundesland": null,
+    "topic": "steuer",
+    "amounts": "{{f:steuer-35a}}",
+    "conditions": "Arbeits-, Fahrt- und Maschinenkosten im eigenen Haushalt, bezahlt per Überweisung. Nicht für Kosten, die bereits öffentlich gefördert werden.",
+    "status": "laufend",
+    "sourceUrl": "https://www.gesetze-im-internet.de/estg/__35a.html",
+    "lastVerified": null
+  }
+]

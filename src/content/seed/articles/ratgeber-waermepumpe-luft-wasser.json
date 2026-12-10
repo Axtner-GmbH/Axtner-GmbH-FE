@@ -1,0 +1,114 @@
+{
+  "slug": "ratgeber/waermepumpe/luft-wasser",
+  "kind": "cluster",
+  "cluster": "waermepumpe",
+  "title": "Luft-Wasser-Wärmepumpe: Monoblock vs. Split | Axtner",
+  "description": "So arbeitet eine Luft-Wasser-Wärmepumpe: Monoblock oder Split, Aufstellort, Effizienz bei Frost und worauf Sie beim Kauf achten sollten.",
+  "h1": "Luft-Wasser-Wärmepumpe: Funktion und Bauarten",
+  "navLabel": "Luft-Wasser",
+  "eyebrow": "Ratgeber · Wärmepumpe",
+  "lead": "Eine Luft-Wasser-Wärmepumpe entzieht der Außenluft Wärme und gibt sie an das Heizungswasser ab; sie braucht weder Bohrung noch Brunnen und ist deshalb die häufigste Bauart im Einfamilienhaus. Beim Kauf entscheiden Sie vor allem zwischen Monoblock (der Kältekreis sitzt komplett im Außengerät) und Split (der Kältekreis ist auf Außen- und Innengerät verteilt). Auch bei Frost heizt sie zuverlässig – mit geringerer Effizienz, die eine gute Planung von vornherein einrechnet.",
+  "primaryKeyword": "Luft-Wasser-Wärmepumpe",
+  "secondaryKeywords": ["Monoblock oder Split", "Luftwärmepumpe Außeneinheit"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-waermepumpe-luft-wasser", "alt": "Außeneinheit einer Luft-Wasser-Wärmepumpe auf einem Betonsockel neben einer hellen Hauswand mit Kiesstreifen" },
+  "body": [
+    { "type": "h2", "id": "funktion", "text": "So arbeitet eine Luft-Wasser-Wärmepumpe" },
+    { "type": "p", "text": "Eine Luft-Wasser-Wärmepumpe ist eine Wärmepumpe, die Außenluft als Wärmequelle nutzt und Heizungswasser erwärmt. Ein Ventilator saugt Luft über einen Wärmetauscher, den Verdampfer. Das Kältemittel darin nimmt die Wärme auf, wird im Verdichter auf ein höheres Temperaturniveau gebracht und gibt die Wärme an den Heizkreis ab. Den Kältekreis Schritt für Schritt erklärt der [Wärmepumpen-Ratgeber](/ratgeber/waermepumpe)." },
+    { "type": "p", "text": "Neben dem Kältekreis gehören zu jeder Anlage:" },
+    { "type": "ul", "items": [
+      "**Hydraulikmodul oder Inneneinheit** mit Umwälzpumpe, Ventilen und Regelung.",
+      "**Warmwasserspeicher**, der über die Wärmepumpe beheizt wird.",
+      "**Elektrischer Heizstab** als Reserve für sehr kalte Tage und für die gelegentliche Desinfektion des Trinkwassers.",
+      "**Kondensatablauf**, weil die abgekühlte Luft Feuchtigkeit verliert, die abgeleitet werden muss."
+    ] },
+
+    { "type": "h2", "id": "monoblock-split", "text": "Monoblock oder Split: die Unterschiede" },
+    { "type": "p", "text": "Bei einer **Monoblock-Wärmepumpe** ist der gesamte Kältekreis im Außengerät verbaut und werkseitig befüllt. Zwischen Außen- und Innenteil fließt nur Heizungswasser. Bei einer **Split-Wärmepumpe** steht der Verdampfer außen, der Verflüssiger innen; dazwischen verlaufen Kältemittelleitungen." },
+    { "type": "table", "caption": "Monoblock und Split im Vergleich", "head": ["Merkmal", "Monoblock", "Split"], "rows": [
+      ["Kältekreis", "komplett im Außengerät, werkseitig geschlossen", "auf Außen- und Innengerät verteilt"],
+      ["Verbindungsleitungen", "Heizungswasserleitungen", "Kältemittelleitungen"],
+      ["Frostschutz", "Wasserleitungen im Freien müssen gegen Einfrieren gesichert sein", "kein Wasser im Außenbereich"],
+      ["Montage", "ohne Arbeiten am Kältekreis vor Ort", "Arbeiten am Kältekreis durch zertifiziertes Fachpersonal [PRÜFEN: Sachkundeanforderungen nach Chemikalien-Klimaschutzverordnung]"],
+      ["Leitungslänge", "möglichst kurz, wegen Wärmeverlust und Frostschutz", "auch größere Abstände möglich, nach Herstellervorgabe"],
+      ["Platz im Haus", "kleines Hydraulikmodul oder kompakte Inneneinheit", "Inneneinheit mit Verflüssiger"],
+      ["Kältemittel", "heute häufig Propan (R290)", "häufig fluorierte Kältemittel; Propan-Splitgeräte noch seltener [PRÜFEN: aktuelles Marktangebot]"]
+    ], "note": "Tendenzen, keine festen Regeln: Herstellerangaben des jeweiligen Geräts sind maßgeblich." },
+    { "type": "h3", "text": "Wann Monoblock die bessere Wahl ist" },
+    { "type": "p", "text": "Monoblock-Geräte sind die Standardlösung, wenn das Außengerät nah am Heizraum stehen kann. Weil vor Ort nicht am Kältekreis gearbeitet wird, ist die Montage einfacher und das Risiko von Undichtigkeiten geringer. Für den Frostschutz der Wasserleitungen sorgen Dämmung, Frostschutzventile oder ein Systemtrenner mit frostsicherem Zwischenkreis – das muss in der Planung stehen." },
+    { "type": "h3", "text": "Wann Split sinnvoll sein kann" },
+    { "type": "p", "text": "Split-Geräte spielen ihre Stärken aus, wenn der Weg zwischen Aufstellort und Heizraum lang ist oder keine Wasserleitungen im Freien verlaufen sollen. Dafür muss ein Fachbetrieb mit Kälteberechtigung die Leitungen verlegen, befüllen und auf Dichtheit prüfen. Je nach Kältemittelmenge fallen später zudem Dichtheitskontrollen an: {{f:f-gase-pruefung}}." },
+    { "type": "callout", "variant": "info", "title": "Sonderfall Innenaufstellung", "text": "Es gibt auch Luft-Wasser-Wärmepumpen, die komplett im Haus stehen und die Luft über Kanäle durch die Außenwand ansaugen und ausblasen. Sie brauchen keinen Platz im Garten, aber ausreichend Raum im Keller und sorgfältig geplante Luftkanäle." },
+
+    { "type": "h2", "id": "kaeltemittel", "text": "Kältemittel: warum Propan an Bedeutung gewinnt" },
+    { "type": "p", "text": "Das [Kältemittel](/glossar/kaeltemittel) ist das Arbeitsmedium im Kältekreis. Es unterscheidet sich vor allem im Treibhauspotenzial (GWP), also darin, wie stark es im Fall eines Lecks zur Erderwärmung beiträgt: {{f:kaeltemittel-gwp}}." },
+    { "type": "p", "text": "Die EU-F-Gase-Verordnung schränkt fluorierte Kältemittel schrittweise ein, unter anderem gilt {{f:f-gase-monoblock}}. Viele Hersteller setzen deshalb bei Monoblock-Geräten auf Propan (R290). Propan ist brennbar; der Hersteller legt deshalb einen Schutzbereich um das Außengerät fest, in dem sich keine Kellerfenster, Lichtschächte, Abläufe oder Zündquellen befinden dürfen. Diese Vorgabe bestimmt den Aufstellort mit." },
+
+    { "type": "h2", "id": "frost", "text": "Effizienz bei Frost: was wirklich passiert" },
+    { "type": "p", "text": "Je kälter die Außenluft und je höher die gewünschte Vorlauftemperatur, desto mehr muss der Verdichter arbeiten. Die momentane Effizienz sinkt deshalb an frostigen Tagen. Für Ihre Stromrechnung zählt aber der Jahresdurchschnitt – und sehr kalte Tage sind selten. Feldmessungen in Bestandsgebäuden zeigen Jahresarbeitszahlen von {{f:wp-jaz-bestand}}." },
+    { "type": "ul", "items": [
+      "**Abtauen:** Bei Temperaturen um den Gefrierpunkt und hoher Luftfeuchte vereist der Verdampfer. Die Wärmepumpe taut ihn regelmäßig kurz ab; dabei steigt sichtbar Dampf auf. Das ist normal.",
+      "**Heizstab:** Er springt nur ein, wenn die Wärmepumpe allein nicht reicht. Bei richtiger Auslegung läuft er selten. Ein häufig laufender Heizstab ist ein Hinweis auf eine zu knappe Auslegung oder falsche Einstellung.",
+      "**Auslegung:** Grundlage ist die Normaußentemperatur Ihres Standorts – die tiefste Temperatur, mit der die Heizlastberechnung rechnet. Im Allgäu liegt sie niedriger als etwa im Rheinland."
+    ] },
+    { "type": "p", "text": "Den Unterschied zwischen Momentwert (COP), Normwert (SCOP) und Jahreswert (JAZ) erklärt der Artikel [JAZ, COP und SCOP](/ratgeber/waermepumpe/jaz-cop-erklaert). Wie sich die Effizienz auf den Verbrauch auswirkt, zeigt [Stromverbrauch und Wärmepumpentarif](/ratgeber/waermepumpe/stromverbrauch-stromtarif)." },
+
+    { "type": "h2", "id": "aufstellort", "text": "Aufstellort: Boden, Wand oder Flachdach?" },
+    { "type": "p", "text": "Der Aufstellort entscheidet über Effizienz, Schall und Lebensdauer. Die meisten Außengeräte stehen auf einem Fundament oder Sockel im Garten; Wandkonsolen sind möglich, übertragen aber leichter Körperschall ins Haus." },
+    { "type": "checklist", "title": "Ein guter Aufstellort …", "items": [
+      "lässt der Luft freien Zu- und Abstrom, ohne dass die kalte Abluft direkt wieder angesaugt wird.",
+      "liegt mit der Ausblasrichtung weg von Terrasse, Schlafzimmerfenstern und Nachbargrundstück.",
+      "steht nicht in einer Ecke oder Nische, weil Wände den Schall reflektieren und verstärken.",
+      "ist hoch genug über dem Boden, damit Schnee und Laub den Verdampfer nicht zusetzen.",
+      "hat einen frostsicheren Kondensatablauf, etwa in ein Kiesbett oder eine Sickergrube.",
+      "hält den Schutzbereich des Herstellers ein, wenn das Gerät mit Propan arbeitet.",
+      "bleibt für Wartung und Reinigung gut zugänglich."
+    ] },
+    { "type": "p", "text": "Welche Schallwerte am Nachbarhaus gelten und wie Sie den Abstand berechnen, erklärt der Artikel [Lautstärke und Abstand zum Nachbarn](/ratgeber/waermepumpe/lautstaerke-abstand)." },
+
+    { "type": "h2", "id": "kaufkriterien", "text": "Worauf Sie beim Kauf achten sollten" },
+    { "type": "checklist", "title": "Kaufkriterien für eine Luft-Wasser-Wärmepumpe", "items": [
+      "**Leistung nach Heizlastberechnung**, nicht nach der Leistung des alten Kessels.",
+      "**Modulierender Verdichter**, der die Leistung stufenlos an den Bedarf anpasst.",
+      "**Effizienzangaben** (SCOP) für die Vorlauftemperatur, die Ihr Haus wirklich braucht, nicht nur für Fußbodenheizung.",
+      "**Schallleistungspegel** des Außengeräts; für die Förderung gilt: {{f:beg-wp-schall}}.",
+      "**Kältemittel** mit niedrigem Treibhauspotenzial und passender Schutzbereich am Aufstellort.",
+      "**Regelung** mit Schnittstelle für Photovoltaik und Steuerbarkeit durch den Netzbetreiber nach § 14a EnWG.",
+      "**Förderfähigkeit:** Das Gerät muss die technischen Mindestanforderungen erfüllen [PRÜFEN: aktuelle Liste förderfähiger Wärmepumpen und Nachweisweg nach der Neufassung].",
+      "**Service vor Ort:** Ersatzteile, Kundendienst und Wartung sollten in Ihrer Region gesichert sein."
+    ] },
+    { "type": "p", "text": "Ein Beispiel für ein aktuelles Monoblock-Gerät stellen wir in der Meldung [Brötje-Monoblock-Wärmepumpe](/news/broetje_waermepumpe_eco1) vor. Was Gerät, Montage und Nebenarbeiten kosten, lesen Sie unter [Wärmepumpe: Kosten](/ratgeber/waermepumpe/kosten)." },
+
+    { "type": "h2", "id": "vergleich", "text": "Luft-Wasser oder Erdwärme?" },
+    { "type": "p", "text": "Eine Luft-Wasser-Wärmepumpe ist günstiger in der Anschaffung, braucht keine Genehmigung für die Wärmequelle und lässt sich in fast jedem Haus nachrüsten. Eine Erdwärmepumpe arbeitet effizienter, weil das Erdreich im Winter wärmer ist als die Luft, und hat kein Außengerät. Dafür kostet die Erschließung mehr. Den Vergleich im Detail finden Sie im Artikel [Erdwärmepumpe](/ratgeber/waermepumpe/sole-wasser-erdwaerme)." },
+    { "type": "praxis", "text": null },
+    { "type": "p", "text": "Wie wir Luft-Wasser-Wärmepumpen auswählen, aufstellen und einregulieren, lesen Sie auf unserer Seite [Regenerativ heizen](/leistungen/heizung/regenerativ-heizen). Ihre Anfrage stellen Sie bequem über den [Heizungsanfrage-Assistenten](/leistungen/planungshilfen/heizungsanfrage-assistent)." }
+  ],
+  "faq": [
+    { "question": "Was ist der Unterschied zwischen Monoblock- und Split-Wärmepumpe?", "answer": "Bei der Monoblock-Wärmepumpe liegt der ganze Kältekreis im Außengerät, ins Haus führen nur Wasserleitungen. Bei der Split-Wärmepumpe ist der Kältekreis auf Außen- und Innengerät verteilt und über Kältemittelleitungen verbunden. Monoblock ist einfacher zu montieren, Split erlaubt längere Wege." },
+    { "question": "Funktioniert eine Luft-Wasser-Wärmepumpe bei minus 15 Grad?", "answer": "Ja. Moderne Geräte heizen auch bei zweistelligen Minusgraden, allerdings mit geringerer Effizienz. Weil sehr kalte Tage selten sind, wirkt sich das auf die Jahresarbeitszahl wenig aus. Für Extremtage ist ein Heizstab eingebaut, der bei richtiger Auslegung kaum läuft." },
+    { "question": "Warum dampft meine Wärmepumpe im Winter?", "answer": "Das ist der Abtauvorgang. Bei feuchtkaltem Wetter bildet sich Eis am Verdampfer. Die Wärmepumpe taut es regelmäßig ab, dabei entsteht sichtbarer Dampf und Tauwasser. Das ist normal und gehört zum Betrieb. Wichtig ist ein frostsicherer Kondensatablauf." },
+    { "question": "Darf eine Propan-Wärmepumpe direkt an der Hauswand stehen?", "answer": "Ja, wenn der Schutzbereich des Herstellers eingehalten wird. In diesem Bereich dürfen keine Kellerfenster, Lichtschächte, Abläufe oder Zündquellen liegen, weil sich austretendes Propan am Boden sammeln könnte. Die genauen Maße stehen in der Installationsanleitung des Geräts." },
+    { "question": "Wie viel Platz braucht das Außengerät einer Luftwärmepumpe?", "answer": "Neben der Grundfläche des Geräts brauchen Sie Freiraum für Luftansaugung und Ausblasung, Abstand zu Wänden, Zugang für die Wartung und gegebenenfalls einen Schutzbereich bei Propan. Die Mindestabstände gibt der Hersteller vor; den Abstand zum Nachbarn bestimmt die Schallberechnung." }
+  ],
+  "sources": [
+    { "title": "Fraunhofer ISE: Wärmepumpen in Bestandsgebäuden (Feldmessungen)", "url": "https://www.ise.fraunhofer.de/de/forschungsprojekte/wpsmart-im-bestand.html", "accessedOn": "2026-12-07" },
+    { "title": "Umweltbundesamt: EU-Verordnung über fluorierte Treibhausgase", "url": "https://www.umweltbundesamt.de/themen/klima-energie/fluorierte-treibhausgase-fckw/rechtliche-regelungen/eu-verordnung-ueber-fluorierte-treibhausgase", "accessedOn": "2026-12-07" },
+    { "title": "EU-Kommission: Stationary air conditioning and heat pumps (F-Gase)", "url": "https://climate.ec.europa.eu/eu-action/fluorinated-greenhouse-gases/climate-friendly-alternatives-f-gases/air-conditioning_en", "accessedOn": "2026-12-07" },
+    { "title": "KfW: Technische FAQ BEG Einzelmaßnahmen", "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-%28Inlandsf%C3%B6rderung%29/PDF-Dokumente/6000004864_BEG_TFAQ_EM.pdf", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Wärmepumpe: der große Ratgeber", "href": "/ratgeber/waermepumpe", "text": "Technik, Eignung, Förderung im Überblick" },
+    { "label": "Erdwärmepumpe", "href": "/ratgeber/waermepumpe/sole-wasser-erdwaerme", "text": "Die effizientere Alternative mit Bohrung" },
+    { "label": "Lautstärke und Abstand", "href": "/ratgeber/waermepumpe/lautstaerke-abstand", "text": "Regeln nach TA Lärm und Tipps zur Aufstellung" },
+    { "label": "Kältemittel", "href": "/glossar/kaeltemittel", "text": "Begriff kurz erklärt" },
+    { "label": "Regenerativ heizen mit Axtner", "href": "/leistungen/heizung/regenerativ-heizen", "text": "Wärmepumpe planen und einbauen lassen" }
+  ],
+  "cta": "heizung-assistent",
+  "disclaimer": false,
+  "noindex": false
+}

@@ -1,0 +1,297 @@
+{
+  "preis-wp-elektro": {
+    "value": null,
+    "label": "Richtwert Elektroarbeiten für eine Wärmepumpe inkl. Zählerschrankanpassung (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten. Spanne mit und ohne neuen Zählerschrank angeben."
+  },
+  "preis-wp-aufstellung": {
+    "value": null,
+    "label": "Richtwert Fundament oder Wandkonsole, Kondensatablauf und Leitungen für das Außengerät (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten."
+  },
+  "preis-warmwasserspeicher": {
+    "value": null,
+    "label": "Richtwert Warmwasserspeicher für Wärmepumpe inkl. Einbau (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten."
+  },
+  "preis-heizkoerper-tausch": {
+    "value": null,
+    "label": "Richtwert Tausch eines Heizkörpers inkl. Montage (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten. Pro Heizkörper, ohne Rohrleitungsänderungen."
+  },
+  "preis-hydraulischer-abgleich": {
+    "value": null,
+    "label": "Richtwert hydraulischer Abgleich im Einfamilienhaus (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten. Mit und ohne Tausch der Thermostatventile."
+  },
+  "preis-demontage-altanlage": {
+    "value": null,
+    "label": "Richtwert Demontage und Entsorgung der alten Heizung inkl. Öltank (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten. Getrennt für Gaskessel und Ölkessel mit Tank."
+  },
+  "preis-wp-wartung": {
+    "value": null,
+    "label": "Richtwert jährliche Wartung einer Wärmepumpe (Axtner-Preisliste)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten."
+  },
+  "preis-erdsonde-meter": {
+    "value": null,
+    "label": "Richtwert Erdsondenbohrung je Meter inkl. Sonde und Verfüllung (Preisdaten Bohrpartner/Axtner)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten bzw. Preise des Bohrpartners; regional stark abhängig vom Untergrund."
+  },
+  "preis-flaechenkollektor": {
+    "value": null,
+    "label": "Richtwert Flächenkollektor inkl. Erdarbeiten (Axtner-Preisdaten)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Axtner-Preisdaten."
+  },
+  "strompreis-wp-tarif": {
+    "value": null,
+    "label": "Durchschnittlicher Arbeitspreis von Wärmepumpentarifen für Haushalte",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "BDEW – Strompreisanalyse",
+      "url": "https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/"
+    },
+    "note": "Aktuellen Durchschnittswert für Heizstrom/Wärmepumpentarif aus BDEW-Strompreisanalyse oder Bundesnetzagentur-Monitoringbericht eintragen, mit Stand."
+  },
+  "enwg-14a-netzentgelt": {
+    "value": "Modul 1: pauschale Reduzierung des Netzentgelts pro Jahr; Modul 2: um 60 % reduzierter Arbeitspreis des Netzentgelts bei separatem Zähler",
+    "label": "Netzentgeltreduzierung für steuerbare Wärmepumpen nach § 14a EnWG",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Bundesnetzagentur – Steuerbare Verbrauchseinrichtungen (§ 14a EnWG)",
+      "url": "https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/start.html"
+    },
+    "note": "Gilt seit 01.01.2024 für neu angeschlossene Geräte; Modul 3 (zeitvariabel) seit 2025. Höhe der Pauschale je Netzbetreiber prüfen."
+  },
+  "wp-lebensdauer": {
+    "value": "rund 20 Jahre",
+    "label": "Rechnerische Nutzungsdauer einer Wärmepumpe",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Richtwert aus VDI 2067 Blatt 1 (Nutzungsdauer Wärmepumpen 18–20 Jahre). Normtabelle prüfen und Quelle mit URL ergänzen."
+  },
+  "beg-wp-schall": {
+    "value": "Schallleistungspegel des Außengeräts mindestens 10 dB unter dem Grenzwert der Ökodesign-Verordnung (EU) 813/2013",
+    "label": "Schallanforderung der BEG-Heizungsförderung an Luft-Wasser-Wärmepumpen",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "KfW – Technische FAQ BEG Einzelmaßnahmen",
+      "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-%28Inlandsf%C3%B6rderung%29/PDF-Dokumente/6000004864_BEG_TFAQ_EM.pdf"
+    },
+    "note": "Seit 01.01.2026 (vorher 5 dB). Prüfen, ob die Anforderung mit der Neufassung zum 21.07.2026 unverändert gilt und ob Antrags- oder Einbaudatum maßgeblich ist."
+  },
+  "beg-wp-jaz-mindest": {
+    "value": "Jahresarbeitszahl mindestens 3,0",
+    "label": "Effizienzanforderung der BEG-Heizungsförderung an Wärmepumpen (rechnerischer Nachweis)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "KfW – Technische FAQ BEG Einzelmaßnahmen",
+      "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-%28Inlandsf%C3%B6rderung%29/PDF-Dokumente/6000004864_BEG_TFAQ_EM.pdf"
+    },
+    "note": "Wert vor der Reform; prüfen, ob er nach der Neufassung zum 21.07.2026 weiter gilt."
+  },
+  "ta-laerm-wr": {
+    "value": "50 dB(A) tags, 35 dB(A) nachts",
+    "label": "Immissionsrichtwerte der TA Lärm im reinen Wohngebiet",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "TA Lärm, Nr. 6.1 (Umweltbundesamt)",
+      "url": "https://www.umweltbundesamt.de/themen/verkehr-laerm/gewerbe-anlagenlaerm/ta-laerm"
+    }
+  },
+  "ta-laerm-wa": {
+    "value": "55 dB(A) tags, 40 dB(A) nachts",
+    "label": "Immissionsrichtwerte der TA Lärm im allgemeinen Wohngebiet und Kleinsiedlungsgebiet",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "TA Lärm, Nr. 6.1 (Umweltbundesamt)",
+      "url": "https://www.umweltbundesamt.de/themen/verkehr-laerm/gewerbe-anlagenlaerm/ta-laerm"
+    }
+  },
+  "ta-laerm-mi": {
+    "value": "60 dB(A) tags, 45 dB(A) nachts",
+    "label": "Immissionsrichtwerte der TA Lärm in Dorf-, Misch- und Kerngebieten",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "TA Lärm, Nr. 6.1 (Umweltbundesamt)",
+      "url": "https://www.umweltbundesamt.de/themen/verkehr-laerm/gewerbe-anlagenlaerm/ta-laerm"
+    },
+    "note": "Urbane Gebiete: 63 dB(A) tags, 45 dB(A) nachts. Prüfen."
+  },
+  "ta-laerm-nachtzeit": {
+    "value": "22 bis 6 Uhr",
+    "label": "Nachtzeit nach TA Lärm (maßgeblich ist die lauteste volle Nachtstunde)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "TA Lärm, Nr. 6.4 (Umweltbundesamt)",
+      "url": "https://www.umweltbundesamt.de/themen/verkehr-laerm/gewerbe-anlagenlaerm/ta-laerm"
+    }
+  },
+  "ta-laerm-spitzen": {
+    "value": "tags um nicht mehr als 30 dB(A), nachts um nicht mehr als 20 dB(A)",
+    "label": "Zulässige Überschreitung des Immissionsrichtwerts durch einzelne kurze Geräuschspitzen (TA Lärm)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "TA Lärm, Nr. 6.1 (Umweltbundesamt)",
+      "url": "https://www.umweltbundesamt.de/themen/verkehr-laerm/gewerbe-anlagenlaerm/ta-laerm"
+    }
+  },
+  "ta-laerm-messort": {
+    "value": "0,5 m vor der Mitte des geöffneten Fensters",
+    "label": "Messort nach TA Lärm am vom Geräusch am stärksten betroffenen schutzbedürftigen Raum",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "TA Lärm, Anhang A.1.3 (Umweltbundesamt)",
+      "url": "https://www.umweltbundesamt.de/themen/verkehr-laerm/gewerbe-anlagenlaerm/ta-laerm"
+    }
+  },
+  "ta-laerm-tonzuschlag": {
+    "value": "3 oder 6 dB",
+    "label": "Zuschlag für ton- oder informationshaltige Geräusche bei der Beurteilung nach TA Lärm",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "TA Lärm, Anhang A.2.5.2 (Umweltbundesamt)",
+      "url": "https://www.umweltbundesamt.de/themen/verkehr-laerm/gewerbe-anlagenlaerm/ta-laerm"
+    }
+  },
+  "lai-unterschreitung": {
+    "value": "mindestens 6 dB unter dem Immissionsrichtwert",
+    "label": "Empfohlene Unterschreitung des Richtwerts durch ein einzelnes Gerät (Berücksichtigung der Vorbelastung)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "LAI – Leitfaden Lärm bei stationären Geräten (Kurzfassung)",
+      "url": "https://www.lai-immissionsschutz.de/documents/leitfaden-laerm-bei-stationaeren-geraeten-kurzfassung_1698053205.pdf"
+    },
+    "note": "Im Leitfaden der LAI (Fassung 2023) prüfen."
+  },
+  "schall-abstand-verdopplung": {
+    "value": "rund 6 dB",
+    "label": "Abnahme des Schalldruckpegels je Verdopplung des Abstands (Punktquelle im Freifeld)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "LAI – Leitfaden Lärm bei stationären Geräten (Kurzfassung)",
+      "url": "https://www.lai-immissionsschutz.de/documents/leitfaden-laerm-bei-stationaeren-geraeten-kurzfassung_1698053205.pdf"
+    }
+  },
+  "schall-pegeladdition": {
+    "value": "rund 3 dB",
+    "label": "Pegelzunahme bei zwei gleich lauten Schallquellen",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "LAI – Leitfaden Lärm bei stationären Geräten (Kurzfassung)",
+      "url": "https://www.lai-immissionsschutz.de/documents/leitfaden-laerm-bei-stationaeren-geraeten-kurzfassung_1698053205.pdf"
+    }
+  },
+  "schall-richtwirkung": {
+    "value": "vor einer Wand etwa +3 dB, in einer Ecke etwa +6 dB, in einer Nische bis etwa +9 dB",
+    "label": "Pegelzuschlag durch Reflexion je nach Aufstellort (Richtwirkungsmaß)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "LAI – Leitfaden Lärm bei stationären Geräten (Kurzfassung)",
+      "url": "https://www.lai-immissionsschutz.de/documents/leitfaden-laerm-bei-stationaeren-geraeten-kurzfassung_1698053205.pdf"
+    }
+  },
+  "kaeltemittel-gwp": {
+    "value": "R290 (Propan): 3 · R32: 675 · R410A: 2.088",
+    "label": "Treibhauspotenzial (GWP) gängiger Kältemittel in Wärmepumpen",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt – EU-Verordnung über fluorierte Treibhausgase",
+      "url": "https://www.umweltbundesamt.de/themen/klima-energie/fluorierte-treibhausgase-fckw/rechtliche-regelungen/eu-verordnung-ueber-fluorierte-treibhausgase"
+    },
+    "note": "Werte nach IPCC AR4 (Bezug VO 517/2014). Prüfen, welche Werte Anhang I der VO (EU) 2024/573 nennt."
+  },
+  "f-gase-monoblock": {
+    "value": "ab 01.01.2027 nur noch Kältemittel mit einem GWP unter 150 in neuen Monoblock-Wärmepumpen",
+    "label": "Inverkehrbringungsverbot nach F-Gase-Verordnung (EU) 2024/573, Anhang IV",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "EU-Kommission – Stationary air conditioning and heat pumps",
+      "url": "https://climate.ec.europa.eu/eu-action/fluorinated-greenhouse-gases/climate-friendly-alternatives-f-gases/air-conditioning_en"
+    },
+    "note": "Quellen widersprechen sich bei der Leistungsklasse (bis 12 kW oder über 12 bis 50 kW). Anhang IV der Verordnung direkt prüfen; Regeln für Split-Geräte ergänzen."
+  },
+  "bergrecht-bohrtiefe": {
+    "value": "Bohrungen tiefer als 100 m",
+    "label": "Anzeigepflicht von Bohrungen bei der Bergbehörde (§ 127 BBergG)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "§ 127 BBergG (gesetze-im-internet.de)",
+      "url": "https://www.gesetze-im-internet.de/bbergg/__127.html"
+    }
+  },
+  "erdsonde-entzugsleistung": {
+    "value": "je nach Untergrund etwa 20 bis 80 W je Meter Sonde",
+    "label": "Spezifische Entzugsleistung von Erdwärmesonden",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Richtwerte aus VDI 4640 Blatt 2; Tabelle prüfen. Für Bayern: LfU-Merkblatt 3.7/2 bzw. Leitfaden Erdwärmesonden in Bayern."
+  },
+  "flaechenkollektor-flaeche": {
+    "value": "etwa das 1,5- bis 2-Fache der beheizten Wohnfläche",
+    "label": "Faustwert für die Fläche eines Erdwärmekollektors",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Faustwert aus der Fachliteratur (VDI 4640 Blatt 2); hängt von Bodenart und Feuchte ab. Prüfen."
+  },
+  "erdreich-temperatur": {
+    "value": "ab etwa 10 bis 15 m Tiefe ganzjährig rund 8 bis 12 °C",
+    "label": "Temperatur des Erdreichs in Mitteleuropa unterhalb der jahreszeitlichen Schwankung",
+    "stand": "12/2026",
+    "verified": false,
+    "source": {
+      "title": "Umweltbundesamt – Geothermie",
+      "url": "https://www.umweltbundesamt.de/themen/klima-energie/erneuerbare-energien/geothermie"
+    },
+    "note": "Zahl auf der UBA-Seite oder beim LfU Bayern belegen."
+  }
+}

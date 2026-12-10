@@ -1,0 +1,97 @@
+{
+  "slug": "foerderung",
+  "kind": "hub",
+  "cluster": "foerderung",
+  "title": "Förderung für Heizung & Bad: alle Programme | Axtner",
+  "description": "KfW, BAFA, Pflegekasse, Steuerbonus und Länderprogramme: Welche Förderung es für Heizung und Bad gibt und wie Sie sie richtig beantragen.",
+  "h1": "Förderung für Heizung und Bad",
+  "navLabel": "Förderung",
+  "eyebrow": "Förderung · Überblick",
+  "lead": "Für eine neue klimafreundliche Heizung gibt es in Deutschland Zuschüsse von der KfW, für Effizienzmaßnahmen vom BAFA, für barrierefreie Bäder von der Pflegekasse und für viele Arbeiten einen Steuerbonus. Fast alle Zuschüsse müssen Sie beantragen, bevor die Arbeiten beginnen. Diese Übersicht zeigt, welches Programm zu welchem Vorhaben passt, was Sie kombinieren dürfen und in welcher Reihenfolge Sie vorgehen.",
+  "primaryKeyword": "Förderung Sanierung",
+  "secondaryKeywords": ["Fördermittel Heizung Bad", "Zuschuss Sanierung", "Heizungsförderung", "Förderung barrierefreies Bad"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "foerderung", "alt": "Förderunterlagen, Taschenrechner und Grundriss auf einem hellen Holztisch" },
+  "body": [
+    { "type": "h2", "id": "welches-programm", "text": "Welche Förderung passt zu Ihrem Vorhaben?" },
+    { "type": "p", "text": "Die Förderlandschaft wirkt unübersichtlich, folgt aber einer klaren Logik: Wer fördert, hängt vom Ziel der Maßnahme ab. Klimaschutz fördern KfW und BAFA, Pflege und Wohnen im Alter die Pflegekasse und die KfW, Handwerkerleistungen allgemein das Finanzamt." },
+    { "type": "table", "caption": "Förderprogramme nach Vorhaben", "head": ["Vorhaben", "Passende Förderung", "Art"], "rows": [
+      ["Neue Heizung mit erneuerbaren Energien (Wärmepumpe, Pellets, Solarthermie, Wärmenetz)", "KfW 458 Heizungsförderung", "Zuschuss"],
+      ["Heizung optimieren (hydraulischer Abgleich, Pumpe, Heizkörper)", "BAFA Heizungsoptimierung", "Zuschuss"],
+      ["Dämmung, Fenster, Lüftungsanlage", "BAFA Einzelmaßnahmen", "Zuschuss"],
+      ["Energieberatung mit Sanierungsfahrplan", "BAFA Energieberatung für Wohngebäude", "Zuschuss"],
+      ["Barrierefreies Bad bei Pflegegrad", "Pflegekasse, wohnumfeldverbessernde Maßnahme", "Zuschuss"],
+      ["Barrierefreier Umbau ohne Pflegegrad", "KfW 159 (Kredit), KfW 455-B (Zuschuss, derzeit ausgeschöpft)", "Kredit / Zuschuss"],
+      ["Energetische Sanierung ohne Zuschuss", "§ 35c EStG", "Steuerermäßigung"],
+      ["Arbeitskosten jeder Handwerkerleistung im Haushalt", "§ 35a EStG", "Steuerermäßigung"]
+    ], "note": "Eine Maßnahme kann nur einmal gefördert werden: entweder Zuschuss oder Steuerbonus." },
+
+    { "type": "h2", "id": "heizung", "text": "Förderung für die Heizung" },
+    { "type": "p", "text": "Den Austausch einer alten Heizung gegen ein System mit erneuerbaren Energien fördert die KfW mit dem Programm 458. Die Förderung wurde zum {{f:beg-reform-datum}} neu gefasst. Sie besteht aus einer Grundförderung für alle Antragsteller und Boni, die nur selbst nutzende Eigentümer erhalten:" },
+    { "type": "programs", "ids": ["kfw-458"] },
+    { "type": "p", "text": "Eine Beispielrechnung: Bei förderfähigen Kosten von {{f:beg-heizung-kosten-max}} und der Grundförderung von {{f:beg-heizung-grund}} beträgt der Zuschuss knapp ein Drittel der Kosten. Mit Klimageschwindigkeitsbonus und Einkommensbonus kann der Zuschuss bis zum Höchstsatz von {{f:beg-heizung-max-quote}} steigen. Gas- und Ölheizungen werden nicht gefördert. Was das für Ihr Vorhaben bedeutet, erklärt der Artikel [Heizungsförderung](/foerderung/heizungsfoerderung); mit dem [Förderrechner](/rechner/heizungsfoerderung) rechnen Sie Ihren Zuschuss aus." },
+    { "type": "callout", "variant": "info", "title": "Wir begleiten Ihren Antrag", "text": "Als Fachbetrieb erstellen wir das förderfähige Angebot und die Bestätigung zum Antrag und liefern nach dem Einbau alle Nachweise. Wie das abläuft, steht auf unserer Seite [Förderung Heizung](/leistungen/heizung/foerderung-heizung)." },
+
+    { "type": "h2", "id": "effizienz", "text": "Förderung für Effizienzmaßnahmen" },
+    { "type": "p", "text": "Maßnahmen, die den Energiebedarf senken oder die bestehende Heizung verbessern, fördert das BAFA als Einzelmaßnahmen. Dazu gehören Dämmung, neue Fenster, Lüftungsanlagen mit Wärmerückgewinnung und die Heizungsoptimierung. Diese Maßnahmen sind oft der beste Weg, ein Haus fit für eine Wärmepumpe zu machen." },
+    { "type": "programs", "ids": ["bafa-heizungsoptimierung", "bafa-em", "bafa-energieberatung"] },
+    { "type": "p", "text": "Ein individueller Sanierungsfahrplan (iSFP) lohnt sich doppelt: Die Beratung selbst wird bezuschusst, und wer die Maßnahmen aus dem Fahrplan umsetzt, erhält bei den BAFA-Einzelmaßnahmen einen Bonus von 5 Prozentpunkten und kann höhere Kosten fördern lassen. Mehr dazu in den Artikeln [BAFA-Einzelmaßnahmen](/foerderung/bafa-einzelmassnahmen) und [Sanierungsfahrplan (iSFP)](/foerderung/sanierungsfahrplan-isfp)." },
+
+    { "type": "h2", "id": "bad", "text": "Förderung für Bad und Barrierefreiheit" },
+    { "type": "p", "text": "Eine Badsanierung, die nur der Verschönerung dient, wird nicht direkt gefördert. Für den barrierefreien Umbau gibt es dagegen mehrere Programme. Das wichtigste ist der Zuschuss der Pflegekasse, sobald ein Pflegegrad anerkannt ist – auch Pflegegrad 1 genügt." },
+    { "type": "programs", "ids": ["pflegekasse-40", "kfw-455b", "kfw-159"] },
+    { "type": "p", "text": "Typische geförderte Maßnahmen sind der Umbau der Badewanne zur bodengleichen Dusche, ein erhöhtes WC, Haltegriffe, ein unterfahrbarer Waschtisch und breitere Türen. Wohnen mehrere pflegebedürftige Personen zusammen, kann sich der Zuschuss der Pflegekasse erhöhen [PRÜFEN: Höchstbetrag bei mehreren Anspruchsberechtigten]. Mehr in den Artikeln [Zuschuss barrierefreies Bad](/foerderung/zuschuss-barrierefreies-bad) und [Förderung Badsanierung](/foerderung/foerderung-badsanierung)." },
+
+    { "type": "h2", "id": "steuer", "text": "Steuerbonus statt Zuschuss" },
+    { "type": "p", "text": "Wer keinen Zuschuss nutzt, kann Sanierungskosten über die Einkommensteuer geltend machen. Es gibt zwei Wege, die sich gegenseitig ausschließen, wenn es um dieselbe Maßnahme geht:" },
+    { "type": "programs", "ids": ["steuer-35c", "steuer-35a"] },
+    { "type": "p", "text": "Der Steuerbonus nach § 35c lohnt sich vor allem bei größeren energetischen Maßnahmen, wenn ein Zuschuss nicht infrage kommt oder geringer ausfällt. Der Abzug für Handwerkerleistungen nach § 35a ist für viele kleinere Arbeiten interessant, etwa die Heizungswartung oder eine Badrenovierung ohne Förderung. Eine Gegenüberstellung finden Sie im Artikel [Steuerbonus für die Sanierung](/foerderung/steuerbonus-sanierung). Für Ihre persönliche Steuerfrage ist Ihre Steuerberatung die richtige Anlaufstelle." },
+
+    { "type": "h2", "id": "laender", "text": "Programme der Länder und Kommunen" },
+    { "type": "p", "text": "Neben dem Bund fördern einige Bundesländer, Landkreise, Städte und Energieversorger Heizung, Photovoltaik oder barrierefreies Wohnen. Diese Programme sind oft klein, schnell ausgeschöpft und an bestimmte Bedingungen geknüpft. Häufig dürfen sie mit der Bundesförderung kombiniert werden." },
+    { "type": "p", "text": "Eine Übersicht nach Bundesland mit den aktuell geprüften Programmen erstellen wir in der Rubrik [Förderung nach Bundesland](/foerderung/bundeslaender) [PRÜFEN: aktuelle Landesprogramme, insbesondere Bayern]. Fragen Sie außerdem bei Ihrer Gemeinde und Ihrem Energieversorger nach – kommunale Zuschüsse sind oft nirgends zentral gelistet." },
+
+    { "type": "h2", "id": "antrag", "text": "So beantragen Sie Förderung richtig" },
+    { "type": "p", "text": "Die häufigste Ursache für verlorene Fördergelder ist ein Antrag zum falschen Zeitpunkt. Halten Sie sich an diese Reihenfolge:" },
+    { "type": "steps", "items": [
+      { "title": "Vorhaben klären", "text": "Was soll gemacht werden, und welche Programme kommen infrage? Bei größeren Sanierungen lohnt zuerst eine geförderte Energieberatung." },
+      { "title": "Angebot einholen", "text": "Ein förderfähiges Angebot eines Fachbetriebs mit allen Positionen, die für den Antrag nötig sind." },
+      { "title": "Vertrag mit auflösender Bedingung", "text": "Bei der Heizungsförderung schließen Sie den Vertrag, bevor Sie den Antrag stellen – mit der Bedingung, dass er nur bei Bewilligung gilt." },
+      { "title": "Antrag stellen", "text": "Vor Beginn der Arbeiten im Portal der KfW oder des BAFA bzw. bei der Pflegekasse. Bei der Pflegekasse den Kostenvoranschlag beifügen." },
+      { "title": "Umsetzen", "text": "Erst nach Antragstellung, bei der Pflegekasse möglichst nach der Bewilligung, beginnen die Arbeiten." },
+      { "title": "Nachweis und Auszahlung", "text": "Rechnungen und Bestätigungen des Fachbetriebs einreichen; danach wird der Zuschuss ausgezahlt." }
+    ] },
+    { "type": "callout", "variant": "warn", "title": "Vor Arbeitsbeginn beantragen", "text": "Haben die Arbeiten schon begonnen, ist eine Förderung in der Regel ausgeschlossen. Planungsleistungen und Beratung gelten meist nicht als Arbeitsbeginn – maßgeblich sind die Regeln des jeweiligen Programms." },
+    { "type": "praxis", "text": null }
+  ],
+  "faq": [
+    { "question": "Welche Förderung gibt es für eine neue Heizung?", "answer": "Für Heizungen mit erneuerbaren Energien wie Wärmepumpe, Pellets oder Solarthermie zahlt die KfW einen Zuschuss aus Grundförderung von {{f:beg-heizung-grund}} und Boni, zusammen höchstens {{f:beg-heizung-max-quote}}. Für die Optimierung der Heizung gibt es BAFA-Zuschüsse. Alternativ ist der Steuerbonus nach § 35c möglich." },
+    { "question": "Kann ich Zuschuss und Steuerbonus kombinieren?", "answer": "Nicht für dieselbe Maßnahme. Wer für eine Maßnahme einen Zuschuss oder ein gefördertes Darlehen nutzt, kann dafür keinen Steuerbonus nach § 35c oder § 35a beantragen. Für verschiedene Maßnahmen dürfen Sie unterschiedliche Wege nutzen." },
+    { "question": "Gibt es Zuschüsse für ein barrierefreies Bad?", "answer": "Ja. Bei anerkanntem Pflegegrad zahlt die Pflegekasse {{f:pflege-40}} für wohnumfeldverbessernde Maßnahmen. Die KfW bietet einen Kredit für altersgerechtes Umbauen; der KfW-Zuschuss 455-B ist für 2026 ausgeschöpft." },
+    { "question": "Wann muss ich die Förderung beantragen?", "answer": "Fast immer vor Beginn der Arbeiten. Bei der KfW-Heizungsförderung schließen Sie zuerst einen Vertrag mit auflösender Bedingung und stellen dann den Antrag. Bei der Pflegekasse reichen Sie den Kostenvoranschlag ein und warten möglichst die Bewilligung ab." },
+    { "question": "Bekommen auch Vermieter eine Heizungsförderung?", "answer": "Ja, Vermieter erhalten die Grundförderung der KfW für den Heizungstausch. Klimageschwindigkeitsbonus und Einkommensbonus stehen nur selbst nutzenden Eigentümern zu. Für vermietete Objekte gelten zudem Regeln zur Umlage der Kosten." }
+  ],
+  "sources": [
+    { "title": "KfW: Heizungsförderung für Privatpersonen (458)", "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/", "accessedOn": "2026-12-07" },
+    { "title": "BAFA: Bundesförderung für effiziente Gebäude – Einzelmaßnahmen", "url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/effiziente_gebaeude_node.html", "accessedOn": "2026-12-07" },
+    { "title": "BAFA: Energieberatung für Wohngebäude", "url": "https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_Wohngebaeude/energieberatung_wohngebaeude_node.html", "accessedOn": "2026-12-07" },
+    { "title": "Bundesgesundheitsministerium: Zuschüsse zur Wohnungsanpassung", "url": "https://www.bundesgesundheitsministerium.de/pflege-zu-hause/zuschuesse-zur-wohnungsanpassung.html", "accessedOn": "2026-12-07" },
+    { "title": "KfW: Altersgerecht Umbauen – Barrierereduzierung (455-B)", "url": "https://www.kfw.de/455-b", "accessedOn": "2026-12-07" },
+    { "title": "§ 35c EStG", "url": "https://www.gesetze-im-internet.de/estg/__35c.html", "accessedOn": "2026-12-07" },
+    { "title": "§ 35a EStG", "url": "https://www.gesetze-im-internet.de/estg/__35a.html", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Förderung Heizung bei Axtner", "href": "/leistungen/heizung/foerderung-heizung", "text": "Wir übernehmen den Förderteil" },
+    { "label": "Wärmepumpe: der große Ratgeber", "href": "/ratgeber/waermepumpe", "text": "Technik, Kosten und Eignung" },
+    { "label": "Badsanierung: der große Ratgeber", "href": "/ratgeber/bad", "text": "Planung, Kosten und Ablauf" },
+    { "label": "Barrierefreies Bad", "href": "/leistungen/bad/barrierefreies-bad", "text": "Umbau nach DIN 18040-2" },
+    { "label": "Heizungsanfrage-Assistent", "href": "/leistungen/planungshilfen/heizungsanfrage-assistent", "text": "In drei Schritten zur Anfrage" }
+  ],
+  "cta": "heizung-assistent",
+  "disclaimer": true,
+  "noindex": false
+}

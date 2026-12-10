@@ -1,0 +1,130 @@
+{
+  "slug": "ratgeber/heizung",
+  "kind": "pillar",
+  "cluster": "heizung",
+  "title": "Neue Heizung: Arten, Kosten & Gesetz im Überblick | Axtner",
+  "description": "Welche Heizung passt zu Ihrem Haus? Heizungsarten im Vergleich, Kosten, Heizungsgesetz und Förderung – verständlich erklärt vom Fachbetrieb.",
+  "h1": "Neue Heizung: der große Ratgeber",
+  "navLabel": "Heizung",
+  "eyebrow": "Ratgeber · Heizung",
+  "lead": "Welche neue Heizung die beste ist, hängt vor allem von drei Dingen ab: wie viel Wärme Ihr Haus braucht, welche Vorlauftemperatur die Heizkörper benötigen und welche Energiequellen vor Ort verfügbar sind. Für die meisten Einfamilienhäuser ist heute eine Wärmepumpe die wirtschaftlichste Lösung; Hybridheizung, Pellets oder ein Wärmenetz sind sinnvolle Alternativen. Dieser Ratgeber vergleicht alle Systeme, erklärt die Gesetzeslage und zeigt, wie der Heizungstausch abläuft.",
+  "primaryKeyword": "neue Heizung",
+  "secondaryKeywords": ["welche Heizung ist die beste", "Heizungsarten Vergleich", "Heizung erneuern", "Heizungstausch"],
+  "intent": "informational (Pillar)",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-heizung", "alt": "Aufgeräumter Heizungsraum mit neuem Wärmeerzeuger, Speicher und gedämmten Rohrleitungen" },
+  "body": [
+    { "type": "h2", "id": "zeitpunkt", "text": "Wann brauche ich eine neue Heizung?" },
+    { "type": "p", "text": "Eine Heizung hält bei guter Wartung oft 20 Jahre und länger. Der richtige Zeitpunkt für den Tausch ist aber selten erst dann, wenn sie ausfällt: Ein Notfalltausch im Winter lässt kaum Zeit für Vergleiche, Förderanträge und eine saubere Planung. Diese Anzeichen sprechen dafür, jetzt mit der Planung zu beginnen:" },
+    { "type": "checklist", "items": [
+      "Die Anlage ist älter als 20 Jahre oder es gibt keine Ersatzteile mehr.",
+      "Reparaturen häufen sich, oder der Kundendienst muss mehrmals pro Heizperiode kommen.",
+      "Der Verbrauch steigt, obwohl sich am Haus und am Heizverhalten nichts geändert hat.",
+      "Der Schornsteinfeger beanstandet Abgaswerte, oder es steht eine größere Reparatur an.",
+      "Sie planen ohnehin eine Sanierung – etwa neue Fenster, Dämmung oder ein neues Bad."
+    ] },
+    { "type": "p", "text": "Wer früh plant, kann den Tausch in die Übergangszeit legen, Förderung in Ruhe beantragen und die neue Heizung passend zu späteren Sanierungsschritten auslegen. Wie der Tausch Schritt für Schritt abläuft, erklärt der Artikel [Heizung tauschen: Ablauf](/ratgeber/heizung/heizung-tauschen-ablauf)." },
+
+    { "type": "h2", "id": "vergleich", "text": "Heizungsarten im Vergleich" },
+    { "type": "p", "text": "Die folgende Übersicht vergleicht die Heizsysteme, die in Einfamilienhäusern heute eine Rolle spielen. Sie ersetzt keine Planung für Ihr Haus, zeigt aber, wo die Stärken und Grenzen der einzelnen Systeme liegen." },
+    { "type": "table", "caption": "Heizsysteme für Einfamilienhäuser im Überblick", "head": ["System", "Energiequelle", "Stärken", "Grenzen", "Förderfähig"], "rows": [
+      ["[Wärmepumpe](/ratgeber/waermepumpe)", "Umweltwärme und Strom", "niedrige Betriebskosten bei guter JAZ, keine Verbrennung, kombinierbar mit Photovoltaik", "braucht niedrige Vorlauftemperaturen; Außengerät oder Erschließung nötig", "ja"],
+      ["[Hybridheizung](/ratgeber/heizung/hybridheizung)", "Wärmepumpe plus Gas oder Öl", "funktioniert auch bei hohem Wärmebedarf; vorhandener Kessel teils weiter nutzbar", "zwei Systeme, zwei Wartungen; fossiler Anteil bleibt", "nur der Wärmepumpen-Teil [PRÜFEN: Förderfähigkeit von Hybridanlagen nach Reform 07/2026]"],
+      ["[Pelletheizung](/ratgeber/heizung/pelletheizung)", "Holzpellets", "hohe Vorlauftemperaturen möglich, gut für unsanierte Häuser", "Lagerraum und Anlieferung nötig, Feinstaub, mehr Wartung", "ja"],
+      ["Gas-Brennwertheizung", "Erdgas, Flüssiggas, künftig Biogas-Anteile", "geringe Anschaffungskosten, wenig Platzbedarf", "steigende CO₂-Kosten, Beimischungspflicht ab 2029", "nein"],
+      ["Wärmenetz (Fern- oder Nahwärme)", "zentral erzeugte Wärme", "kein eigener Wärmeerzeuger, wenig Wartung", "nur wo ein Netz liegt; Preis an den Versorger gebunden", "Anschluss ja"],
+      ["[Solarthermie](/ratgeber/heizung/solarthermie)", "Sonne", "kostenlose Wärme für Warmwasser und Heizungsunterstützung", "nur als Ergänzung; im Winter wenig Ertrag", "ja"]
+    ], "note": "Förderfähigkeit nach der Heizungsförderung der KfW; Details im Abschnitt Förderung." },
+    { "type": "p", "text": "Für die Entscheidung zählt nicht nur der Anschaffungspreis. Über 20 Jahre machen Energie- und Wartungskosten bei den meisten Heizungen den größeren Teil der Gesamtkosten aus. Ein Vergleich sollte deshalb immer die Kosten über die gesamte Nutzungsdauer betrachten – das zeigt der [Heizkostenvergleich](/rechner/heizkostenvergleich)." },
+
+    { "type": "h3", "text": "Wärmepumpe: die Standardlösung für die meisten Häuser" },
+    { "type": "p", "text": "Die Wärmepumpe nutzt Wärme aus Luft, Erde oder Grundwasser und braucht dafür nur einen Teil der Energie als Strom. Sie arbeitet am effizientesten, wenn die Heizung mit niedrigen Vorlauftemperaturen auskommt. Das ist in vielen Bestandsgebäuden der Fall oder lässt sich mit überschaubaren Maßnahmen erreichen. Alles Weitere steht in unserem [Wärmepumpen-Ratgeber](/ratgeber/waermepumpe)." },
+    { "type": "h3", "text": "Hybridheizung: wenn der Wärmebedarf hoch ist" },
+    { "type": "p", "text": "Eine Hybridheizung kombiniert eine Wärmepumpe mit einem Gas- oder Ölkessel. Die Wärmepumpe übernimmt den Großteil des Jahres, der Kessel springt an sehr kalten Tagen ein. Das ist eine Lösung für Häuser, deren Heizkörper hohe Temperaturen brauchen und bei denen eine Sanierung erst später ansteht." },
+    { "type": "h3", "text": "Pelletheizung: hohe Temperaturen aus Holz" },
+    { "type": "p", "text": "Pelletkessel verbrennen gepresste Holzreste und erreichen problemlos hohe Vorlauftemperaturen. Sie eignen sich deshalb auch für unsanierte Häuser mit kleinen Heizkörpern. Sie brauchen aber einen trockenen Lagerraum und mehr Wartung als eine Wärmepumpe." },
+    { "type": "h3", "text": "Gas-Brennwertheizung: günstig in der Anschaffung, teurer im Betrieb" },
+    { "type": "p", "text": "Moderne Brennwertgeräte nutzen auch die Wärme im Abgas und sind sehr effizient. Neue Gasheizungen dürfen nach der Gesetzesreform von 2026 wieder ohne Pflicht zu erneuerbaren Energien eingebaut werden. Dafür steigen die CO₂-Kosten auf fossile Brennstoffe, und Lieferanten müssen ab 2029 einen wachsenden Bio-Anteil beimischen – beides dürfte den Gaspreis langfristig erhöhen [PRÜFEN: Entwicklung CO₂-Preis nach BEHG und EU-ETS 2]. Welche Alternativen es gibt, zeigt der Artikel [Alternativen zur Gasheizung](/ratgeber/heizung/gasheizung-alternativen)." },
+
+    { "type": "h2", "id": "gesetz", "text": "Was das Heizungsgesetz vorschreibt" },
+    { "type": "p", "text": "Das bisherige Gebäudeenergiegesetz (GEG) wurde 2026 grundlegend reformiert: Nachfolger ist das {{f:gesetz-gmodg}}. Die wichtigste Änderung für Hausbesitzer: Die Vorgabe, dass eine neu eingebaute Heizung zu 65 Prozent mit erneuerbaren Energien betrieben werden muss, ist {{f:gesetz-65-regel}}. Stattdessen gilt für Brennstofflieferanten {{f:gesetz-biotreppe}}." },
+    { "type": "ul", "items": [
+      "**Funktionierende Heizungen** müssen nicht ausgetauscht werden. Auch defekte Heizungen dürfen repariert werden.",
+      "**Neue Öl- und Gasheizungen** sind wieder ohne die 65-Prozent-Vorgabe erlaubt. Die künftigen Brennstoffkosten sollten Sie trotzdem in Ihre Rechnung einbeziehen.",
+      "**Alte Kessel:** Für sehr alte Konstanttemperaturkessel gab es eine Austauschpflicht nach 30 Jahren [PRÜFEN: Gilt die Austauschpflicht nach § 72 GEG im GModG weiter?].",
+      "**Kommunale Wärmeplanung:** Städte und Gemeinden erstellen Wärmepläne, die zeigen, wo Wärmenetze entstehen sollen [PRÜFEN: Fristen nach Wärmeplanungsgesetz und Stand in Bayern]."
+    ] },
+    { "type": "callout", "variant": "warn", "title": "Gesetzeslage im Wandel", "text": "Die Reform ist neu, und Detailregeln werden noch konkretisiert. Wir aktualisieren diesen Abschnitt, sobald sich etwas ändert. Den aktuellen Stand finden Sie im Artikel [Heizungsgesetz: was gilt](/ratgeber/heizung/heizungsgesetz-geg) und beim [GModG-Infoportal des Bundes](https://www.gmodg.bund.de/GModG/DE/Home/startseite/GModG_News/GModG_News-node.html)." },
+
+    { "type": "h2", "id": "kosten", "text": "Was kostet eine neue Heizung?" },
+    { "type": "p", "text": "Die Kosten einer neuen Heizung bestehen aus Wärmeerzeuger, Speicher, Montage, Demontage der Altanlage und Nebenarbeiten wie Elektroanschluss, Schornsteinanpassung oder neue Heizkörper. Die Spannbreite ist groß – auch innerhalb eines Systems." },
+    { "type": "table", "caption": "Richtwerte für eine neue Heizung im Einfamilienhaus, inklusive Montage", "head": ["System", "Richtwert vor Förderung", "Was den Preis bestimmt"], "rows": [
+      ["Luft-Wasser-Wärmepumpe", "{{f:preis-waermepumpe}}", "Leistung, Aufstellort, Speicher, Heizkörpertausch"],
+      ["Sole-Wasser-Wärmepumpe", "{{f:preis-erdwaermepumpe}}", "Bohrung oder Kollektor, Genehmigung"],
+      ["Hybridheizung", "{{f:preis-hybrid}}", "Weiterverwendung des Kessels, Regelung"],
+      ["Pelletheizung", "{{f:preis-pellet}}", "Lagerraum, Austragung, Pufferspeicher, Schornstein"],
+      ["Gas-Brennwertheizung", "{{f:preis-gas-brennwert}}", "Abgasführung, Speicher, Gasanschluss"]
+    ], "note": "Richtwerte aus Axtner-Projekten. Ein verbindliches Angebot erhalten Sie nach der Besichtigung." },
+    { "type": "p", "text": "Für Wärmepumpe, Pellets und Solarthermie verringert die Förderung die Investition erheblich. Bei einer Gasheizung entfällt die Förderung, dafür ist die Anschaffung günstiger. Über die Nutzungsdauer gerechnet kehrt sich das Verhältnis häufig um." },
+
+    { "type": "h2", "id": "foerderung", "text": "Förderung für die neue Heizung" },
+    { "type": "p", "text": "Klimafreundliche Heizungen fördert der Bund über die KfW. Für Maßnahmen, die den Betrieb Ihrer bestehenden oder neuen Heizung verbessern, gibt es zusätzlich Zuschüsse vom BAFA. Alternativ können Sie die Kosten über die Steuer geltend machen – aber nie beides für dieselbe Maßnahme." },
+    { "type": "programs", "ids": ["kfw-458", "bafa-heizungsoptimierung", "steuer-35c"] },
+    { "type": "p", "text": "Den kompletten Überblick über alle Programme finden Sie unter [Förderung für Heizung und Bad](/foerderung). Wie wir Sie beim Antrag unterstützen, steht auf unserer Seite [Förderung Heizung](/leistungen/heizung/foerderung-heizung)." },
+
+    { "type": "h2", "id": "ablauf", "text": "So läuft der Heizungstausch ab" },
+    { "type": "steps", "items": [
+      { "title": "Bestandsaufnahme", "duration": "1 Termin", "text": "Wir prüfen Heizraum, Heizkörper, Schornstein, Verbrauch und Stromanschluss und sprechen über Ihre Pläne für das Haus." },
+      { "title": "Heizlast und Systemwahl", "duration": "1–2 Wochen", "text": "Mit der [Heizlastberechnung](/ratgeber/heizung/heizlast-berechnen) ermitteln wir die nötige Leistung und vergleichen die passenden Systeme." },
+      { "title": "Angebot und Förderung", "duration": "2–4 Wochen", "text": "Sie erhalten ein förderfähiges Angebot. Nach Vertragsschluss beantragen Sie die Förderung, bevor die Arbeiten beginnen." },
+      { "title": "Einbau", "duration": "meist 2–5 Arbeitstage", "text": "Demontage der Altanlage, Montage, Anschluss an Heizkreis und Warmwasser. In der Regel sind Sie nur kurz ohne Heizung." },
+      { "title": "Einregulierung und Übergabe", "duration": "1 Tag", "text": "Hydraulischer Abgleich, Einstellung der Heizkurve, Einweisung und alle Nachweise für die Förderung." }
+    ] },
+    { "type": "p", "text": "Wie wir Heizungen im Unterallgäu und Umgebung modernisieren, zeigt unsere Seite [Heizungsmodernisierung](/leistungen/heizung/heizungsmodernisierung)." },
+    { "type": "praxis", "text": null },
+
+    { "type": "h2", "id": "optimieren", "text": "Bestehende Heizung optimieren" },
+    { "type": "p", "text": "Nicht immer muss es sofort eine neue Heizung sein. Viele Anlagen verbrauchen mehr als nötig, weil sie nie richtig eingestellt wurden. Diese Maßnahmen bringen oft spürbare Einsparungen und bereiten gleichzeitig eine spätere Wärmepumpe vor:" },
+    { "type": "ul", "items": [
+      "**Hydraulischer Abgleich:** Jeder Heizkörper bekommt genau die Wassermenge, die er braucht. Das verhindert kalte und überheizte Räume – siehe [Hydraulischer Abgleich](/ratgeber/heizung/hydraulischer-abgleich).",
+      "**Heizkurve senken:** Viele Heizungen laufen mit zu hoher Vorlauftemperatur. Eine angepasste Heizkurve senkt Verluste.",
+      "**Hocheffizienzpumpe:** Alte, ungeregelte Heizungspumpen verbrauchen ein Vielfaches moderner Pumpen.",
+      "**Heizkörper tauschen:** Größere oder neue Heizkörper in einzelnen Räumen ermöglichen niedrigere Temperaturen – siehe [Heizkörper austauschen](/ratgeber/heizung/heizkoerper-austauschen).",
+      "**Leitungen dämmen:** Ungedämmte Rohre im unbeheizten Keller geben Wärme ab, die nie in den Wohnräumen ankommt."
+    ] },
+    { "type": "p", "text": "Für mehrere dieser Maßnahmen gibt es einen Zuschuss für die Heizungsoptimierung von {{f:beg-heizungsoptimierung}}. Weitere Tipps im Artikel [Heizkosten sparen](/ratgeber/heizung/heizkosten-sparen)." },
+
+    { "type": "h2", "id": "wartung", "text": "Wartung und Störungen" },
+    { "type": "p", "text": "Eine jährliche Wartung hält den Verbrauch niedrig, verlängert die Lebensdauer und beugt Ausfällen im Winter vor. Bei Gas- und Ölheizungen gehören Reinigung, Abgasmessung und Sicherheitsprüfung dazu, bei Wärmepumpen die Kontrolle von Kältekreis, Verdampfer und Regelung. Was dabei passiert, steht im Artikel [Heizungswartung](/ratgeber/heizung/heizungswartung)." },
+    { "type": "p", "text": "Wenn die Heizung ausfällt, lohnt sich vor dem Anruf beim Kundendienst ein kurzer Check: Ist der Wasserdruck ausreichend, ist die Heizung eingeschaltet, zeigt das Display eine Fehlermeldung? Eine Checkliste für den Ernstfall finden Sie unter [Heizung ausgefallen: was tun](/ratgeber/heizung/heizung-stoerung-was-tun). Für Kunden im Unterallgäu sind wir über unseren [Wartung und Service](/leistungen/heizung/wartung-und-service) schnell erreichbar." }
+  ],
+  "faq": [
+    { "question": "Welche Heizung ist für ein Einfamilienhaus am besten?", "answer": "Für die meisten Einfamilienhäuser ist eine Wärmepumpe die wirtschaftlichste Lösung, vor allem wenn die Heizung mit niedrigen Vorlauftemperaturen auskommt. Bei sehr hohem Wärmebedarf sind Hybridheizung oder Pelletheizung gute Alternativen. Eine Heizlastberechnung zeigt, was zu Ihrem Haus passt." },
+    { "question": "Muss ich meine alte Heizung austauschen?", "answer": "Eine funktionierende Heizung müssen Sie nicht austauschen, und defekte Heizungen dürfen repariert werden. Für sehr alte Konstanttemperaturkessel bestand bisher eine Austauschpflicht nach 30 Jahren; ob sie nach der Reform 2026 fortgilt, prüfen wir für Sie." },
+    { "question": "Darf ich noch eine neue Gasheizung einbauen?", "answer": "Ja. Mit dem Gebäudemodernisierungsgesetz ist die 65-Prozent-Vorgabe für neu eingebaute Heizungen entfallen. Bedenken Sie aber steigende CO₂-Kosten und die ab 2029 geltende Beimischungspflicht für Biogas, die den Gaspreis langfristig beeinflussen dürften." },
+    { "question": "Wie lange dauert ein Heizungstausch?", "answer": "Der Einbau selbst dauert meist zwei bis fünf Arbeitstage. Mit Planung, Förderantrag und Lieferzeit sollten Sie insgesamt einige Wochen bis wenige Monate einplanen. Wer früh plant, legt den Tausch in die Übergangszeit." },
+    { "question": "Wie hoch ist die Förderung für eine neue Heizung?", "answer": "Die KfW fördert klimafreundliche Heizungen mit einer Grundförderung von {{f:beg-heizung-grund}} und Boni für selbst nutzende Eigentümer, zusammen höchstens {{f:beg-heizung-max-quote}} der förderfähigen Kosten. Gas- und Ölheizungen werden nicht gefördert." },
+    { "question": "Kann ich meine Heizkörper bei einer neuen Heizung behalten?", "answer": "Meistens ja. Für eine Wärmepumpe prüfen wir, ob die vorhandenen Heizkörper bei niedrigeren Vorlauftemperaturen ausreichen. Häufig genügt es, einzelne Heizkörper in kritischen Räumen zu tauschen." }
+  ],
+  "sources": [
+    { "title": "Deutscher Bundestag: Bundestag beschließt Heizungsgesetz-Novelle", "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw28-de-heizungsgesetz-1194534", "accessedOn": "2026-12-07" },
+    { "title": "GModG-Infoportal des Bundes", "url": "https://www.gmodg.bund.de/GModG/DE/Home/startseite/GModG_News/GModG_News-node.html", "accessedOn": "2026-12-07" },
+    { "title": "KfW: Heizungsförderung für Privatpersonen (458)", "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/", "accessedOn": "2026-12-07" },
+    { "title": "BAFA: Bundesförderung für effiziente Gebäude – Einzelmaßnahmen", "url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/effiziente_gebaeude_node.html", "accessedOn": "2026-12-07" },
+    { "title": "§ 35c EStG", "url": "https://www.gesetze-im-internet.de/estg/__35c.html", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Wärmepumpe: der große Ratgeber", "href": "/ratgeber/waermepumpe", "text": "Technik, Kosten und Eignung" },
+    { "label": "Heizungsgesetz: was gilt", "href": "/ratgeber/heizung/heizungsgesetz-geg", "text": "Die Reform 2026 im Detail" },
+    { "label": "Förderung für Heizung und Bad", "href": "/foerderung", "text": "Alle Programme im Überblick" },
+    { "label": "Heizungsmodernisierung mit Axtner", "href": "/leistungen/heizung/heizungsmodernisierung", "text": "Beratung, Planung und Einbau" },
+    { "label": "Heizen mit Gas", "href": "/leistungen/heizung/heizen-mit-gas", "text": "Brennwert und Hybrid vom Fachbetrieb" },
+    { "label": "Wartung und Service", "href": "/leistungen/heizung/wartung-und-service", "text": "Heizungscheck und Kundendienst" }
+  ],
+  "cta": "heizung-assistent",
+  "disclaimer": true,
+  "noindex": false
+}

@@ -1,0 +1,127 @@
+{
+  "slug": "ratgeber/bad/bodengleiche-dusche",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "Bodengleiche Dusche: Aufbau, Gefälle & Kosten | Axtner",
+  "description": "Geht eine bodengleiche Dusche auch im Altbau? Aufbauhöhe, Gefälle, Abdichtung, Duschrinne oder Punktablauf – und was der Einbau ungefähr kostet.",
+  "h1": "Bodengleiche Dusche: Aufbau, Gefälle, Kosten",
+  "navLabel": "Bodengleiche Dusche",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Eine bodengleiche Dusche funktioniert, wenn drei Dinge stimmen: genug Aufbauhöhe für den Ablauf, ein gleichmäßiges Gefälle und eine lückenlose Abdichtung. Im Neubau ist das einfach, im Altbau oft die eigentliche Herausforderung – flache Abläufe, Duschrinnen oder Wandabläufe lösen das in vielen Fällen. Hier erfahren Sie, wie der Aufbau funktioniert, welche Entwässerung zu Ihrem Bad passt und was die Kosten bestimmt.",
+  "primaryKeyword": "bodengleiche Dusche",
+  "secondaryKeywords": ["bodengleiche Dusche Altbau", "Duschrinne oder Ablauf", "ebenerdige Dusche"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-bodengleiche-dusche", "alt": "Bodengleiche Dusche mit großformatigen Bodenfliesen, Duschrinne an der Wand und Klarglas-Abtrennung" },
+  "body": [
+    { "type": "h2", "id": "was-ist", "text": "Was eine bodengleiche Dusche ausmacht" },
+    { "type": "p", "text": "Bei einer bodengleichen Dusche läuft der Bodenbelag ohne Kante oder Duschwanne in den Duschbereich durch. Das Wasser fließt über ein leichtes Gefälle zum Ablauf. Davon zu unterscheiden sind flache Duschwannen, die nur wenige Zentimeter über dem Boden liegen: Sie sind bodennah, aber nicht bodengleich." },
+    { "type": "table", "caption": "Duschvarianten im Vergleich", "head": ["Variante", "Übergang", "Typischer Einsatz"], "rows": [
+      ["Gefliest bodengleich", "kein Übergang, Fliesen laufen durch", "Neubau und Sanierung mit ausreichender Aufbauhöhe"],
+      ["Bodenebene Duschfläche", "flache Wanne aus Stahl-Email oder Mineralguss, bündig eingebaut", "schnelle Montage, wenige Fugen"],
+      ["Flache Duschwanne", "kleine Kante von wenigen Zentimetern", "wenn die Aufbauhöhe für bodengleich nicht reicht"]
+    ] },
+    { "type": "p", "text": "Für ein barrierefreies Bad nach DIN 18040-2 muss der Duschplatz {{f:din18040-dusche-niveau}} sein. Nicht jede bodengleiche Dusche ist damit automatisch barrierefrei – dazu gehören auch Fläche, Rutschhemmung, Sitz und Griffe. Mehr im Artikel [Barrierefreies Bad planen: Maße nach DIN 18040-2](/ratgeber/bad/barrierefreies-bad-planen)." },
+
+    { "type": "h2", "id": "aufbau", "text": "Der Aufbau Schicht für Schicht" },
+    { "type": "p", "text": "Unter den sichtbaren Fliesen steckt ein mehrschichtiger Aufbau. Jede Schicht hat eine Aufgabe; fehlt eine oder wird sie unsauber ausgeführt, drohen Wasserschäden, die oft erst nach Jahren auffallen." },
+    { "type": "ol", "items": [
+      "**Rohdecke** aus Beton oder Holzbalken mit Schalung",
+      "**Ablauf oder Duschrinne** mit Anschluss an die Abwasserleitung, die mit Gefälle zum Fallrohr führen muss",
+      "**Estrich oder Gefälleelement** – entweder als Gefälleestrich oder als fertiges Duschelement aus Hartschaum",
+      "**Abdichtung** im Verbund unter den Fliesen, mit Dichtbändern an Ecken, Wandanschlüssen und Ablaufflansch",
+      "**Fliesen** im Dünnbettmörtel, verfugt; an Wandanschlüssen elastische Fugen"
+    ] },
+    { "type": "p", "text": "Fertige Duschelemente mit integriertem Gefälle und Ablauf sparen Zeit und Aufbauhöhe, weil das Gefälle nicht im Estrich modelliert werden muss. Sie sind besonders bei Sanierungen verbreitet." },
+
+    { "type": "h2", "id": "aufbauhoehe", "text": "Aufbauhöhe: die entscheidende Frage im Altbau" },
+    { "type": "p", "text": "Der Ablauf braucht unter dem Fliesenbelag Platz – für den Ablaufkörper selbst, den Geruchsverschluss und das Gefälle der Abwasserleitung bis zum Fallrohr. Standardabläufe brauchen deutlich mehr Höhe als flache Sanierungsabläufe [PRÜFEN: typische Einbauhöhen Standardablauf und Flachablauf in cm aus Herstellerangaben]. In Neubauten ist diese Höhe im Estrich eingeplant, in Altbauten oft nicht." },
+    { "type": "table", "caption": "Lösungen bei geringer Aufbauhöhe", "head": ["Lösung", "Wie sie funktioniert", "Worauf achten"], "rows": [
+      ["Flacher Bodenablauf", "besonders niedriger Ablaufkörper für Sanierungen", "geringere Ablaufleistung, auf Duschkopf abstimmen"],
+      ["Wandablauf", "Wasser läuft in eine Öffnung in der Vorwand, die Leitung liegt in der Wand", "Vorwand nötig; Gefälle nur zu einer Seite"],
+      ["Duschrinne an der Wand", "lange Rinne mit Gefälle in eine Richtung", "großformatige Fliesen möglich, Rinne muss zugänglich bleiben"],
+      ["Boden im Bad leicht anheben", "ganzer Badboden wird erhöht, Übergang an der Tür", "Schwelle zum Flur, Türhöhe prüfen"],
+      ["Ablauf in die Decke", "Leitung wird in der Decke darunter geführt", "Statik, Brandschutz und Schallschutz prüfen; im Mehrfamilienhaus Zustimmung nötig"]
+    ] },
+    { "type": "callout", "variant": "warn", "title": "Holzbalkendecken", "text": "In Altbauten mit Holzbalkendecke ist eine bodengleiche Dusche möglich, braucht aber besondere Sorgfalt: Die Decke darf sich unter Last kaum durchbiegen, sonst reißen Fugen und Abdichtung. Ob und wie Ihre Decke geeignet ist, sollte vor der Planung geprüft werden." },
+
+    { "type": "h2", "id": "gefaelle", "text": "Gefälle: wie viel ist richtig?" },
+    { "type": "p", "text": "Damit das Wasser zuverlässig abläuft, braucht der Duschplatz ein Gefälle von {{f:gefaelle-dusche}} zum Ablauf. Zu wenig Gefälle führt zu Pfützen, zu viel ist unangenehm beim Stehen und erschwert das Sitzen auf einem Duschhocker. Das Gefälle hängt auch von der Fliesengröße ab:" },
+    { "type": "ul", "items": [
+      "**Punktablauf in der Mitte:** Gefälle aus vier Richtungen. Die Fliesen müssen dafür geschnitten werden, was bei großen Formaten schwierig ist – kleine Formate oder Mosaik passen besser.",
+      "**Duschrinne:** Gefälle aus einer Richtung. Große Fliesen lassen sich in einer Ebene verlegen.",
+      "**Übergang zum restlichen Bad:** Eine kleine Gegenneigung oder eine Glasabtrennung verhindert, dass Wasser ins Bad läuft."
+    ] },
+
+    { "type": "h2", "id": "rinne-oder-ablauf", "text": "Duschrinne oder Punktablauf?" },
+    { "type": "table", "caption": "Duschrinne und Punktablauf im Vergleich", "head": ["", "Duschrinne", "Punktablauf"], "rows": [
+      ["Gefälle", "eine Richtung", "vier Richtungen"],
+      ["Fliesenformat", "auch Großformat", "eher kleine bis mittlere Formate"],
+      ["Optik", "lineare Linie, oft an der Wand", "zurückhaltender Rost im Boden"],
+      ["Reinigung", "Rinne und Geruchsverschluss regelmäßig reinigen", "kleiner Rost, schnell gereinigt"],
+      ["Kosten", "meist höher als ein Punktablauf", "meist günstiger"]
+    ], "note": "Welche Lösung passt, hängt von Raum, Fliesen und Aufbauhöhe ab." },
+    { "type": "p", "text": "Mehr zur Technik von Rinnen erklärt der Glossarbeitrag [Duschrinne](/glossar/duschrinne). Ob Sie überhaupt Dusche statt Wanne wollen, hilft der Artikel [Badewanne oder Dusche](/ratgeber/bad/badewanne-oder-dusche) zu entscheiden." },
+
+    { "type": "h2", "id": "abdichtung", "text": "Abdichtung nach DIN 18534" },
+    { "type": "p", "text": "Die Abdichtung ist die wichtigste und zugleich unsichtbarste Schicht. Die Norm DIN 18534 teilt Flächen nach Wassereinwirkung in Klassen ein. Der Boden einer bodengleichen Dusche im häuslichen Bad gilt als {{f:din18534-dusche}}. Das bestimmt, welche Abdichtungssysteme zulässig sind." },
+    { "type": "checklist", "title": "Darauf kommt es bei der Abdichtung an", "items": [
+      "Abdichtung als geprüftes System aus einer Hand, nicht aus Einzelprodukten gemischt",
+      "Dichtbänder in allen Ecken und an Wand-Boden-Übergängen",
+      "Dichtmanschetten an Rohrdurchführungen und Armaturen",
+      "Ablauf oder Rinne mit passendem Abdichtungsflansch",
+      "Mindestschichtdicke nach Herstellerangabe, Trocknungszeit eingehalten",
+      "Abdichtung vor dem Fliesen dokumentiert, idealerweise mit Fotos"
+    ] },
+    { "type": "p", "text": "Silikonfugen sind Wartungsfugen und keine Abdichtung. Sie sollten regelmäßig kontrolliert und bei Rissen erneuert werden. Mehr zu Normen und Systemen im Glossar unter [Abdichtung im Bad](/glossar/abdichtung-im-bad)." },
+
+    { "type": "h2", "id": "kosten", "text": "Was eine bodengleiche Dusche kostet" },
+    { "type": "p", "text": "Den Preis bestimmen vor allem der Bestand und die gewählte Entwässerung. Als Richtwert für den Einbau inklusive Ablauf, Abdichtung und Fliesen gilt: {{f:preis-bodengleiche-dusche}}." },
+    { "type": "table", "caption": "Was die Kosten einer bodengleichen Dusche beeinflusst", "head": ["Faktor", "Günstiger", "Aufwendiger"], "rows": [
+      ["Aufbauhöhe", "ausreichend vorhanden", "knapp, Spezialablauf oder Bodenerhöhung nötig"],
+      ["Entwässerung", "Punktablauf", "lange Duschrinne oder Wandablauf"],
+      ["Gefälle", "fertiges Duschelement", "individuell modellierter Gefälleestrich"],
+      ["Decke", "Betondecke", "Holzbalkendecke mit Verstärkung"],
+      ["Abtrennung", "Glaswand aus dem Standardprogramm", "Glas nach Maß, rahmenlos"]
+    ], "note": "Richtwert aus Axtner-Projekten, Stand 12/2026. Den Rahmen für Ihr ganzes Bad berechnet der Bad-Budgetkalkulator." },
+    { "type": "p", "text": "Wird die Dusche im Zuge einer barrierereduzierenden Maßnahme eingebaut, kommt bei anerkanntem Pflegegrad ein Zuschuss der Pflegekasse von {{f:pflege-40}} infrage – beantragt vor Baubeginn. Alle Kostenpositionen einer Sanierung erklärt der Artikel [Kosten einer Badsanierung](/ratgeber/bad/badsanierung-kosten); einen Rahmen für Ihr Bad liefert der [Bad-Budgetkalkulator](/leistungen/planungshilfen/bad-budgetkalkulator)." },
+    { "type": "praxis", "text": null },
+
+    { "type": "h2", "id": "umsetzung", "text": "So wird aus der Wanne eine bodengleiche Dusche" },
+    { "type": "p", "text": "Der häufigste Fall in der Sanierung ist der Tausch der alten Wanne gegen eine bodengleiche Dusche. Ist der Rest des Bades in gutem Zustand, lässt sich das als Teilsanierung umsetzen:" },
+    { "type": "steps", "items": [
+      { "title": "Bestand prüfen", "text": "Lage und Höhe des Abflusses, Deckenaufbau und Zustand der angrenzenden Fliesen werden geprüft." },
+      { "title": "Wanne ausbauen", "text": "Wanne, Verkleidung und angrenzende Fliesen werden entfernt, der Untergrund vorbereitet." },
+      { "title": "Ablauf und Gefälle", "text": "Ablauf oder Rinne wird eingebaut, das Gefälle mit Estrich oder Duschelement hergestellt." },
+      { "title": "Abdichten und fliesen", "text": "Abdichtung im Verbund, dann Boden- und Wandfliesen im Duschbereich." },
+      { "title": "Armatur und Glas", "text": "Thermostat, Duschkopf und Glasabtrennung werden montiert." }
+    ] },
+    { "type": "p", "text": "Wie lange das dauert und wie die Gewerke ineinandergreifen, beschreibt der Artikel [Badsanierung: Ablauf und Dauer](/ratgeber/bad/badsanierung-ablauf-dauer). Für den barrierefreien Umbau gibt es die Seite [Barrierefreies Bad](/leistungen/bad/barrierefreies-bad), für die komplette Erneuerung die Seite [Badmodernisierung](/leistungen/bad/badmodernisierung). Weitere Themen rund ums Bad finden Sie im [Ratgeber Badsanierung](/ratgeber/bad)." }
+  ],
+  "faq": [
+    { "question": "Geht eine bodengleiche Dusche auch im Altbau?", "answer": "In vielen Fällen ja. Entscheidend ist die Aufbauhöhe für Ablauf und Gefälle. Flache Sanierungsabläufe, Wandabläufe, Duschrinnen oder ein leicht erhöhter Badboden lösen das häufig. Bei Holzbalkendecken braucht es eine sorgfältige Prüfung der Decke." },
+    { "question": "Wie viel Gefälle braucht eine bodengleiche Dusche?", "answer": "Üblich sind {{f:gefaelle-dusche}} zum Ablauf. Bei einer Duschrinne verläuft das Gefälle in eine Richtung, bei einem Punktablauf aus vier Richtungen." },
+    { "question": "Was ist besser: Duschrinne oder Punktablauf?", "answer": "Eine Duschrinne erlaubt großformatige Fliesen und ein Gefälle in nur eine Richtung, ist aber meist teurer. Ein Punktablauf ist günstiger und schnell gereinigt, passt aber besser zu kleineren Fliesenformaten." },
+    { "question": "Läuft bei einer bodengleichen Dusche Wasser ins Bad?", "answer": "Nicht, wenn Gefälle, Ablaufleistung und Abtrennung stimmen. Eine Glaswand, ein ausreichend großer Duschbereich und ein Ablauf, der zur Wassermenge des Duschkopfs passt, halten das Wasser in der Dusche." },
+    { "question": "Ist jede bodengleiche Dusche barrierefrei?", "answer": "Nein. Für Barrierefreiheit nach DIN 18040-2 kommen ausreichende Bewegungsfläche, rutschhemmender Boden, Sitzmöglichkeit, Haltegriffe und gut erreichbare Armaturen hinzu." }
+  ],
+  "sources": [
+    { "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen", "url": "https://nullbarriere.de/din18040-2-bad.htm", "accessedOn": "2026-12-07" },
+    { "title": "Bundesgesundheitsministerium: Zuschüsse zur Wohnungsanpassung", "url": "https://www.bundesgesundheitsministerium.de/pflege-zu-hause/zuschuesse-zur-wohnungsanpassung.html", "accessedOn": "2026-12-07" },
+    { "title": "Verbraucherzentrale: Badezimmer – Platz gewinnen und Barrieren abbauen", "url": "https://www.verbraucherzentrale.de/wissen/energie/energetische-sanierung/badezimmer-platz-gewinnen-und-barrieren-abbauen-54769", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Barrierefreies Bad planen", "href": "/ratgeber/bad/barrierefreies-bad-planen", "text": "Maße nach DIN 18040-2" },
+    { "label": "Badewanne oder Dusche?", "href": "/ratgeber/bad/badewanne-oder-dusche", "text": "Die Entscheidungshilfe" },
+    { "label": "Kleines Bad gestalten", "href": "/ratgeber/bad/kleines-bad-gestalten", "text": "Ideen mit Platzgewinn" },
+    { "label": "Barrierefreies Bad", "href": "/leistungen/bad/barrierefreies-bad", "text": "Umbau vom Fachbetrieb" },
+    { "label": "Bad-Budgetkalkulator", "href": "/leistungen/planungshilfen/bad-budgetkalkulator", "text": "Kostenrahmen in wenigen Schritten" }
+  ],
+  "cta": "bad-budget",
+  "disclaimer": false,
+  "noindex": false,
+  "haeufig": true
+}

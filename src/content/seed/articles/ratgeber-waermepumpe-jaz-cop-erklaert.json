@@ -1,0 +1,108 @@
+{
+  "slug": "ratgeber/waermepumpe/jaz-cop-erklaert",
+  "kind": "cluster",
+  "cluster": "waermepumpe",
+  "title": "JAZ, COP & SCOP der Wärmepumpe erklärt | Axtner",
+  "description": "Was Jahresarbeitszahl, COP und SCOP bedeuten, welche Werte gut sind und wie Sie die Effizienz Ihrer Wärmepumpe selbst einschätzen.",
+  "h1": "JAZ, COP und SCOP einfach erklärt",
+  "navLabel": "JAZ, COP und SCOP",
+  "eyebrow": "Ratgeber · Wärmepumpe",
+  "lead": "Die Jahresarbeitszahl einer Wärmepumpe zeigt ihre Effizienz im realen Betrieb über ein ganzes Jahr: Sie gibt an, wie viele Kilowattstunden Wärme aus einer Kilowattstunde Strom entstehen, und bestimmt damit Ihre Stromrechnung. COP und SCOP sind dagegen Prüfstandswerte aus dem Datenblatt, mit denen Sie Geräte untereinander vergleichen. Für Luft-Wasser-Wärmepumpen im Bestand sind Jahresarbeitszahlen von {{f:wp-jaz-bestand}} üblich, für Erdwärmepumpen {{f:wp-jaz-erdwaerme}}.",
+  "primaryKeyword": "Jahresarbeitszahl Wärmepumpe",
+  "secondaryKeywords": ["COP Wärmepumpe", "SCOP", "JAZ berechnen", "Leistungszahl Wärmepumpe", "Wärmepumpe Effizienz"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-waermepumpe-jaz-cop-erklaert", "alt": "Display einer Wärmepumpen-Regelung mit Verbrauchs- und Wärmemengenanzeige im Hauswirtschaftsraum" },
+  "body": [
+    { "type": "h2", "id": "ueberblick", "text": "Drei Kennzahlen, drei Fragen" },
+    { "type": "p", "text": "Alle drei Kennzahlen beschreiben dasselbe Verhältnis: abgegebene Wärme geteilt durch eingesetzten Strom. Sie unterscheiden sich darin, unter welchen Bedingungen und über welchen Zeitraum gemessen wird. Ein Wert von 4 bedeutet immer: Aus 1 kWh Strom werden 4 kWh Wärme, die restlichen 3 kWh stammen aus der Umwelt." },
+    { "type": "table", "caption": "COP, SCOP und JAZ im Vergleich", "head": ["Kennzahl", "Was sie misst", "Wo sie herkommt", "Wofür Sie sie nutzen"], "rows": [
+      ["COP (Leistungszahl)", "Momentaufnahme bei einem festen Betriebspunkt", "Prüfstand nach DIN EN 14511, Datenblatt", "grober Gerätevergleich bei gleichen Bedingungen"],
+      ["SCOP (saisonale Leistungszahl)", "rechnerischer Jahreswert für ein Normklima", "Berechnung nach DIN EN 14825, Datenblatt und Energielabel", "Gerätevergleich über eine typische Heizsaison"],
+      ["JAZ (Jahresarbeitszahl)", "tatsächliche Effizienz in Ihrem Haus über zwölf Monate", "Messung mit Wärmemengen- und Stromzähler oder Berechnung nach VDI 4650", "Stromkosten abschätzen, Anlage bewerten, Förderung"]
+    ] },
+    { "type": "p", "text": "Kurz gesagt: COP und SCOP sagen etwas über das Gerät, die JAZ etwas über das Gerät in Ihrem Haus. Eine Wärmepumpe mit gutem SCOP kann in einem Haus mit hohen Vorlauftemperaturen eine mäßige JAZ erreichen, und umgekehrt." },
+
+    { "type": "h2", "id": "cop", "text": "COP: der Wert vom Prüfstand" },
+    { "type": "p", "text": "Der COP (Coefficient of Performance, deutsch Leistungszahl) wird im Labor bei genau festgelegten Temperaturen gemessen. Bei Luft-Wasser-Wärmepumpen sind die üblichen Prüfpunkte {{f:wp-cop-pruefpunkt}}. Die Bezeichnung A2/W35 steht für Luft (Air) mit 2 °C und Heizwasser (Water) mit 35 °C." },
+    { "type": "p", "text": "Für den Vergleich ist wichtig, dass beide Geräte beim selben Prüfpunkt gemessen wurden. Ein COP bei A7/W35 fällt immer höher aus als bei A2/W35, weil die Außenluft wärmer ist. Und 35 °C Vorlauf erreichen nur Häuser mit Fußbodenheizung; ein Haus mit Heizkörpern braucht an kalten Tagen mehr. Den COP bei W55 sollten Sie deshalb im Datenblatt mit ansehen, wenn Sie mit Heizkörpern heizen." },
+    { "type": "callout", "variant": "warn", "title": "Vorsicht bei Werbeaussagen", "text": "Ein COP von 5 im Prospekt bedeutet nicht, dass Ihre Wärmepumpe das ganze Jahr so arbeitet. Er gilt nur für einen günstigen Betriebspunkt. Fragen Sie nach dem SCOP für Ihre Vorlauftemperatur und lassen Sie die JAZ für Ihr Haus berechnen." },
+
+    { "type": "h2", "id": "scop", "text": "SCOP: der Normwert für die Heizsaison" },
+    { "type": "p", "text": "Der SCOP (Seasonal Coefficient of Performance) rechnet Messungen an mehreren Betriebspunkten mit einem standardisierten Temperaturverlauf über eine Heizsaison hoch. Er berücksichtigt also, dass es mal mild und mal frostig ist, und dass die Wärmepumpe im Teillastbetrieb läuft." },
+    { "type": "ul", "items": [
+      "**Klimazonen:** Die Norm unterscheidet ein mittleres, ein kälteres und ein wärmeres Klima. Für Deutschland ist in der Regel das mittlere Klima maßgeblich; Hersteller geben meist diesen Wert an.",
+      "**Temperaturniveau:** Der SCOP wird für Niedertemperatur (35 °C) und Mitteltemperatur (55 °C) getrennt angegeben. Achten Sie auf den Wert, der zu Ihrem Heizsystem passt.",
+      "**Energielabel:** Aus dem SCOP leitet sich die jahreszeitbedingte Raumheizungs-Energieeffizienz ab, die auf dem EU-Energielabel als Effizienzklasse erscheint."
+    ] },
+    { "type": "p", "text": "Der SCOP ist der beste Wert, um zwei Wärmepumpen im Angebot miteinander zu vergleichen. Was am Ende auf Ihrer Stromrechnung steht, zeigt er aber nur näherungsweise." },
+
+    { "type": "h2", "id": "jaz", "text": "JAZ: die Zahl, die Ihre Stromrechnung bestimmt" },
+    { "type": "p", "text": "Die Jahresarbeitszahl ist das Verhältnis der Wärme, die die Wärmepumpe in einem Jahr an Heizung und Warmwasser abgibt, zum Strom, den sie dafür verbraucht. Sie lässt sich auf zwei Wegen ermitteln:" },
+    { "type": "ol", "items": [
+      "**Vorab berechnet:** Bei der Planung schätzt der Fachbetrieb die JAZ nach VDI 4650 aus Gerätedaten, Klima, Vorlauftemperatur und Warmwasseranteil. Diese rechnerische JAZ ist auch Grundlage der Förderung: Geförderte Wärmepumpen müssen mindestens {{f:beg-wp-jaz-min}} erreichen.",
+      "**Nachträglich gemessen:** Im Betrieb teilen Sie die gemessene Wärmemenge durch den gemessenen Stromverbrauch über zwölf Monate."
+    ] },
+    { "type": "h3", "text": "So berechnen Sie Ihre JAZ selbst" },
+    { "type": "p", "text": "Sie brauchen zwei Zählerstände, jeweils zu Beginn und Ende eines Zeitraums von zwölf Monaten: die erzeugte Wärme (Wärmemengenzähler oder Anzeige der Wärmepumpe) und den verbrauchten Strom (separater Zähler oder Anzeige)." },
+    { "type": "callout", "variant": "info", "title": "Formel", "text": "**JAZ = abgegebene Wärme in kWh ÷ aufgenommener Strom in kWh (über zwölf Monate)**" },
+    { "type": "table", "caption": "Rechenbeispiel mit angenommenen Zählerständen", "head": ["Größe", "1. Januar", "31. Dezember", "Differenz"], "rows": [
+      ["Wärmemengenzähler", "12.400 kWh", "30.400 kWh", "18.000 kWh Wärme"],
+      ["Stromzähler Wärmepumpe", "3.900 kWh", "9.200 kWh", "5.300 kWh Strom"],
+      ["Jahresarbeitszahl", "", "", "18.000 ÷ 5.300 ≈ 3,4"]
+    ], "note": "Beispielwerte zur Veranschaulichung. Monatswerte (Monatsarbeitszahlen) schwanken stark: im Winter niedriger, im Sommer beim reinen Warmwasserbetrieb ebenfalls oft niedriger." },
+    { "type": "h3", "text": "Achtung, Bilanzgrenze" },
+    { "type": "p", "text": "Ob die JAZ hoch oder niedrig ausfällt, hängt auch davon ab, was gezählt wird. Zählt der Stromzähler den Heizstab, die Umwälzpumpen und die Regelung mit? Misst der Wärmemengenzähler vor oder hinter dem Pufferspeicher? Viele Wärmepumpen zeigen im Display Werte, die nur den Verdichter berücksichtigen und deshalb zu gut aussehen. Für einen ehrlichen Vergleich zählen alle Verbraucher, die zur Wärmeerzeugung gehören." },
+
+    { "type": "h2", "id": "gute-werte", "text": "Welche Werte sind gut?" },
+    { "type": "p", "text": "Feldmessungen in bewohnten Bestandsgebäuden sind die beste Orientierung, weil sie reale Häuser mit realen Bewohnern abbilden. Sie zeigen für Luft-Wasser-Wärmepumpen Jahresarbeitszahlen von {{f:wp-jaz-bestand}} und für Sole-Wasser-Wärmepumpen {{f:wp-jaz-erdwaerme}}. Neubauten mit Fußbodenheizung erreichen oft höhere Werte." },
+    { "type": "p", "text": "Wie viel eine bessere JAZ wert ist, zeigt ein Rechenbeispiel mit 20.000 kWh Wärmebedarf: Bei einer JAZ von 2,8 braucht die Wärmepumpe rund 7.140 kWh Strom, bei 3,5 nur rund 5.710 kWh. Die Differenz von gut 1.400 kWh fällt jedes Jahr wieder an. Was das in Euro bedeutet, hängt von Ihrem Tarif ab; der Artikel [Stromverbrauch und Stromtarif](/ratgeber/waermepumpe/stromverbrauch-stromtarif) zeigt, wie Sie das durchrechnen." },
+
+    { "type": "h2", "id": "einfluss", "text": "Was die Jahresarbeitszahl beeinflusst" },
+    { "type": "table", "caption": "Einflussfaktoren auf die JAZ", "head": ["Faktor", "Wirkung", "Was Sie tun können"], "rows": [
+      ["Vorlauftemperatur", "größter Hebel: {{f:wp-effizienz-je-kelvin}} pro Grad", "Heizkurve absenken, zu kleine Heizkörper tauschen, hydraulischer Abgleich"],
+      ["Wärmequelle", "Erdreich ist im Winter wärmer als Außenluft", "bei der Planung Luft gegen Erdwärme abwägen"],
+      ["Auslegung", "zu große Geräte takten, zu kleine nutzen oft den Heizstab", "raumweise Heizlastberechnung statt Faustformel"],
+      ["Warmwasser", "höhere Temperatur, schlechtere Effizienz", "Speichertemperatur angemessen wählen"],
+      ["Heizstab", "wandelt Strom nur 1:1 in Wärme um", "Betriebsstunden prüfen, [Bivalenzpunkt](/glossar/bivalenzpunkt) richtig einstellen"],
+      ["Wartungszustand", "verschmutzter Verdampfer oder Filter kosten Effizienz", "regelmäßige Inspektion"]
+    ] },
+    { "type": "p", "text": "Viele dieser Punkte lassen sich auch nach dem Einbau noch verbessern. Häufig steckt das größte Potenzial in einer zu hoch eingestellten Heizkurve. Ob Ihr Haus mit niedrigen Temperaturen auskommt, beschreiben die Artikel [Wärmepumpe mit Heizkörpern](/ratgeber/waermepumpe/mit-heizkoerpern) und [Wärmepumpe im Altbau](/ratgeber/waermepumpe/altbau). Welche Kontrollen die Effizienz erhalten, steht unter [Wärmepumpe warten](/ratgeber/waermepumpe/wartung)." },
+    { "type": "checklist", "title": "Checkliste: Effizienz Ihrer Wärmepumpe prüfen", "items": [
+      "Zählerstände für Wärme und Strom zu einem festen Stichtag notieren und nach zwölf Monaten wiederholen",
+      "Klären, ob der Stromwert Heizstab, Pumpen und Regelung einschließt",
+      "Betriebsstunden und Schaltzyklen des Verdichters ablesen; sehr viele kurze Takte sind ein Warnsignal",
+      "Betriebsstunden des Heizstabs prüfen",
+      "Vorlauftemperatur an einem kalten Tag notieren und mit der geplanten Auslegung vergleichen",
+      "Ergebnis mit der rechnerischen JAZ aus der Planung vergleichen und bei großer Abweichung die Einstellungen prüfen lassen"
+    ] },
+    { "type": "praxis", "text": null },
+    { "type": "p", "text": "Bei der Planung berechnen wir die zu erwartende Jahresarbeitszahl für Ihr Haus und legen die Wärmepumpe darauf aus. Mehr dazu auf der Seite [Regenerativ heizen](/leistungen/heizung/regenerativ-heizen). Die Anschaffungskosten erläutert der Artikel [Wärmepumpe: Kosten im Detail](/ratgeber/waermepumpe/kosten), mit dem [Wärmepumpen-Kostenrechner](/rechner/waermepumpe-kosten) rechnen Sie Ihr Haus durch. Kurzdefinitionen aller Fachbegriffe finden Sie im [Glossar](/glossar#jaz), den Gesamtüberblick im [Wärmepumpen-Ratgeber](/ratgeber/waermepumpe)." }
+  ],
+  "faq": [
+    { "question": "Was ist eine gute Jahresarbeitszahl?", "answer": "Feldmessungen in Bestandsgebäuden zeigen für Luft-Wasser-Wärmepumpen typischerweise Werte von {{f:wp-jaz-bestand}}, für Erdwärmepumpen {{f:wp-jaz-erdwaerme}}. Höher ist besser. Für die Förderung muss die rechnerische JAZ einen Mindestwert erreichen, den der Fachbetrieb im Antrag bestätigt." },
+    { "question": "Was ist der Unterschied zwischen COP und JAZ?", "answer": "Der COP ist ein Momentwert vom Prüfstand bei festgelegten Temperaturen. Die JAZ beschreibt, wie effizient die Wärmepumpe in Ihrem Haus über ein ganzes Jahr arbeitet, inklusive Frosttagen, Warmwasser und Heizstab. Für Ihre Stromkosten zählt die JAZ." },
+    { "question": "Wie kann ich die JAZ meiner Wärmepumpe ablesen?", "answer": "Viele Wärmepumpen zeigen erzeugte Wärme und verbrauchten Strom im Display an. Teilen Sie die Wärme eines Jahres durch den Strom desselben Jahres. Genauer wird es mit einem separaten Stromzähler und einem geeichten Wärmemengenzähler, weil Displaywerte oft nicht alle Verbraucher erfassen." },
+    { "question": "Welchen SCOP-Wert sollte ich beim Kauf beachten?", "answer": "Vergleichen Sie den SCOP für das mittlere Klima und für das Temperaturniveau, das Ihr Haus braucht: 35 °C bei Fußbodenheizung, 55 °C bei Heizkörpern. Ein hoher SCOP bei 35 °C sagt wenig, wenn Ihr Haus mit 55 °C geheizt wird." },
+    { "question": "Warum ist meine JAZ niedriger als geplant?", "answer": "Häufige Gründe sind eine zu hoch eingestellte Heizkurve, viele Heizstab-Stunden, häufiges Takten, hohe Warmwassertemperaturen oder ein nicht durchgeführter hydraulischer Abgleich. Oft lässt sich die Effizienz durch Nachjustieren der Regelung spürbar verbessern." }
+  ],
+  "sources": [
+    { "title": "Fraunhofer ISE: Wärmepumpen in Bestandsgebäuden (Feldmessungen)", "url": "https://www.ise.fraunhofer.de/de/forschungsprojekte/wpsmart-im-bestand.html", "accessedOn": "2026-12-07" },
+    { "title": "KfW: Heizungsförderung für Privatpersonen (458)", "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/", "accessedOn": "2026-12-07" },
+    { "title": "BAFA: Bundesförderung für effiziente Gebäude, Einzelmaßnahmen", "url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/effiziente_gebaeude_node.html", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Wärmepumpe: der große Ratgeber", "href": "/ratgeber/waermepumpe", "text": "Technik, Kosten, Förderung und Planung" },
+    { "label": "Stromverbrauch und Stromtarif", "href": "/ratgeber/waermepumpe/stromverbrauch-stromtarif", "text": "Aus der JAZ den Stromverbrauch berechnen" },
+    { "label": "Wärmepumpe warten", "href": "/ratgeber/waermepumpe/wartung", "text": "Was die Effizienz auf Dauer erhält" },
+    { "label": "Wärmepumpen-Kostenrechner", "href": "/rechner/waermepumpe-kosten", "text": "Anschaffung und Betrieb durchrechnen" },
+    { "label": "Regenerativ heizen mit Axtner", "href": "/leistungen/heizung/regenerativ-heizen", "text": "Wärmepumpe planen und einbauen lassen" },
+    { "label": "Heizungsanfrage-Assistent", "href": "/leistungen/planungshilfen/heizungsanfrage-assistent", "text": "In drei Schritten zur Anfrage" }
+  ],
+  "cta": "heizung-assistent",
+  "disclaimer": true,
+  "noindex": false
+}

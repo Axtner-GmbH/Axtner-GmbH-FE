@@ -1,0 +1,124 @@
+{
+  "slug": "ratgeber/waermepumpe/stromverbrauch-stromtarif",
+  "kind": "cluster",
+  "cluster": "waermepumpe",
+  "title": "Wärmepumpe Stromverbrauch & Wärmepumpentarif | Axtner",
+  "description": "Wie viel Strom eine Wärmepumpe im Jahr braucht, wie Sie ihn berechnen und wann sich ein eigener Wärmepumpentarif mit zweitem Zähler lohnt.",
+  "h1": "Stromverbrauch einer Wärmepumpe und passender Tarif",
+  "navLabel": "Stromverbrauch und Tarif",
+  "eyebrow": "Ratgeber · Wärmepumpe",
+  "lead": "Für den Stromverbrauch Ihrer Wärmepumpe gilt: Sie braucht im Jahr so viel Strom, wie Ihr Haus an Wärme benötigt, geteilt durch ihre Jahresarbeitszahl – bei 20.000 kWh Wärmebedarf und einer JAZ von 3,2 sind das rund 6.250 kWh. Ob sich dafür ein eigener Wärmepumpentarif mit zweitem Zähler lohnt, hängt vor allem von der Strommenge, den Kosten für den Zählerplatz und den Netzentgelt-Rabatten nach § 14a EnWG ab. Dieser Artikel zeigt, wie Sie beides für Ihr Haus durchrechnen.",
+  "primaryKeyword": "Wärmepumpe Stromverbrauch",
+  "secondaryKeywords": ["Wärmepumpentarif", "Wärmepumpe Stromkosten pro Jahr", "Wärmepumpe zweiter Zähler", "§ 14a EnWG Wärmepumpe"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-waermepumpe-stromverbrauch-stromtarif", "alt": "Stromzähler im Zählerschrank eines Einfamilienhauses neben der Inneneinheit einer Wärmepumpe" },
+  "body": [
+    { "type": "h2", "id": "formel", "text": "So berechnen Sie den Stromverbrauch Ihrer Wärmepumpe" },
+    { "type": "p", "text": "Der Stromverbrauch einer Wärmepumpe ergibt sich aus zwei Größen: dem jährlichen Wärmebedarf Ihres Hauses (Heizung plus Warmwasser) und der Jahresarbeitszahl (JAZ) der Anlage. Die Formel lautet:" },
+    { "type": "callout", "variant": "info", "title": "Formel", "text": "**Stromverbrauch pro Jahr (kWh) = Wärmebedarf pro Jahr (kWh) ÷ Jahresarbeitszahl**" },
+    { "type": "p", "text": "Die JAZ gibt an, wie viele Kilowattstunden Wärme die Wärmepumpe im Jahresmittel aus einer Kilowattstunde Strom macht. Feldmessungen in Bestandsgebäuden zeigen für Luft-Wasser-Wärmepumpen Werte von {{f:wp-jaz-bestand}}, für Erdwärmepumpen {{f:wp-jaz-erdwaerme}}. Was hinter diesen Kennzahlen steckt und wie Sie sie messen, erklärt der Artikel [JAZ, COP und SCOP erklärt](/ratgeber/waermepumpe/jaz-cop-erklaert)." },
+    { "type": "h3", "text": "Wärmebedarf aus dem bisherigen Verbrauch ableiten" },
+    { "type": "p", "text": "Den Wärmebedarf schätzen Sie am einfachsten aus den Abrechnungen Ihrer alten Heizung. Nehmen Sie den Durchschnitt aus drei Jahren, damit ein besonders milder oder kalter Winter das Ergebnis nicht verzerrt." },
+    { "type": "ul", "items": [
+      "**Gasheizung:** Die Gasrechnung weist den Verbrauch in Kilowattstunden aus. Diesen Wert multiplizieren Sie mit dem Jahresnutzungsgrad des alten Kessels, denn ein Teil der Energie ging bisher über Abgas und Verluste verloren.",
+      "**Ölheizung:** Ein Liter Heizöl enthält rund 10 kWh Energie. 2.000 Liter entsprechen also etwa 20.000 kWh Brennstoff; auch hier ziehen Sie die Kesselverluste ab.",
+      "**Ohne Verbrauchsdaten:** Bei Neubau oder nach einer großen Sanierung liefert die Heizlastberechnung oder der Energieausweis den Bedarf. Für eine erste Orientierung hilft der [Heizlast-Rechner](/rechner/heizlast-schaetzung)."
+    ] },
+    { "type": "p", "text": "Beispiel mit angenommenen Werten: 22.000 kWh Gas im Jahr und ein Jahresnutzungsgrad des alten Kessels von 0,85 ergeben einen Wärmebedarf von rund 18.700 kWh. Den Nutzungsgrad Ihres Kessels kann Ihr Heizungsfachbetrieb aus Alter, Bauart und Abgaswerten abschätzen." },
+
+    { "type": "h2", "id": "beispielwerte", "text": "Beispielwerte: Stromverbrauch nach Wärmebedarf und JAZ" },
+    { "type": "p", "text": "Die folgende Tabelle zeigt, wie stark der Stromverbrauch von der Effizienz abhängt. Die Werte sind reine Rechenbeispiele mit angenommenen Eingaben, keine Prognose für Ihr Haus." },
+    { "type": "table", "caption": "Rechenbeispiel: jährlicher Stromverbrauch in kWh", "head": ["Wärmebedarf pro Jahr", "JAZ 2,8", "JAZ 3,2", "JAZ 4,0"], "rows": [
+      ["15.000 kWh", "rund 5.360 kWh", "rund 4.690 kWh", "3.750 kWh"],
+      ["20.000 kWh", "rund 7.140 kWh", "6.250 kWh", "5.000 kWh"],
+      ["25.000 kWh", "rund 8.930 kWh", "rund 7.810 kWh", "6.250 kWh"]
+    ], "note": "Rechenbeispiel: Wärmebedarf ÷ JAZ, gerundet. Die JAZ Ihrer Anlage hängt von Vorlauftemperatur, Auslegung und Einstellung ab." },
+    { "type": "p", "text": "Zwischen einer mittelmäßig und einer gut eingestellten Anlage liegen bei 20.000 kWh Wärmebedarf schnell über 2.000 kWh Strom im Jahr. Den größten Hebel hat die Vorlauftemperatur: Jedes Grad weniger verbessert die Effizienz um {{f:wp-effizienz-je-kelvin}}. Ob Ihre Heizkörper mit niedrigen Temperaturen auskommen, lesen Sie im Artikel [Wärmepumpe mit Heizkörpern](/ratgeber/waermepumpe/mit-heizkoerpern)." },
+    { "type": "h3", "text": "Warmwasser und Heizstab nicht vergessen" },
+    { "type": "p", "text": "Für Warmwasser arbeitet die Wärmepumpe mit höheren Temperaturen und damit weniger effizient als im Heizbetrieb. In einem Vier-Personen-Haushalt kann die Warmwasserbereitung deshalb einen spürbaren Anteil am Stromverbrauch ausmachen. Zudem hat fast jede Wärmepumpe einen elektrischen Heizstab, der an sehr kalten Tagen oder zur Legionellenschaltung zuspringt. Er wandelt Strom eins zu eins in Wärme um. Läuft er häufiger als geplant, steigt der Verbrauch deutlich. Ein Blick in die Betriebsstunden des Heizstabs gehört daher zu jeder Kontrolle." },
+
+    { "type": "h2", "id": "stromkosten", "text": "Von der Kilowattstunde zu den Stromkosten pro Jahr" },
+    { "type": "p", "text": "Die jährlichen Stromkosten setzen sich aus dem Arbeitspreis je Kilowattstunde und dem Grundpreis des Tarifs zusammen. Bei einem eigenen Wärmepumpenzähler kommen dessen Grundpreis und das Entgelt für den Messstellenbetrieb hinzu." },
+    { "type": "callout", "variant": "info", "title": "Formel", "text": "**Stromkosten pro Jahr = Stromverbrauch × Arbeitspreis + Grundpreis(e)**" },
+    { "type": "p", "text": "Weil sich Tarife ständig ändern, rechnen Sie am besten mit Ihren eigenen Vertragsdaten. Als Faustregel für den Vergleich: Bei 6.250 kWh im Jahr macht jeder Cent Unterschied im Arbeitspreis 62,50 € im Jahr aus, zehn Cent also 625 €. Zum Vergleich der Größenordnung: Der durchschnittliche Haushaltsstrompreis liegt derzeit bei {{f:strompreis-haushalt}}, typische Wärmepumpentarife bei {{f:strompreis-wp-tarif}}." },
+    { "type": "table", "caption": "Rechenbeispiel: Mehrkosten pro Jahr je Cent Arbeitspreis", "head": ["Stromverbrauch pro Jahr", "je 1 ct/kWh", "je 5 ct/kWh", "je 10 ct/kWh"], "rows": [
+      ["4.000 kWh", "40 €", "200 €", "400 €"],
+      ["6.250 kWh", "62,50 €", "312,50 €", "625 €"],
+      ["8.000 kWh", "80 €", "400 €", "800 €"]
+    ], "note": "Reine Rechenhilfe: So viel ändert sich die Jahresrechnung, wenn der Arbeitspreis um den genannten Betrag höher oder niedriger ist." },
+    { "type": "p", "text": "Wie sich die Heizkosten der Wärmepumpe im Vergleich zu Gas, Öl oder Pellets entwickeln, rechnen Sie mit eigenen Preisen im [Heizkostenvergleich](/rechner/heizkostenvergleich) durch." },
+
+    { "type": "h2", "id": "messkonzepte", "text": "Ein Zähler oder zwei: die Messkonzepte im Überblick" },
+    { "type": "p", "text": "Ein Wärmepumpentarif ist ein Stromtarif nur für die Wärmepumpe. Damit der Versorger den Wärmepumpenstrom getrennt abrechnen kann, braucht er einen eigenen Zählpunkt. Es gibt drei gängige Lösungen:" },
+    { "type": "table", "caption": "Messkonzepte für Wärmepumpen im Einfamilienhaus", "head": ["Messkonzept", "So funktioniert es", "Vorteile", "Nachteile"], "rows": [
+      ["Ein gemeinsamer Zähler", "Wärmepumpe läuft über den normalen Haushaltszähler", "kein Umbau, nur ein Grundpreis, Solarstrom nutzt die Wärmepumpe automatisch mit", "kein Wärmepumpentarif; nur Modul 1 oder 3 nach § 14a möglich"],
+      ["Zwei getrennte Zähler", "eigener Zähler und Zählpunkt nur für die Wärmepumpe", "Wärmepumpentarif und Modul 2 nach § 14a möglich", "Zählerplatz, zweiter Grundpreis und Messentgelt; Solarstrom erreicht die Wärmepumpe nur mit zusätzlichem Messkonzept"],
+      ["Kaskadenschaltung", "Wärmepumpenzähler hinter dem Hauptzähler, Abrechnung per Differenz", "getrennter Tarif und Nutzung von PV-Strom kombinierbar", "nicht bei jedem Netzbetreiber zugelassen, aufwendiger Zählerschrank"]
+    ], "note": "Welche Konzepte zulässig sind, legt der örtliche Netzbetreiber in seinen technischen Anschlussbedingungen fest [PRÜFEN: Zulässigkeit Kaskade beim zuständigen Netzbetreiber]." },
+    { "type": "p", "text": "Wer eine Photovoltaikanlage hat oder plant, sollte das Messkonzept besonders sorgfältig wählen. Bei zwei völlig getrennten Zählern fließt der Solarstrom nicht in die Wärmepumpe. Wie Sie beides sinnvoll verbinden, beschreibt der Artikel [Wärmepumpe mit Photovoltaik](/ratgeber/waermepumpe/mit-photovoltaik)." },
+
+    { "type": "h2", "id": "paragraf-14a", "text": "§ 14a EnWG: Steuerbarkeit und reduzierte Netzentgelte" },
+    { "type": "p", "text": "Wärmepumpen, die seit 2024 neu in Betrieb gehen und mehr als {{f:enwg14a-leistung}} Leistung beziehen, gelten nach § 14a des Energiewirtschaftsgesetzes als steuerbare Verbrauchseinrichtungen. Der Netzbetreiber darf ihre Leistung bei drohender Überlastung des örtlichen Netzes vorübergehend drosseln. Abschalten darf er sie nicht: Mindestens {{f:enwg14a-leistung}} bleiben verfügbar, was für Heizbetrieb und Warmwasser in einem Einfamilienhaus in der Regel ausreicht. Im Gegenzug zahlen Sie weniger Netzentgelt. Dafür gibt es drei Module:" },
+    { "type": "table", "caption": "Netzentgelt-Module nach § 14a EnWG", "head": ["Modul", "Was Sie bekommen", "Voraussetzung"], "rows": [
+      ["Modul 1", "pauschale Reduzierung pro Jahr: {{f:enwg14a-modul1}}", "Standardfall, wenn Sie nichts anderes wählen; kein eigener Zähler nötig"],
+      ["Modul 2", "{{f:enwg14a-modul2}}", "eigener Zählpunkt für die Wärmepumpe; muss ausdrücklich gewählt werden"],
+      ["Modul 3", "zeitvariables Netzentgelt, {{f:enwg14a-modul3}}", "intelligentes Messsystem (Smart Meter)"]
+    ], "note": "Die Höhe der Rabatte unterscheidet sich je Netzgebiet und steht im Preisblatt Ihres Netzbetreibers." },
+    { "type": "p", "text": "Modul 2 lohnt sich tendenziell bei hohem Wärmepumpenverbrauch, weil die Ersparnis mit jeder Kilowattstunde wächst. Modul 1 ist bei kleinerem Verbrauch und gemeinsamem Zähler oft die einfachere Wahl. Rechnen Sie beide Varianten mit den Zahlen Ihres Netzbetreibers durch, bevor Sie einen zweiten Zählerplatz bauen lassen." },
+    { "type": "callout", "variant": "warn", "title": "Tarif und Netzentgelt sind zwei Paar Schuhe", "text": "Den Rabatt nach § 14a gewährt der Netzbetreiber, den Arbeitspreis legt Ihr Stromlieferant fest. Prüfen Sie im Angebot, ob die Netzentgeltreduzierung tatsächlich an Sie weitergegeben wird." },
+
+    { "type": "h2", "id": "zweiter-zaehler", "text": "Wann lohnt sich ein eigener Wärmepumpentarif?" },
+    { "type": "p", "text": "Ein zweiter Zähler kostet einmalig Geld für den Umbau des Zählerschranks [PRÜFEN: typische Kosten Zählerplatz nach Axtner-Elektropartner] und laufend einen zweiten Grundpreis sowie das Messentgelt. Diese festen Kosten muss die Ersparnis beim Arbeitspreis erst einspielen. Diese Fragen helfen bei der Entscheidung:" },
+    { "type": "checklist", "title": "Checkliste: zweiter Zähler ja oder nein?", "items": [
+      "**Verbrauch:** Liegt der erwartete Wärmepumpenstrom deutlich über dem Haushaltsstrom? Je höher der Verbrauch, desto eher lohnt sich ein eigener Tarif.",
+      "**Preisabstand:** Wie groß ist der Abstand zwischen Wärmepumpentarif und Ihrem Haushaltstarif je Kilowattstunde, inklusive Rabatt nach Modul 2?",
+      "**Feste Kosten:** Wie hoch sind zusätzlicher Grundpreis, Messentgelt und der einmalige Umbau des Zählerschranks?",
+      "**Photovoltaik:** Haben Sie eine PV-Anlage oder planen Sie eine? Dann kann ein gemeinsamer Zähler mehr bringen, weil der Solarstrom direkt in die Wärmepumpe fließt.",
+      "**Sperrzeiten:** Enthält der Tarif noch vertragliche Sperrzeiten des Versorgers? Dann muss die Anlage mit Speicher oder Gebäudemasse überbrücken.",
+      "**Vertragslaufzeit:** Wie lange sind Sie gebunden, und wie leicht lässt sich der Lieferant später wechseln?"
+    ] },
+    { "type": "p", "text": "Rechenbeispiel mit angenommenen Werten: Beträgt der Preisvorteil des getrennten Tarifs 8 ct/kWh und verbraucht die Wärmepumpe 6.250 kWh, spart das 500 € im Jahr. Kosten zweiter Grundpreis und Messentgelt zusammen 150 € im Jahr, bleiben 350 € übrig, aus denen sich der Zählerumbau amortisieren muss. Bei 3.500 kWh Verbrauch und gleichem Preisvorteil blieben dagegen nur 130 € übrig." },
+
+    { "type": "h2", "id": "verbrauch-senken", "text": "So senken Sie den Stromverbrauch Ihrer Wärmepumpe" },
+    { "type": "ol", "items": [
+      "**Heizkurve absenken:** Stellen Sie die Heizkurve so niedrig ein, dass alle Räume gerade warm werden. Jede Stufe weniger spart Strom.",
+      "**Hydraulischen Abgleich machen lassen:** Gleichmäßig durchströmte Heizkörper erlauben eine niedrigere Vorlauftemperatur. Mehr dazu im Artikel [hydraulischer Abgleich](/ratgeber/heizung/hydraulischer-abgleich).",
+      "**Heizstab im Blick behalten:** Prüfen Sie im Menü der Wärmepumpe, wie viele Stunden der elektrische Heizstab gelaufen ist, und lassen Sie die Einstellungen prüfen, wenn es viele sind.",
+      "**Warmwassertemperatur anpassen:** Die Speichertemperatur nur so hoch wählen, wie es Hygiene und Komfort erfordern.",
+      "**Takten vermeiden:** Eine zu groß ausgelegte oder falsch eingestellte Anlage schaltet häufig an und aus. Das kostet Effizienz und verschleißt den Verdichter.",
+      "**Solarstrom nutzen:** Mit einer PV-Anlage lassen sich Warmwasser und Pufferspeicher gezielt in sonnigen Stunden aufheizen."
+    ] },
+    { "type": "p", "text": "Regelmäßige Kontrollen gehören ebenfalls dazu: Verschmutzte Verdampfer oder Filter verschlechtern die Effizienz schleichend. Was eine Inspektion umfasst, steht im Artikel [Wärmepumpe warten](/ratgeber/waermepumpe/wartung)." },
+    { "type": "praxis", "text": null },
+    { "type": "p", "text": "Wir planen Wärmepumpen mit Heizlastberechnung, Messkonzept und Elektroanschluss aus einer Hand. Wie das bei uns im Unterallgäu abläuft, lesen Sie auf der Seite [Regenerativ heizen mit Wärmepumpe](/leistungen/heizung/regenerativ-heizen). Grundlagen zu Technik, Kosten und Förderung finden Sie im [Wärmepumpen-Ratgeber](/ratgeber/waermepumpe)." }
+  ],
+  "faq": [
+    { "question": "Wie viel Strom verbraucht eine Wärmepumpe im Einfamilienhaus?", "answer": "Das hängt vom Wärmebedarf und der Jahresarbeitszahl ab. Teilen Sie den jährlichen Wärmebedarf durch die JAZ: Ein Haus mit 20.000 kWh Wärmebedarf braucht bei einer JAZ von 3,2 rund 6.250 kWh Strom, bei einer JAZ von 4,0 nur 5.000 kWh." },
+    { "question": "Brauche ich für eine Wärmepumpe einen zweiten Stromzähler?", "answer": "Nein, eine Wärmepumpe kann auch über den Haushaltszähler laufen. Ein zweiter Zähler ist nur nötig, wenn Sie einen eigenen Wärmepumpentarif oder Modul 2 nach § 14a EnWG nutzen wollen. Ob sich das lohnt, hängt von Verbrauch, Preisabstand und den festen Zusatzkosten ab." },
+    { "question": "Darf der Netzbetreiber meine Wärmepumpe abschalten?", "answer": "Nein. Bei neuen Anlagen nach § 14a EnWG darf er die Leistung bei drohender Netzüberlastung nur vorübergehend auf eine Mindestleistung drosseln. Diese reicht im Einfamilienhaus in der Regel für Heizung und Warmwasser. Dafür erhalten Sie reduzierte Netzentgelte." },
+    { "question": "Was ist der Unterschied zwischen Modul 1 und Modul 2?", "answer": "Modul 1 ist eine pauschale jährliche Reduzierung des Netzentgelts und funktioniert ohne eigenen Zähler. Modul 2 senkt den Arbeitspreis des Netzentgelts prozentual, setzt aber einen eigenen Zählpunkt für die Wärmepumpe voraus. Bei hohem Verbrauch spricht mehr für Modul 2." },
+    { "question": "Warum ist mein Stromverbrauch höher als berechnet?", "answer": "Häufige Ursachen sind eine zu hohe Heizkurve, ein oft laufender Heizstab, hohe Warmwassertemperaturen, häufiges Takten oder ein verschmutzter Verdampfer. Lassen Sie die Betriebsdaten der Anlage auswerten; oft genügen Einstellungsänderungen." }
+  ],
+  "sources": [
+    { "title": "Bundesnetzagentur: Integration von steuerbaren Verbrauchseinrichtungen (§ 14a EnWG)", "url": "https://www.bundesnetzagentur.de/steuerbare-ve.html", "accessedOn": "2026-12-07" },
+    { "title": "Bundesnetzagentur: Reduzierung des Netzentgelts (Module 1 bis 3)", "url": "https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/Netzentgelt_table.html", "accessedOn": "2026-12-07" },
+    { "title": "Fraunhofer ISE: Wärmepumpen in Bestandsgebäuden (Feldmessungen)", "url": "https://www.ise.fraunhofer.de/de/forschungsprojekte/wpsmart-im-bestand.html", "accessedOn": "2026-12-07" },
+    { "title": "BDEW-Strompreisanalyse", "url": "https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/", "accessedOn": "2026-12-07" },
+    { "title": "Verbraucherzentrale Rheinland-Pfalz: Fördermittel für Wärmepumpen im Betrieb", "url": "https://www.verbraucherzentrale-rlp.de/sites/default/files/2026-03/260319-en-fordermittel-fur-warmepumpen-im-betrieb-vzrlp.pdf", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Wärmepumpe: der große Ratgeber", "href": "/ratgeber/waermepumpe", "text": "Technik, Kosten, Förderung und Planung" },
+    { "label": "JAZ, COP und SCOP erklärt", "href": "/ratgeber/waermepumpe/jaz-cop-erklaert", "text": "Die Effizienz Ihrer Wärmepumpe verstehen" },
+    { "label": "Wärmepumpe mit Photovoltaik", "href": "/ratgeber/waermepumpe/mit-photovoltaik", "text": "Wie viel Solarstrom die Wärmepumpe nutzt" },
+    { "label": "Photovoltaik und Stromspeicher", "href": "/leistungen/haustechnik/photovoltaik", "text": "PV-Anlage passend zur Wärmepumpe planen" },
+    { "label": "Heizkostenvergleich", "href": "/rechner/heizkostenvergleich", "text": "Wärmepumpe, Gas und Pellets mit eigenen Preisen vergleichen" },
+    { "label": "Heizungsanfrage-Assistent", "href": "/leistungen/planungshilfen/heizungsanfrage-assistent", "text": "In drei Schritten zur Anfrage" }
+  ],
+  "cta": "heizung-assistent",
+  "disclaimer": true,
+  "noindex": false
+}

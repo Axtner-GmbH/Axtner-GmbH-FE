@@ -1,0 +1,131 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { leistungSchema, type LeistungValues } from "@/lib/validation/forms";
+import { Button } from "@/components/ui/Button";
+import { cn } from "@/lib/utils";
+import { Celebration } from "./Celebration";
+import { ConsentField, FieldError, FormMessage, Honeypot, RequiredNote, TextArea, TextField } from "./fields";
+import { useLeadSubmit } from "./useLeadSubmit";
+
+export type AnfrageFrage = { id: string; label: string; options: string[]; required?: boolean };
+
+/**
+ * Service enquiry (#anfrage): first the page's own short questions as tap chips (what the trade needs to know),
+ * then the contact details. Sent as lead source "leistung" with the topic and the answers.
+ */
+export function LeistungForm({ thema, fragen, submit: submitLabel, accent }: { thema: string; fragen: AnfrageFrage[]; submit: string; accent: string }) {
+  const [antworten, setAntworten] = useState<Record<string, string>>({});
+  const [missing, setMissing] = useState<string[]>([]);
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors },
+  } = useForm<LeistungValues>({ resolver: zodResolver(leistungSchema), defaultValues: { thema, fax: "" } });
+  const { submit, pending, error, done } = useLeadSubmit<LeistungValues>("leistung", setError);
+
+  if (done)
+    return (
+      <Celebration title="Vielen Dank!">
+        Ihre Anfrage zum Thema „{thema}“ ist bei uns angekommen. Wir melden uns so schnell wie möglich bei Ihnen.
+      </Celebration>
+    );
+
+  const onValid = (values: LeistungValues) => {
+    const open = fragen.filter((f) => f.required && !antworten[f.id]).map((f) => f.id);
+    setMissing(open);
+    if (open.length) {
+      document.getElementById(`frage-${open[0]}`)?.scrollIntoView({ block: "center", behavior: "smooth" });
+      return;
+    }
+    // the answers go with their question text, so the lead reads well without the page
+    const lesbar = Object.fromEntries(fragen.filter((f) => antworten[f.id]).map((f) => [f.label, antworten[f.id]]));
+    submit({ ...values, thema, antworten: lesbar });
+  };
+
+  return (
+    <form onSubmit={handleSubmit(onValid)} noValidate className="grid gap-8" aria-label={`Anfrage: ${thema}`}>
+      {fragen.map((f) => {
+        const fehlt = missing.includes(f.id);
+        return (
+          <fieldset key={f.id} id={`frage-${f.id}`} aria-describedby={fehlt ? `frage-${f.id}-e` : undefined} className="scroll-mt-32">
+            <legend className="mb-3 font-semibold">
+              {f.label}
+              {f.required && <span aria-hidden> *</span>}
+            </legend>
+            <div className="flex flex-wrap gap-2">
+              {f.options.map((o) => {
+                const on = antworten[f.id] === o;
+                return (
+                  <label
+                    key={o}
+                    className={cn(
+                      "relative inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors duration-(--duration-micro) has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-signal",
+                      on ? cn("border-ink text-keramik", "bg-ink") : "border-schiefer/40 bg-keramik hover:border-ink",
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      name={f.id}
+                      value={o}
+                      checked={on}
+                      onChange={() => {
+                        setAntworten((a) => ({ ...a, [f.id]: o }));
+                        setMissing((m) => m.filter((x) => x !== f.id));
+                      }}
+                      className="sr-only"
+                    />
+                    {on && <span aria-hidden className={cn("mr-2 size-2 rounded-full", accent)} />}
+                    {o}
+                  </label>
+                );
+              })}
+            </div>
+            <FieldError id={`frage-${f.id}-e`} message={fehlt ? "Bitte wählen Sie eine Antwort." : undefined} />
+          </fieldset>
+        );
+      })}
+
+      <div className="grid gap-5 border-t border-fuge pt-8 sm:grid-cols-6">
+        <TextField label="Vorname" required autoComplete="given-name" error={errors.vorname?.message} className="sm:col-span-3" {...register("vorname")} />
+        <TextField label="Nachname" required autoComplete="family-name" error={errors.nachname?.message} className="sm:col-span-3" {...register("nachname")} />
+        <TextField label="E-Mail" type="email" required autoComplete="email" error={errors.email?.message} className="sm:col-span-3" {...register("email")} />
+        <TextField label="Telefon" type="tel" autoComplete="tel" error={errors.telefon?.message} className="sm:col-span-3" {...register("telefon")} />
+        <TextField label="PLZ" inputMode="numeric" autoComplete="postal-code" error={errors.plz?.message} className="sm:col-span-2" {...register("plz")} />
+        <TextField label="Ort" autoComplete="address-level2" className="sm:col-span-4" {...register("ort")} />
+        <TextArea label="Was sollten wir noch wissen?" className="sm:col-span-6" {...register("nachricht")} />
+        <fieldset className="sm:col-span-6">
+          <legend className="mb-3 font-semibold">Wie sollen wir uns melden?</legend>
+          <div className="flex flex-wrap gap-2">
+            {(["E-Mail", "Rückruf vormittags", "Rückruf nachmittags"] as const).map((o) => (
+              <label
+                key={o}
+                className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-schiefer/40 bg-keramik px-4 py-2 text-sm font-semibold transition-colors duration-(--duration-micro) hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-keramik has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-signal"
+              >
+                <input type="radio" value={o} className="sr-only" {...register("rueckmeldung")} />
+                {o}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div className="sm:col-span-6">
+          <ConsentField error={errors.datenschutz?.message} {...register("datenschutz")} />
+        </div>
+        <Honeypot {...register("fax")} />
+        <div className="flex flex-wrap items-center justify-between gap-4 sm:col-span-6">
+          <RequiredNote />
+          <Button type="submit" disabled={pending} arrow>
+            {pending ? "Wird gesendet …" : submitLabel}
+          </Button>
+        </div>
+        <p className="text-sm text-schiefer sm:col-span-6">Unverbindlich. Ihre Daten nutzen wir nur für Ihre Anfrage.</p>
+        <div className="sm:col-span-6">
+          <FormMessage>{error}</FormMessage>
+        </div>
+      </div>
+    </form>
+  );
+}

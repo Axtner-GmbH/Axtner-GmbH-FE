@@ -1,0 +1,95 @@
+/* Home › Marken: the names are the design. Letters spread on hover / focus (transform only),
+   a CSS-drawn material swatch trails the pointer (position set in MarkenListe.tsx). */
+
+.link { position: relative; }
+/* underline: the only reaction with reduced motion */
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.12em;
+  height: 2px;
+  background: var(--color-kupfer, #9c5a32);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-medium, 420ms) var(--ease-settle, ease-out);
+}
+.link:hover::after,
+.link:focus-visible::after { transform: scaleX(1); }
+
+.char {
+  display: inline-block;
+  white-space: pre;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .char { transition: transform var(--duration-medium, 420ms) var(--ease-settle, ease-out); }
+  .link:hover .char,
+  .link:focus-visible .char { transform: translateX(calc(var(--d) * 0.042em)); }
+}
+
+/* ───────── Material swatches (no brand images exist) ───────── */
+.keramik,
+.kupfer,
+.stein { border-radius: var(--radius-card, 6px); }
+.keramik {
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 0.85) 0%, transparent 34%, transparent 62%, rgb(44 106 110 / 0.16) 100%),
+    linear-gradient(to right, transparent calc(50% - 1px), #c9c6bd calc(50% - 1px), #c9c6bd calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(to bottom, transparent calc(50% - 1px), #c9c6bd calc(50% - 1px), #c9c6bd calc(50% + 1px), transparent calc(50% + 1px)),
+    #f1efe9;
+  box-shadow: inset 0 0 0 1px #c9c6bd;
+}
+.kupfer {
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #e2a878 0%, #b9683a 28%, #9c5a32 55%, #6f3d1f 100%);
+  box-shadow: inset 0 0 0 1px rgb(7 6 4 / 0.25);
+}
+.stein {
+  background:
+    radial-gradient(rgb(248 247 244 / 0.22) 1px, transparent 1.6px) 0 0 / 11px 11px,
+    radial-gradient(rgb(7 6 4 / 0.35) 1px, transparent 1.7px) 5px 8px / 17px 17px,
+    linear-gradient(118deg, transparent 44%, rgb(248 247 244 / 0.22) 45%, transparent 47.5%),
+    linear-gradient(100deg, transparent 70%, rgb(248 247 244 / 0.12) 70.6%, transparent 72%),
+    linear-gradient(160deg, #6b6d68, #4b4d49 60%, #3a3c38);
+  box-shadow: inset 0 0 0 1px rgb(7 6 4 / 0.3);
+}
+
+/* trailing swatch (mouse) */
+.trail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  width: 8.5rem;
+  height: 10.5rem;
+  pointer-events: none;
+  will-change: transform;
+}
+.trailInner {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.82);
+  transform-origin: 0 0;
+  transition: opacity var(--duration-short, 240ms) linear, transform var(--duration-medium, 420ms) var(--ease-snap, ease-out);
+  filter: drop-shadow(12px 24px 24px rgb(7 6 4 / 0.22));
+}
+.trailInner > span { position: absolute; inset: 0; opacity: 0; transition: opacity var(--duration-short, 240ms) linear; }
+.trail[data-on="true"] .trailInner { opacity: 1; transform: none; }
+.trail[data-trade="bad"] .keramik,
+.trail[data-trade="heizung"] .kupfer,
+.trail[data-trade="haustechnik"] .stein { opacity: 1; }
+
+/* inline swatch beside the trade name: touch only */
+.inline {
+  display: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+}
+@media (hover: none), (pointer: coarse) {
+  .inline { display: block; }
+  .trail { display: none; }
+}

@@ -1,0 +1,112 @@
+{
+  "slug": "ratgeber/bad/bad-ohne-fliesen",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "Bad ohne Fliesen: fugenlose Alternativen | Axtner",
+  "description": "Mikrozement, Wandpaneele, Kalkputz oder Glas: Welche Alternativen zu Fliesen es gibt, wo sie sich eignen und worauf es bei der Abdichtung ankommt.",
+  "h1": "Bad ohne Fliesen: Alternativen im Vergleich",
+  "navLabel": "Bad ohne Fliesen",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Ein Bad ohne Fliesen ist möglich und oft eine gute Idee: Wandpaneele, Mikrozement, mineralische Putze, Glas oder eine feuchtraumgeeignete Farbe ersetzen Fliesen ganz oder teilweise und kommen mit wenigen oder ganz ohne Fugen aus. Entscheidend ist nicht die Oberfläche, sondern was darunter liegt: Im Duschbereich braucht jede Alternative eine fachgerechte Abdichtung nach DIN 18534 oder ein dafür geprüftes System. Außerhalb der Spritzbereiche haben Sie dagegen viel gestalterische Freiheit.",
+  "primaryKeyword": "Bad ohne Fliesen",
+  "secondaryKeywords": ["fugenloses Bad", "Wandpaneele Bad", "Mikrozement Bad", "Kalkputz Bad", "Dusche ohne Fliesen"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-bad-ohne-fliesen", "alt": "Fugenloses Bad mit warmgrauer Spachteloberfläche an Wand und Boden, Holzwaschtisch und bodengleicher Dusche mit Glaswand" },
+  "body": [
+    { "type": "h2", "id": "warum-ohne-fliesen", "text": "Warum ein Bad ohne Fliesen?" },
+    { "type": "p", "text": "Fliesen sind robust und bewährt. Trotzdem entscheiden sich viele Bauherren bei der Sanierung für fugenlose Flächen oder einen Mix. Die Gründe sind meist dieselben:" },
+    { "type": "ul", "items": [
+      "**Weniger Fugen, weniger Reinigung:** Fugen nehmen Schmutz auf und verfärben sich mit der Zeit. Große, geschlossene Flächen lassen sich einfacher abwischen.",
+      "**Ruhige, wohnliche Optik:** Fugenlose Oberflächen lassen das Bad weniger technisch und mehr wie einen Wohnraum wirken.",
+      "**Schnellere Renovierung:** Einige Systeme, etwa Wandpaneele, können in vielen Fällen auf bestehende, tragfähige Fliesen montiert werden. Das spart Rückbau, Staub und Zeit.",
+      "**Gestaltungsfreiheit:** Farben, Strukturen und Übergänge sind ohne Fliesenraster frei planbar."
+    ] },
+    { "type": "p", "text": "Ein Bad ohne Fliesen ist aber kein Selbstläufer. Jede Alternative hat ihre Grenzen bei Wasserbelastung, Pflege und Reparatur. Die folgende Übersicht hilft bei der Einordnung." },
+
+    { "type": "h2", "id": "vergleich", "text": "Die Alternativen zu Fliesen im Überblick" },
+    { "type": "table", "caption": "Fliesenalternativen im Bad im Vergleich", "head": ["Oberfläche", "Fugen", "Duschbereich", "Pflege und Reparatur", "Typischer Einsatz"], "rows": [
+      ["Wandpaneele (Verbund-, Kunststoff- oder Mineralwerkstoffplatten)", "nur Stoß- und Anschlussfugen", "ja, mit passendem System und dichten Anschlüssen", "sehr pflegeleicht; einzelne Platten schwer zu tauschen", "Duschwände, Renovierung auf alten Fliesen"],
+      ["Mikrozement und Spachtelbeschichtungen", "fugenlos", "ja, auf geeigneter Abdichtung und mit Versiegelung", "Versiegelung muss gepflegt und gelegentlich erneuert werden; Ausbesserungen sichtbar", "Wand und Boden, durchgehende Flächen"],
+      ["Mineralische Putze (z. B. Kalkputz)", "fugenlos", "nur mit speziellen, wasserabweisend verdichteten Systemen; sonst außerhalb der Dusche", "atmungsaktiv, kleine Schäden gut ausbesserbar; empfindlich gegen Seifenreste", "Wände außerhalb der Spritzbereiche, Wohnbad"],
+      ["Glas (Glasrückwände)", "nur Anschlussfugen", "ja, als Wandverkleidung", "sehr leicht zu reinigen, Kalkflecken sichtbar; Maßanfertigung", "Spritzschutz hinter Waschtisch, Duschwand"],
+      ["Feuchtraumfarbe oder Latexfarbe", "fugenlos", "nein", "einfach nachzustreichen", "Wände und Decke außerhalb der Spritzbereiche"],
+      ["Bodenbeläge wie Designbelag oder Naturkautschuk", "je nach Belag", "nein, nur außerhalb der Dusche", "Herstellerfreigabe für Feuchträume nötig", "Badboden außerhalb der Dusche"]
+    ], "note": "Allgemeine Einordnung; die Eignung im Einzelfall hängt vom konkreten System, dem Untergrund und den Verarbeitungsvorgaben des Herstellers ab." },
+    { "type": "p", "text": "Viele gelungene Bäder kombinieren Materialien: Feinsteinzeug oder Paneele in der Dusche, fugenloser Putz oder Farbe an den übrigen Wänden. Welche Fliesen sich für die stark belasteten Bereiche eignen, steht im Artikel [Badfliesen nach Format und Material wählen](/ratgeber/bad/fliesen-auswahl)." },
+
+    { "type": "h2", "id": "abdichtung", "text": "Abdichtung: das Wichtigste unter der Oberfläche" },
+    { "type": "p", "text": "Eine schöne Oberfläche schützt die Wand nicht automatisch vor Wasser. Wie stark eine Fläche abgedichtet werden muss, regelt die DIN 18534 über Wassereinwirkungsklassen: {{f:din18534-klassen}}. Typisch im Wohnungsbad: {{f:din18534-beispiele}}." },
+    { "type": "p", "text": "Für ein Bad ohne Fliesen bedeutet das:" },
+    { "type": "ul", "items": [
+      "**Duschbereich und Wände über der Badewanne:** Hier braucht jede Oberfläche eine geprüfte Abdichtung darunter oder ein System, das selbst als Abdichtung zugelassen ist. Übergänge zu Boden, Ablauf, Armaturen und Glaswand sind die kritischen Stellen.",
+      "**Badboden:** Je nach Wasserbelastung ebenfalls abdichtungspflichtig. Bei bodengleichen Duschen läuft die Abdichtung über die ganze Fläche.",
+      "**Wände außerhalb der Spritzbereiche:** Hier genügen feuchtraumgeeignete Oberflächen; eine Abdichtung ist in der Regel nicht erforderlich.",
+      "**Untergrund:** Gipsbasierte Untergründe sind nur für geringe Wasserbelastung geeignet. In stärker belasteten Bereichen sind feuchteunempfindliche Untergründe nötig."
+    ] },
+    { "type": "callout", "variant": "warn", "title": "Nur als System verarbeiten", "text": "Abdichtung, Grundierung, Beschichtung und Versiegelung müssen aufeinander abgestimmt sein. Mischen Sie keine Produkte verschiedener Systeme und lassen Sie fugenlose Oberflächen im Duschbereich von einem erfahrenen Fachbetrieb ausführen. Wasserschäden hinter einer Oberfläche fallen oft erst spät auf – wie Sie dem vorbeugen, erklärt der Haustechnik-Ratgeber [Wasserschaden vorbeugen](/ratgeber/haustechnik/wasserschaden-vorbeugen)." },
+    { "type": "p", "text": "Grundlagen und Begriffe erklärt unser Glossar unter [Abdichtung im Bad](/glossar/abdichtung-im-bad)." },
+
+    { "type": "h2", "id": "materialien", "text": "Die Alternativen im Detail" },
+    { "type": "h3", "text": "Wandpaneele" },
+    { "type": "p", "text": "Großformatige Wandpaneele bestehen je nach Hersteller aus Verbundmaterial, Kunststoff, Mineralwerkstoff oder beschichteten Trägerplatten. Sie werden verklebt oder auf eine Unterkonstruktion montiert; Stöße und Anschlüsse werden mit Profilen oder Dichtstoff geschlossen. Ihr großer Vorteil ist die schnelle Montage, häufig direkt auf alte, feste Fliesen. Achten Sie darauf, dass das System ausdrücklich für Duschbereiche freigegeben ist, und planen Sie Ausschnitte für Armaturen und Ablagen vor der Montage." },
+    { "type": "h3", "text": "Mikrozement und Spachteltechniken" },
+    { "type": "p", "text": "Mikrozement ist eine dünne, zementgebundene Spachtelmasse, die in mehreren Schichten aufgetragen und versiegelt wird. Das Ergebnis ist eine durchgehende Fläche mit lebendiger, leicht wolkiger Struktur – an der Wand, am Boden und sogar an Waschtischen. Die Oberfläche ist so dicht wie ihre Versiegelung: Reinigen Sie mit milden Mitteln und lassen Sie die Versiegelung bei Bedarf erneuern. Kleine Risse sind bei Bewegungen im Untergrund möglich; ein stabiler, rissfreier Untergrund ist deshalb Voraussetzung." },
+    { "type": "h3", "text": "Kalkputz und mineralische Putze" },
+    { "type": "p", "text": "Kalkputze sind diffusionsoffen und können Feuchtigkeit puffern, was das Raumklima verbessert. Sie wirken weich und natürlich. Für Duschbereiche gibt es traditionelle, verdichtete und mit Seife behandelte Techniken, die viel handwerkliche Erfahrung erfordern. In den meisten Bädern sind mineralische Putze an den Wänden außerhalb der Dusche die unkomplizierte Wahl." },
+    { "type": "h3", "text": "Glas" },
+    { "type": "p", "text": "Glasrückwände aus Sicherheitsglas, rückseitig farbig beschichtet, sind ein eleganter Spritzschutz hinter dem Waschtisch oder in der Dusche. Sie werden nach Aufmaß gefertigt, Ausschnitte für Steckdosen und Armaturen müssen vorher feststehen. Glas ist hygienisch und leicht zu reinigen, zeigt aber Kalk und Wassertropfen." },
+    { "type": "h3", "text": "Farbe und Tapeten für Feuchträume" },
+    { "type": "p", "text": "Außerhalb der Spritzbereiche reicht eine gute Feuchtraumfarbe oft völlig aus. Sie ist die günstigste Lösung und lässt sich jederzeit wechseln. Voraussetzung ist eine funktionierende Lüftung, sonst entsteht Schimmel – mehr dazu im Artikel [Lüftung und Schimmel im Bad](/ratgeber/bad/lueftung-schimmel-im-bad)." },
+
+    { "type": "h2", "id": "planung", "text": "Planung und Kosten" },
+    { "type": "p", "text": "Fugenlose Oberflächen verzeihen weniger als Fliesen. Je früher sie in die Planung einfließen, desto besser: Vorwände, Nischen und Kanten müssen sauber ausgebildet sein, und Ablagen, Armaturen und Leuchten sollten vor der Beschichtung feststehen. Wie Vorwände geplant werden, erklärt der Artikel [Vorwandinstallation im Bad](/ratgeber/bad/vorwandinstallation)." },
+    { "type": "table", "caption": "Kosten- und Aufwandstreiber bei Fliesenalternativen", "head": ["Faktor", "Wirkung auf den Aufwand"], "rows": [
+      ["Zustand des Untergrunds", "unebene oder rissige Wände müssen vorher saniert werden"],
+      ["Duschbereich ja oder nein", "Abdichtung und Systemaufbau erhöhen den Aufwand deutlich"],
+      ["Anzahl der Schichten", "Spachtelsysteme brauchen mehrere Arbeitsgänge mit Trocknungszeit"],
+      ["Ausschnitte und Kanten", "Nischen, Ecken und Durchbrüche sind zeitintensiv"],
+      ["Maßanfertigung", "Glas und große Paneele werden nach Aufmaß gefertigt"]
+    ] },
+    { "type": "p", "text": "Richtwert für fugenlose Wandflächen: {{f:preis-fugenlos-m2}}. Einen Kostenrahmen für Ihr komplettes Bad erhalten Sie mit dem [Bad-Budgetkalkulator](/leistungen/planungshilfen/bad-budgetkalkulator). Ideen für fugenlose Bäder in verschiedenen Stilen finden Sie in der [Badinspiration](/leistungen/bad/badinspiration-und-musterbaeder) und in unserem Artikel über aktuelle [Trends im Bad](/ratgeber/bad/badtrends)." },
+    { "type": "praxis", "text": null },
+
+    { "type": "checklist", "title": "Checkliste Bad ohne Fliesen", "items": [
+      "Festlegen, welche Flächen Wasser abbekommen: Dusche, Wanne, Waschtisch, Boden",
+      "Für Nassbereiche ein geprüftes Abdichtungssystem einplanen",
+      "Untergrund prüfen lassen: eben, tragfähig, rissfrei",
+      "Systemfreigabe des Herstellers für den Duschbereich prüfen",
+      "Ausschnitte für Armaturen, Ablagen, Leuchten vor der Beschichtung festlegen",
+      "Pflegeaufwand und Erneuerung der Versiegelung bedenken",
+      "Lüftung sicherstellen, besonders bei Farbe und Putz",
+      "Muster der Oberfläche im eigenen Bad bei Tageslicht ansehen"
+    ] },
+    { "type": "p", "text": "Bei Axtner planen wir Oberflächen, Abdichtung und Installation gemeinsam, damit die Übergänge stimmen – als Teil unserer [Badmodernisierung mit allen Gewerken](/leistungen/bad/badmodernisierung). Passende Möbel zu fugenlosen Flächen beschreibt der Artikel [Badmöbel auswählen](/ratgeber/bad/badmoebel-auswahl); für die Positionen von Waschtisch, WC und Armaturen hilft [Maße im Bad](/ratgeber/bad/masse-im-bad)." }
+  ],
+  "faq": [
+    { "question": "Kann man ein Bad komplett ohne Fliesen bauen?", "answer": "Ja. Wandpaneele, Mikrozement, Glas und geeignete Putze ersetzen Fliesen auch im Duschbereich, wenn darunter eine fachgerechte Abdichtung oder ein dafür geprüftes System liegt. Außerhalb der Spritzbereiche genügen feuchtraumgeeignete Oberflächen." },
+    { "question": "Ist Mikrozement in der Dusche dicht?", "answer": "Mikrozement selbst ist keine Abdichtung. Im Duschbereich wird er auf einer abgestimmten Abdichtung aufgebaut und versiegelt. Die Versiegelung muss gepflegt und bei Bedarf erneuert werden." },
+    { "question": "Kann man Wandpaneele auf alte Fliesen kleben?", "answer": "In vielen Fällen ja, wenn die alten Fliesen fest, eben und tragfähig sind und der Hersteller das System dafür freigibt. Das spart Rückbau und Zeit. Hohl liegende Fliesen müssen vorher entfernt werden." },
+    { "question": "Ist ein Bad ohne Fliesen günstiger?", "answer": "Nicht unbedingt. Farbe ist günstiger als Fliesen, Spachteltechniken und Maßanfertigungen aus Glas sind dagegen oft aufwendiger. Entscheidend sind Untergrund, Fläche und ob der Duschbereich dazugehört." },
+    { "question": "Welche Wandflächen im Bad brauchen eine Abdichtung?", "answer": "Nach DIN 18534 vor allem Wände in der Dusche und über der Badewanne sowie je nach Wasserbelastung der Boden. Wände außerhalb der Spritzbereiche gehören zur niedrigsten Klasse und brauchen in der Regel keine Abdichtung." }
+  ],
+  "sources": [
+    { "title": "Baunetz Wissen: Wassereinwirkungsklassen nach DIN 18534", "url": "https://www.baunetzwissen.de/drucken/wassereinwirkungsklassen-8432878", "accessedOn": "2026-12-07" },
+    { "title": "Baunetz Wissen: Abdichtungen", "url": "https://www.baunetzwissen.de/drucken/abdichtungen-1596011", "accessedOn": "2026-12-07" },
+    { "title": "Fachverband Fliesen und Naturstein im ZDB", "url": "https://www.fachverband-fliesen.de/", "accessedOn": "2026-12-07" },
+    { "title": "Zentralverband Sanitär Heizung Klima (ZVSHK)", "url": "https://www.zvshk.de/", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Badsanierung: der große Ratgeber", "href": "/ratgeber/bad", "text": "Alle Schritte zum neuen Bad" },
+    { "label": "Fliesen auswählen", "href": "/ratgeber/bad/fliesen-auswahl", "text": "Format, Material und Rutschhemmung" },
+    { "label": "Vorwandinstallation", "href": "/ratgeber/bad/vorwandinstallation", "text": "Installation hinter glatten Wänden" },
+    { "label": "Badtrends", "href": "/ratgeber/bad/badtrends", "text": "Materialien und Farben im Bad" },
+    { "label": "Badmodernisierung mit Axtner", "href": "/leistungen/bad/badmodernisierung", "text": "Planung und Umbau aus einer Hand" }
+  ],
+  "cta": "bad-budget",
+  "disclaimer": false,
+  "noindex": false
+}

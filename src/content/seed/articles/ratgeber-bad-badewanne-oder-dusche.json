@@ -1,0 +1,128 @@
+{
+  "slug": "ratgeber/bad/badewanne-oder-dusche",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "Badewanne oder Dusche? Die Entscheidungshilfe | Axtner",
+  "description": "Platz, Kosten, Wasserverbrauch und Alltag: Wann sich eine Badewanne lohnt, wann eine Dusche besser ist und welche Kombilösungen es gibt.",
+  "h1": "Badewanne oder Dusche? Entscheidungshilfe",
+  "navLabel": "Badewanne oder Dusche",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Ob Badewanne oder Dusche besser passt, entscheiden drei Fragen: Wie viel Platz hat Ihr Bad, wer nutzt es in den nächsten 15 bis 20 Jahren, und wie oft baden Sie tatsächlich? In kleinen Bädern und für alle, die vorausschauend planen, ist eine großzügige, bodengleiche Dusche meist die bessere Wahl. Eine Wanne lohnt sich, wenn sie regelmäßig genutzt wird – etwa mit kleinen Kindern – oder wenn genug Fläche für beides vorhanden ist.",
+  "primaryKeyword": "Badewanne oder Dusche",
+  "secondaryKeywords": ["Badewanne raus Dusche rein", "Wanne Dusche Kombination", "Dusche statt Badewanne"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-badewanne-oder-dusche", "alt": "Helles Bad mit freistehender Badewanne vor dem Fenster und bodengleicher Dusche mit Glaswand im Hintergrund" },
+  "body": [
+    { "type": "h2", "id": "vergleich", "text": "Badewanne und Dusche im direkten Vergleich" },
+    { "type": "p", "text": "Beide Lösungen haben ihre Berechtigung. Der Vergleich zeigt, wo die Unterschiede im Alltag liegen:" },
+    { "type": "table", "caption": "Badewanne oder Dusche: die wichtigsten Kriterien", "head": ["Kriterium", "Dusche", "Badewanne"], "rows": [
+      ["Platzbedarf", "ab etwa 90 × 90 cm, komfortabel 100 × 120 cm und mehr", "Standardwanne ab 170 × 75 cm plus Bewegungsfläche davor"],
+      ["Wasserverbrauch", "abhängig von Duschdauer und Brause, bei kurzem Duschen deutlich geringer", "pro Vollbad {{f:wasser-vollbad}}"],
+      ["Zeitaufwand", "wenige Minuten, ideal für den Alltag", "Einlaufen und Baden brauchen Zeit"],
+      ["Sicherheit im Alter", "bodengleich ohne Einstieg, Platz für Sitz und Griffe", "hoher Einstieg, Aufstehen aus der Wanne wird mit dem Alter schwer"],
+      ["Kleine Kinder", "Abduschen geht, Baden nicht", "Baden und Spielen, im Familienalltag sehr praktisch"],
+      ["Entspannung", "Regen- oder Kopfbrause, Dampf nur mit Spezialtechnik", "Wärme, Ruhe, Wohlfühlbad"],
+      ["Reinigung", "Glaswand und Rinne regelmäßig reinigen", "Wannenrand und Armatur, Fugen am Wannenrand"]
+    ], "note": "Maße als Orientierungswerte aus der Planungspraxis; übliche Mindestmaße laut Fachliteratur: {{f:objektmasse-sanitaer}}." },
+    { "type": "p", "text": "Ein Grundsatz aus vielen Sanierungen: Eine Badewanne, die nur zweimal im Jahr gefüllt wird, kostet täglich Platz. Ehrlich abzuschätzen, wie oft Sie baden, ist deshalb der wichtigste Schritt der Entscheidung." },
+
+    { "type": "h2", "id": "platz", "text": "Platzbedarf: Was passt in Ihr Bad?" },
+    { "type": "p", "text": "Die Fläche entscheidet oft schon vor allen anderen Kriterien. Neben dem Objekt selbst braucht jede Wanne und jede Dusche eine freie Bewegungsfläche davor, damit Sie bequem ein- und aussteigen und sich abtrocknen können. Als Planungswerte nennt die Fachliteratur, jeweils gemessen ab der Installationswand: {{f:bewegungsflaeche-objekte}}." },
+    { "type": "table", "caption": "Welche Lösung passt zu welcher Badgröße? (Orientierungswerte)", "head": ["Badfläche", "Typische Lösung", "Hinweis"], "rows": [
+      ["unter 4 m²", "Dusche", "eine Wanne lässt kaum Platz für Waschtisch und WC"],
+      ["4 bis 6 m²", "große Dusche oder Wanne mit Duschzone", "die Duschbadewanne ist hier ein häufiger Kompromiss"],
+      ["6 bis 9 m²", "Dusche und Wanne möglich", "die Raumform entscheidet, ob beides bequem nutzbar bleibt"],
+      ["über 9 m²", "bodengleiche Dusche und freistehende Wanne", "freistehende Wannen brauchen Abstand zu allen Seiten"]
+    ], "note": "Orientierungswerte aus der Planungspraxis; Fenster, Türen, Dachschrägen und die Lage der Fallleitung können die Planung stark verändern." },
+    { "type": "p", "text": "Wie viel Platz Sie tatsächlich haben, sehen Sie am schnellsten, wenn Sie Ihren Grundriss im [3D-Badplaner](/leistungen/planungshilfen/3d-planer) zeichnen und Wanne und Dusche probeweise hineinstellen. Alle Höhen, Abstände und Bewegungsflächen sammelt der Artikel [Maße im Bad: Höhen und Abstände](/ratgeber/bad/masse-im-bad). Für sehr kleine Räume lohnt sich ein Blick in [Kleines Bad gestalten](/ratgeber/bad/kleines-bad-gestalten)." },
+
+    { "type": "h2", "id": "wasser-energie", "text": "Wasserverbrauch und Energie: Was ist sparsamer?" },
+    { "type": "p", "text": "Duschen braucht in der Regel weniger Wasser als ein Bad in der Wanne. Das Umweltbundesamt nennt für ein Vollbad {{f:wasser-vollbad}}, für zehn Minuten Duschen {{f:wasser-dusche-10min}}. Entscheidend ist der Durchfluss der Brause: {{f:duschkopf-durchfluss}}." },
+    { "type": "table", "caption": "Rechenbeispiel Wasserbedarf pro Anwendung", "head": ["Anwendung", "Rechnung", "Ergebnis"], "rows": [
+      ["Kurz duschen mit Sparbrause", "6 Minuten × 8 Liter pro Minute", "etwa 48 Liter"],
+      ["Duschen mit herkömmlicher Brause", "6 Minuten × 14 Liter pro Minute", "etwa 84 Liter"],
+      ["Langes Duschen", "12 Minuten × 15 Liter pro Minute", "etwa 180 Liter"],
+      ["Vollbad", "laut Umweltbundesamt", "{{f:wasser-vollbad}}"]
+    ], "note": "Eigene Beispielrechnung mit den Durchflusswerten des Umweltbundesamts; der tatsächliche Verbrauch hängt von Brause, Wanne und Gewohnheiten ab." },
+    { "type": "p", "text": "Das Beispiel zeigt auch: Wer sehr lange duscht, verbraucht nicht automatisch weniger. Laut Umweltbundesamt kann Duschen von {{f:dusche-wanne-grenze}} mehr Wasser brauchen als ein Wannenbad. Ein wassersparender Duschkopf spart nach Berechnungen des Öko-Instituts {{f:sparduschkopf-ersparnis}}. Da ein Großteil des Wassers erwärmt wird, sinken mit dem Wasser auch die Energiekosten. Wie Ihr Warmwasser erzeugt wird und was das kostet, erklärt der Haustechnik-Ratgeber [Warmwasserbereitung im Haus](/ratgeber/haustechnik/warmwasserbereitung)." },
+
+    { "type": "h2", "id": "alltag", "text": "Wer nutzt das Bad? Entscheidung nach Lebenslage" },
+    { "type": "p", "text": "Ein Bad wird meist für 20 Jahre oder länger gebaut. Planen Sie deshalb für die Menschen, die es heute nutzen, und für die, die es in einigen Jahren nutzen werden:" },
+    { "type": "ul", "items": [
+      "**Familien mit kleinen Kindern:** Die Wanne ist im Alltag oft unverzichtbar. Eine Wanne mit Duschzone deckt beides ab, solange die Kinder klein sind.",
+      "**Berufstätige Paare:** Eine großzügige Dusche spart morgens Zeit. Bei zwei Nutzern gleichzeitig hilft ein zweites Waschbecken oft mehr als eine Wanne.",
+      "**Planung für das Alter:** Eine bodengleiche Dusche ohne Stolperkante ist auch mit eingeschränkter Beweglichkeit nutzbar. Der hohe Wannenrand wird dagegen mit den Jahren zum Hindernis.",
+      "**Vermietete Wohnung oder Verkauf:** Viele Interessenten erwarten in einer Familienwohnung eine Wanne. Gibt es ein zweites Bad, kann das erste ohne Wanne auskommen.",
+      "**Wohlfühlbad:** Wer regelmäßig zur Entspannung badet, sollte auf die Wanne nicht verzichten – dann lieber an anderer Stelle Platz sparen."
+    ] },
+    { "type": "callout", "variant": "info", "title": "Vorausschauend planen", "text": "Auch wenn heute niemand im Haushalt eingeschränkt ist: Eine bodengleiche Dusche lässt sich im Rahmen einer Sanierung mit überschaubarem Mehraufwand einbauen, später nur mit erneutem Eingriff in Boden und Abdichtung. Welche Maße ein barrierefreies Bad braucht, erklärt der Artikel [Barrierefreies Bad planen](/ratgeber/bad/barrierefreies-bad-planen)." },
+
+    { "type": "h2", "id": "kombiloesungen", "text": "Kombilösungen: Wanne und Dusche zugleich" },
+    { "type": "p", "text": "Wenn der Platz für zwei getrennte Objekte nicht reicht, gibt es mehrere Kompromisse. Sie unterscheiden sich vor allem im Komfort beim Duschen:" },
+    { "type": "table", "caption": "Kombilösungen im Überblick", "head": ["Lösung", "So funktioniert es", "Gut für", "Zu beachten"], "rows": [
+      ["Wanne mit Duschwand", "feste Glaswand auf dem Wannenrand, Brause an der Wand", "kleine Bäder, Familien", "Einstieg über den Wannenrand bleibt"],
+      ["Duschbadewanne", "Wanne mit einem breiteren Ende als Duschfläche", "Bäder ab etwa 4 m²", "mehr Standfläche als in einer Rechteckwanne"],
+      ["Wanne mit Einstiegstür", "seitliche Tür, Wanne wird erst nach dem Schließen gefüllt", "Nutzer, die nicht über den Rand steigen können", "Wartezeit beim Füllen und Ablassen"],
+      ["Getrennte Dusche und Wanne", "bodengleiche Dusche plus Einbau- oder freistehende Wanne", "Bäder ab etwa 7 bis 9 m²", "zwei Abläufe, mehr Abdichtungsfläche"],
+      ["Aufteilen auf zwei Räume", "Wanne im Hauptbad, Dusche im Gäste- oder Kinderbad", "Häuser mit zweitem Sanitärraum", "Anschlüsse im zweiten Raum prüfen"]
+    ] },
+    { "type": "p", "text": "Wenn ein zweiter Sanitärraum vorhanden ist, lohnt sich ein Blick auf [Gäste-WC gestalten](/ratgeber/bad/gaeste-wc-gestalten): Oft lässt sich dort eine kompakte Dusche ergänzen. Welche Wannen und Duschlösungen wir einbauen, zeigt unsere Übersicht [Badewannen im Sortiment](/produkte/badewannen)." },
+
+    { "type": "h2", "id": "wanne-raus-dusche-rein", "text": "Badewanne raus, Dusche rein: so läuft der Umbau" },
+    { "type": "p", "text": "Der Tausch der Wanne gegen eine Dusche ist eine der häufigsten Teilsanierungen. Er ist mehr als ein Objektwechsel, denn der Bereich unter und hinter der alten Wanne war oft nie gefliest und nie für Spritzwasser abgedichtet." },
+    { "type": "steps", "items": [
+      { "title": "Bestand prüfen", "duration": "1 Termin", "text": "Lage und Höhe des Abflusses, Zustand der Leitungen, Fliesen und Untergrund. Hier entscheidet sich, ob eine bodengleiche Dusche möglich ist oder eine flache Duschwanne sinnvoller ist." },
+      { "title": "Rückbau", "duration": "1 Tag", "text": "Wanne, Verkleidung und angrenzende Fliesen werden entfernt. Häufig zeigt sich erst jetzt, wie der Untergrund aussieht." },
+      { "title": "Installation", "duration": "1–2 Tage", "text": "Ablauf versetzen oder anpassen, Gefälle herstellen, Wasserleitungen für die Armatur in neuer Höhe setzen." },
+      { "title": "Abdichtung", "duration": "1–2 Tage inkl. Trocknung", "text": "Boden und Wände im Duschbereich werden nach DIN 18534 abgedichtet, Übergänge mit Dichtbändern ausgebildet." },
+      { "title": "Fliesen und Endmontage", "duration": "2–4 Tage", "text": "Fliesen oder fugenlose Oberfläche, Armatur, Duschwand und Silikonfugen." }
+    ] },
+    { "type": "p", "text": "Ob die alten Wandfliesen bleiben können, hängt davon ab, ob passende Fliesen noch erhältlich sind. Viele Bauherren nutzen den Umbau, um die Wand im Duschbereich neu zu gestalten – mit neuen Fliesen (siehe [Badfliesen auswählen](/ratgeber/bad/fliesen-auswahl)) oder einer fugenlosen Oberfläche (siehe [Bad ohne Fliesen](/ratgeber/bad/bad-ohne-fliesen)). Was eine fachgerechte Abdichtung ausmacht, erklärt unser Glossar unter [Abdichtung im Bad](/glossar/abdichtung-im-bad)." },
+    { "type": "callout", "variant": "warn", "title": "Der Abfluss entscheidet", "text": "Eine Wanne sitzt höher als eine bodengleiche Dusche. Ihr Abfluss liegt deshalb oft zu hoch, um das nötige Gefälle für einen Bodenablauf herzustellen. Flache Duschrinnen, Wandabläufe oder eine leicht erhöhte Duschfläche lösen das in vielen Fällen. Details im Artikel [Bodengleiche Dusche: Aufbau und Gefälle](/ratgeber/bad/bodengleiche-dusche)." },
+    { "type": "p", "text": "Die Kosten für den Umbau hängen vor allem vom Zustand hinter der Wanne, der Lage des Abflusses und der neuen Oberfläche ab. Richtwert: {{f:preis-wanne-zu-dusche}}. Einen Rahmen für Ihr gesamtes Bad berechnen Sie mit dem [Bad-Budgetkalkulator](/leistungen/planungshilfen/bad-budgetkalkulator)." },
+    { "type": "praxis", "text": null },
+
+    { "type": "h2", "id": "entscheidung", "text": "Ihre Entscheidung in fünf Fragen" },
+    { "type": "checklist", "title": "Badewanne oder Dusche – Checkliste", "items": [
+      "Wie oft haben Sie im letzten Jahr tatsächlich gebadet?",
+      "Leben kleine Kinder im Haushalt oder sind Enkel häufig zu Besuch?",
+      "Reicht die Fläche für Wanne oder Dusche plus freie Bewegungsfläche davor?",
+      "Gibt es im Haus einen zweiten Sanitärraum mit Wanne oder Dusche?",
+      "Soll das Bad auch in 15 bis 20 Jahren ohne Umbau nutzbar sein?"
+    ] },
+    { "type": "p", "text": "Wenn Sie die erste Frage mit „selten“ und die letzte mit „ja“ beantworten, spricht fast alles für eine großzügige, bodengleiche Dusche. Wer regelmäßig badet und genug Platz hat, sollte beides einplanen. Bei Axtner planen wir Ihr Bad gemeinsam mit Ihnen und übernehmen den Umbau mit allen Gewerken – mehr dazu auf der Seite [Badmodernisierung aus einer Hand](/leistungen/bad/badmodernisierung). Anregungen für die Gestaltung finden Sie in der [Badinspiration mit Musterbädern](/leistungen/bad/badinspiration-und-musterbaeder)." },
+    { "type": "links", "title": "Weiterlesen", "items": [
+      { "label": "Badsanierung: der große Ratgeber", "href": "/ratgeber/bad", "text": "Planung, Kosten und Ablauf im Überblick" },
+      { "label": "Bodengleiche Dusche", "href": "/ratgeber/bad/bodengleiche-dusche", "text": "Aufbauhöhe, Gefälle und Ablauf" },
+      { "label": "Duschen im Sortiment", "href": "/produkte/duschen", "text": "Duschflächen, Rinnen und Duschwände" }
+    ] }
+  ],
+  "faq": [
+    { "question": "Ist Duschen wirklich sparsamer als Baden?", "answer": "In der Regel ja. Das Umweltbundesamt nennt für ein Vollbad {{f:wasser-vollbad}} und für zehn Minuten Duschen {{f:wasser-dusche-10min}}. Wer allerdings sehr lange mit einer herkömmlichen Brause duscht, kann ähnlich viel oder mehr verbrauchen. Ein Sparduschkopf senkt den Verbrauch deutlich." },
+    { "question": "Wie groß muss ein Bad für Badewanne und Dusche sein?", "answer": "Als Orientierung aus der Planungspraxis ist ab etwa 7 bis 9 m² Platz für beides, abhängig von Raumform, Fenster und Tür. In kleineren Bädern ist eine Wanne mit Duschzone oder eine Duschbadewanne der übliche Kompromiss." },
+    { "question": "Kann man die Badewanne gegen eine bodengleiche Dusche tauschen?", "answer": "Meistens ja. Entscheidend ist, ob sich am vorhandenen Abfluss genug Gefälle herstellen lässt. Ist das nicht der Fall, helfen flache Rinnen, Wandabläufe oder eine leicht erhöhte Duschfläche. Wichtig ist eine neue, fachgerechte Abdichtung des gesamten Duschbereichs." },
+    { "question": "Wie lange dauert der Umbau von Wanne zu Dusche?", "answer": "Ein reiner Tausch mit neuer Abdichtung und neuen Fliesen im Duschbereich dauert meist rund eine Woche, je nach Trocknungszeiten und Untergrund. Wird dabei das ganze Bad erneuert, gelten die Zeiten einer Komplettsanierung." },
+    { "question": "Mindert ein Bad ohne Wanne den Wert einer Wohnung?", "answer": "Das hängt von der Zielgruppe ab. Für Familienwohnungen erwarten viele Interessenten eine Wanne, für kleinere Wohnungen und ältere Käufer ist eine bodengleiche Dusche oft attraktiver. Gibt es ein zweites Bad, ist eine Wanne im Haus meist ausreichend." }
+  ],
+  "sources": [
+    { "title": "Umweltbundesamt: Umwelttipps – Warmwasser", "url": "https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/heizen-bauen/warmwasser", "accessedOn": "2026-12-07" },
+    { "title": "Umweltbundesamt: Wassersparen – sinnvoll, ausgereizt, übertrieben? (Pressemitteilung 40/2014)", "url": "https://www.umweltbundesamt.de/presse/pressemitteilungen/wassersparen-sinnvoll-ausgereizt-uebertrieben", "accessedOn": "2026-12-07" },
+    { "title": "Baunetz Wissen: Abmessungen von Sanitärobjekten", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abmessungen-von-sanitaerobjekten-172702", "accessedOn": "2026-12-07" },
+    { "title": "Baunetz Wissen: Abstände von Sanitärobjekten", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abstaende-von-sanitaerobjekten-172700", "accessedOn": "2026-12-07" },
+    { "title": "Verbraucherzentrale: Badezimmer – Platz gewinnen und Barrieren abbauen", "url": "https://www.verbraucherzentrale.de/wissen/energie/energetische-sanierung/badezimmer-platz-gewinnen-und-barrieren-abbauen-54769", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Badsanierung: der große Ratgeber", "href": "/ratgeber/bad", "text": "Alle Schritte zum neuen Bad" },
+    { "label": "Kleines Bad gestalten", "href": "/ratgeber/bad/kleines-bad-gestalten", "text": "Ideen mit Platzgewinn" },
+    { "label": "Bodengleiche Dusche", "href": "/ratgeber/bad/bodengleiche-dusche", "text": "Aufbau, Gefälle und Kosten" },
+    { "label": "Badmodernisierung mit Axtner", "href": "/leistungen/bad/badmodernisierung", "text": "Planung und Umbau aus einer Hand" },
+    { "label": "Bad-Budgetkalkulator", "href": "/leistungen/planungshilfen/bad-budgetkalkulator", "text": "Kostenrahmen in wenigen Schritten" }
+  ],
+  "cta": "bad-budget",
+  "disclaimer": false,
+  "noindex": false
+}

@@ -1,0 +1,104 @@
+{
+  "slug": "ratgeber/waermepumpe/sole-wasser-erdwaerme",
+  "kind": "cluster",
+  "cluster": "waermepumpe",
+  "title": "Erdwärmepumpe: Sonde, Kollektor & Kosten | Axtner",
+  "description": "Erdsonde oder Flächenkollektor? Was eine Sole-Wasser-Wärmepumpe kostet, welche Genehmigungen nötig sind und wann sich Erdwärme lohnt.",
+  "h1": "Sole-Wasser-Wärmepumpe: Heizen mit Erdwärme",
+  "navLabel": "Erdwärme",
+  "eyebrow": "Ratgeber · Wärmepumpe",
+  "lead": "Eine Sole-Wasser-Wärmepumpe, kurz Erdwärmepumpe, holt Wärme über eine Erdsonde oder einen Flächenkollektor aus dem Boden, der auch im Winter gleichmäßig temperiert ist. Deshalb arbeitet sie effizienter als eine Luftwärmepumpe – Feldmessungen zeigen Jahresarbeitszahlen von {{f:wp-jaz-erdwaerme}} –, kostet aber wegen Bohrung oder Erdarbeiten mehr und braucht eine wasserrechtliche Erlaubnis. Sie lohnt sich vor allem bei hohem Wärmebedarf, geeignetem Untergrund und wenn Sie im Sommer sanft kühlen möchten.",
+  "primaryKeyword": "Erdwärmepumpe",
+  "secondaryKeywords": ["Sole-Wasser-Wärmepumpe Kosten", "Erdsonde Genehmigung"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-waermepumpe-sole-wasser-erdwaerme", "alt": "Bohrgerät für eine Erdwärmesonde im Garten eines Einfamilienhauses an einem bewölkten Tag" },
+  "body": [
+    { "type": "h2", "id": "funktion", "text": "So funktioniert Erdwärme" },
+    { "type": "p", "text": "Eine Sole-Wasser-Wärmepumpe ist eine Wärmepumpe, die das Erdreich als Wärmequelle nutzt. In geschlossenen Kunststoffrohren im Boden zirkuliert die Sole, ein frostsicheres Gemisch aus Wasser und Frostschutzmittel. Sie nimmt die Wärme des Erdreichs auf und bringt sie zur Wärmepumpe im Haus. Dort hebt der Kältekreis die Temperatur auf das Niveau, das Heizung und Warmwasser brauchen." },
+    { "type": "p", "text": "Der Vorteil liegt in der Wärmequelle: Unterhalb der Zone, in der sich die Jahreszeiten bemerkbar machen, ist das Erdreich {{f:erdreich-temperatur}}. Im Winter ist die Quelle also deutlich wärmer als die Außenluft. Die Wärmepumpe muss die Temperatur weniger stark anheben und braucht dafür weniger Strom. Im Vergleich dazu erreichen Luft-Wasser-Wärmepumpen in Bestandsgebäuden Jahresarbeitszahlen von {{f:wp-jaz-bestand}}." },
+    { "type": "p", "text": "Weil die gesamte Technik im Haus steht, gibt es kein Außengerät. Das spart Platz im Garten und vermeidet Diskussionen über Schall – mehr dazu unten." },
+
+    { "type": "h2", "id": "sonde-kollektor", "text": "Erdsonde oder Flächenkollektor?" },
+    { "type": "p", "text": "Es gibt zwei Hauptwege, die Wärme aus dem Boden zu holen. Welcher passt, hängt vor allem von Grundstücksgröße, Untergrund und Genehmigungslage ab." },
+    { "type": "table", "caption": "Erdsonde und Flächenkollektor im Vergleich", "head": ["Merkmal", "Erdwärmesonde", "Flächenkollektor"], "rows": [
+      ["Prinzip", "senkrechte Bohrung, U-förmige Rohre im Bohrloch", "waagerecht verlegte Rohrschlangen in geringer Tiefe [PRÜFEN: übliche Verlegetiefe nach VDI 4640]"],
+      ["Platzbedarf", "gering, wenige Quadratmeter für Bohrgerät und Zufahrt", "groß: {{f:flaechenkollektor-flaeche}}"],
+      ["Leistung", "{{f:erdsonde-entzugsleistung}}", "abhängig von Bodenart und Feuchte, schwankt stärker mit der Jahreszeit"],
+      ["Genehmigung", "Bohranzeige und wasserrechtliche Erlaubnis; tiefer als 100 m zusätzlich Bergrecht", "oft nur Anzeige bei der Wasserbehörde [PRÜFEN: Anzeige- oder Erlaubnispflicht je Bundesland]"],
+      ["Kosten", "Bohrung {{f:preis-erdsonde-meter}} je Meter", "{{f:preis-flaechenkollektor}}"],
+      ["Garten danach", "voll nutzbar", "nutzbar, aber nicht überbauen oder versiegeln; keine tief wurzelnden Bäume"],
+      ["Passives Kühlen", "gut geeignet", "nur eingeschränkt"]
+    ], "note": "Sonden- und Kollektorgröße ergeben sich aus der Heizlast und den örtlichen Bodenverhältnissen; die Auslegung erfolgt nach VDI 4640." },
+    { "type": "h3", "text": "Sonderformen: Erdwärmekorb und Grabenkollektor" },
+    { "type": "p", "text": "Zwischen Sonde und Kollektor liegen Lösungen wie Erdwärmekörbe oder Grabenkollektoren. Sie kommen mit weniger Fläche aus als ein Flächenkollektor und brauchen keine tiefe Bohrung. Sie eignen sich vor allem für gut gedämmte Häuser mit geringem Wärmebedarf und dort, wo Bohrungen nicht erlaubt sind." },
+
+    { "type": "h2", "id": "genehmigung", "text": "Genehmigung: was Sie beantragen müssen" },
+    { "type": "p", "text": "Erdwärmesonden reichen ins Grundwasser oder in dessen Nähe. Deshalb brauchen sie eine wasserrechtliche Erlaubnis nach dem Wasserhaushaltsgesetz und dem Wasserrecht des Bundeslands. In Wasserschutzgebieten sind Bohrungen häufig eingeschränkt oder verboten. Für {{f:bergrecht-bohrtiefe}} gilt zusätzlich eine Anzeigepflicht bei der Bergbehörde." },
+    { "type": "p", "text": "In Bayern läuft das Verfahren über die Kreisverwaltungsbehörde, also in der Regel das Landratsamt, mit fachlicher Beteiligung des Wasserwirtschaftsamts. Das Landesamt für Umwelt zeigt in seinen Karten, an welchen Standorten Erdwärmesonden grundsätzlich möglich sind. Die Bohrung muss eine Fachfirma mit Zertifizierung nach DVGW W 120 oder gleichwertiger Qualifikation ausführen." },
+    { "type": "steps", "items": [
+      { "title": "Standort prüfen", "duration": "wenige Tage", "text": "Abfrage der Standorteignung in den Karten des Landesamts, Klärung von Wasserschutzgebieten und Leitungen im Grundstück." },
+      { "title": "Auslegung", "duration": "1–2 Wochen", "text": "Heizlastberechnung, Dimensionierung von Wärmepumpe und Sonde oder Kollektor, Lageplan der Bohrpunkte." },
+      { "title": "Anzeige und Antrag", "duration": "mehrere Wochen", "text": "Bohranzeige und Antrag auf wasserrechtliche Erlaubnis bei der Kreisverwaltungsbehörde; je nach Lage mit Gutachten eines privaten Sachverständigen in der Wasserwirtschaft." },
+      { "title": "Bohrung oder Erdarbeiten", "duration": "meist wenige Tage", "text": "Bohrung durch die zertifizierte Fachfirma, Einbau und Verfüllung der Sonde, Dokumentation der Bohrung." },
+      { "title": "Einbau und Inbetriebnahme", "duration": "2–5 Arbeitstage", "text": "Anschluss von Sole- und Heizkreis, Befüllung, Einregulierung und Übergabe der Unterlagen." }
+    ] },
+    { "type": "callout", "variant": "warn", "title": "Erst die Erlaubnis, dann bohren", "text": "Beginnen Sie mit der Bohrung erst, wenn die Erlaubnis vorliegt. Die Bearbeitungszeiten der Behörden unterscheiden sich stark [PRÜFEN: typische Bearbeitungsdauer beim zuständigen Landratsamt]. Planen Sie diese Zeit ein, besonders wenn die alte Heizung nicht mehr lange hält." },
+
+    { "type": "h2", "id": "kosten", "text": "Was eine Erdwärmepumpe kostet" },
+    { "type": "p", "text": "Die Gesamtkosten setzen sich aus der Wärmepumpe mit Montage und der Erschließung der Wärmequelle zusammen. Die Erschließung ist der Posten, der am stärksten vom Grundstück abhängt." },
+    { "type": "table", "caption": "Kostenpositionen einer Erdwärmepumpe im Einfamilienhaus", "head": ["Position", "Richtwert", "Was den Preis beeinflusst"], "rows": [
+      ["Erdwärmepumpe inklusive Erschließung und Montage", "{{f:preis-erdwaermepumpe}}", "Heizlast, Sondenlänge, Speicher, Einbindung"],
+      ["Erdsondenbohrung", "{{f:preis-erdsonde-meter}} je Meter", "Gestein, Grundwasser, Zufahrt für das Bohrgerät"],
+      ["Flächenkollektor", "{{f:preis-flaechenkollektor}}", "Fläche, Bodenart, Wiederherstellung des Gartens"],
+      ["Genehmigung und Gutachten", "[PRÜFEN: Gebühren des Landratsamts und Kosten für ein Gutachten]", "Lage im Wasserschutzgebiet, Bohrtiefe"]
+    ], "note": "Richtwerte aus Axtner-Projekten; Bohrkosten nach Angebot der ausführenden Bohrfirma. Ein verbindliches Angebot ist erst nach Standortprüfung möglich." },
+    { "type": "p", "text": "Die Erdwärmepumpe wird wie andere Wärmepumpen über die KfW gefördert. Auch die Kosten der Erschließung zählen zu den förderfähigen Kosten [PRÜFEN: Förderfähigkeit von Bohrung und Kollektor nach der Neufassung der Richtlinie]:" },
+    { "type": "programs", "ids": ["kfw-458"] },
+    { "type": "p", "text": "Alle Kostenpositionen im Vergleich zur Luftwärmepumpe zeigt der Artikel [Wärmepumpe: Kosten](/ratgeber/waermepumpe/kosten). Mit dem [Wärmepumpen-Kostenrechner](/rechner/waermepumpe-kosten) rechnen Sie Ihr Haus durch." },
+
+    { "type": "h2", "id": "lohnt", "text": "Wann sich Erdwärme lohnt" },
+    { "type": "p", "text": "Ob sich der Aufpreis gegenüber einer Luft-Wasser-Wärmepumpe zurückholt, entscheidet vor allem der Wärmebedarf. Der Stromverbrauch ergibt sich aus Wärmebedarf geteilt durch Jahresarbeitszahl. Je mehr Wärme Ihr Haus braucht, desto größer ist die Ersparnis durch die höhere Effizienz – und desto schneller amortisiert sich die Bohrung." },
+    { "type": "ul", "items": [
+      "**Spricht für Erdwärme:** hoher Wärmebedarf, geeigneter Untergrund laut Standortkarte, Platz für Bohrgerät, Wunsch nach Kühlung im Sommer, kein guter Platz für ein Außengerät.",
+      "**Spricht dagegen:** Lage im Wasserschutzgebiet, enges Grundstück ohne Zufahrt, sehr geringer Wärmebedarf in einem gut gedämmten Haus, knapper Zeitplan."
+    ] },
+    { "type": "p", "text": "Wie viel Strom Ihre Wärmepumpe im Jahr braucht und welcher Tarif passt, erklärt der Artikel [Stromverbrauch und Wärmepumpentarif](/ratgeber/waermepumpe/stromverbrauch-stromtarif). Wie Sie einen Teil davon selbst erzeugen, zeigt [Wärmepumpe mit Photovoltaik](/ratgeber/waermepumpe/mit-photovoltaik). Was hinter der Jahresarbeitszahl steckt, lesen Sie unter [JAZ, COP und SCOP](/ratgeber/waermepumpe/jaz-cop-erklaert)." },
+
+    { "type": "h2", "id": "kuehlen", "text": "Passiv kühlen im Sommer" },
+    { "type": "p", "text": "Eine Erdsonde kann im Sommer auch kühlen. Beim passiven Kühlen, auch „Natural Cooling“ genannt, wird das warme Heizungswasser über einen Wärmetauscher mit der kühlen Sole abgekühlt – der Verdichter bleibt dabei aus. Das senkt die Raumtemperatur spürbar, ersetzt aber keine Klimaanlage." },
+    { "type": "p", "text": "Am besten funktioniert das mit Flächenheizungen wie Fußboden- oder Wandheizung. Die Vorlauftemperatur darf dabei nicht unter den Taupunkt fallen, sonst bildet sich Kondenswasser; eine passende Regelung verhindert das. Nebeneffekt: Die im Sommer eingeleitete Wärme regeneriert das Erdreich rund um die Sonde." },
+
+    { "type": "h2", "id": "schall", "text": "Kein Außengerät, kaum Schall" },
+    { "type": "p", "text": "Weil die Erdwärmepumpe vollständig im Haus steht, entfällt das Thema Nachbarschaftslärm weitgehend. Im Aufstellraum ist der Verdichter hörbar; eine schwingungsentkoppelte Aufstellung und ein Raum fern von Schlafzimmern reichen meist aus. Welche Regeln bei Luftwärmepumpen gelten, erklärt der Artikel [Lautstärke und Abstand](/ratgeber/waermepumpe/lautstaerke-abstand)." },
+    { "type": "praxis", "text": null },
+    { "type": "p", "text": "Wie wir Erdwärmeanlagen planen und einbauen, lesen Sie auf unserer Seite [Regenerativ heizen](/leistungen/heizung/regenerativ-heizen). Ihre Anfrage stellen Sie über den [Heizungsanfrage-Assistenten](/leistungen/planungshilfen/heizungsanfrage-assistent); den Überblick über alle Bauarten finden Sie im [Wärmepumpen-Ratgeber](/ratgeber/waermepumpe)." }
+  ],
+  "faq": [
+    { "question": "Brauche ich für eine Erdwärmepumpe eine Genehmigung?", "answer": "Für eine Erdwärmesonde ja: Sie brauchen eine wasserrechtliche Erlaubnis, in Bayern über das Landratsamt nach vorheriger Bohranzeige. Für {{f:bergrecht-bohrtiefe}} gilt zusätzlich eine Anzeigepflicht bei der Bergbehörde. Für Flächenkollektoren gelten je nach Bundesland eigene Regeln; die untere Wasserbehörde gibt Auskunft." },
+    { "question": "Wie tief muss für eine Erdwärmesonde gebohrt werden?", "answer": "Das hängt von der Heizlast und vom Untergrund ab. Die Entzugsleistung liegt {{f:erdsonde-entzugsleistung}}. Daraus ergibt sich die nötige Sondenlänge, die auf eine oder mehrere Bohrungen verteilt wird. Die genaue Auslegung erfolgt nach VDI 4640." },
+    { "question": "Wie viel Fläche braucht ein Erdwärmekollektor?", "answer": "Als Faustwert gilt {{f:flaechenkollektor-flaeche}}. Die Fläche darf danach nicht bebaut oder versiegelt werden, damit Regen und Sonne den Boden regenerieren. Rasen und Beete sind möglich, tief wurzelnde Bäume nicht." },
+    { "question": "Kann ich mit einer Erdwärmepumpe im Sommer kühlen?", "answer": "Ja, mit einer Erdsonde ist passives Kühlen möglich. Das Heizungswasser wird über die kühle Sole abgekühlt, der Verdichter bleibt aus. Am besten funktioniert das mit Fußboden- oder Wandheizung. Die Kühlleistung ist begrenzt und ersetzt keine Klimaanlage." },
+    { "question": "Lohnt sich eine Erdwärmepumpe gegenüber einer Luftwärmepumpe?", "answer": "Vor allem bei hohem Wärmebedarf. Die Erdwärmepumpe braucht weniger Strom, die Bohrung kostet aber mehr. Je mehr Wärme Ihr Haus benötigt, desto schneller holt sich der Aufpreis zurück. Hinzu kommen Vorteile wie fehlendes Außengerät und passive Kühlung." }
+  ],
+  "sources": [
+    { "title": "Fraunhofer ISE: Wärmepumpen in Bestandsgebäuden (Feldmessungen)", "url": "https://www.ise.fraunhofer.de/de/forschungsprojekte/wpsmart-im-bestand.html", "accessedOn": "2026-12-07" },
+    { "title": "Bayerisches Landesamt für Umwelt: Rechtliche Grundlagen der Erdwärmenutzung", "url": "https://www.lfu.bayern.de/geologie/7_schritte/rechtliche_grundlagen/index.htm", "accessedOn": "2026-12-07" },
+    { "title": "Bayerisches Wirtschaftsministerium: Leitfaden Erdwärmesonden in Bayern", "url": "https://www.stmwi.bayern.de/fileadmin/user_upload/stmwi/Energie/Rohstoffe/2021-10-20_Leitfaden_Erdwaermesonden.pdf", "accessedOn": "2026-12-07" },
+    { "title": "§ 127 BBergG: Bohrungen (gesetze-im-internet.de)", "url": "https://www.gesetze-im-internet.de/bbergg/__127.html", "accessedOn": "2026-12-07" },
+    { "title": "KfW: Heizungsförderung für Privatpersonen (458)", "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Wärmepumpe: der große Ratgeber", "href": "/ratgeber/waermepumpe", "text": "Alle Bauarten im Vergleich" },
+    { "label": "Luft-Wasser-Wärmepumpe", "href": "/ratgeber/waermepumpe/luft-wasser", "text": "Monoblock oder Split" },
+    { "label": "JAZ, COP und SCOP erklärt", "href": "/ratgeber/waermepumpe/jaz-cop-erklaert", "text": "Effizienz richtig einschätzen" },
+    { "label": "Wärmepumpe mit Photovoltaik", "href": "/ratgeber/waermepumpe/mit-photovoltaik", "text": "Eigenen Solarstrom nutzen" },
+    { "label": "Regenerativ heizen mit Axtner", "href": "/leistungen/heizung/regenerativ-heizen", "text": "Erdwärme planen und einbauen lassen" }
+  ],
+  "cta": "heizung-assistent",
+  "disclaimer": true,
+  "noindex": false
+}

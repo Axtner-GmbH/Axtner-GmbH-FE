@@ -1,0 +1,30 @@
+/* Footer map: the roads draw in towards the location as the map scrolls into view (CSS scroll-driven; static where
+   unsupported or with reduced motion), then the location dot keeps a slow pulse. */
+.road {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .road {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+  .pulse {
+    animation: pulse 2.4s ease-out infinite;
+  }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+}
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(3.4); opacity: 0; }
+}

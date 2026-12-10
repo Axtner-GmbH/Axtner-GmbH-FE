@@ -1,0 +1,17 @@
+/*
+ * Homepage hero "Abend": an evening bathroom photo. On load the room "switches on": a dark veil lifts and the photo
+ * settles from a slight zoom, then the text rises line by line. Only opacity and transform are animated.
+ * With reduced motion (or the "Reduziert" quality setting) everything is there at once.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .veil { animation: veil 1800ms var(--ease-flow) both; }
+  .photo { animation: settle 2600ms var(--ease-flow) both; }
+  .line { animation: line 900ms var(--ease-settle) both; animation-delay: calc(500ms + var(--i) * 120ms); }
+}
+:global(html[data-quality="reduziert"]) .veil,
+:global(html[data-quality="reduziert"]) .photo,
+:global(html[data-quality="reduziert"]) .line { animation: none; }
+.veil { opacity: 0; }
+@keyframes veil { from { opacity: 0.6; } }
+@keyframes settle { from { transform: scale(1.07); } }
+@keyframes line { from { opacity: 0; transform: translateY(1.25rem); } }

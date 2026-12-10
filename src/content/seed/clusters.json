@@ -1,0 +1,6 @@
+[
+  {"id":"waermepumpe","name":"Wärmepumpe","pillar":"ratgeber/waermepumpe","description":"Funktion, Kosten, Eignung im Altbau, Strom, Lautstärke und Förderung der Wärmepumpe.","service":"leistungen/heizung/regenerativ-heizen","tone":"kupfer"},
+  {"id":"heizung","name":"Heizung","pillar":"ratgeber/heizung","description":"Heizung tauschen, Heizsysteme im Vergleich, Gesetzeslage, Optimierung und Wartung.","service":"leistungen/heizung/heizungsmodernisierung","tone":"kupfer"},
+  {"id":"bad","name":"Bad","pillar":"ratgeber/bad","description":"Badsanierung planen: Kosten, Ablauf, Maße, Dusche, Barrierefreiheit und Gestaltung.","service":"leistungen/bad/badmodernisierung","tone":"wasser"},
+  {"id":"haustechnik","name":"Haustechnik","pillar":"ratgeber/haustechnik","description":"Trinkwasser, Warmwasser, Lüftung, Wasserenthärtung und smarte Haustechnik.","service":"leistungen/haustechnik","tone":"schiefer"}
+]

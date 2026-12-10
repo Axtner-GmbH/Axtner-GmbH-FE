@@ -1,0 +1,127 @@
+{
+  "slug": "ratgeber/waermepumpe/wartung",
+  "kind": "cluster",
+  "cluster": "waermepumpe",
+  "title": "Wärmepumpe Wartung: Intervall, Kosten, Pflicht | Axtner",
+  "description": "Muss eine Wärmepumpe gewartet werden? Welche Prüfungen sinnvoll sind, wie oft sie anstehen, was Sie selbst tun können und womit Sie rechnen sollten.",
+  "h1": "Wartung einer Wärmepumpe: was, wie oft, wie teuer",
+  "navLabel": "Wärmepumpe warten",
+  "eyebrow": "Ratgeber · Wärmepumpe",
+  "lead": "Eine allgemeine gesetzliche Pflicht zur Wartung Ihrer Wärmepumpe gibt es nicht; vorgeschrieben sind nur Dichtheitskontrollen bei Anlagen mit größeren Mengen fluorierter Kältemittel. Sinnvoll ist eine Inspektion durch einen Fachbetrieb trotzdem, weil sie die Effizienz erhält und viele Hersteller sie für ihre Garantie voraussetzen. Zwischen den Terminen können Sie als Betreiber einige einfache Kontrollen selbst übernehmen.",
+  "primaryKeyword": "Wärmepumpe Wartung",
+  "secondaryKeywords": ["Wärmepumpe Wartungskosten", "Wärmepumpe Wartung Pflicht", "Wärmepumpe Wartungsintervall", "Wärmepumpe Dichtheitsprüfung"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-waermepumpe-wartung", "alt": "Fachhandwerker prüft die geöffnete Außeneinheit einer Luft-Wasser-Wärmepumpe an einem Herbsttag" },
+  "body": [
+    { "type": "h2", "id": "pflicht", "text": "Ist die Wartung einer Wärmepumpe Pflicht?" },
+    { "type": "p", "text": "Anders als bei Öl- und Gasheizungen gibt es bei Wärmepumpen keinen Brenner, keine Abgasanlage und damit auch keine Messung durch den Schornsteinfeger. Eine allgemeine gesetzliche Pflicht zur jährlichen Wartung besteht nicht. Es gibt aber zwei Ausnahmen beziehungsweise Gründe, die Wartung nicht auszulassen:" },
+    { "type": "ul", "items": [
+      "**Dichtheitskontrolle nach F-Gase-Verordnung:** Enthält die Wärmepumpe ein fluoriertes Kältemittel in größerer Menge, muss der Kältekreis regelmäßig auf Dichtheit geprüft werden. Die Details stehen im nächsten Abschnitt.",
+      "**Herstellergarantie:** Viele Hersteller knüpfen eine verlängerte Garantie an eine regelmäßige Wartung durch einen Fachbetrieb [PRÜFEN: Garantiebedingungen der von Axtner verbauten Hersteller]. Lesen Sie die Bedingungen in Ihren Unterlagen nach."
+    ] },
+    { "type": "p", "text": "Hinzu kommt ein wirtschaftlicher Grund: Eine Wärmepumpe, die nicht optimal läuft, fällt selten aus, sondern verbraucht schleichend mehr Strom. Ein verschmutzter Verdampfer, ein zu niedriger Anlagendruck oder eine verstellte Heizkurve sind von außen kaum zu bemerken, zeigen sich aber in der Jahresarbeitszahl. Wie Sie diese Kennzahl selbst prüfen, erklärt der Artikel [JAZ, COP und SCOP erklärt](/ratgeber/waermepumpe/jaz-cop-erklaert)." },
+
+    { "type": "h2", "id": "f-gase", "text": "Dichtheitskontrolle: wann die F-Gase-Verordnung greift" },
+    { "type": "p", "text": "Die EU-Verordnung über fluorierte Treibhausgase schreibt Dichtheitskontrollen vor, wenn eine Anlage {{f:f-gase-schwelle}} enthält. Maßgeblich ist also nicht die Kältemittelmenge in Kilogramm, sondern deren Klimawirkung. Das Intervall beträgt dann {{f:f-gase-intervall}}." },
+    { "type": "p", "text": "So rechnen Sie die Schwelle in Kilogramm um: Teilen Sie 5.000 kg CO₂-Äquivalent durch das Treibhauspotenzial (GWP) des Kältemittels. Beispiel für das verbreitete Kältemittel R32 mit einem GWP von {{f:gwp-r32}}: 5.000 ÷ 675 ≈ 7,4 kg. Erst ab dieser Füllmenge wäre eine Wärmepumpe mit R32 kontrollpflichtig; bei hermetisch geschlossenen Geräten liegt die Grenze doppelt so hoch. Die Füllmenge steht auf dem Typenschild und in der Betriebsanleitung." },
+    { "type": "table", "caption": "Kältemittel und Prüfpflicht im Überblick", "head": ["Kältemittel", "Art", "Pflicht-Dichtheitskontrolle nach F-Gase-Verordnung"], "rows": [
+      ["R290 (Propan)", "natürliches Kältemittel", "nein, kein fluoriertes Gas; Sicherheitsregeln für brennbare Kältemittel gelten trotzdem"],
+      ["R32", "fluoriertes Kältemittel", "nur oberhalb der Schwelle in CO₂-Äquivalent"],
+      ["R410A und andere ältere HFKW", "fluoriertes Kältemittel mit hohem GWP", "schon bei kleineren Füllmengen möglich, Typenschild prüfen"]
+    ], "note": "Arbeiten am Kältekreis dürfen nur zertifizierte Fachkräfte ausführen. Bei kontrollpflichtigen Anlagen sind die Prüfungen zu dokumentieren." },
+    { "type": "p", "text": "Viele Luft-Wasser-Wärmepumpen in Einfamilienhäusern sind werkseitig befüllte Monoblock-Geräte mit überschaubarer Füllmenge oder mit natürlichem Kältemittel. Für sie entfällt die Pflichtprüfung häufig. Bei Split-Geräten, deren Kältemittelleitungen vor Ort verlegt werden, lohnt ein genauer Blick. Mehr zu den Bauarten im Artikel [Luft-Wasser-Wärmepumpe](/ratgeber/waermepumpe/luft-wasser) und im Glossar unter [Kältemittel](/glossar/kaeltemittel)." },
+
+    { "type": "h2", "id": "intervall", "text": "Wie oft sollte eine Wärmepumpe gewartet werden?" },
+    { "type": "p", "text": "Maßgeblich ist zuerst die Angabe des Herstellers in der Betriebsanleitung. Ohne besondere Vorgaben ist eine Inspektion in regelmäßigen Abständen von ein bis zwei Jahren in der Fachpraxis üblich [PRÜFEN: Empfehlung zum Intervall aus VDI 4645 bzw. Herstellerunterlagen belegen]. Für eine kurze Inspektion in kürzeren Abständen sprechen:" },
+    { "type": "ul", "items": [
+      "das erste Betriebsjahr, in dem die Einstellungen nach einem Winter nachjustiert werden sollten",
+      "ein Aufstellort mit viel Laub, Pollen oder Staub, etwa unter Bäumen oder an einer Straße",
+      "eine Erdwärmepumpe, bei der Solekreis und Frostschutz geprüft werden sollen",
+      "auffällige Werte: steigender Stromverbrauch, viele Heizstab-Stunden oder häufige Störmeldungen",
+      "eine kontrollpflichtige Kältemittelmenge mit festem Prüfintervall"
+    ] },
+
+    { "type": "h2", "id": "umfang", "text": "Was bei der Wartung geprüft wird" },
+    { "type": "p", "text": "Eine Wärmepumpen-Inspektion besteht aus Sichtprüfung, Reinigung, Messungen und der Auswertung der Betriebsdaten. Diese Punkte gehören typischerweise dazu:" },
+    { "type": "checklist", "title": "Prüfpunkte einer Wärmepumpen-Inspektion", "items": [
+      "**Außeneinheit:** Lamellen des Verdampfers auf Verschmutzung prüfen und schonend reinigen, Ventilator auf freien Lauf und Geräusche prüfen",
+      "**Kondensatablauf:** freier Abfluss des Tauwassers, Begleitheizung für den Winter funktionsfähig",
+      "**Kältekreis:** Sichtprüfung auf Ölspuren, bei Bedarf Druck- und Temperaturmessung; Dichtheitskontrolle bei kontrollpflichtigen Anlagen",
+      "**Heizkreis:** Anlagendruck, Vordruck des Ausdehnungsgefäßes, Entlüftung, Schmutzfänger und Filter",
+      "**Heizungswasser:** Zustand und gegebenenfalls Kennwerte nach VDI 2035, damit Wärmetauscher nicht verschlammen",
+      "**Warmwasserspeicher:** Schutzanode, Funktion der Legionellenschaltung, Speichertemperatur",
+      "**Elektrik und Regelung:** Anschlüsse, Fühlerwerte, Software-Updates, Fehlerspeicher",
+      "**Betriebsdaten:** Laufzeiten, Schaltzyklen des Verdichters, Heizstab-Stunden, Wärme- und Strommengen",
+      "**Einstellungen:** Heizkurve, Warmwassertemperatur und Zeitprogramme an das tatsächliche Verhalten des Hauses anpassen",
+      "**Erdwärmepumpe zusätzlich:** Soledruck, Frostschutzkonzentration und Umwälzpumpe im Solekreis"
+    ] },
+    { "type": "p", "text": "Den größten Nutzen bringt oft der letzte Punkt: Wer die Betriebsdaten eines Jahres auswertet, erkennt, ob die Wärmepumpe zu oft taktet oder der Heizstab ohne Not mitläuft. Kleine Korrekturen an der Regelung können den Stromverbrauch spürbar senken." },
+
+    { "type": "h2", "id": "selbst", "text": "Was Sie als Betreiber selbst tun können" },
+    { "type": "p", "text": "Einige Kontrollen brauchen kein Werkzeug und keine Fachkenntnis. Arbeiten am Kältekreis und an der Elektrik sind dagegen Sache des Fachbetriebs." },
+    { "type": "table", "caption": "Einfache Kontrollen für Betreiber", "head": ["Wann", "Was", "Warum"], "rows": [
+      ["Herbst", "Laub, Zweige und Pflanzen rund um die Außeneinheit entfernen, Abstand frei halten", "die Luft muss ungehindert an- und abströmen"],
+      ["Winter, nach Schneefall", "Schnee um das Gerät und am Luftauslass vorsichtig entfernen, Eisbildung am Kondensatablauf beobachten", "blockierte Luftwege und Eis senken die Leistung"],
+      ["Monatlich", "Anlagendruck am Manometer ablesen und mit dem Sollwert aus Ihrer Anleitung vergleichen", "zu niedriger Druck deutet auf Luft oder ein Leck hin"],
+      ["Monatlich", "Display auf Fehlermeldungen prüfen, Zählerstände für Wärme und Strom notieren", "Abweichungen fallen früh auf"],
+      ["Jährlich", "Jahresarbeitszahl aus den Zählerständen berechnen", "sinkende Werte zeigen Handlungsbedarf"]
+    ], "note": "Schalten Sie das Gerät vor Arbeiten an der Außeneinheit nicht einfach stromlos, sondern folgen Sie der Betriebsanleitung. Gehäuse nur vom Fachbetrieb öffnen lassen." },
+    { "type": "callout", "variant": "warn", "title": "Keine Hochdruckreiniger", "text": "Die Lamellen des Verdampfers sind dünn und verbiegen leicht. Reinigen Sie sie nie mit dem Hochdruckreiniger oder harten Bürsten. Grobe Verschmutzungen entfernen Sie vorsichtig von Hand, alles Weitere übernimmt der Fachbetrieb." },
+    { "type": "p", "text": "Meldet die Anlage eine Störung oder wird es im Haus nicht mehr warm, hilft der Artikel [Heizung-Störung: was tun?](/ratgeber/heizung/heizung-stoerung-was-tun) bei der ersten Einschätzung." },
+
+    { "type": "h2", "id": "kosten", "text": "Was kostet die Wartung einer Wärmepumpe?" },
+    { "type": "p", "text": "Die Kosten hängen vor allem vom Umfang ab. Eine Inspektion mit Sichtprüfung, Reinigung und Datenauswertung ist günstiger als ein Termin mit Dichtheitskontrolle, Wasseranalyse oder Austausch von Verschleißteilen. Unser Richtwert für die Wartung einer Wärmepumpe im Einfamilienhaus: {{f:preis-wp-wartung}}." },
+    { "type": "ul", "items": [
+      "**Bauart:** Luft-Wasser-Geräte brauchen vor allem Pflege der Außeneinheit, Erdwärmepumpen zusätzlich die Kontrolle des Solekreises.",
+      "**Kältemittelmenge:** Kontrollpflichtige Anlagen erfordern eine dokumentierte Dichtheitsprüfung.",
+      "**Anfahrt und Zeitaufwand:** Gut zugängliche Geräte sind schneller geprüft.",
+      "**Material:** Filter, Schutzanode oder Frostschutzmittel kommen bei Bedarf hinzu."
+    ] },
+    { "type": "p", "text": "Im Vergleich zur Öl- oder Gasheizung fallen bei der Wärmepumpe keine Kosten für Schornsteinfeger und Abgasmessung an. Wie sich Anschaffungs- und Betriebskosten insgesamt zusammensetzen, steht im Artikel [Wärmepumpe: Kosten im Detail](/ratgeber/waermepumpe/kosten). Die Wartung von Gas-, Öl- und Pelletheizungen behandelt der Artikel [Heizungswartung](/ratgeber/heizung/heizungswartung)." },
+
+    { "type": "h2", "id": "vertrag", "text": "Einzeltermin oder Wartungsvereinbarung?" },
+    { "type": "p", "text": "Viele Fachbetriebe bieten neben Einzelterminen auch feste Wartungsvereinbarungen an. Ob sich das für Sie lohnt, hängt davon ab, was genau enthalten ist. Achten Sie bei jedem Angebot auf diese Punkte:" },
+    { "type": "checklist", "title": "Worauf Sie bei einem Wartungsangebot achten sollten", "items": [
+      "Welche Prüfpunkte sind enthalten, und ist die Auswertung der Betriebsdaten dabei?",
+      "Ist eine vorgeschriebene Dichtheitskontrolle inklusive, falls Ihre Anlage kontrollpflichtig ist?",
+      "Wie werden Material und Ersatzteile abgerechnet?",
+      "Erfüllt der Umfang die Bedingungen Ihrer Herstellergarantie?",
+      "Wie lange läuft die Vereinbarung, und wie kann sie gekündigt werden?",
+      "Erhalten Sie nach jedem Termin ein schriftliches Protokoll?"
+    ] },
+    { "type": "p", "text": "Ob und in welcher Form wir Wartungsvereinbarungen für Wärmepumpen anbieten, erfahren Sie auf unserer Seite [Wartung und Service](/leistungen/heizung/wartung-und-service) [PRÜFEN: Wartungsangebot Wärmepumpe bei Axtner bestätigen]." },
+
+    { "type": "h2", "id": "lebensdauer", "text": "Wartung und Lebensdauer" },
+    { "type": "p", "text": "Wie lange eine Wärmepumpe hält, hängt stark von Auslegung und Betrieb ab [PRÜFEN: Nutzungsdauer nach VDI 2067 mit Quelle]. Der Verdichter ist das am stärksten beanspruchte Bauteil. Ihn schonen vor allem lange, gleichmäßige Laufzeiten statt vieler kurzer Takte. Eine richtig dimensionierte Anlage, ein sauberes Heizungswasser und eine regelmäßig geprüfte Regelung tragen deshalb mehr zur Lebensdauer bei als jeder einzelne Wartungstermin. Gerade in Bestandsgebäuden lohnt der Blick auf die Auslegung; mehr dazu im Artikel [Wärmepumpe im Altbau](/ratgeber/waermepumpe/altbau)." },
+    { "type": "praxis", "text": null },
+    { "type": "p", "text": "Wie wir Wärmepumpen planen, einbauen und einregulieren, lesen Sie auf der Seite [Regenerativ heizen](/leistungen/heizung/regenerativ-heizen). Alle Grundlagen zur Wärmepumpe finden Sie im [Wärmepumpen-Ratgeber](/ratgeber/waermepumpe)." }
+  ],
+  "faq": [
+    { "question": "Muss eine Wärmepumpe jedes Jahr gewartet werden?", "answer": "Gesetzlich nicht, außer die Anlage enthält so viel fluoriertes Kältemittel, dass die F-Gase-Verordnung Dichtheitskontrollen vorschreibt. Viele Hersteller verlangen für ihre Garantie aber eine regelmäßige Wartung. Maßgeblich ist die Angabe in Ihrer Betriebsanleitung." },
+    { "question": "Braucht eine Wärmepumpe einen Schornsteinfeger?", "answer": "Nein. Eine Wärmepumpe verbrennt nichts und hat keine Abgasanlage, deshalb entfallen Kehrung und Abgasmessung. Nur wenn zusätzlich ein Kamin- oder Kaminofen oder ein Brennwertgerät im Haus betrieben wird, kommt der Schornsteinfeger dafür weiterhin." },
+    { "question": "Was kann ich an meiner Wärmepumpe selbst warten?", "answer": "Sie können die Außeneinheit von Laub und Schnee freihalten, den Anlagendruck ablesen, Fehlermeldungen prüfen und Zählerstände notieren. Das Gehäuse zu öffnen, den Verdampfer gründlich zu reinigen und am Kältekreis zu arbeiten ist Aufgabe des Fachbetriebs." },
+    { "question": "Woran erkenne ich, dass meine Wärmepumpe gewartet werden sollte?", "answer": "Typische Anzeichen sind ein steigender Stromverbrauch bei gleichem Wetter, viele Betriebsstunden des Heizstabs, häufiges An- und Ausschalten, ungewohnte Geräusche, Eis am Gerät außerhalb des Abtauens oder wiederkehrende Störmeldungen." },
+    { "question": "Gilt die Dichtheitsprüfung auch für Wärmepumpen mit Propan?", "answer": "Nein. Propan (R290) ist ein natürliches Kältemittel und fällt nicht unter die Prüfpflichten der F-Gase-Verordnung. Weil es brennbar ist, gelten aber besondere Sicherheitsregeln für Aufstellung und Arbeiten am Kältekreis." }
+  ],
+  "sources": [
+    { "title": "Umweltbundesamt: Wärmepumpen und fluorierte Treibhausgase", "url": "https://www.umweltbundesamt.de/themen/klima-energie/fluorierte-treibhausgase-fckw/anwendungsbereiche-emissionsminderung/waermepumpen", "accessedOn": "2026-12-07" },
+    { "title": "Umweltbundesamt: FAQ zur F-Gas-Verordnung, Abschnitt 2: Dichtheitskontrollen", "url": "https://www.umweltbundesamt.de/themen/klima-energie/fluorierte-treibhausgase-fckw/rechtliche-regelungen/haeufig-gestellte-fragen-zur-f-gas-verordnung/abschnitt-2-dichtheitskontrollen", "accessedOn": "2026-12-07" },
+    { "title": "Umweltbundesamt: Natürliche Kältemittel in Wärmepumpen", "url": "https://www.umweltbundesamt.de/themen/klima-energie/fluorierte-treibhausgase-fckw/natuerliche-kaeltemittel-in-stationaeren-anlagen/anwendungen/waermepumpen", "accessedOn": "2026-12-07" },
+    { "title": "Fraunhofer ISE: Wärmepumpen in Bestandsgebäuden (Feldmessungen)", "url": "https://www.ise.fraunhofer.de/de/forschungsprojekte/wpsmart-im-bestand.html", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Wärmepumpe: der große Ratgeber", "href": "/ratgeber/waermepumpe", "text": "Technik, Kosten, Förderung und Planung" },
+    { "label": "JAZ, COP und SCOP erklärt", "href": "/ratgeber/waermepumpe/jaz-cop-erklaert", "text": "Effizienz der eigenen Anlage prüfen" },
+    { "label": "Wärmepumpe: Kosten im Detail", "href": "/ratgeber/waermepumpe/kosten", "text": "Anschaffung, Einbau und Betrieb" },
+    { "label": "Wartung und Service", "href": "/leistungen/heizung/wartung-und-service", "text": "Wartungstermin im Unterallgäu anfragen" },
+    { "label": "Heizungswartung", "href": "/ratgeber/heizung/heizungswartung", "text": "Wartung von Gas-, Öl- und Pelletheizungen" },
+    { "label": "Heizungsanfrage-Assistent", "href": "/leistungen/planungshilfen/heizungsanfrage-assistent", "text": "In drei Schritten zur Anfrage" }
+  ],
+  "cta": "heizung-assistent",
+  "disclaimer": true,
+  "noindex": false
+}

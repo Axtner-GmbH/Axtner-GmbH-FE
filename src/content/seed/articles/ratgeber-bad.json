@@ -1,0 +1,140 @@
+{
+  "slug": "ratgeber/bad",
+  "kind": "pillar",
+  "cluster": "bad",
+  "title": "Badsanierung: Planung, Kosten & Ablauf erklärt | Axtner",
+  "description": "Von der Idee bis zum fertigen Bad: Planung, Kosten, Ablauf, Förderung und Gestaltung – der Ratgeber zur Badsanierung vom Fachbetrieb seit 1975.",
+  "h1": "Badsanierung: der große Ratgeber",
+  "navLabel": "Bad",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Eine Badsanierung gelingt, wenn drei Dinge vor dem ersten Abriss feststehen: ein Grundriss mit allen Maßen und Anschlüssen, ein realistisches Budget und ein Ablaufplan, in dem alle Gewerke ineinandergreifen. Eine Komplettsanierung dauert meist zwei bis vier Wochen Bauzeit; die Planung davor sollte nicht kürzer sein. Dieser Ratgeber führt Sie durch alle Schritte – von der ersten Idee bis zum fertigen Bad.",
+  "primaryKeyword": "Badsanierung",
+  "secondaryKeywords": ["Bad renovieren", "Badsanierung Tipps", "Bad planen", "Badsanierung Ablauf"],
+  "intent": "informational (Pillar)",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad", "alt": "Helles, frisch saniertes Bad mit bodengleicher Dusche, Holzwaschtisch und großformatigen Fliesen" },
+  "body": [
+    { "type": "h2", "id": "sanieren-oder-renovieren", "text": "Sanieren, renovieren oder modernisieren?" },
+    { "type": "p", "text": "Die Begriffe werden oft gleich verwendet, beschreiben aber unterschiedlich große Eingriffe. Für Ihr Budget und Ihren Zeitplan macht das einen großen Unterschied:" },
+    { "type": "table", "caption": "Umfang verschiedener Badprojekte", "head": ["Vorhaben", "Was passiert", "Typischer Umfang"], "rows": [
+      ["Renovieren", "Oberflächen erneuern: streichen, Fugen erneuern, Armaturen oder Spiegel tauschen", "wenige Tage, ohne Eingriff in Leitungen"],
+      ["Teilsanierung", "einzelne Bereiche erneuern, etwa Wanne gegen Dusche tauschen", "eine bis zwei Wochen, Leitungen teilweise neu"],
+      ["Komplettsanierung", "Rückbau bis auf den Rohbau, neue Leitungen, Abdichtung, Fliesen, Sanitärobjekte", "zwei bis vier Wochen Bauzeit"],
+      ["Umbau mit neuem Grundriss", "Wände versetzen, Bad vergrößern, Anschlüsse verlegen", "länger, abhängig von Statik und Gewerken"]
+    ] },
+    { "type": "p", "text": "Ist das Bad älter als 25 bis 30 Jahre, lohnt sich meist die Komplettsanierung: Wasserleitungen, Abflüsse und Abdichtung sind dann oft am Ende ihrer Lebensdauer, und neue Oberflächen auf alten Leitungen sind ein Risiko. Wie wir Bäder im Unterallgäu komplett modernisieren, zeigt unsere Seite [Badmodernisierung](/leistungen/bad/badmodernisierung)." },
+
+    { "type": "h2", "id": "planung", "text": "Planung: die Grundlage für alles" },
+    { "type": "p", "text": "Die meisten Probleme bei Badsanierungen entstehen nicht auf der Baustelle, sondern in der Planung. Wer früh festlegt, wo welche Objekte stehen und welche Anschlüsse dafür nötig sind, vermeidet teure Änderungen während der Bauphase. Diese Fragen sollten Sie vor dem Angebot beantworten:" },
+    { "type": "checklist", "title": "Checkliste für die Badplanung", "items": [
+      "Wer nutzt das Bad – heute und in 15 Jahren? Kinder, Paar, ältere Menschen, Gäste?",
+      "Dusche, Badewanne oder beides? Soll die Dusche bodengleich werden?",
+      "Ein oder zwei Waschbecken, wie viel Stauraum wird gebraucht?",
+      "Wand-WC mit Vorwand, Dusch-WC oder klassisches Stand-WC?",
+      "Bleiben die Anschlüsse an ihrer Stelle, oder sollen Objekte versetzt werden?",
+      "Welche Stimmung soll das Bad haben – Farben, Materialien, Licht?",
+      "Welches Budget steht zur Verfügung, und wo setzen Sie Prioritäten?"
+    ] },
+    { "type": "p", "text": "Mit unserem [3D-Planer](/leistungen/planungshilfen/3d-planer) zeichnen Sie den Grundriss selbst, stellen Dusche, Waschtisch und WC hinein und sehen das Ergebnis sofort in 3D. Das funktioniert ohne Anmeldung, von überall in Deutschland. Die vollständige Liste mit allen Planungsfragen finden Sie in der [Checkliste Badplanung](/ratgeber/bad/badplanung-checkliste)." },
+
+    { "type": "h3", "text": "Maße und Abstände" },
+    { "type": "p", "text": "Damit ein Bad bequem nutzbar ist, brauchen Sanitärobjekte ausreichend Bewegungsfläche davor und Abstand zueinander. Als Orientierung für ein gut nutzbares Standardbad haben sich diese Werte bewährt:" },
+    { "type": "table", "caption": "Übliche Maße im Bad (Orientierungswerte)", "head": ["Objekt", "Übliche Höhe", "Hinweis"], "rows": [
+      ["Waschtisch (Oberkante)", "85 bis 90 cm", "nach Körpergröße der Hauptnutzer anpassen"],
+      ["WC (Sitzhöhe)", "40 bis 42 cm, komfortabel 46 bis 48 cm", "Wand-WC lässt sich bei der Montage frei in der Höhe setzen"],
+      ["Spiegel (Unterkante)", "etwa 20 bis 30 cm über dem Waschtisch", "Spiegelmitte auf Augenhöhe der Nutzer"],
+      ["Duschfläche", "mindestens 90 × 90 cm, besser 100 × 120 cm oder mehr", "für bodengleiche Duschen größer planen"]
+    ], "note": "Orientierungswerte aus der Planungspraxis. Für barrierefreie Bäder gelten die Maße der DIN 18040-2 (siehe unten)." },
+    { "type": "p", "text": "Alle Maße mit Bewegungsflächen und Abständen erklärt der Artikel [Maße im Bad](/ratgeber/bad/masse-im-bad)." },
+
+    { "type": "h2", "id": "kosten", "text": "Was kostet eine Badsanierung?" },
+    { "type": "p", "text": "Die Kosten einer Badsanierung hängen weniger von der Quadratmeterzahl ab als von drei Faktoren: wie viel hinter den Wänden erneuert werden muss, welche Ausstattung Sie wählen und wie viele Gewerke beteiligt sind. Ein kleines Bad mit hochwertiger Ausstattung kann teurer werden als ein großes mit einfacher." },
+    { "type": "table", "caption": "Richtwerte für eine Komplettsanierung, inklusive Montage", "head": ["Badgröße", "Richtwert", "Was die Kosten treibt"], "rows": [
+      ["Gäste-WC", "{{f:preis-badsanierung}}", "Vorwand, Fliesenfläche, Ausstattung"],
+      ["Bad bis 8 m²", "{{f:preis-badsanierung}}", "Dusche oder Wanne, Leitungserneuerung, Fliesen"],
+      ["Bad 8 bis 15 m²", "{{f:preis-badsanierung}}", "Doppelwaschtisch, große Dusche, Möbel"],
+      ["Bad über 15 m²", "{{f:preis-badsanierung}}", "freistehende Wanne, Sonderanfertigungen, Lichtplanung"]
+    ], "note": "Richtwerte aus Axtner-Projekten; Ihr persönlicher Rahmen hängt von Bestand und Ausstattung ab." },
+    { "type": "p", "text": "Typische Kostentreiber sind das Versetzen von Anschlüssen, eine bodengleiche Dusche im Altbau mit geringer Aufbauhöhe, großformatige Fliesen mit hohem Verlegeaufwand und Sonderanfertigungen bei Möbeln und Glas. Sparen lässt sich, wenn Anschlüsse an ihrer Stelle bleiben und Sie bei Fliesen auf gängige Formate setzen." },
+    { "type": "p", "text": "Einen Kostenrahmen für Ihr Bad berechnen Sie in wenigen Schritten mit dem [Bad-Budgetkalkulator](/leistungen/planungshilfen/bad-budgetkalkulator). Alle Kostenpositionen im Detail finden Sie im Artikel [Badsanierung: Kosten](/ratgeber/bad/badsanierung-kosten)." },
+
+    { "type": "h2", "id": "ablauf", "text": "Ablauf und Dauer einer Badsanierung" },
+    { "type": "p", "text": "Bei einer Komplettsanierung arbeiten mehrere Gewerke nacheinander: Installateur, Elektriker, Trockenbauer, Estrichleger, Fliesenleger und gegebenenfalls Maler und Glaser. Die Kunst liegt darin, dass jeder Schritt sauber an den nächsten übergibt. So sieht ein typischer Ablauf aus:" },
+    { "type": "steps", "items": [
+      { "title": "Planung und Angebot", "duration": "2–6 Wochen", "text": "Aufmaß, Planung mit Ihnen, Auswahl von Objekten und Fliesen, verbindliches Angebot und Terminplan." },
+      { "title": "Rückbau", "duration": "1–3 Tage", "text": "Sanitärobjekte, Fliesen und gegebenenfalls Estrich werden entfernt und entsorgt." },
+      { "title": "Rohinstallation", "duration": "2–5 Tage", "text": "Neue Wasser- und Abwasserleitungen, Elektroinstallation, Vorwandelemente für WC und Waschtisch." },
+      { "title": "Wände, Boden und Abdichtung", "duration": "3–7 Tage", "text": "Trockenbau, Estrich oder Ausgleich, Abdichtung aller Nassbereiche. Estrich braucht Trocknungszeit." },
+      { "title": "Fliesen", "duration": "3–6 Tage", "text": "Wand- und Bodenfliesen, Fugen, Silikon. Bei großen Formaten länger." },
+      { "title": "Endmontage und Abnahme", "duration": "2–4 Tage", "text": "Waschtisch, WC, Armaturen, Duschabtrennung, Möbel, Licht. Gemeinsame Abnahme und Einweisung." }
+    ] },
+    { "type": "p", "text": "Wie lange Sie ohne Bad auskommen müssen, hängt vor allem von Estrich und Trocknungszeiten ab. Klären Sie früh, ob ein zweites WC oder eine Dusche im Haus verfügbar ist. Mehr dazu im Artikel [Badsanierung: Ablauf und Dauer](/ratgeber/bad/badsanierung-ablauf-dauer)." },
+    { "type": "callout", "variant": "tip", "title": "Ein Ansprechpartner für alle Gewerke", "text": "Bei Axtner koordinieren wir alle Gewerke Ihrer Badsanierung und sind Ihr einziger Ansprechpartner. Sie müssen keine Termine zwischen Fliesenleger, Elektriker und Installateur abstimmen." },
+    { "type": "praxis", "text": null },
+
+    { "type": "h2", "id": "dusche-wanne", "text": "Dusche, Wanne und WC: die großen Entscheidungen" },
+    { "type": "h3", "text": "Bodengleiche Dusche" },
+    { "type": "p", "text": "Eine bodengleiche Dusche hat keine Kante, über die man steigen muss. Sie wirkt großzügig, ist leicht zu reinigen und auch im Alter bequem. Technisch braucht sie ein ausreichendes Gefälle zum Ablauf und eine sorgfältige Abdichtung. Im Altbau ist die Aufbauhöhe für den Ablauf oft knapp; flache Rinnen oder Wandabläufe lösen das in vielen Fällen. Details im Artikel [Bodengleiche Dusche](/ratgeber/bad/bodengleiche-dusche)." },
+    { "type": "h3", "text": "Badewanne oder Dusche?" },
+    { "type": "p", "text": "In kleinen Bädern entscheidet oft der Platz: Eine großzügige Dusche ist im Alltag meist nützlicher als eine Wanne, die selten genutzt wird. Familien mit kleinen Kindern schätzen dagegen die Wanne. Ein Kompromiss ist eine Wanne mit Duschzone oder, bei genug Platz, beides. Die Vor- und Nachteile vergleicht der Artikel [Badewanne oder Dusche](/ratgeber/bad/badewanne-oder-dusche)." },
+    { "type": "h3", "text": "WC: Wand-WC, spülrandlos, Dusch-WC" },
+    { "type": "p", "text": "Wand-WCs mit Vorwandinstallation sind heute Standard: Der Boden darunter ist frei, der Spülkasten verschwindet in der Wand. Spülrandlose Keramik lässt sich deutlich leichter reinigen. Ein Dusch-WC reinigt mit Wasser und lässt sich oft nachrüsten, wenn bei der Sanierung ein Stromanschluss vorgesehen wird – siehe auch unseren Beitrag [Dusch-WC nachrüsten](/news/dusch-wc-nachruesten) und den Artikel [WC-Arten](/ratgeber/bad/wc-arten)." },
+
+    { "type": "h2", "id": "barrierefrei", "text": "Barrierefrei und zukunftssicher planen" },
+    { "type": "p", "text": "Ein Bad wird meist für 20 bis 30 Jahre gebaut. Es lohnt sich deshalb, schon heute an später zu denken – auch wenn niemand im Haushalt Einschränkungen hat. Viele barrierefreie Details kosten bei der Sanierung wenig, lassen sich später aber nur mit großem Aufwand nachrüsten." },
+    { "type": "ul", "items": [
+      "Bodengleiche Dusche ohne Stolperkante",
+      "Ausreichende Bewegungsflächen: nach DIN 18040-2 {{f:din18040-flaeche}}",
+      "Türbreite {{f:din18040-tuer}}, Tür möglichst nach außen öffnend",
+      "Verstärkungen in der Wand für spätere Haltegriffe und Klappsitze",
+      "Rutschhemmende Fliesen und gut erreichbare Armaturen"
+    ] },
+    { "type": "p", "text": "Wie Sie ein Bad nach DIN 18040-2 planen, erklärt der Artikel [Barrierefreies Bad planen](/ratgeber/bad/barrierefreies-bad-planen). Für den Umbau gibt es Zuschüsse – dazu der nächste Abschnitt. Unsere Leistungen dafür beschreibt die Seite [Barrierefreies Bad](/leistungen/bad/barrierefreies-bad)." },
+
+    { "type": "h2", "id": "foerderung", "text": "Förderung für die Badsanierung" },
+    { "type": "p", "text": "Eine reine Verschönerung des Bades wird nicht gefördert. Für barrierefreie Umbauten und für die Arbeitskosten gibt es aber mehrere Möglichkeiten:" },
+    { "type": "programs", "ids": ["pflegekasse-40", "kfw-455b", "kfw-159", "steuer-35a"] },
+    { "type": "p", "text": "Zuschüsse müssen Sie fast immer vor Beginn der Arbeiten beantragen. Klären Sie die Förderung deshalb in der Planungsphase. Alle Programme mit Voraussetzungen finden Sie unter [Förderung für Heizung und Bad](/foerderung) und im Artikel [Förderung Badsanierung](/foerderung/foerderung-badsanierung)." },
+
+    { "type": "h2", "id": "gestaltung", "text": "Gestaltung: Fliesen, Möbel, Licht" },
+    { "type": "p", "text": "Die Gestaltung entscheidet, ob Sie sich in Ihrem neuen Bad wohlfühlen. Drei Elemente prägen den Raum am stärksten:" },
+    { "type": "ul", "items": [
+      "**Fliesen und Oberflächen:** Große Formate wirken ruhig und haben wenige Fugen. Wer Fugen ganz vermeiden möchte, kann Wandflächen außerhalb der Dusche auch mit Putz, Paneelen oder Farbe gestalten – siehe [Fliesen auswählen](/ratgeber/bad/fliesen-auswahl) und [Bad ohne Fliesen](/ratgeber/bad/bad-ohne-fliesen).",
+      "**Möbel:** Wandhängende Waschtischunterschränke lassen den Boden frei und erleichtern die Reinigung. Achten Sie auf feuchteresistente Materialien – mehr im Artikel [Badmöbel auswählen](/ratgeber/bad/badmoebel-auswahl).",
+      "**Licht:** Ein gutes Bad hat mindestens zwei Lichtebenen: helles, blendfreies Licht am Spiegel und eine gedämpfte Grundbeleuchtung für den Abend – siehe [Badbeleuchtung planen](/ratgeber/bad/badbeleuchtung-planen)."
+    ] },
+    { "type": "p", "text": "Ideen und Stilrichtungen finden Sie in unserer [Badinspiration](/leistungen/bad/badinspiration-und-musterbaeder). Ausgestellte Bäder können Sie in den ELEMENTS-Ausstellungen in Kaufbeuren und Memmingen ansehen." },
+
+    { "type": "h2", "id": "lueftung", "text": "Lüftung und Wärme im Bad" },
+    { "type": "p", "text": "Ein Bad erzeugt täglich viel Feuchtigkeit. Ohne ausreichende Lüftung entsteht Schimmel – besonders in Bädern ohne Fenster oder mit neuen, dichten Fenstern. Ein Abluftventilator mit Feuchtesteuerung ist bei innenliegenden Bädern Pflicht und auch sonst sinnvoll. Mehr dazu im Artikel [Lüftung und Schimmel im Bad](/ratgeber/bad/lueftung-schimmel-im-bad)." },
+    { "type": "p", "text": "Für die Wärme sorgt meist ein Badheizkörper, der auch Handtücher trocknet. Wer eine Wärmepumpe plant oder hat, sollte den Badheizkörper für niedrige Vorlauftemperaturen auslegen oder eine Fußbodenheizung vorsehen – siehe [Badheizkörper](/ratgeber/bad/badheizkoerper)." }
+  ],
+  "faq": [
+    { "question": "Wie lange dauert eine Badsanierung?", "answer": "Eine Komplettsanierung dauert meist zwei bis vier Wochen Bauzeit, abhängig von Größe, Estrich und Trocknungszeiten. Planung, Auswahl und Angebot sollten Sie davor mit mehreren Wochen Vorlauf einplanen. Eine Teilsanierung ist oft in ein bis zwei Wochen erledigt." },
+    { "question": "In welcher Reihenfolge läuft eine Badsanierung ab?", "answer": "Planung, Rückbau, Rohinstallation von Wasser, Abwasser und Strom, Trockenbau und Estrich, Abdichtung, Fliesen und zum Schluss die Endmontage von Sanitärobjekten, Möbeln und Licht. Bei Axtner koordinieren wir alle Gewerke in dieser Reihenfolge." },
+    { "question": "Was kostet eine Badsanierung pro Quadratmeter?", "answer": "Ein Preis pro Quadratmeter ist bei Bädern wenig aussagekräftig, weil die Kosten vor allem von Leitungen, Ausstattung und Gewerken abhängen. Einen realistischen Rahmen für Ihr Bad liefert der Bad-Budgetkalkulator; ein verbindliches Angebot erhalten Sie nach dem Aufmaß." },
+    { "question": "Gibt es Zuschüsse für eine Badsanierung?", "answer": "Für reine Modernisierungen nicht. Für barrierefreie Umbauten gibt es den Zuschuss der Pflegekasse bei anerkanntem Pflegegrad und einen KfW-Kredit; der KfW-Zuschuss ist für 2026 ausgeschöpft. Arbeitskosten lassen sich außerdem als Handwerkerleistung von der Steuer absetzen." },
+    { "question": "Kann ich in einem kleinen Bad eine bodengleiche Dusche einbauen?", "answer": "Meistens ja. Entscheidend ist die Aufbauhöhe für den Ablauf. Flache Duschrinnen, Wandabläufe oder ein leicht erhöhter Boden lösen das in vielen Altbauten. Eine Glasabtrennung statt Vorhang lässt kleine Bäder zudem größer wirken." },
+    { "question": "Brauche ich für die Badsanierung eine Genehmigung?", "answer": "In einem Einfamilienhaus in der Regel nicht, solange keine tragenden Wände verändert werden. In Eigentumswohnungen brauchen Eingriffe in Gemeinschaftseigentum wie Fallrohre oder Abdichtung zum Nachbarn die Zustimmung der Eigentümergemeinschaft." }
+  ],
+  "sources": [
+    { "title": "nullbarriere.de: DIN 18040-2 – Barrierefreies Bauen, Wohnungen", "url": "https://nullbarriere.de/din18040-2.htm", "accessedOn": "2026-12-07" },
+    { "title": "Bundesgesundheitsministerium: Zuschüsse zur Wohnungsanpassung", "url": "https://www.bundesgesundheitsministerium.de/pflege-zu-hause/zuschuesse-zur-wohnungsanpassung.html", "accessedOn": "2026-12-07" },
+    { "title": "KfW: Altersgerecht Umbauen – Barrierereduzierung (455-B)", "url": "https://www.kfw.de/455-b", "accessedOn": "2026-12-07" },
+    { "title": "§ 35a EStG", "url": "https://www.gesetze-im-internet.de/estg/__35a.html", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Badmodernisierung mit Axtner", "href": "/leistungen/bad/badmodernisierung", "text": "Planung, Gewerke und Montage aus einer Hand" },
+    { "label": "Barrierefreies Bad", "href": "/leistungen/bad/barrierefreies-bad", "text": "Umbau nach DIN 18040-2" },
+    { "label": "Badinspiration und Musterbäder", "href": "/leistungen/bad/badinspiration-und-musterbaeder", "text": "Stile, Materialien und Ideen" },
+    { "label": "Bad-Budgetkalkulator", "href": "/leistungen/planungshilfen/bad-budgetkalkulator", "text": "Kostenrahmen in wenigen Schritten" },
+    { "label": "3D-Badplaner", "href": "/leistungen/planungshilfen/3d-planer", "text": "Ihr Bad selbst in 3D entwerfen" },
+    { "label": "Förderung für Heizung und Bad", "href": "/foerderung", "text": "Zuschüsse und Steuerbonus" }
+  ],
+  "cta": "bad-budget",
+  "disclaimer": true,
+  "noindex": false
+}

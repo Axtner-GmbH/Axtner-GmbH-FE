@@ -1,0 +1,124 @@
+{
+  "slug": "ratgeber/waermepumpe/kosten",
+  "kind": "cluster",
+  "cluster": "waermepumpe",
+  "title": "Wärmepumpe Kosten: Anschaffung, Einbau, Betrieb | Axtner",
+  "description": "Was eine Wärmepumpe mit Einbau kostet, welche Faktoren den Preis treiben und wie hoch die laufenden Kosten sind – mit Richtwerten und Förderung.",
+  "h1": "Was kostet eine Wärmepumpe?",
+  "navLabel": "Kosten",
+  "eyebrow": "Ratgeber · Wärmepumpe",
+  "lead": "Bei den Kosten einer Wärmepumpe inklusive Einbau zählt weniger das Gerät als die Wärmequelle und die Arbeiten am Haus: Aufstellung, Elektrik, Speicher und gegebenenfalls neue Heizkörper. Als Richtwert für eine Luft-Wasser-Wärmepumpe im Einfamilienhaus gilt {{f:preis-waermepumpe}}, für eine Erdwärmepumpe {{f:preis-erdwaermepumpe}} – jeweils vor Abzug der Förderung, die zusammen bis zu {{f:beg-heizung-max-quote}} der förderfähigen Kosten abdecken kann. Die laufenden Kosten ergeben sich aus Wärmebedarf, Jahresarbeitszahl und Strompreis.",
+  "primaryKeyword": "Wärmepumpe Kosten",
+  "secondaryKeywords": ["Wärmepumpe Preis mit Einbau", "Wärmepumpe Betriebskosten"],
+  "intent": "commercial/informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-waermepumpe-kosten", "alt": "Heizungsfachmann bespricht mit Hauseigentümern ein Angebot für eine Wärmepumpe am Esstisch" },
+  "body": [
+    { "type": "h2", "id": "zusammensetzung", "text": "Woraus sich der Preis zusammensetzt" },
+    { "type": "p", "text": "Der Gesamtpreis einer Wärmepumpe besteht aus deutlich mehr als dem Gerät. In einem Angebot sollten Sie die folgenden Positionen wiederfinden. Nicht jede fällt in jedem Haus an – aber wer sie kennt, kann Angebote vergleichen und erkennt Lücken." },
+    { "type": "table", "caption": "Kostenpositionen beim Einbau einer Wärmepumpe", "head": ["Position", "Was dazugehört", "Richtwert", "Wann es teurer wird"], "rows": [
+      ["Wärmepumpe und Montage", "Außen- und Innengerät, Regelung, hydraulische Einbindung, Inbetriebnahme", "im Richtwert der Bauart enthalten (siehe unten)", "hohe Heizlast, Split-Gerät mit langen Kältemittelleitungen"],
+      ["Aufstellung außen", "Fundament oder Wandkonsole, Kondensatablauf, Leitungen durch die Wand", "{{f:preis-wp-aufstellung}}", "lange Leitungswege, Erdarbeiten, schwieriger Untergrund"],
+      ["Erschließung Erdwärme", "Sondenbohrung oder Flächenkollektor, Genehmigung", "Bohrung {{f:preis-erdsonde-meter}} je Meter; Kollektor {{f:preis-flaechenkollektor}}", "harter Fels, große Bohrtiefe, Wasserschutzauflagen"],
+      ["Warmwasserspeicher", "Speicher für Trinkwasser, bei Bedarf Pufferspeicher", "{{f:preis-warmwasserspeicher}}", "hoher Warmwasserbedarf, wenig Platz im Heizraum"],
+      ["Elektroarbeiten", "Zuleitung, Absicherung, Zählerplatz, Steuerbarkeit nach § 14a EnWG", "{{f:preis-wp-elektro}}", "veralteter Zählerschrank, zu schwacher Hausanschluss"],
+      ["Hydraulischer Abgleich", "Berechnung und Einstellung aller Heizkörper", "{{f:preis-hydraulischer-abgleich}}", "alte Thermostatventile ohne Voreinstellung"],
+      ["Heizkörpertausch", "einzelne zu kleine Heizkörper gegen größere Modelle", "{{f:preis-heizkoerper-tausch}} je Heizkörper", "viele Räume mit zu kleinen Heizflächen"],
+      ["Demontage Altanlage", "Ausbau und Entsorgung von Kessel und gegebenenfalls Öltank", "{{f:preis-demontage-altanlage}}", "Öltank im Erdreich oder im Keller mit engem Zugang"]
+    ], "note": "Richtwerte aus Axtner-Projekten, Stand siehe „Zuletzt aktualisiert“. Ein verbindliches Angebot ist erst nach einer Besichtigung möglich." },
+    { "type": "p", "text": "Die Positionen nach dem Gerät werden oft unterschätzt. Gerade bei älteren Häusern machen Elektrik, Heizkörper und Demontage einen spürbaren Teil der Gesamtsumme aus. Ein Angebot, das nur „Wärmepumpe inklusive Montage“ nennt, ist deshalb schwer zu bewerten." },
+
+    { "type": "h2", "id": "richtwerte", "text": "Richtwerte nach Bauart" },
+    { "type": "p", "text": "Die größte Preisfrage ist die Wärmequelle. Eine Luft-Wasser-Wärmepumpe braucht nur einen Platz im Freien. Eine Erdwärmepumpe braucht eine Bohrung oder einen Kollektor im Garten – das ist teurer, senkt aber später die Stromkosten. Eine Hybridlösung behält den vorhandenen Brennwertkessel für die kältesten Tage." },
+    { "type": "table", "caption": "Richtwerte für eine Wärmepumpe im Einfamilienhaus, inklusive Montage, vor Förderung", "head": ["Bauart", "Richtwert", "Mehr dazu"], "rows": [
+      ["Luft-Wasser-Wärmepumpe", "{{f:preis-waermepumpe}}", "[Luft-Wasser-Wärmepumpe: Monoblock oder Split](/ratgeber/waermepumpe/luft-wasser)"],
+      ["Sole-Wasser-Wärmepumpe mit Erdsonde oder Kollektor", "{{f:preis-erdwaermepumpe}}", "[Erdwärmepumpe: Sonde, Kollektor und Genehmigung](/ratgeber/waermepumpe/sole-wasser-erdwaerme)"],
+      ["Hybridlösung (Wärmepumpe plus Brennwertgerät)", "{{f:preis-hybrid}}", "[Hybridheizung im Überblick](/ratgeber/heizung/hybridheizung)"]
+    ], "note": "Richtwerte aus Axtner-Projekten. Zusätzliche Positionen wie Heizkörpertausch oder Zählerschrank sind nicht enthalten." },
+
+    { "type": "h2", "id": "kostentreiber", "text": "Was den Preis nach oben oder unten treibt" },
+    { "type": "p", "text": "Zwei Häuser mit gleicher Wohnfläche können sehr unterschiedliche Angebote bekommen. Diese Faktoren erklären den Unterschied:" },
+    { "type": "ul", "items": [
+      "**Heizlast:** Sie bestimmt die Geräteleistung. Eine raumweise [Heizlastberechnung](/ratgeber/heizung/heizlast-berechnen) verhindert, dass ein zu großes Gerät eingeplant wird – das kostet mehr in der Anschaffung und läuft im Betrieb schlechter.",
+      "**Vorlauftemperatur:** Braucht Ihr Haus an kalten Tagen mehr als {{f:wp-vorlauf}}, werden oft einzelne Heizkörper getauscht. Wie Sie das prüfen, zeigt der Artikel [Wärmepumpe im Altbau](/ratgeber/waermepumpe/altbau).",
+      "**Aufstellort:** Kurze Wege zwischen Außengerät und Heizraum sparen Leitungen und Erdarbeiten. Ein ungünstiger Platz kann zusätzlich Schallschutz erfordern.",
+      "**Elektrik:** Ältere Zählerschränke müssen häufig erneuert werden, damit die Wärmepumpe angeschlossen und steuerbar betrieben werden kann.",
+      "**Warmwasser:** Viele Personen im Haushalt oder mehrere Bäder erfordern einen größeren Speicher.",
+      "**Untergrund bei Erdwärme:** Bodenart, Grundwasser und Genehmigungsauflagen entscheiden über Bohrtiefe und Bohrpreis."
+    ] },
+    { "type": "callout", "variant": "warn", "title": "Vorsicht bei Pauschalpreisen", "text": "Ein Festpreis ohne Besichtigung und ohne Heizlastberechnung klingt bequem, verschiebt das Risiko aber zu Ihnen: Entweder ist das Gerät zu groß gewählt, oder notwendige Arbeiten wie Heizkörpertausch und Elektrik tauchen später als Nachtrag auf." },
+
+    { "type": "h2", "id": "foerderung", "text": "Förderung: was am Ende bleibt" },
+    { "type": "p", "text": "Der Bund bezuschusst den Tausch einer alten Heizung gegen eine Wärmepumpe über die KfW. Die Förderung wurde zum {{f:beg-reform-datum}} neu gefasst und setzt sich aus Grundförderung und Boni zusammen:" },
+    { "type": "programs", "ids": ["kfw-458"] },
+    { "type": "p", "text": "Förderfähig sind nicht nur Gerät und Montage, sondern auch notwendige Umfeldmaßnahmen wie Fundament, Elektroarbeiten, Speicher, Heizkörpertausch und die Demontage der Altanlage [PRÜFEN: Umfang der Umfeldmaßnahmen nach der Neufassung der Richtlinie]. So rechnen Sie den Zuschuss grob aus: förderfähige Kosten, höchstens {{f:beg-heizung-kosten-max}} für die erste Wohneinheit, multipliziert mit Ihrem Fördersatz." },
+    { "type": "p", "text": "Für die Förderung muss die Wärmepumpe technische Mindestanforderungen erfüllen, unter anderem eine Jahresarbeitszahl von mindestens {{f:beg-wp-jaz-min}} und bei Luft-Wasser-Geräten einen Schallleistungspegel, der {{f:beg-wp-schall}} liegt. Den Antrag stellen Sie nach Abschluss des Liefer- und Leistungsvertrags, aber vor Beginn der Arbeiten. Alle Programme, Boni und Bedingungen erklärt der Artikel [Heizungsförderung](/foerderung/heizungsfoerderung)." },
+    { "type": "callout", "variant": "info", "title": "Alternative: Steuerbonus", "text": "Statt des Zuschusses können selbst nutzende Eigentümer die Kosten steuerlich geltend machen: {{f:steuer-35c}}. Beides für dieselbe Maßnahme ist nicht möglich. Welcher Weg sich lohnt, hängt von Ihrem Einkommen und Ihren Boni ab." },
+
+    { "type": "h2", "id": "betriebskosten", "text": "Laufende Kosten: Strom, Wartung, Messung" },
+    { "type": "p", "text": "Der größte Posten im Betrieb ist der Strom. Die Formel ist einfach: **Wärmebedarf ÷ Jahresarbeitszahl × Strompreis**. Ein Beispiel zum Nachrechnen: Ein Haus braucht 15.000 kWh Wärme im Jahr, die Wärmepumpe erreicht eine Jahresarbeitszahl von 3,0. Sie benötigt also 5.000 kWh Strom. Diese Menge multiplizieren Sie mit dem Arbeitspreis Ihres Tarifs und addieren den Grundpreis." },
+    { "type": "p", "text": "Den Wärmebedarf schätzen Sie aus Ihrem bisherigen Gas- oder Ölverbrauch. Für die Jahresarbeitszahl zeigen Feldmessungen in Bestandsgebäuden {{f:wp-jaz-bestand}} bei Luft-Wasser- und {{f:wp-jaz-erdwaerme}} bei Erdwärmepumpen. Was hinter diesen Kennzahlen steckt, erklärt der Artikel [JAZ, COP und SCOP](/ratgeber/waermepumpe/jaz-cop-erklaert)." },
+    { "type": "table", "caption": "Laufende Kosten einer Wärmepumpe im Überblick", "head": ["Posten", "Richtwert oder Regel", "So senken Sie ihn"], "rows": [
+      ["Strom", "Wärmepumpentarif im Schnitt {{f:strompreis-wp-tarif}}", "niedrige Vorlauftemperatur, eigener Solarstrom, passender Tarif"],
+      ["Netzentgelt", "{{f:enwg-14a-netzentgelt}}", "Wärmepumpe steuerbar anmelden und Modul bewusst wählen"],
+      ["Wartung", "{{f:preis-wp-wartung}} pro Jahr", "Wartungsvertrag, Filter und Außengerät selbst sauber halten"],
+      ["Schornsteinfeger", "entfällt bei reinem Wärmepumpenbetrieb", "–"]
+    ], "note": "Tarife ändern sich häufig. Vergleichen Sie vor Vertragsabschluss Arbeits- und Grundpreis, nicht nur den Gesamtpreis im Vergleichsportal." },
+    { "type": "p", "text": "Ob sich ein eigener Wärmepumpentarif mit zweitem Zähler lohnt, erklärt der Artikel [Stromverbrauch und Wärmepumpentarif](/ratgeber/waermepumpe/stromverbrauch-stromtarif). Wie viel eine Photovoltaikanlage dazu beiträgt, lesen Sie unter [Wärmepumpe mit Photovoltaik](/ratgeber/waermepumpe/mit-photovoltaik)." },
+
+    { "type": "h2", "id": "gesamtkosten", "text": "Gesamtkosten über die Lebensdauer" },
+    { "type": "p", "text": "Wer nur den Anschaffungspreis vergleicht, vergleicht das Falsche. Eine Wärmepumpe hat eine rechnerische Nutzungsdauer von {{f:wp-lebensdauer}}. Über diese Zeit zählen Anschaffung minus Förderung plus Strom- und Wartungskosten. Bei Gas und Öl kommen Brennstoff, Schornsteinfeger und der CO₂-Preis hinzu, der in den kommenden Jahren voraussichtlich steigt [PRÜFEN: aktueller CO₂-Preis nach BEHG und Start des EU-Emissionshandels für Gebäude]." },
+    { "type": "p", "text": "Mit dem [Heizkostenvergleich](/rechner/heizkostenvergleich) stellen Sie die jährlichen Kosten von Wärmepumpe, Gas, Öl und Pellets mit Ihren eigenen Preisen gegenüber. Den [Wärmepumpen-Kostenrechner](/rechner/waermepumpe-kosten) nutzen Sie, um Anschaffung, Förderung und Betrieb für Ihr Haus durchzurechnen." },
+
+    { "type": "h2", "id": "sparen", "text": "So halten Sie die Kosten im Rahmen" },
+    { "type": "checklist", "title": "Kosten senken ohne Abstriche bei der Qualität", "items": [
+      "Heizlast raumweise berechnen lassen, statt die Leistung der alten Heizung zu übernehmen.",
+      "Vorlauftemperatur schon vor dem Tausch im Winter testen – so wissen Sie, welche Heizkörper wirklich zu klein sind.",
+      "Einen kurzen Weg zwischen Außengerät und Heizraum wählen, der zugleich schalltechnisch passt.",
+      "Förderantrag rechtzeitig stellen: nach Vertragsschluss, vor Arbeitsbeginn.",
+      "Hydraulischen Abgleich und Heizkörpertausch in dasselbe förderfähige Vorhaben aufnehmen.",
+      "Tarif und Netzentgelt-Modul nach § 14a EnWG gemeinsam mit dem Elektroanschluss planen."
+    ] },
+    { "type": "praxis", "text": null },
+
+    { "type": "h2", "id": "angebot", "text": "Angebote richtig vergleichen" },
+    { "type": "p", "text": "Ein gutes Angebot ist so aufgeschlüsselt, dass Sie es mit einem anderen vergleichen können. Achten Sie auf diese Punkte:" },
+    { "type": "ul", "items": [
+      "Gerätetyp, Leistung und Kältemittel sind genannt, ebenso die Grundlage der Auslegung (Heizlastberechnung).",
+      "Aufstellung, Elektroarbeiten, Speicher, Heizkörper und Demontage sind als eigene Positionen aufgeführt – oder ausdrücklich ausgeschlossen.",
+      "Die Förderfähigkeit ist bestätigt, und der Vertrag enthält eine auflösende Bedingung für den Fall, dass der Zuschuss nicht bewilligt wird.",
+      "Inbetriebnahme, Einweisung und eine Nachjustierung nach den ersten Wochen sind enthalten.",
+      "Der Betrieb ist erklärt: erwartete Jahresarbeitszahl, Vorlauftemperatur und Schallwerte am Nachbarhaus."
+    ] },
+    { "type": "p", "text": "Wie wir Wärmepumpen planen, anbieten und einbauen, lesen Sie auf unserer Seite [Regenerativ heizen](/leistungen/heizung/regenerativ-heizen). Wenn Sie ein konkretes Angebot möchten, beschreiben Sie Ihr Haus im [Heizungsanfrage-Assistenten](/leistungen/planungshilfen/heizungsanfrage-assistent) – wir melden uns mit einem Termin zur Besichtigung. Den Überblick über Technik, Eignung und Förderung finden Sie im [Wärmepumpen-Ratgeber](/ratgeber/waermepumpe)." }
+  ],
+  "faq": [
+    { "question": "Was kostet eine Wärmepumpe mit Einbau im Einfamilienhaus?", "answer": "Als Richtwert für eine Luft-Wasser-Wärmepumpe inklusive Montage gilt {{f:preis-waermepumpe}}, für eine Erdwärmepumpe {{f:preis-erdwaermepumpe}}. Je nach Haus kommen Elektroarbeiten, Speicher, einzelne neue Heizkörper und die Demontage der Altanlage hinzu. Von der Summe ziehen Sie die Förderung ab." },
+    { "question": "Wie hoch sind die laufenden Kosten einer Wärmepumpe?", "answer": "Rechnen Sie Ihren Wärmebedarf geteilt durch die Jahresarbeitszahl, das ergibt den Stromverbrauch. Diesen multiplizieren Sie mit dem Arbeitspreis Ihres Tarifs und addieren Grundpreis und Wartung. Ein Schornsteinfeger fällt bei einer reinen Wärmepumpe nicht an." },
+    { "question": "Welche Kosten werden bei der Wärmepumpe gefördert?", "answer": "Gefördert werden Gerät, Montage und notwendige Umfeldmaßnahmen wie Fundament, Elektrik, Speicher, Heizkörpertausch und Demontage der alten Heizung, bis zu {{f:beg-heizung-kosten-max}} für die erste Wohneinheit. Den Antrag stellen Sie vor Beginn der Arbeiten." },
+    { "question": "Ist eine Erdwärmepumpe ihren Aufpreis wert?", "answer": "Das hängt vom Wärmebedarf ab. Eine Erdwärmepumpe arbeitet effizienter und spart Strom, die Bohrung kostet aber deutlich mehr. Je höher der Wärmebedarf, desto eher holt sich der Aufpreis über niedrigere Stromkosten zurück. Ein Vergleich mit Ihren eigenen Verbrauchsdaten schafft Klarheit." },
+    { "question": "Warum unterscheiden sich Angebote für Wärmepumpen so stark?", "answer": "Meist, weil sie Unterschiedliches enthalten. Manche Angebote nennen nur Gerät und Montage, andere schließen Elektrik, Speicher, Heizkörper und Demontage ein. Auch die Geräteleistung variiert, wenn keine Heizlastberechnung zugrunde liegt. Vergleichen Sie deshalb Position für Position." }
+  ],
+  "sources": [
+    { "title": "KfW: Heizungsförderung für Privatpersonen (458)", "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/", "accessedOn": "2026-12-07" },
+    { "title": "Fraunhofer ISE: Wärmepumpen in Bestandsgebäuden (Feldmessungen)", "url": "https://www.ise.fraunhofer.de/de/forschungsprojekte/wpsmart-im-bestand.html", "accessedOn": "2026-12-07" },
+    { "title": "Bundesnetzagentur: Steuerbare Verbrauchseinrichtungen (§ 14a EnWG)", "url": "https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/start.html", "accessedOn": "2026-12-07" },
+    { "title": "BDEW: Strompreisanalyse", "url": "https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/", "accessedOn": "2026-12-07" },
+    { "title": "§ 35c EStG: Steuerermäßigung für energetische Maßnahmen", "url": "https://www.gesetze-im-internet.de/estg/__35c.html", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Wärmepumpe: der große Ratgeber", "href": "/ratgeber/waermepumpe", "text": "Technik, Eignung, Förderung im Überblick" },
+    { "label": "Wärmepumpe im Altbau", "href": "/ratgeber/waermepumpe/altbau", "text": "Welche Arbeiten im Bestand nötig sind" },
+    { "label": "Erdwärmepumpe", "href": "/ratgeber/waermepumpe/sole-wasser-erdwaerme", "text": "Sonde oder Kollektor und was sie kosten" },
+    { "label": "Wärmepumpen-Kostenrechner", "href": "/rechner/waermepumpe-kosten", "text": "Anschaffung und Betrieb für Ihr Haus berechnen" },
+    { "label": "Heizungsförderung", "href": "/foerderung/heizungsfoerderung", "text": "Zuschüsse und Boni erklärt" },
+    { "label": "Regenerativ heizen mit Axtner", "href": "/leistungen/heizung/regenerativ-heizen", "text": "Wärmepumpe planen und einbauen lassen" }
+  ],
+  "cta": "heizung-assistent",
+  "disclaimer": true,
+  "noindex": false,
+  "haeufig": true
+}

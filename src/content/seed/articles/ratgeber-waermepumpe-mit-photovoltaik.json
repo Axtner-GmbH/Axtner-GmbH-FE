@@ -1,0 +1,112 @@
+{
+  "slug": "ratgeber/waermepumpe/mit-photovoltaik",
+  "kind": "cluster",
+  "cluster": "waermepumpe",
+  "title": "Wärmepumpe + Photovoltaik: So passt es zusammen | Axtner",
+  "description": "Wie viel Solarstrom eine Wärmepumpe wirklich nutzt, wie groß PV-Anlage und Speicher sein sollten und was die Kombination im Jahr spart.",
+  "h1": "Wärmepumpe mit Photovoltaik kombinieren",
+  "navLabel": "Wärmepumpe mit Photovoltaik",
+  "eyebrow": "Ratgeber · Wärmepumpe",
+  "lead": "Wenn Sie Ihre Wärmepumpe mit Photovoltaik betreiben, sinken die Stromkosten, den Bedarf deckt die PV-Anlage aber nicht vollständig: Im Sommer liefert sie mehr Strom, als die Wärmepumpe braucht, im Winter deutlich weniger. Realistisch ist, dass die PV-Anlage vor allem Warmwasser und die Übergangszeit übernimmt, während im Kernwinter Netzstrom nötig bleibt. Wie viel Sie sparen, hängt von Anlagengröße, Messkonzept und einer Regelung ab, die die Wärmepumpe gezielt in sonnige Stunden legt.",
+  "primaryKeyword": "Wärmepumpe mit Photovoltaik",
+  "secondaryKeywords": ["PV und Wärmepumpe Kombination", "Eigenverbrauch Wärmepumpe", "PV-Anlage Größe Wärmepumpe", "Stromspeicher Wärmepumpe"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-waermepumpe-mit-photovoltaik", "alt": "Einfamilienhaus mit Photovoltaikmodulen auf dem Dach und Wärmepumpen-Außeneinheit im Garten bei Sonnenschein" },
+  "body": [
+    { "type": "h2", "id": "warum", "text": "Warum Wärmepumpe und Photovoltaik gut zusammenpassen" },
+    { "type": "p", "text": "Eine Wärmepumpe ist der größte Stromverbraucher im Haus, eine Photovoltaikanlage der größte Stromerzeuger. Jede Kilowattstunde Solarstrom, die die Wärmepumpe direkt nutzt, müssen Sie nicht aus dem Netz kaufen. Weil der Netzstrompreis deutlich über der Einspeisevergütung von derzeit {{f:pv-einspeiseverguetung}} liegt, ist selbst genutzter Solarstrom mehr wert als eingespeister." },
+    { "type": "p", "text": "Dazu kommt ein Effizienzvorteil der Wärmepumpe selbst: Aus einer Kilowattstunde Solarstrom macht sie mehrere Kilowattstunden Wärme. Mit einer Jahresarbeitszahl von {{f:wp-jaz-bestand}} wird aus dem eigenen Dach also ein Vielfaches an Heizenergie. Was die Jahresarbeitszahl genau bedeutet, erklärt der Artikel [JAZ, COP und SCOP erklärt](/ratgeber/waermepumpe/jaz-cop-erklaert)." },
+
+    { "type": "h2", "id": "jahreszeiten", "text": "Das Grundproblem: Sonne im Sommer, Heizbedarf im Winter" },
+    { "type": "p", "text": "Erzeugung und Verbrauch laufen übers Jahr gegeneinander. Eine Photovoltaikanlage in Deutschland erzeugt den Großteil ihres Ertrags zwischen April und September. Die Wärmepumpe braucht den meisten Strom zwischen November und Februar. Die Tabelle zeigt, was das in der Praxis bedeutet:" },
+    { "type": "table", "caption": "Wie gut Solarstrom die Wärmepumpe im Jahresverlauf deckt", "head": ["Jahreszeit", "PV-Ertrag", "Strombedarf der Wärmepumpe", "Ergebnis"], "rows": [
+      ["Sommer (Mai bis August)", "hoch", "niedrig, nur Warmwasser", "Warmwasser kann fast vollständig solar bereitet werden; viel Überschuss wird eingespeist"],
+      ["Übergangszeit (März, April, September, Oktober)", "mittel", "mittel", "beste Phase für die Kombination: Heizung läuft tagsüber oft mit Solarstrom"],
+      ["Winter (November bis Februar)", "niedrig", "hoch", "PV deckt nur einen kleinen Teil; der Großteil kommt aus dem Netz"]
+    ], "note": "Qualitative Einordnung. Der genaue Verlauf hängt von Ausrichtung, Neigung, Verschattung und Heizlast ab." },
+    { "type": "p", "text": "Deshalb ist die Aussage „Mit PV heize ich kostenlos“ falsch. Welcher Anteil des Wärmepumpenstroms im Jahresmittel vom eigenen Dach kommt, schwankt stark von Haus zu Haus; Studien nennen für Einfamilienhäuser {{f:pv-wp-deckungsanteil}}. Seriös lässt sich das nur mit einer Simulation für Ihr Haus beantworten." },
+
+    { "type": "h2", "id": "ersparnis", "text": "Was die Kombination im Jahr spart: so rechnen Sie" },
+    { "type": "p", "text": "Die Ersparnis ergibt sich aus der Strommenge, die die Wärmepumpe direkt vom Dach bezieht, und dem Preisunterschied zwischen gekauftem Netzstrom und entgangener Einspeisevergütung." },
+    { "type": "callout", "variant": "info", "title": "Formel", "text": "**Ersparnis pro Jahr = selbst genutzte kWh × (Netzstrompreis − Einspeisevergütung)**" },
+    { "type": "p", "text": "Rechenbeispiel mit angenommenen Werten: Eine 10-kWp-Anlage erzeugt bei einem Jahresertrag von {{f:pv-ertrag-kwp}} rund 9.000 bis 11.000 kWh. Die Wärmepumpe braucht im Jahr 6.000 kWh. Angenommen, davon kommen 1.800 kWh direkt vom Dach. Liegt der Netzstrompreis 25 Cent über der Einspeisevergütung, sparen Sie mit diesem Anteil 450 € im Jahr. Steigt der Direktanteil durch eine gute Regelung auf 2.400 kWh, sind es 600 €." },
+    { "type": "table", "caption": "Rechenbeispiel: Ersparnis je 1.000 kWh selbst genutztem Solarstrom", "head": ["Preisabstand Netzstrom zu Einspeisevergütung", "Ersparnis je 1.000 kWh"], "rows": [
+      ["15 ct/kWh", "150 €"],
+      ["20 ct/kWh", "200 €"],
+      ["25 ct/kWh", "250 €"],
+      ["30 ct/kWh", "300 €"]
+    ], "note": "Reine Rechenhilfe. Setzen Sie Ihren eigenen Arbeitspreis und die für Ihre Anlage geltende Vergütung ein." },
+    { "type": "p", "text": "Wie sich der Stromverbrauch der Wärmepumpe selbst berechnet und welcher Tarif zu Ihnen passt, erklärt der Artikel [Stromverbrauch und Stromtarif der Wärmepumpe](/ratgeber/waermepumpe/stromverbrauch-stromtarif)." },
+
+    { "type": "h2", "id": "groesse", "text": "Wie groß sollte die PV-Anlage sein?" },
+    { "type": "p", "text": "Mit Wärmepumpe lohnt es sich meist, das Dach großzügiger zu belegen als für den reinen Haushaltsstrom. Der Grund ist der Winter: Eine größere Anlage liefert auch an trüben Tagen mehr Strom, und jede zusätzliche Kilowattstunde in der Heizperiode ist wertvoll. Im Sommer erhöht die größere Anlage vor allem die Einspeisung." },
+    { "type": "ul", "items": [
+      "**Dachfläche ausnutzen:** Wenn Statik und Budget es erlauben, ist eine größere Anlage meist sinnvoller als eine knapp bemessene, weil die Fixkosten für Gerüst, Wechselrichter und Anmeldung ohnehin anfallen.",
+      "**Ausrichtung beachten:** Ost-West-Dächer liefern über den Tag verteilter Strom, Süddächer mehr zur Mittagszeit. Steilere Module bringen im Winter bei tief stehender Sonne vergleichsweise mehr Ertrag.",
+      "**Fassade und Garage prüfen:** Senkrechte Module an der Südfassade erzeugen im Winter relativ viel und im Sommer wenig, passen also gut zum Heizbedarf. Ob sich das rechnet, ist eine Einzelfallfrage.",
+      "**Umsatzsteuer:** Für Lieferung und Montage von PV-Anlagen auf Wohngebäuden gilt {{f:pv-nullsteuer}}."
+    ] },
+    { "type": "p", "text": "Neue PV-Anlagen unterliegen außerdem den Regeln des Solarspitzengesetzes: {{f:pv-solarspitzen}}. Für Haushalte mit Wärmepumpe ist das ein weiteres Argument, Solarstrom möglichst selbst zu nutzen, statt ihn zur Mittagszeit einzuspeisen." },
+
+    { "type": "h2", "id": "speicher", "text": "Stromspeicher, Pufferspeicher oder beides?" },
+    { "type": "p", "text": "Ein Batteriespeicher verschiebt Solarstrom vom Mittag in den Abend und die Nacht. Für den Haushaltsstrom funktioniert das gut. Für die Wärmepumpe hilft er vor allem in der Übergangszeit. Im Winter ist der Speicher oft leer, weil tagsüber kaum Überschuss entsteht; über Wochen speichern kann er nicht." },
+    { "type": "p", "text": "Günstiger lässt sich Solarstrom oft als Wärme speichern. Dafür gibt es drei Wege:" },
+    { "type": "table", "caption": "Möglichkeiten, Solarstrom für die Wärmepumpe zu speichern", "head": ["Speicher", "Wie es funktioniert", "Gut für", "Zu beachten"], "rows": [
+      ["Warmwasserspeicher", "Wärmepumpe heizt das Trinkwasser mittags mit Solarüberschuss auf", "Sommer und Übergangszeit", "höhere Temperatur senkt die Effizienz etwas; Hygieneanforderungen beachten"],
+      ["[Pufferspeicher](/glossar/pufferspeicher)", "Heizungswasser wird tagsüber auf Vorrat erwärmt", "Übergangszeit, sonnige Wintertage", "kostet Platz und hat Wärmeverluste; nicht jede Anlage braucht ihn"],
+      ["Gebäudemasse", "Raumtemperatur tagsüber leicht anheben, abends weniger heizen", "Häuser mit Fußbodenheizung und massiven Wänden", "nur kleine Temperaturspielräume, sonst leidet der Komfort"],
+      ["Batteriespeicher", "Solarstrom wird für Abend und Nacht zwischengespeichert", "Haushaltsstrom, Übergangszeit", "höhere Kosten je gespeicherter Kilowattstunde; im Winter wenig Wirkung"]
+    ] },
+
+    { "type": "h2", "id": "regelung", "text": "Regelung: Wie die Wärmepumpe vom Solarstrom erfährt" },
+    { "type": "p", "text": "Damit die Wärmepumpe Überschüsse nutzt, muss sie wissen, wann welche Leistung vom Dach kommt. Dafür gibt es mehrere Wege:" },
+    { "type": "ol", "items": [
+      "**SG-Ready-Schnittstelle:** Ein Signal vom Wechselrichter oder Energiemanager schaltet die Wärmepumpe in einen Betriebsmodus mit erhöhten Solltemperaturen. Einfach und weit verbreitet, aber nur in Stufen.",
+      "**Energiemanagementsystem:** Ein Energiemanager misst Erzeugung und Verbrauch und steuert Wärmepumpe, Speicher und Wallbox nach Prioritäten.",
+      "**Herstellereigene Kopplung:** Manche Wärmepumpen und Wechselrichter kommunizieren direkt über eine digitale Schnittstelle und passen die Leistung stufenlos an."
+    ] },
+    { "type": "callout", "variant": "warn", "title": "Nicht zu viel anheben", "text": "Wer bei Solarüberschuss die Temperaturen stark erhöht, verschlechtert die Effizienz der Wärmepumpe. Moderate Anhebungen um wenige Grad sind meist der bessere Kompromiss. Auch ein Heizstab, der mit Solarstrom läuft, ist nur sinnvoll, wenn sonst eingespeist würde." },
+    { "type": "p", "text": "Wichtig ist außerdem das Messkonzept: Laufen Wärmepumpe und Haushalt über zwei völlig getrennte Zähler, erreicht der Solarstrom die Wärmepumpe nicht. Ein gemeinsamer Zähler oder eine vom Netzbetreiber zugelassene Kaskadenschaltung löst das. Neue Wärmepumpen sind zudem nach § 14a EnWG steuerbar; das schließt die Kombination mit PV nicht aus." },
+
+    { "type": "h2", "id": "planung", "text": "Planung in der richtigen Reihenfolge" },
+    { "type": "steps", "items": [
+      { "title": "Wärmebedarf und Wärmepumpe klären", "text": "Heizlast berechnen, Heizflächen prüfen und die Wärmepumpe auslegen. Ob Ihre Heizkörper niedrige Temperaturen schaffen, zeigt der Artikel [Wärmepumpe mit Heizkörpern](/ratgeber/waermepumpe/mit-heizkoerpern)." },
+      { "title": "Stromverbrauch abschätzen", "text": "Haushaltsstrom, Wärmepumpenstrom und gegebenenfalls ein E-Auto addieren; daraus ergibt sich, welche PV-Größe sinnvoll ist." },
+      { "title": "Dach und Messkonzept prüfen", "text": "Statik, Ausrichtung, Verschattung, Zählerschrank und das mit dem Netzbetreiber abgestimmte Messkonzept." },
+      { "title": "Regelung festlegen", "text": "SG Ready, Energiemanager oder direkte Kopplung; Prioritäten für Warmwasser, Puffer und Batterie definieren." },
+      { "title": "Einregulieren und beobachten", "text": "Nach dem ersten Jahr Eigenverbrauch, Direktanteil und Jahresarbeitszahl auswerten und die Einstellungen nachschärfen." }
+    ] },
+    { "type": "p", "text": "Eine gut eingestellte Anlage braucht zudem regelmäßige Kontrollen, damit die Effizienz nicht schleichend sinkt; was dazugehört, steht im Artikel [Wärmepumpe warten](/ratgeber/waermepumpe/wartung)." },
+    { "type": "praxis", "text": null },
+    { "type": "p", "text": "Wir planen Wärmepumpe und Photovoltaik gemeinsam, damit Messkonzept und Regelung von Anfang an zusammenpassen. Mehr auf unseren Seiten [Photovoltaik und Stromspeicher](/leistungen/haustechnik/photovoltaik) und [Regenerativ heizen](/leistungen/heizung/regenerativ-heizen). Alle Grundlagen zur Wärmepumpe finden Sie im [Wärmepumpen-Ratgeber](/ratgeber/waermepumpe)." }
+  ],
+  "faq": [
+    { "question": "Kann ich meine Wärmepumpe komplett mit Solarstrom betreiben?", "answer": "Nein, nicht übers ganze Jahr. Im Sommer deckt die PV-Anlage den Bedarf für Warmwasser oft fast vollständig, im Winter liefert sie aber genau dann wenig, wenn die Wärmepumpe am meisten braucht. Ein Teil des Stroms kommt daher immer aus dem Netz." },
+    { "question": "Lohnt sich ein Batteriespeicher für die Wärmepumpe?", "answer": "Für die Wärmepumpe allein meist weniger als gedacht, weil der Speicher im Winter selten voll wird. Er verschiebt vor allem Haushaltsstrom in den Abend. Solarstrom als Wärme im Warmwasser- oder Pufferspeicher zu speichern ist oft günstiger. Ob ein Batteriespeicher passt, zeigt eine Simulation Ihres Verbrauchs." },
+    { "question": "Wie groß sollte die PV-Anlage bei einer Wärmepumpe sein?", "answer": "In der Regel größer als für den reinen Haushaltsstrom, weil zusätzliche Erzeugung im Winter wertvoll ist. Häufig ist es sinnvoll, die geeignete Dachfläche weitgehend zu belegen. Maßgeblich sind Ihr Gesamtverbrauch, die Ausrichtung des Dachs und das Budget." },
+    { "question": "Brauche ich für PV und Wärmepumpe einen Energiemanager?", "answer": "Nicht zwingend. Eine SG-Ready-Schnittstelle reicht oft aus, um Warmwasser bei Überschuss aufzuheizen. Ein Energiemanager lohnt sich, wenn mehrere große Verbraucher wie Wärmepumpe, Batteriespeicher und Wallbox koordiniert werden sollen." },
+    { "question": "Passt ein eigener Wärmepumpentarif zu einer PV-Anlage?", "answer": "Nur mit dem richtigen Messkonzept. Bei zwei getrennten Zählern fließt kein Solarstrom in die Wärmepumpe. Eine Kaskadenschaltung kann Wärmepumpentarif und Eigenverbrauch verbinden, wenn der Netzbetreiber sie zulässt. Sonst ist ein gemeinsamer Zähler oft die bessere Wahl." }
+  ],
+  "sources": [
+    { "title": "Fraunhofer ISE: Aktuelle Fakten zur Photovoltaik in Deutschland", "url": "https://www.ise.fraunhofer.de/de/veroeffentlichungen/studien/aktuelle-fakten-zur-photovoltaik-in-deutschland.html", "accessedOn": "2026-12-07" },
+    { "title": "co2online: Das neue Solarspitzengesetz", "url": "https://www.co2online.de/modernisieren-und-bauen/photovoltaik/solarspitzengesetz/", "accessedOn": "2026-12-07" },
+    { "title": "Bundesnetzagentur: EEG-Förderung und Fördersätze", "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html", "accessedOn": "2026-12-07" },
+    { "title": "Bundesnetzagentur: Integration von steuerbaren Verbrauchseinrichtungen (§ 14a EnWG)", "url": "https://www.bundesnetzagentur.de/steuerbare-ve.html", "accessedOn": "2026-12-07" },
+    { "title": "§ 12 UStG (gesetze-im-internet.de)", "url": "https://www.gesetze-im-internet.de/ustg_1980/__12.html", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Wärmepumpe: der große Ratgeber", "href": "/ratgeber/waermepumpe", "text": "Technik, Kosten, Förderung und Planung" },
+    { "label": "Stromverbrauch und Stromtarif", "href": "/ratgeber/waermepumpe/stromverbrauch-stromtarif", "text": "Verbrauch berechnen und Tarif wählen" },
+    { "label": "JAZ, COP und SCOP erklärt", "href": "/ratgeber/waermepumpe/jaz-cop-erklaert", "text": "Effizienzkennzahlen verstehen" },
+    { "label": "Photovoltaik und Stromspeicher", "href": "/leistungen/haustechnik/photovoltaik", "text": "PV-Anlage im Unterallgäu planen lassen" },
+    { "label": "Regenerativ heizen mit Axtner", "href": "/leistungen/heizung/regenerativ-heizen", "text": "Wärmepumpe planen und einbauen lassen" },
+    { "label": "Heizungsanfrage-Assistent", "href": "/leistungen/planungshilfen/heizungsanfrage-assistent", "text": "In drei Schritten zur Anfrage" }
+  ],
+  "cta": "heizung-assistent",
+  "disclaimer": true,
+  "noindex": false
+}

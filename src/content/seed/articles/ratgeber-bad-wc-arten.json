@@ -1,0 +1,130 @@
+{
+  "slug": "ratgeber/bad/wc-arten",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "WC-Arten im Vergleich: Wand-WC, Dusch-WC & Co. | Axtner",
+  "description": "Wand- oder Stand-WC, spülrandlos, mit Dusch-Funktion oder erhöht: Welche WC-Art zu Ihrem Bad passt und was es beim Einbau zu beachten gilt.",
+  "h1": "WC-Arten im Vergleich",
+  "navLabel": "WC-Arten",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Unter allen WC-Arten ist für die meisten Bäder heute ein wandhängendes, spülrandloses Modell mit Einbauspülkasten in einer Vorwand die beste Wahl: leicht zu reinigen, in der Höhe frei montierbar und später zum Dusch-WC aufrüstbar. Ein Stand-WC bleibt sinnvoll, wenn nur das WC getauscht wird und der vorhandene Anschluss bleiben soll. Welche Art zu Ihnen passt, entscheiden Bausituation, Nutzer und Budget – dieser Vergleich hilft bei der Wahl.",
+  "primaryKeyword": "WC Arten",
+  "secondaryKeywords": ["spülrandloses WC", "Wand-WC oder Stand-WC", "Dusch-WC", "erhöhtes WC"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-wc-arten", "alt": "Wandhängendes weißes WC vor einer gefliesten Vorwand in warmem Tageslicht" },
+  "body": [
+    { "type": "h2", "id": "ueberblick", "text": "Die WC-Arten auf einen Blick" },
+    { "type": "p", "text": "WCs unterscheiden sich in drei Punkten: wie sie montiert werden (an der Wand oder auf dem Boden), wie das Becken gespült wird (mit oder ohne Spülrand) und welche Zusatzfunktionen sie haben (Dusch-Funktion, Sitzhöhe, Geruchsabsaugung). Viele Merkmale lassen sich kombinieren – ein Wand-WC kann zugleich spülrandlos und erhöht sein." },
+    { "type": "table", "caption": "WC-Arten im Vergleich", "head": ["WC-Art", "Merkmal", "Geeignet für", "Zu beachten"], "rows": [
+      ["Wand-WC", "hängt an einem Montageelement in der Vorwand, Spülkasten unsichtbar", "Sanierung und Neubau, leichte Bodenreinigung", "braucht eine Vorwand oder ausreichend dicke Wand"],
+      ["Stand-WC", "steht auf dem Boden, Spülkasten aufgesetzt oder in der Wand", "Austausch ohne Umbau, Mietwohnung", "Fuß ist schwerer zu reinigen, Höhe fest vorgegeben"],
+      ["Spülrandloses WC", "offener Beckenrand ohne verdeckten Spülkanal", "alle, die Wert auf einfache Reinigung legen", "Spülung muss gut auf das Becken abgestimmt sein"],
+      ["Dusch-WC", "Reinigung mit Wasserstrahl, oft mit Föhn und Sitzheizung", "Komfort, Hygiene, ältere Nutzer", "Stromanschluss durch Elektrofachkraft, Wasseranschluss"],
+      ["Erhöhtes WC (Komfort-WC)", "höhere Sitzfläche", "ältere oder große Menschen, barrierearmes Bad", "Wand-WC lässt sich frei in der Höhe setzen"],
+      ["Kompakt-WC", "verkürzte Ausladung", "kleine Bäder und Gäste-WC", "etwas weniger Sitzkomfort"]
+    ] },
+
+    { "type": "h2", "id": "wand-oder-stand", "text": "Wand-WC oder Stand-WC?" },
+    { "type": "p", "text": "Die Grundsatzentscheidung fällt zwischen wandhängendem und bodenstehendem WC. Sie hängt vor allem davon ab, wie weit Sie in das Bad eingreifen." },
+    { "type": "h3", "text": "Wand-WC" },
+    { "type": "p", "text": "Das Wand-WC wird an zwei Gewindestangen eines Montageelements befestigt, das in einer [Vorwandinstallation](/ratgeber/bad/vorwandinstallation) sitzt. Der Spülkasten verschwindet dahinter, sichtbar bleibt nur die Betätigungsplatte. Die Vorteile: Der Boden unter dem WC ist frei und schnell gewischt, die Sitzhöhe wird bei der Montage festgelegt, und in der Vorwand ist Platz für Strom und Wasser eines späteren Dusch-WCs. Bei einer Komplettsanierung ist das Wand-WC deshalb der Standard." },
+    { "type": "h3", "text": "Stand-WC" },
+    { "type": "p", "text": "Das Stand-WC steht mit seinem Fuß auf dem Boden und ist dort verschraubt. Es gibt Modelle mit aufgesetztem Spülkasten und solche, die an einen vorhandenen Unterputz-Spülkasten angeschlossen werden. Das Stand-WC ist sinnvoll, wenn nur das WC getauscht wird und Fliesen und Anschlüsse bleiben sollen – etwa in einer Mietwohnung oder bei einer kleinen Renovierung. Achten Sie dann auf den Abgang: Ein waagerechter Abgang führt in die Wand, ein senkrechter in den Boden. Das neue WC muss zum vorhandenen Anschluss passen." },
+    { "type": "table", "caption": "Wand-WC und Stand-WC im direkten Vergleich", "head": ["Kriterium", "Wand-WC", "Stand-WC"], "rows": [
+      ["Reinigung", "Boden darunter frei", "Fuß und Fugen am Boden"],
+      ["Sitzhöhe", "bei der Montage wählbar", "durch das Modell vorgegeben"],
+      ["Einbauaufwand", "Vorwand nötig", "an vorhandenen Anschluss setzen"],
+      ["Spülkasten", "unsichtbar in der Vorwand", "aufgesetzt oder Unterputz"],
+      ["Nachrüsten Dusch-WC", "einfach, wenn Strom in der Vorwand liegt", "möglich, Kabel oft sichtbar"]
+    ] },
+
+    { "type": "h2", "id": "spuelrandlos", "text": "Spülrandlos: was dahintersteckt" },
+    { "type": "p", "text": "Bei einem klassischen WC läuft das Spülwasser durch einen Kanal unter dem Beckenrand. Dieser Rand ist schwer einzusehen und schwer zu reinigen; dort setzen sich Kalk und Bakterien fest. Ein spülrandloses WC hat diesen Kanal nicht. Das Wasser wird über eine Düse oder einen Verteiler gezielt am Beckeninneren entlang geführt. Der offene Rand lässt sich mit einem Tuch oder einer Bürste vollständig erreichen." },
+    { "type": "p", "text": "Wichtig ist das Zusammenspiel von Becken und Spülkasten: Spülmenge und Wasserführung müssen zusammenpassen, damit nichts über den Rand spritzt und das Becken vollständig gespült wird. Deshalb empfehlen wir, WC und Spülsystem gemeinsam zu planen. Den Begriff erklärt unser Glossar unter [spülrandlos](/glossar/spuelrandlos)." },
+
+    { "type": "h2", "id": "dusch-wc", "text": "Dusch-WC: Komfort mit Technik" },
+    { "type": "p", "text": "Ein Dusch-WC reinigt nach dem Toilettengang mit einem temperierten Wasserstrahl. Je nach Ausstattung kommen ein Warmluftföhn, eine Sitzheizung, eine Geruchsabsaugung, ein Nachtlicht oder eine automatische Deckelöffnung hinzu. Es gibt Komplettanlagen und Aufsätze, die auf ein vorhandenes WC montiert werden." },
+    { "type": "checklist", "title": "Voraussetzungen für ein Dusch-WC", "items": [
+      "Stromanschluss in WC-Nähe, am besten unsichtbar in der Vorwand – geplant und angeschlossen von einer Elektrofachkraft",
+      "Wasseranschluss mit Absperrventil, der mit dem Spülkasten-Anschluss kombiniert werden kann",
+      "Passende Ausladung und Sitzhöhe, besonders in kleinen Bädern",
+      "Zugang für Entkalkung und Filterwechsel nach Herstellerangabe",
+      "Bei hartem Wasser: Frage klären, ob eine Enthärtung sinnvoll ist"
+    ] },
+    { "type": "p", "text": "Dusch-WCs werden oft mit Blick auf das Alter gewählt: Wer sich schlecht drehen oder bücken kann, gewinnt viel Selbstständigkeit. Wie ein Dusch-WC in ein bestehendes Bad kommt, beschreibt unser Beitrag [Dusch-WC nachrüsten](/news/dusch-wc-nachruesten). Unser Richtwert inklusive Montage und Anschluss: {{f:preis-dusch-wc}}." },
+    { "type": "callout", "variant": "tip", "title": "Vorbereiten statt nachrüsten", "text": "Wenn Sie heute ein Wand-WC einbauen, lassen Sie Strom und einen zusätzlichen Wasseranschluss in die Vorwand legen. Dann ist der spätere Wechsel auf ein Dusch-WC ein Tausch und keine Baustelle." },
+
+    { "type": "h2", "id": "sitzhoehe", "text": "Sitzhöhe: Standard, erhöht oder barrierefrei" },
+    { "type": "p", "text": "Die übliche Sitzhöhe liegt bei etwa 40 bis 42 cm einschließlich Sitz. Für große Menschen und für alle, denen das Aufstehen schwerer fällt, ist ein höher montiertes WC angenehmer. Im rollstuhlgerechten Bad nach DIN 18040-2 liegt die Sitzhöhe bei {{f:din18040-wc-hoehe}}." },
+    { "type": "p", "text": "Beim Wand-WC wird die Höhe einfach über das Montageelement eingestellt; beim Stand-WC gibt es eigene erhöhte Modelle oder Sitzerhöhungen. Für ein barrierefreies Bad gehören außerdem Bewegungsflächen und Stützgriffe dazu. Die Einzelheiten stehen im Ratgeber [barrierefreies Bad planen](/ratgeber/bad/barrierefreies-bad-planen), alle weiteren Abstände im Ratgeber [Maße im Bad](/ratgeber/bad/masse-im-bad)." },
+
+    { "type": "h2", "id": "spuelung-wasser", "text": "Spülung und Wasserverbrauch" },
+    { "type": "p", "text": "Die Toilettenspülung macht laut Umweltbundesamt {{f:uba-wc-anteil-wasser}} des Trinkwasserverbrauchs im Haushalt aus. Moderne Spülkästen haben deshalb eine Zwei-Mengen-Spülung: eine große Menge für feste, eine kleine für flüssige Ausscheidungen. Alte Spülkästen ohne Spartaste verbrauchen deutlich mehr." },
+    { "type": "ul", "items": [
+      "**Zwei-Mengen-Taste nutzen:** Der größte Spareffekt entsteht, wenn die kleine Taste im Alltag tatsächlich gedrückt wird.",
+      "**Spülmenge einstellen lassen:** Bei vielen Einbauspülkästen lässt sich die Menge auf das Becken abstimmen – das sollte der Installateur übernehmen, damit die Reinigung gut bleibt.",
+      "**Regenwasser:** Für die WC-Spülung kann auch aufbereitetes Regenwasser genutzt werden. Was dafür nötig ist, erklärt der Ratgeber [Regenwassernutzung](/ratgeber/haustechnik/regenwassernutzung)."
+    ] },
+
+    { "type": "h2", "id": "zusatzfunktionen", "text": "Sitz, Geruch und Licht: sinnvolle Extras" },
+    { "type": "ul", "items": [
+      "**Absenkautomatik:** Der Deckel schließt gedämpft und leise.",
+      "**Abnehmbarer WC-Sitz:** Der Sitz lässt sich zum Reinigen ohne Werkzeug abnehmen.",
+      "**Geruchsabsaugung:** Ein kleiner Lüfter in Spülkasten oder Dusch-WC saugt Geruch direkt am Becken ab und leitet ihn über einen Filter zurück. Er ersetzt aber keine Raumlüftung – mehr dazu im Ratgeber [Lüftung und Schimmel im Bad](/ratgeber/bad/lueftung-schimmel-im-bad).",
+      "**Orientierungslicht:** Ein schwaches Licht in Betätigungsplatte, Dusch-WC oder Sockel hilft nachts, ohne zu blenden. Wie Sie Licht im Bad in Zonen planen, zeigt der Ratgeber [Badbeleuchtung planen](/ratgeber/bad/badbeleuchtung-planen).",
+      "**Wärme:** Wer im Winter nicht auf einen kalten Sitz möchte, findet die Sitzheizung beim Dusch-WC; für warme Handtücher sorgt ein [Badheizkörper](/ratgeber/bad/badheizkoerper) in WC-Nähe."
+    ] },
+
+    { "type": "h2", "id": "entscheidung", "text": "So finden Sie das passende WC" },
+    { "type": "checklist", "title": "Fragen vor dem WC-Kauf", "items": [
+      "Wird das Bad komplett saniert, oder soll nur das WC getauscht werden?",
+      "Gibt es eine Vorwand, oder kann eine gebaut werden?",
+      "Wo kommt der Abwasseranschluss heraus – aus der Wand oder aus dem Boden?",
+      "Wer nutzt das WC, und welche Sitzhöhe ist bequem?",
+      "Ist ein Dusch-WC jetzt oder später gewünscht?",
+      "Wie viel Platz ist vor dem WC? In kleinen Bädern und im Gäste-WC zählt jeder Zentimeter Ausladung.",
+      "Wie hart ist das Wasser vor Ort?"
+    ] },
+    { "type": "p", "text": "Für kleine Räume lohnt der Blick in den Ratgeber [Gäste-WC gestalten](/ratgeber/bad/gaeste-wc-gestalten). Eine Auswahl an Modellen, die wir einbauen, finden Sie unter [WCs](/produkte/wcs). Wie das WC in Ihrem Grundriss wirkt, testen Sie im [3D-Planer](/leistungen/planungshilfen/3d-planer)." },
+    { "type": "praxis", "text": null },
+
+    { "type": "h2", "id": "einbau", "text": "Was beim Einbau zu beachten ist" },
+    { "type": "p", "text": "Ein WC-Tausch sieht einfach aus, entscheidet aber über Jahre darüber, ob alles dicht ist und gut spült. Darauf achten wir bei der Montage:" },
+    { "type": "ol", "items": [
+      "Anschlussmaße prüfen: Abstand der Befestigung, Lage von Zu- und Abfluss, Höhe des Abgangs.",
+      "Schallschutzset verwenden, damit das WC nicht direkt an der Wand oder am Boden aufliegt.",
+      "WC waagerecht ausrichten und mit dem vorgegebenen Drehmoment befestigen – zu fest angezogen kann Keramik reißen.",
+      "Spülmenge und Spülbild prüfen und bei Bedarf einstellen.",
+      "Dichtheit von Zulauf und Abfluss kontrollieren, Silikonfuge erst danach ziehen."
+    ] },
+    { "type": "p", "text": "Wird das WC im Rahmen einer Badsanierung erneuert, gehört es in den Gesamtplan aus Leitungen, Abdichtung und Fliesen. Den Überblick gibt der [Ratgeber Badsanierung](/ratgeber/bad); wie wir Bäder im Unterallgäu umbauen, zeigt die Seite [Badmodernisierung](/leistungen/bad/badmodernisierung)." }
+  ],
+  "faq": [
+    { "question": "Ist ein spülrandloses WC wirklich hygienischer?", "answer": "Es ist vor allem leichter sauber zu halten, weil es keinen verdeckten Spülkanal unter dem Rand gibt, in dem sich Kalk und Bakterien ablagern. Wie gut es spült, hängt von der Abstimmung zwischen Becken und Spülkasten ab." },
+    { "question": "Kann ich ein Stand-WC durch ein Wand-WC ersetzen?", "answer": "Ja, dafür wird eine Vorwand mit Montageelement gebaut und der Abwasseranschluss angepasst. Weil dabei Fliesen und meist auch Leitungen betroffen sind, lohnt sich das vor allem im Zuge einer Teil- oder Komplettsanierung." },
+    { "question": "Braucht ein Dusch-WC eine eigene Steckdose?", "answer": "Ja, es braucht einen Stromanschluss in WC-Nähe. Im Bad gelten besondere Regeln für Steckdosen und Schutzbereiche; Planung und Anschluss übernimmt deshalb eine Elektrofachkraft. Am elegantesten liegt der Anschluss unsichtbar in der Vorwand." },
+    { "question": "Welche Sitzhöhe ist beim WC richtig?", "answer": "Standard sind etwa 40 bis 42 cm einschließlich Sitz. Für große oder ältere Menschen ist eine höhere Montage bequemer. Beim Wand-WC lässt sich die Höhe bei der Montage frei wählen, beim Stand-WC gibt es erhöhte Modelle." },
+    { "question": "Lässt sich ein Dusch-WC auch auf ein vorhandenes WC setzen?", "answer": "Ja, es gibt Aufsätze, die anstelle des WC-Sitzes montiert werden. Sie brauchen ebenfalls Strom und Wasser in der Nähe. Ob Becken und Aufsatz zusammenpassen, prüfen wir vor dem Kauf." },
+    { "question": "Was ist der Unterschied zwischen Tiefspüler und Flachspüler?", "answer": "Beim Tiefspüler fallen Ausscheidungen direkt ins Wasser, was Geruch und Spritzer reduziert. Beim Flachspüler bleiben sie auf einer Stufe liegen. In Deutschland werden heute fast nur noch Tiefspüler eingebaut." }
+  ],
+  "sources": [
+    { "title": "Umweltbundesamt: Wassersparen in Privathaushalten (Hintergrundpapier)", "url": "https://www.umweltbundesamt.de/system/files/medien/479/publikationen/hgp_wassersparen_in_privathaushalten_web.pdf", "accessedOn": "2026-12-07" },
+    { "title": "Verbraucherzentrale: Trinkwasser sparen und sauber halten", "url": "https://www.verbraucherzentrale.de/wissen/umwelt-haushalt/wasser/trinkwasser-sparen-und-sauber-halten-so-gehts-13926", "accessedOn": "2026-12-07" },
+    { "title": "nullbarriere.de: DIN 18040-2 – Barrierefreies Bauen, Wohnungen", "url": "https://nullbarriere.de/din18040-2.htm", "accessedOn": "2026-12-07" },
+    { "title": "BauNetz Wissen: Vorwandinstallation", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/wcs---urinale/vorwandinstallation-172762", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Ratgeber Badsanierung", "href": "/ratgeber/bad", "text": "Planung, Kosten und Ablauf im Überblick" },
+    { "label": "Vorwandinstallation", "href": "/ratgeber/bad/vorwandinstallation", "text": "Aufbau und Vorteile der Vorwand" },
+    { "label": "Dusch-WC nachrüsten", "href": "/news/dusch-wc-nachruesten", "text": "Komfort im bestehenden Bad" },
+    { "label": "WCs ansehen", "href": "/produkte/wcs", "text": "Modelle, die wir einbauen" },
+    { "label": "Badmodernisierung mit Axtner", "href": "/leistungen/bad/badmodernisierung", "text": "Planung, Gewerke und Montage aus einer Hand" }
+  ],
+  "cta": "3d-planer",
+  "disclaimer": false,
+  "noindex": false
+}

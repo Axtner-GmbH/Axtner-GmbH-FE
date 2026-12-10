@@ -1,0 +1,129 @@
+{
+  "slug": "ratgeber/bad/badbeleuchtung-planen",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "Badbeleuchtung planen: Licht & Schutzbereiche | Axtner",
+  "description": "Grundlicht, Spiegellicht, Akzente: So planen Sie die Beleuchtung im Bad – mit Lichtfarben, IP-Schutzarten und Schutzbereichen nach VDE.",
+  "h1": "Badbeleuchtung planen: Zonen, Lichtfarbe, Sicherheit",
+  "navLabel": "Badbeleuchtung",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Wenn Sie Ihre Badbeleuchtung planen, denken Sie in drei Ebenen: ein helles, gleichmäßiges Grundlicht, blendfreies Licht von beiden Seiten am Spiegel und gedimmte Akzente für die Stimmung. Rund um Dusche und Wanne gelten Schutzbereiche nach DIN VDE 0100-701 mit festen Mindest-Schutzarten für Leuchten. Planen Sie das Licht deshalb vor dem Fliesen – Leitungen und Dosen lassen sich danach nur noch mit Aufwand verlegen.",
+  "primaryKeyword": "Badbeleuchtung planen",
+  "secondaryKeywords": ["Licht im Bad Schutzbereiche", "Spiegelbeleuchtung", "IP-Schutzart Bad", "Lichtfarbe Bad"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-badbeleuchtung-planen", "alt": "Bad am Abend mit seitlich beleuchtetem Spiegel, indirektem Licht in einer Wandnische und warmem Grundlicht" },
+  "body": [
+    { "type": "h2", "id": "drei-lichtebenen", "text": "Die drei Lichtebenen im Bad" },
+    { "type": "p", "text": "Eine einzelne Deckenleuchte reicht im Bad selten aus: Sie wirft Schatten ins Gesicht, wenn Sie vor dem Spiegel stehen, und ist zum Entspannen in der Wanne zu hell. Besser funktioniert ein Lichtkonzept mit getrennt schaltbaren Ebenen." },
+    { "type": "table", "caption": "Lichtebenen im Bad und ihre Aufgaben", "head": ["Ebene", "Aufgabe", "Typische Leuchten"], "rows": [
+      ["Grundlicht", "Raum gleichmäßig ausleuchten, Putzen, Orientierung", "Deckeneinbauleuchten, flache Deckenleuchte, breit strahlende Downlights"],
+      ["Spiegellicht", "Gesicht schattenfrei ausleuchten für Rasur, Pflege, Make-up", "Leuchten links und rechts vom Spiegel, Lichtspiegel, Spiegelschrank mit Licht"],
+      ["Akzentlicht", "Stimmung, Tiefe, Materialien betonen", "LED-Linien in Nischen, unter Waschtisch oder Ablage, Wandleuchten"],
+      ["Orientierungslicht", "nachts den Weg zeigen, ohne zu blenden", "schwaches Sockellicht, Licht in Betätigungsplatte oder WC, Bewegungsmelder"]
+    ] },
+    { "type": "p", "text": "Jede Ebene sollte sich einzeln schalten oder dimmen lassen. So entstehen Szenen: morgens hell und klar, abends gedämpft, nachts nur ein Orientierungslicht." },
+
+    { "type": "h2", "id": "grundlicht", "text": "Grundlicht: hell und gleichmäßig" },
+    { "type": "p", "text": "Für die Allgemeinbeleuchtung empfiehlt die Brancheninitiative licht.de {{f:lichtde-bad-lux}}. Dunkle Fliesen und matte Oberflächen schlucken Licht; dann brauchen Sie mehr Leuchten oder stärkere Leuchtmittel als in einem hellen Bad." },
+    { "type": "ul", "items": [
+      "**Mehrere Einbauleuchten statt einer Mitte:** Verteilte Downlights leuchten den Raum gleichmäßiger aus als eine zentrale Leuchte.",
+      "**Dusche und Wanne mit einplanen:** Breit strahlende Downlights über Dusche und Wanne sorgen dafür, dass dort niemand im Schatten steht. Leuchten in diesem Bereich brauchen die passende Schutzart (siehe unten).",
+      "**Blendung vermeiden:** Leuchten nicht direkt über dem Kopfende der Wanne platzieren, wenn Sie dort liegend nach oben schauen."
+    ] },
+
+    { "type": "h2", "id": "spiegellicht", "text": "Spiegellicht: von beiden Seiten" },
+    { "type": "p", "text": "Am Spiegel entscheidet sich, ob ein Bad gut beleuchtet ist. licht.de empfiehlt zwei baugleiche Leuchten links und rechts neben dem Spiegel, möglichst mit Opalglas. Sie beleuchten das Gesicht gleichmäßig von vorn. Licht nur von oben wirft dagegen Schatten unter Augen, Nase und Kinn." },
+    { "type": "checklist", "title": "Checkliste Spiegelbeleuchtung", "items": [
+      "Leuchten seitlich in Gesichtshöhe oder als umlaufendes Licht im Spiegel",
+      "Bei breiten Spiegeln zusätzlich eine Leuchte darüber",
+      "Diffuses, blendfreies Licht statt Spots oder gerichteter Strahler",
+      "Farbwiedergabe {{f:lichtde-spiegel-ra}}, damit Hautton und Make-up natürlich wirken",
+      "Dimmbar, für sanftes Licht am Morgen und Abend",
+      "Anschluss in der passenden Höhe bereits bei der Rohinstallation vorsehen"
+    ] },
+    { "type": "p", "text": "Lichtspiegel und Spiegelschränke mit integrierter Beleuchtung lösen das oft in einem Produkt. Bei einem Unterputz-Spiegelschrank wird er in die Wand oder eine Vorwand eingelassen; Strom und Einbautiefe müssen dafür früh feststehen. Wie Sie die Vorwand dafür nutzen, erklärt der Ratgeber [Vorwandinstallation](/ratgeber/bad/vorwandinstallation). Eine Auswahl finden Sie unter [Spiegel](/produkte/spiegel)." },
+
+    { "type": "h2", "id": "akzentlicht", "text": "Akzentlicht: Stimmung und Tiefe" },
+    { "type": "p", "text": "Akzentlicht macht aus einem funktionalen Bad einen Raum, in dem Sie gern Zeit verbringen. Es wird gedimmt oder indirekt eingesetzt und lenkt den Blick auf Materialien und Formen." },
+    { "type": "ul", "items": [
+      "**Nischen:** Eine LED-Linie in der Duschnische betont die Fliesen und dient zugleich als sanftes Licht beim Duschen.",
+      "**Unter dem Waschtisch:** Ein schwebender Waschtisch mit Licht darunter wirkt leicht und dient nachts als Orientierungslicht.",
+      "**Vorwand-Ablage:** Indirektes Licht hinter einer Blende in der Vorwand zeichnet die Wand weich nach.",
+      "**Wandleuchten:** Für ein wohnliches Bad, etwa neben der Wanne."
+    ] },
+    { "type": "p", "text": "Wie Licht und Wasser zu einem Gesamterlebnis werden, zeigt unser Beitrag zur [Sunshower-Kampagne](/news/elements-sunshower-kampagne). Ideen für eine ruhige, warme Lichtstimmung finden Sie unter [Spa-Bad zuhause](/badinspiration/spa-wellness)." },
+
+    { "type": "h2", "id": "lichtfarbe", "text": "Lichtfarbe: warm, neutral oder wechselnd" },
+    { "type": "p", "text": "Die Lichtfarbe wird in Kelvin angegeben. Üblich ist diese Einteilung: {{f:lichtfarbe-bereiche}}. Warmweißes Licht wirkt gemütlich und passt zum Abend, kühleres Licht wirkt wach und klar." },
+    { "type": "table", "caption": "Lichtfarben im Bad", "head": ["Lichtfarbe", "Wirkung", "Einsatz im Bad"], "rows": [
+      ["Warmweiß", "gemütlich, entspannend", "Akzentlicht, Abendszene, Wohnbäder mit Holz und warmen Tönen"],
+      ["Neutralweiß", "klar, sachlich", "Grundlicht und Spiegel, wenn Farben gut erkennbar sein sollen"],
+      ["Tageslichtweiß", "aktivierend, kühl", "morgens bei hoher Helligkeit; abends eher vermeiden"],
+      ["Einstellbar (Tunable White)", "folgt dem Tageslauf", "morgens kühl und hell, abends warm und gedimmt"]
+    ] },
+    { "type": "p", "text": "licht.de nennt als Alternative zu einer automatischen, tageslichtähnlichen Steuerung zwei Lichtfarben: morgens kühles Licht bei höherer Helligkeit, abends warmweißes Licht bei niedriger Helligkeit. Achten Sie darauf, dass alle Leuchten einer Ebene dieselbe Lichtfarbe haben – gemischte Weißtöne wirken unruhig." },
+
+    { "type": "h2", "id": "schutzbereiche", "text": "Schutzbereiche nach DIN VDE 0100-701" },
+    { "type": "p", "text": "Wasser und Strom vertragen sich nicht. Deshalb teilt die Norm DIN VDE 0100-701 Räume mit Badewanne oder Dusche in Schutzbereiche ein. Je näher am Wasser, desto strenger die Anforderungen an Leuchten und Geräte. Die folgende Übersicht fasst die Bereiche nach der Darstellung von licht.de zusammen:" },
+    { "type": "table", "caption": "Schutzbereiche im Bad (Zusammenfassung)", "head": ["Bereich", "Ausdehnung", "Anforderungen an Leuchten"], "rows": [
+      ["Bereich 0", "{{f:vde701-bereich-0}}", "nur dafür zugelassene Leuchten mit {{f:vde701-spannung-bereich-0}}"],
+      ["Bereich 1", "{{f:vde701-bereich-1}}", "nur zugelassene Leuchten mit Schutzkleinspannung bzw. dafür ausgewiesene Geräte; keine Transformatoren"],
+      ["Bereich 2", "{{f:vde701-bereich-2}}", "Leuchten mit ausreichender Schutzart"],
+      ["außerhalb", "übriger Raum", "keine erhöhte Schutzart vorgeschrieben, Feuchtraumeignung trotzdem sinnvoll"]
+    ], "note": "Mindest-Schutzarten: {{f:vde701-ip}}. Die Norm liegt inzwischen in einer neuen Fassung vor [PRÜFEN: Abweichungen der Fassung 2025-06 gegenüber 2008-10]." },
+    { "type": "h3", "text": "Was die IP-Schutzart bedeutet" },
+    { "type": "p", "text": "Die IP-Schutzart steht auf jeder Leuchte. Die erste Ziffer beschreibt den Schutz gegen Fremdkörper, die zweite den Schutz gegen Wasser. Ein X bedeutet, dass die Ziffer nicht geprüft wurde. Für das Bad ist die zweite Ziffer entscheidend: 4 steht für Schutz gegen Spritzwasser, 5 für Strahlwasser, 7 für zeitweiliges Untertauchen." },
+    { "type": "h3", "text": "Schalter, Steckdosen und Schutzschalter" },
+    { "type": "p", "text": "In den Bereichen 0, 1 und 2 dürfen laut licht.de weder Schalter noch Steckdosen angebracht werden; ausgenommen sind Schalter, die in eine dafür geeignete Leuchte eingebaut sind. Zusätzlich verlangt die Norm für die Stromkreise im Bad eine {{f:vde701-rcd}}." },
+    { "type": "callout", "variant": "warn", "title": "Elektroarbeiten nur durch die Elektrofachkraft", "text": "Leitungen, Dosen, Leuchtenanschlüsse und Schutzschalter im Bad plant und installiert eine Elektrofachkraft. Sie legt auch fest, welche Leuchte in welchem Bereich zulässig ist. Als Sanitärbetrieb stimmen wir die Lage von Wanne, Dusche und Spiegel mit ihr ab, damit die Schutzbereiche schon im Grundriss berücksichtigt sind." },
+
+    { "type": "h2", "id": "steuerung", "text": "Schalten, dimmen, automatisieren" },
+    { "type": "ul", "items": [
+      "**Getrennte Kreise:** Grund-, Spiegel- und Akzentlicht einzeln schaltbar machen.",
+      "**Dimmer:** Prüfen Sie, ob Leuchte und Dimmer zueinander passen; nicht jede LED-Leuchte ist dimmbar.",
+      "**Bewegungsmelder:** Praktisch für das Orientierungslicht in der Nacht oder im Gäste-WC.",
+      "**Kopplung mit dem Lüfter:** In Bädern ohne Fenster läuft der Lüfter oft mit dem Licht an und mit Nachlauf weiter. Mehr dazu im Ratgeber [Lüftung und Schimmel im Bad](/ratgeber/bad/lueftung-schimmel-im-bad).",
+      "**Smart Home:** Lichtszenen lassen sich mit Heizung und Lüftung verbinden. Welche Systeme es gibt, zeigt der Ratgeber [Smart Home und Heizung](/ratgeber/haustechnik/smart-home-heizung)."
+    ] },
+
+    { "type": "h2", "id": "planung", "text": "Beleuchtung Schritt für Schritt planen" },
+    { "type": "steps", "items": [
+      { "title": "Grundriss festlegen", "text": "Lage von Dusche, Wanne, Waschtisch und WC bestimmen. Daraus ergeben sich die Schutzbereiche." },
+      { "title": "Lichtebenen zuordnen", "text": "Wo sitzt das Grundlicht, wo das Spiegellicht, wo sollen Akzente hin? Nischen und Vorwand-Ablagen gleich mitdenken." },
+      { "title": "Leuchten und Schutzarten wählen", "text": "Für jede Leuchte prüfen, in welchem Bereich sie sitzt und welche Schutzart sie braucht." },
+      { "title": "Schalter und Szenen planen", "text": "Schalter außerhalb der Schutzbereiche, gut erreichbar an der Tür; Dimmer und Bewegungsmelder festlegen." },
+      { "title": "Elektroplanung abstimmen", "text": "Die Elektrofachkraft legt Leitungen, Dosen und Schutzschalter fest – vor Estrich, Vorwand und Fliesen." }
+    ] },
+    { "type": "p", "text": "Im [3D-Planer](/leistungen/planungshilfen/3d-planer) sehen Sie, wo Dusche, Wanne und Spiegel im Raum liegen – eine gute Grundlage für das Gespräch mit Sanitär- und Elektrobetrieb. Passende Leuchten finden Sie unter [Licht](/produkte/licht)." },
+    { "type": "praxis", "text": null },
+    { "type": "p", "text": "Licht ist nur ein Teil eines stimmigen Bades. Wie es mit Wärme und Gestaltung zusammenspielt, lesen Sie in den Ratgebern [Badheizkörper](/ratgeber/bad/badheizkoerper) und [Badtrends](/ratgeber/bad/badtrends); den Gesamtüberblick gibt der [Ratgeber Badsanierung](/ratgeber/bad)." }
+  ],
+  "faq": [
+    { "question": "Wie hell sollte ein Bad beleuchtet sein?", "answer": "licht.de empfiehlt für die Allgemeinbeleuchtung im Bad mindestens 300 Lux. In Bädern mit dunklen Fliesen brauchen Sie mehr Leuchten oder stärkere Leuchtmittel, weil dunkle Flächen weniger Licht zurückwerfen." },
+    { "question": "Welche Lichtfarbe ist im Bad am besten?", "answer": "Für das Grundlicht und den Spiegel eignet sich neutral- bis warmweißes Licht mit guter Farbwiedergabe. Abends wirkt warmweißes, gedimmtes Licht entspannender. Leuchten mit einstellbarer Lichtfarbe decken beides ab." },
+    { "question": "Welche IP-Schutzart brauchen Leuchten in der Dusche?", "answer": "Direkt in Wanne oder Duschtasse (Bereich 0) mindestens IPX7, darüber und daneben in den Bereichen 1 und 2 mindestens IPX4, bei Strahlwasser IPX5. Welche Leuchte wo zulässig ist, legt die Elektrofachkraft nach DIN VDE 0100-701 fest." },
+    { "question": "Darf eine Steckdose neben der Dusche sein?", "answer": "In den Schutzbereichen 0, 1 und 2 sind Steckdosen nicht erlaubt. Außerhalb davon sind sie möglich, wenn der Stromkreis über einen Fehlerstrom-Schutzschalter abgesichert ist. Die genaue Lage plant die Elektrofachkraft." },
+    { "question": "Warum sollte Spiegellicht von der Seite kommen?", "answer": "Licht von beiden Seiten beleuchtet das Gesicht gleichmäßig von vorn. Licht nur von oben erzeugt Schatten unter Augen, Nase und Kinn, was Rasur und Make-up erschwert." }
+  ],
+  "sources": [
+    { "title": "licht.de: Bad – Gesundheit und Pflege", "url": "https://www.licht.de/de/lichtanwendungen/bereich/4-gesundheit-und-pflege/22-bad", "accessedOn": "2026-12-07" },
+    { "title": "licht.de: Installation im Bad", "url": "https://www.licht.de/de/lichtplanung/normen-und-vorschriften/installation-im-bad", "accessedOn": "2026-12-07" },
+    { "title": "licht.de: Lichtlexikon – DIN VDE 0100 Teil 701", "url": "https://www.licht.de/de/grundlagen/lichtlexikon/details-lichtlexikon/din-vde-0100-teil-701", "accessedOn": "2026-12-07" },
+    { "title": "BauNetz Wissen: Elektrische Schutzbereiche im Bad", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/elektroinstallationen/elektrische-schutzbereiche-im-bad-172830", "accessedOn": "2026-12-07" },
+    { "title": "BauNetz Wissen: Strom in Bädern – DIN VDE 0100-701 und DIN VDE 0100-702", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/regelwerke/strom-in-baedern---din-vde-0100-701-und-din-vde-0100-702-172848", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Ratgeber Badsanierung", "href": "/ratgeber/bad", "text": "Planung, Kosten und Ablauf im Überblick" },
+    { "label": "Lüftung und Schimmel im Bad", "href": "/ratgeber/bad/lueftung-schimmel-im-bad", "text": "Licht und Lüfter sinnvoll koppeln" },
+    { "label": "Spa-Bad zuhause", "href": "/badinspiration/spa-wellness", "text": "Ideen für warmes, ruhiges Licht" },
+    { "label": "Leuchten ansehen", "href": "/produkte/licht", "text": "Licht fürs Bad" },
+    { "label": "Badmodernisierung mit Axtner", "href": "/leistungen/bad/badmodernisierung", "text": "Planung, Gewerke und Montage aus einer Hand" }
+  ],
+  "cta": "3d-planer",
+  "disclaimer": false,
+  "noindex": false
+}

@@ -1,0 +1,126 @@
+{
+  "slug": "ratgeber/bad/masse-im-bad",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "Maße im Bad: Höhen & Abstände auf einen Blick | Axtner",
+  "description": "Waschtischhöhe, Abstand WC zur Wand, Mindestgröße der Dusche und Bewegungsflächen: alle wichtigen Maße fürs Bad in einer Tabelle.",
+  "h1": "Maße im Bad: Höhen und Abstände auf einen Blick",
+  "navLabel": "Maße im Bad",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Die wichtigsten Maße im Bad auf einen Blick: Waschtisch-Oberkante etwa 85 bis 90 cm, WC-Sitzhöhe etwa 40 bis 48 cm, mindestens 20 cm vom WC-Rand zur Seitenwand und eine Duschfläche von mindestens 80 × 80 cm, besser 90 × 120 cm oder mehr. Ebenso wichtig wie die Objektmaße sind die freien Bewegungsflächen davor. Eine verbindliche Norm für das normale Wohnungsbad gibt es nicht mehr; die Werte unten sind bewährte Planungswerte aus Fachliteratur und Praxis.",
+  "primaryKeyword": "Maße im Bad",
+  "secondaryKeywords": ["Waschtisch Höhe", "Abstand WC Wand", "Duschgröße Mindestmaß", "Bewegungsfläche Bad", "Höhe Duschkopf"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-masse-im-bad", "alt": "Helles Bad mit wandhängendem WC, Waschtisch mit Unterschrank und bodengleicher Dusche, aufgenommen in ruhiger Frontalansicht" },
+  "body": [
+    { "type": "h2", "id": "grundlagen", "text": "Welche Regeln gelten für Maße im Bad?" },
+    { "type": "p", "text": "Für Abstände und Bewegungsflächen im Wohnungsbad wurde lange nach DIN 18022 geplant. Diese Norm wurde 2007 ersatzlos zurückgezogen; in der Praxis werden ihre Werte aber weiterhin als Planungsgrundlage verwendet. Für barrierefreie Bäder gilt dagegen die DIN 18040-2 mit eigenen, größeren Maßen. Für die Elektroinstallation sind die Schutzbereiche nach DIN VDE 0100-701 verbindlich." },
+    { "type": "p", "text": "Wichtig beim Lesen aller Maße: Höhen beziehen sich auf den **fertigen Fußboden**, also inklusive Estrich und Fliesen. Bewegungsflächen werden in der Fachliteratur häufig ab der Installationswand gemessen, schließen das Objekt also mit ein." },
+
+    { "type": "h2", "id": "hoehen", "text": "Höhen: Waschtisch, WC, Spiegel und Dusche" },
+    { "type": "table", "caption": "Montagehöhen im Bad (Orientierungswerte ab fertigem Fußboden)", "head": ["Element", "Übliche Höhe", "Hinweis"], "rows": [
+      ["Waschtisch (Oberkante)", "85 bis 90 cm", "Fachliteratur: {{f:waschtisch-hoehe-richtwert}}"],
+      ["Waschtisch für Kinder", "etwa 55 bis 75 cm", "je nach Alter; im Familienbad zweites, tieferes Becken oder Tritt"],
+      ["WC (Sitzhöhe)", "40 bis 42 cm, komfortabel 46 bis 48 cm", "beim Wand-WC frei wählbar"],
+      ["WC-Betätigungsplatte", "etwa 100 cm (Mitte)", "abhängig vom Vorwandelement"],
+      ["Spiegel (Unterkante)", "etwa 20 bis 30 cm über dem Waschtisch", "Spiegelmitte auf Augenhöhe"],
+      ["Spiegel- und Waschtischlicht", "seitlich auf Gesichtshöhe oder über dem Spiegel", "blendfrei, von vorne"],
+      ["Duscharmatur (Thermostat)", "etwa 100 bis 115 cm", "gut erreichbar, auch im Sitzen bei Bedarf tiefer"],
+      ["Kopf- oder Regenbrause (Austritt)", "etwa 200 bis 220 cm", "nach Körpergröße; Stangen für Handbrausen höhenverstellbar"],
+      ["Wannenarmatur", "etwa 15 bis 20 cm über dem Wannenrand", "Wanneneinlauf über dem Wasserspiegel"],
+      ["Lichtschalter", "etwa 105 cm", "üblich neben der Tür"],
+      ["Handtuchhalter am Waschtisch", "etwa 90 bis 110 cm", "griffbereit neben dem Becken"],
+      ["Toilettenpapierhalter", "etwa 60 bis 70 cm", "seitlich, leicht vor der WC-Vorderkante"]
+    ], "note": "Orientierungswerte aus der Planungspraxis; Herstellerangaben der Objekte und Ihre Körpergröße haben Vorrang." },
+    { "type": "p", "text": "Wandhängende Objekte haben einen großen Vorteil: Ihre Höhe wird bei der Montage festgelegt und kann sich nach den Nutzern richten. Wie die Vorwandelemente dafür aufgebaut sind, erklärt der Artikel [Vorwandinstallation](/ratgeber/bad/vorwandinstallation). Welche WC-Formen es gibt und wie sie sich in Ausladung und Sitzhöhe unterscheiden, zeigt der Artikel [WC-Arten](/ratgeber/bad/wc-arten)." },
+
+    { "type": "h2", "id": "abstaende", "text": "Abstände zwischen Objekten und zur Wand" },
+    { "type": "p", "text": "Jedes Sanitärobjekt braucht seitlich etwas Luft – für Ellbogen, Schultern und die Reinigung. Für das WC nennt die Fachliteratur {{f:wc-abstand-seitlich}} vom Rand des WCs zur nächsten Wand oder zum nächsten Objekt." },
+    { "type": "table", "caption": "Seitliche Abstände im Bad (Orientierungswerte)", "head": ["Zwischen", "Abstand", "Hinweis"], "rows": [
+      ["WC und Seitenwand", "mindestens 20 cm vom WC-Rand", "besser 25 bis 30 cm"],
+      ["WC und Waschtisch", "mindestens 20 cm", "gemessen von Objektkante zu Objektkante"],
+      ["Waschtisch und Seitenwand", "etwa 20 cm", "bei Einbau zwischen zwei Wänden mehr"],
+      ["WC und Dusche oder Wanne", "etwa 20 cm", "Duschwand und Türöffnung berücksichtigen"],
+      ["Achsabstand zweier Waschbecken", "etwa 70 bis 90 cm", "bei 120 cm breiten Doppelwaschtischen wird es eng"],
+      ["Bewegungsraum entlang der Badewanne", "{{f:wanne-bewegungsraum}}", "zum Ein- und Aussteigen"]
+    ], "note": "Planungswerte nach der zurückgezogenen DIN 18022 und Fachliteratur; keine verbindliche Norm für Privatbäder." },
+
+    { "type": "h2", "id": "bewegungsflaechen", "text": "Bewegungsflächen vor WC, Waschtisch, Dusche und Wanne" },
+    { "type": "p", "text": "Die Bewegungsfläche ist der freie Raum vor einem Objekt, den Sie zur Nutzung brauchen: zum Hinsetzen, Bücken, Abtrocknen. Als Planungswerte, gemessen ab der Installationswand, nennt die Fachliteratur: {{f:bewegungsflaeche-objekte}}." },
+    { "type": "ul", "items": [
+      "**Flächen dürfen sich überlagern:** Die Bewegungsfläche vor dem WC kann zugleich die vor dem Waschtisch sein – das spart in kleinen Bädern viel Platz.",
+      "**Die Tür darf nicht hineinschlagen:** Eine nach innen öffnende Tür, die vor dem WC aufschwenkt, macht die Fläche unbrauchbar. Nach außen öffnende Türen oder Schiebetüren lösen das.",
+      "**Schubladen mitdenken:** Vor dem Waschtisch sollte auch bei geöffneter Schublade noch Platz zum Stehen bleiben."
+    ] },
+    { "type": "callout", "variant": "info", "title": "Barrierefreie Maße sind größer", "text": "Für ein barrierefreies Bad nach DIN 18040-2 gelten deutlich größere Bewegungsflächen: {{f:din18040-flaeche}}, dazu eine Türbreite von {{f:din18040-tuer}}. Alle Werte mit Erklärung finden Sie im Artikel [Barrierefreies Bad nach DIN 18040-2 planen](/ratgeber/bad/barrierefreies-bad-planen)." },
+
+    { "type": "h2", "id": "objektgroessen", "text": "Größen von Dusche, Wanne und Waschtisch" },
+    { "type": "p", "text": "Übliche Mindestmaße laut Fachliteratur: {{f:objektmasse-sanitaer}}. Für den Alltag empfehlen sich meist etwas größere Maße:" },
+    { "type": "table", "caption": "Objektgrößen: Minimum und Komfort (Orientierungswerte)", "head": ["Objekt", "Minimum", "Komfortabel", "Hinweis"], "rows": [
+      ["Dusche", "80 × 80 cm", "90 × 120 cm bis 100 × 140 cm", "bodengleich lieber größer, damit Wasser nicht in den Raum läuft"],
+      ["Walk-in-Dusche", "etwa 90 × 120 cm", "ab etwa 100 × 160 cm", "feste Glaswand braucht Länge als Spritzschutz"],
+      ["Badewanne", "170 × 75 cm", "180 × 80 cm", "freistehend zusätzlich Abstand zu den Wänden"],
+      ["Einzelwaschtisch", "60 × 45 cm", "80 bis 100 cm breit", "Ablage neben dem Becken"],
+      ["Doppelwaschtisch", "120 cm breit", "140 bis 160 cm breit", "zwei Personen gleichzeitig"],
+      ["Handwaschbecken (Gäste-WC)", "etwa 40 × 25 cm", "50 × 40 cm", "Kompaktformate für schmale Räume"],
+      ["Wand-WC (Ausladung)", "etwa 48 cm", "etwa 53 bis 56 cm", "Kompakt-WCs sparen Bewegungsfläche"]
+    ], "note": "Orientierungswerte aus der Planungspraxis; tatsächliche Objektmaße je nach Hersteller." },
+    { "type": "p", "text": "Wie viel Gefälle und Aufbauhöhe eine bodengleiche Dusche braucht, steht im Artikel [Bodengleiche Dusche](/ratgeber/bad/bodengleiche-dusche); Erklärungen zur Rinne finden Sie im Glossar unter [Duschrinne](/glossar/duschrinne). Ob in Ihrem Bad besser eine Wanne oder eine Dusche passt, beantwortet [Badewanne oder Dusche](/ratgeber/bad/badewanne-oder-dusche). Für Möbelmaße und Stauraum hilft der Artikel [Badmöbel auswählen](/ratgeber/bad/badmoebel-auswahl)." },
+
+    { "type": "h2", "id": "elektro", "text": "Elektrik: Schutzbereiche im Bad" },
+    { "type": "p", "text": "Steckdosen, Schalter und Leuchten dürfen im Bad nicht überall sitzen. Die DIN VDE 0100-701 teilt den Raum in Schutzbereiche ein. Der Bereich 1 reicht {{f:vde701-bereich-1}}. Dort sind Steckdosen und Schalter nicht zulässig, Leuchten nur mit entsprechender Schutzart. Weil sich die Bereiche nach der Lage von Wanne, Dusche und Brause richten, sollte die Elektroplanung erst nach dem Grundriss erfolgen." },
+    { "type": "callout", "variant": "warn", "title": "Nur durch den Elektrofachbetrieb", "text": "Elektroarbeiten im Bad dürfen nur Elektrofachkräfte ausführen. Klären Sie früh, wo Steckdosen für Föhn, Rasierer, Spiegelschrank oder ein Dusch-WC gebraucht werden. Wie Sie Licht im Bad in Ebenen planen, beschreibt [Badbeleuchtung planen](/ratgeber/bad/badbeleuchtung-planen)." },
+
+    { "type": "h2", "id": "richtig-messen", "text": "So messen Sie Ihr Bad richtig aus" },
+    { "type": "steps", "items": [
+      { "title": "Grundriss skizzieren", "text": "Wände, Tür mit Anschlagrichtung, Fenster mit Brüstungshöhe, Dachschrägen und Vorsprünge einzeichnen." },
+      { "title": "Raummaße nehmen", "text": "Länge und Breite an mehreren Stellen messen – alte Wände sind selten rechtwinklig. Raumhöhe und gegebenenfalls Kniestock notieren." },
+      { "title": "Anschlüsse markieren", "text": "Lage von Fallrohr, Abwasser, Wasserleitungen, Heizkörper und Steckdosen festhalten. Die Fallleitung bestimmt meist die Position des WCs." },
+      { "title": "Aufbauhöhen bedenken", "text": "Neue Fliesen, Estrich oder eine Fußbodenheizung erhöhen den Boden. Das verändert Türhöhe und Montagehöhen. Mehr dazu unter [Fußbodenheizung nachrüsten](/ratgeber/heizung/fussbodenheizung-nachruesten)." },
+      { "title": "Varianten testen", "text": "Objekte im Grundriss verschieben, Bewegungsflächen prüfen, Tür öffnen und schließen – am einfachsten digital." }
+    ] },
+    { "type": "p", "text": "Mit dem [kostenlosen 3D-Badplaner](/leistungen/planungshilfen/3d-planer) zeichnen Sie Ihren Grundriss, setzen WC, Waschtisch und Dusche ein und sehen sofort, ob die Abstände passen. Das Ergebnis können Sie als PDF speichern und direkt zur Beratung mitbringen. Bei Axtner übernehmen wir das Aufmaß vor Ort und planen Ihr Bad gemeinsam mit Ihnen – im Rahmen unserer [Badmodernisierung](/leistungen/bad/badmodernisierung)." },
+    { "type": "praxis", "text": null },
+
+    { "type": "checklist", "title": "Maß-Checkliste für die Badplanung", "items": [
+      "Waschtischhöhe nach Körpergröße der Hauptnutzer festgelegt",
+      "WC-Sitzhöhe gewählt: Standard oder Komforthöhe",
+      "Mindestens 20 cm seitlich am WC eingehalten",
+      "Bewegungsflächen vor allen Objekten geprüft, Überlagerungen genutzt",
+      "Türanschlag geprüft: schlägt die Tür in eine Bewegungsfläche?",
+      "Duschgröße und Höhe der Brause festgelegt",
+      "Steckdosen und Schalter außerhalb der Schutzbereiche geplant",
+      "Aufbauhöhe von Boden und Fliesen in alle Höhen eingerechnet",
+      "Für später: Maße für ein barrierefreies Bad mitgedacht"
+    ] }
+  ],
+  "faq": [
+    { "question": "Wie hoch sollte ein Waschtisch sein?", "answer": "Üblich sind 85 bis 90 cm bis zur Oberkante, bei großen Nutzern bis etwa 95 cm. Bei wandhängenden Waschtischen legen Sie die Höhe bei der Montage nach Ihrer Körpergröße fest." },
+    { "question": "Wie viel Abstand braucht ein WC zur Wand?", "answer": "Die Fachliteratur nennt {{f:wc-abstand-seitlich}} vom Rand des WCs zur Seitenwand oder zum nächsten Objekt. Komfortabler sind 25 bis 30 cm." },
+    { "question": "Wie groß muss eine Dusche mindestens sein?", "answer": "Als übliches Mindestmaß gelten 80 × 80 cm. Bequem nutzbar sind Duschen ab etwa 90 × 120 cm; bodengleiche Duschen und Walk-in-Duschen sollten eher größer geplant werden." },
+    { "question": "Wie viel Platz braucht man vor dem WC?", "answer": "Als Planungswert gelten, gemessen ab der Installationswand, etwa 120 bis 135 cm. Die Fläche darf sich mit der Bewegungsfläche vor dem Waschtisch überlagern, aber nicht von der Tür überstrichen werden." },
+    { "question": "In welcher Höhe wird der Duschkopf montiert?", "answer": "Kopf- und Regenbrausen sitzen meist etwa 200 bis 220 cm über dem fertigen Fußboden, abhängig von der Körpergröße. Handbrausen an einer Stange sind höhenverstellbar und für Familien praktischer." },
+    { "question": "Gibt es eine Norm für Maße im Bad?", "answer": "Für das normale Wohnungsbad nicht mehr: Die DIN 18022 wurde 2007 zurückgezogen, ihre Werte werden aber weiter als Planungsgrundlage genutzt. Verbindlich sind die DIN 18040-2 für barrierefreie Bäder und die DIN VDE 0100-701 für die Elektroinstallation." }
+  ],
+  "sources": [
+    { "title": "Baunetz Wissen: Abmessungen von Sanitärobjekten", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abmessungen-von-sanitaerobjekten-172702", "accessedOn": "2026-12-07" },
+    { "title": "Baunetz Wissen: Abstände von Sanitärobjekten", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/planungsgrundlagen/abstaende-von-sanitaerobjekten-172700", "accessedOn": "2026-12-07" },
+    { "title": "Baunetz Wissen: Elektrische Schutzbereiche im Bad", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/elektroinstallationen/elektrische-schutzbereiche-im-bad-172830", "accessedOn": "2026-12-07" },
+    { "title": "nullbarriere.de: DIN 18040-2 – Barrierefreies Bauen, Wohnungen", "url": "https://nullbarriere.de/din18040-2.htm", "accessedOn": "2026-12-07" },
+    { "title": "Verbraucherzentrale: Badezimmer – Platz gewinnen und Barrieren abbauen", "url": "https://www.verbraucherzentrale.de/wissen/energie/energetische-sanierung/badezimmer-platz-gewinnen-und-barrieren-abbauen-54769", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Badsanierung: der große Ratgeber", "href": "/ratgeber/bad", "text": "Alle Schritte zum neuen Bad" },
+    { "label": "Barrierefreies Bad planen", "href": "/ratgeber/bad/barrierefreies-bad-planen", "text": "Bewegungsflächen und Türbreiten nach DIN 18040-2" },
+    { "label": "Vorwandinstallation", "href": "/ratgeber/bad/vorwandinstallation", "text": "Montagehöhen frei wählen" },
+    { "label": "Badmöbel und Sanitärprodukte", "href": "/produkte", "text": "Waschtische, WCs, Duschen und Möbel" },
+    { "label": "Badinspiration und Musterbäder", "href": "/leistungen/bad/badinspiration-und-musterbaeder", "text": "Grundrisse und Stile zum Ansehen" }
+  ],
+  "cta": "3d-planer",
+  "disclaimer": false,
+  "noindex": false
+}

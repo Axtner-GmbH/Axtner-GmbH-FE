@@ -1,0 +1,119 @@
+{
+  "slug": "ratgeber/bad/lueftung-schimmel-im-bad",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "Schimmel im Bad vermeiden: richtig lüften | Axtner",
+  "description": "Warum Schimmel im Bad entsteht, wie Sie richtig lüften – auch ohne Fenster – und wann ein Lüfter oder eine Wohnraumlüftung nötig ist.",
+  "h1": "Schimmel im Bad vermeiden: richtig lüften",
+  "navLabel": "Lüftung und Schimmel",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Schimmel im Bad vermeiden Sie am besten an der Ursache: Er entsteht, wenn feuchte Luft nach dem Duschen zu lange im Raum bleibt und sich an kühlen Flächen niederschlägt. Dagegen helfen drei Dinge: die Feuchte schnell nach draußen bringen – per Stoßlüften oder mit einem Lüfter –, Wände und Boden warm halten und Wasser von Fliesen und Fugen abziehen. Das Umweltbundesamt empfiehlt eine relative Luftfeuchte von {{f:uba-luftfeuchte}}; in Bädern ohne Fenster übernimmt ein Abluftventilator diese Aufgabe.",
+  "primaryKeyword": "Schimmel im Bad vermeiden",
+  "secondaryKeywords": ["Bad lüften ohne Fenster", "Badlüfter", "Luftfeuchtigkeit Bad", "Schimmel Silikonfuge"],
+  "intent": "informational (Problem)",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-lueftung-schimmel-im-bad", "alt": "Helles Bad mit gekipptem Fenster, Glasduschwand und Abzieher an der Wand nach dem Duschen" },
+  "body": [
+    { "type": "h2", "id": "ursachen", "text": "Warum Schimmel gerade im Bad entsteht" },
+    { "type": "p", "text": "Schimmelpilze brauchen vor allem eines: Feuchtigkeit über längere Zeit. Im Bad kommt sie in großen Mengen auf einmal. Beim Duschen und Baden steigt die Luftfeuchte innerhalb weniger Minuten stark an. Trifft diese warme, feuchte Luft auf kühlere Flächen, kondensiert sie dort – auf Fliesen, Fensterlaibungen, Außenecken und hinter Möbeln." },
+    { "type": "table", "caption": "Typische Schimmelstellen im Bad und ihre Ursachen", "head": ["Stelle", "Häufige Ursache"], "rows": [
+      ["Silikonfugen an Dusche und Wanne", "stehendes Wasser, Seifenreste, Fuge alt oder beschädigt"],
+      ["Fliesenfugen in der Dusche", "Wasser trocknet nicht ab, kaum Luftbewegung"],
+      ["Außenecken und Decke", "kalte Wandoberfläche durch Wärmebrücke oder schwache Dämmung"],
+      ["Fensterlaibung", "Kondensat an kalten Scheiben und Rahmen, oft nach Fenstertausch"],
+      ["Hinter Schränken und Wäschekörben", "keine Luftzirkulation an der Wand"],
+      ["Wand hinter Dusche oder WC", "möglicher Leitungsschaden oder undichte Abdichtung – nicht nur Lüftung"]
+    ] },
+    { "type": "callout", "variant": "warn", "title": "Nicht jeder Fleck ist ein Lüftungsproblem", "text": "Wächst Schimmel an Stellen, die nicht direkt nass werden, oder kommt er trotz gutem Lüften immer wieder, kann eine undichte Leitung oder Abdichtung dahinterstecken. Dann hilft nur, die Ursache zu finden – lüften allein reicht nicht." },
+
+    { "type": "h2", "id": "richtig-lueften", "text": "Richtig lüften: die Regeln des Umweltbundesamts" },
+    { "type": "p", "text": "Das Umweltbundesamt (UBA) gibt in seinen Hinweisen zur Schimmelvermeidung klare Empfehlungen. Für das Bad sind diese Punkte entscheidend:" },
+    { "type": "checklist", "title": "Lüften nach dem Duschen", "items": [
+      "Stoßlüften statt Kippfenster: Fenster weit öffnen. Das UBA nennt {{f:uba-stosslueften}}. Gekippte Fenster tauschen kaum Luft aus und kühlen die Laibung aus.",
+      "Badtür beim Lüften schließen, damit die Feuchte nicht in die übrige Wohnung zieht.",
+      "Wasser von Wänden, Glas und Boden direkt nach dem Duschen abziehen – besonders, wenn sich kaum lüften lässt.",
+      "Relative Luftfeuchte mit einem einfachen Hygrometer prüfen; Ziel sind {{f:uba-luftfeuchte}}.",
+      "Nasse Handtücher und Badematten zum Trocknen auf den Heizkörper oder in einen gut gelüfteten Raum, nicht zusammengelegt in die Ecke.",
+      "Schränke nicht dicht an kalte Außenwände stellen."
+    ] },
+    { "type": "p", "text": "Auch im Winter gilt: lieber kurz und kräftig als lange gekippt. Die Wärme in Wänden und Möbeln bleibt bei kurzem Stoßlüften erhalten, die feuchte Luft ist trotzdem draußen." },
+
+    { "type": "h2", "id": "bad-ohne-fenster", "text": "Bad ohne Fenster: was der Lüfter leisten muss" },
+    { "type": "p", "text": "Innenliegende Bäder ohne Außenfenster brauchen eine mechanische Entlüftung. Maßgeblich ist DIN 18017-3. Sie nennt für den Abluftvolumenstrom eines Bades: {{f:din18017-abluft-bad}}. Damit der Lüfter so viel Luft absaugen kann, muss dieselbe Menge nachströmen – über einen Spalt unter der Tür oder ein Lüftungsgitter." },
+    { "type": "table", "caption": "Lüftungslösungen für das Bad", "head": ["Lösung", "Funktionsweise", "Geeignet für"], "rows": [
+      ["Einzelraumlüfter mit Nachlauf", "läuft mit dem Licht an und nach dem Ausschalten eine eingestellte Zeit weiter", "Bad oder WC ohne Fenster, einfache Nachrüstung"],
+      ["Lüfter mit Feuchtesensor", "schaltet abhängig von der Luftfeuchte selbst zu", "Bäder, die oft vergessen werden zu lüften"],
+      ["Lüfter mit Grundlüftung", "läuft dauerhaft auf kleiner Stufe, bei Nutzung auf hoher Stufe", "innenliegende Bäder mit Dauerbetrieb nach Norm"],
+      ["Zentrale Abluftanlage", "ein Gerät saugt aus mehreren Räumen ab, Zuluft über Außenluftdurchlässe", "Mehrfamilienhäuser, mehrere innenliegende Räume"],
+      ["Dezentrale Lüftung mit Wärmerückgewinnung", "Geräte in der Außenwand tauschen Luft und holen Wärme zurück", "Bad mit Außenwand, Sanierung ohne Kanäle"],
+      ["Kontrollierte Wohnraumlüftung", "zentrale Anlage für die ganze Wohnung mit Wärmerückgewinnung", "Neubau, Kernsanierung"]
+    ] },
+    { "type": "callout", "variant": "info", "title": "Elektroanschluss und Brandschutz", "text": "Badlüfter brauchen einen Stromanschluss, oft gekoppelt mit dem Lichtschalter. Den Anschluss setzt eine Elektrofachkraft unter Beachtung der Schutzbereiche im Bad. Führt der Abluftkanal durch Decken oder in einen gemeinsamen Schacht, gelten zusätzlich Brandschutzanforderungen [PRÜFEN: Brandschutzanforderungen bei Abluftschächten nach Landesbauordnung]." },
+    { "type": "p", "text": "Wann eine Wohnraumlüftung für das ganze Haus sinnvoll ist, zentral oder dezentral, erklärt der Ratgeber [kontrollierte Wohnraumlüftung](/ratgeber/haustechnik/kontrollierte-wohnraumlueftung). Planung und Einbau übernehmen wir im Bereich [Lüftung, Klima- und Kältetechnik](/leistungen/lueftung-klima-und-kaeltetechnik)." },
+
+    { "type": "h2", "id": "lueftungskonzept", "text": "Wann ein Lüftungskonzept nötig ist" },
+    { "type": "p", "text": "Neue Fenster sind dicht. Das spart Heizenergie, nimmt aber den unkontrollierten Luftaustausch über alte Fugen weg, der früher einen Teil der Feuchte abtransportiert hat. Deshalb fordert DIN 1946-6 ein Lüftungskonzept {{f:din1946-6-lueftungskonzept}}. Es prüft, ob der Luftaustausch zum Feuchteschutz ohne Zutun der Bewohner reicht, und legt sonst lüftungstechnische Maßnahmen fest." },
+    { "type": "p", "text": "Für Sie heißt das: Werden im Zuge einer Sanierung auch Fenster getauscht, sprechen Sie das Thema Lüftung frühzeitig an. Ein Badlüfter mit Feuchtesteuerung ist im Bad oft schon Teil der Lösung." },
+
+    { "type": "h2", "id": "warm-halten", "text": "Warme Flächen: Heizen gegen Schimmel" },
+    { "type": "p", "text": "Feuchte schlägt sich dort nieder, wo es kalt ist. Ein gut beheiztes Bad mit warmen Wandoberflächen ist deshalb weniger schimmelanfällig. Wichtig ist auch, dass das Bad nach dem Lüften wieder aufgeheizt wird – ein auskühlendes Bad mit feuchten Fugen ist die ungünstigste Kombination." },
+    { "type": "ul", "items": [
+      "**Heizkörper an der Außenwand** gleicht kalte Flächen aus. Welche Größe nötig ist, erklärt der Ratgeber [Badheizkörper](/ratgeber/bad/badheizkoerper).",
+      "**Fußbodenheizung** trocknet den Boden nach dem Duschen schneller ab.",
+      "**Badtür geschlossen halten,** wenn das Bad wärmer ist als der Flur, damit die feuchte Luft nicht in kühlere Räume zieht."
+    ] },
+
+    { "type": "h2", "id": "sanierung", "text": "Schimmel vorbeugen bei der Badsanierung" },
+    { "type": "p", "text": "Eine Sanierung ist die beste Gelegenheit, die Ursachen dauerhaft zu beheben. Darauf achten wir in der Planung:" },
+    { "type": "checklist", "title": "Schimmelschutz bei der Badsanierung", "items": [
+      "Abdichtung in Dusch- und Wannenbereichen nach den anerkannten Regeln – erklärt im Glossar unter [Abdichtung im Bad](/glossar/abdichtung-im-bad)",
+      "Lüfter mit Nachlauf oder Feuchtesensor einplanen, auch wenn ein Fenster vorhanden ist",
+      "Überströmöffnung an der Tür, damit Zuluft nachströmen kann",
+      "Bodengleiche Dusche mit gutem Gefälle, damit kein Wasser stehen bleibt",
+      "Glasabtrennung statt Vorhang – lässt sich abziehen und trocknet schneller",
+      "Großformatige Fliesen oder fugenlose Flächen reduzieren die Fugenlänge",
+      "Silikonfugen als Wartungsfugen verstehen und bei Rissen oder Verfärbung erneuern lassen"
+    ] },
+    { "type": "p", "text": "Wie Lüftung, Abdichtung und Oberflächen in den Bauablauf passen, zeigt der Ratgeber [Ablauf und Dauer einer Badsanierung](/ratgeber/bad/badsanierung-ablauf-dauer). Was Lüfter und Abdichtung im Gesamtbudget ausmachen, steht im Ratgeber [Badsanierung Kosten](/ratgeber/bad/badsanierung-kosten). Pflegeleichte Oberflächen, die gerade gefragt sind, ordnet der Ratgeber [Badtrends](/ratgeber/bad/badtrends) ein." },
+    { "type": "praxis", "text": null },
+
+    { "type": "h2", "id": "schimmel-entfernen", "text": "Schimmel schon da: was Sie selbst tun können" },
+    { "type": "p", "text": "Laut Umweltbundesamt können Sie {{f:uba-schimmel-selbst}} selbst entfernen – sofern Sie nicht allergisch auf Schimmelpilze reagieren, keine chronische Atemwegserkrankung und kein geschwächtes Immunsystem haben. Größerer Befall oder Befall ohne erkennbare Ursache gehört in die Hand eines Fachbetriebs." },
+    { "type": "ol", "items": [
+      "Schutz tragen: Handschuhe, Atemschutzmaske und Schutzbrille.",
+      "Befallene Stellen nie trocken abreiben, damit sich keine Sporen in der Luft verteilen.",
+      "Glatte Flächen feucht reinigen, zum Beispiel mit 70- bis 80-prozentigem Ethylalkohol [PRÜFEN: Reinigungsempfehlung im UBA-Schimmelleitfaden abgleichen].",
+      "Verschimmelte Silikonfugen nicht reinigen, sondern herausschneiden und neu ziehen lassen.",
+      "Ursache beseitigen – sonst kommt der Schimmel zurück."
+    ] },
+    { "type": "p", "text": "Den vollständigen Überblick über Planung, Kosten und Ablauf eines neuen Bades gibt der [Ratgeber Badsanierung](/ratgeber/bad); wie wir Bäder im Unterallgäu modernisieren, zeigt die Seite [Badmodernisierung](/leistungen/bad/badmodernisierung)." }
+  ],
+  "faq": [
+    { "question": "Wie lange sollte man nach dem Duschen lüften?", "answer": "Mit weit geöffnetem Fenster einige Minuten, in der Heizperiode laut Umweltbundesamt etwa fünf Minuten pro Lüftung. Gekippte Fenster bringen kaum Luftaustausch und kühlen die Laibung aus. Ziehen Sie zusätzlich Wasser von Fliesen und Glas ab." },
+    { "question": "Wie lüfte ich ein Bad ohne Fenster?", "answer": "Über einen Abluftventilator, der nach DIN 18017-3 ausgelegt ist. Er läuft mit dem Licht an und hat einen Nachlauf oder schaltet über einen Feuchtesensor. Damit er wirkt, muss Luft über einen Türspalt oder ein Lüftungsgitter nachströmen können." },
+    { "question": "Welche Luftfeuchtigkeit ist im Bad normal?", "answer": "Direkt nach dem Duschen ist eine sehr hohe Luftfeuchte normal. Entscheidend ist, wie schnell sie wieder sinkt. Das Umweltbundesamt empfiehlt für Wohnräume 40 bis 60 Prozent relative Luftfeuchte; ein Hygrometer zeigt, ob das nach dem Lüften erreicht wird." },
+    { "question": "Warum schimmeln Silikonfugen so schnell?", "answer": "Sie werden bei jedem Duschen nass, Seifenreste dienen als Nährboden, und Silikon ist ein weiches Material, in das Schimmel einwachsen kann. Verfärbte Silikonfugen lassen sich nicht dauerhaft reinigen und sollten erneuert werden." },
+    { "question": "Reicht ein Badlüfter, oder brauche ich eine Wohnraumlüftung?", "answer": "Für das Bad allein reicht meist ein guter Einzelraumlüfter. Eine Wohnraumlüftung lohnt sich, wenn die ganze Wohnung betroffen ist, nach einem Fenstertausch ein Lüftungskonzept Maßnahmen verlangt oder bei Neubau und Kernsanierung." },
+    { "question": "Darf ich Schimmel im Bad selbst entfernen?", "answer": "Kleinen, oberflächlichen Befall unter etwa 0,5 Quadratmetern können Sie laut Umweltbundesamt selbst entfernen, wenn Sie gesund sind und sich schützen. Bei größerem Befall oder unklarer Ursache sollte ein Fachbetrieb hinzugezogen werden." }
+  ],
+  "sources": [
+    { "title": "Umweltbundesamt: Wie lüfte ich richtig? Tipps und Tricks zur Schimmelvermeidung", "url": "https://www.umweltbundesamt.de/themen/gesundheit/umwelteinfluesse-auf-den-menschen/schimmel/wie-luefte-ich-richtig-tipps-tricks-zur", "accessedOn": "2026-12-07" },
+    { "title": "Umweltbundesamt: Leitfaden zur Vorbeugung, Erfassung und Sanierung von Schimmelbefall in Gebäuden", "url": "https://www.umweltbundesamt.de/publikationen/leitfaden-zur-vorbeugung-erfassung-sanierung-von", "accessedOn": "2026-12-07" },
+    { "title": "Umweltbundesamt: Häufige Fragen bei Schimmelbefall", "url": "https://www.umweltbundesamt.de/themen/gesundheit/umwelteinfluesse-auf-den-menschen/schimmel/haeufige-fragen-bei-schimmelbefall", "accessedOn": "2026-12-07" },
+    { "title": "Verbraucherzentrale: Was müssen Sie für die Planung einer Lüftungsanlage wissen?", "url": "https://www.verbraucherzentrale.de/wissen/energie/energetische-sanierung/was-muessen-sie-fuer-die-planung-einer-lueftungsanlage-wissen-5411", "accessedOn": "2026-12-07" },
+    { "title": "BauNetz Wissen: Geforderte Mindestvolumenströme für Bäder (DIN 18017-3)", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/heizung---lueftung/geforderte-mindestvolumenstroeme-fuer-baeder-172824", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Ratgeber Badsanierung", "href": "/ratgeber/bad", "text": "Planung, Kosten und Ablauf im Überblick" },
+    { "label": "Kontrollierte Wohnraumlüftung", "href": "/ratgeber/haustechnik/kontrollierte-wohnraumlueftung", "text": "Zentral oder dezentral" },
+    { "label": "Lüftung, Klima- und Kältetechnik", "href": "/leistungen/lueftung-klima-und-kaeltetechnik", "text": "Planung und Einbau im Unterallgäu" },
+    { "label": "Badheizkörper", "href": "/ratgeber/bad/badheizkoerper", "text": "Warme Flächen gegen Kondensat" },
+    { "label": "Badmodernisierung mit Axtner", "href": "/leistungen/bad/badmodernisierung", "text": "Planung, Gewerke und Montage aus einer Hand" }
+  ],
+  "cta": "bad-budget",
+  "disclaimer": false,
+  "noindex": false
+}

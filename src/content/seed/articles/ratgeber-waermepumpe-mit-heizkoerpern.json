@@ -1,0 +1,101 @@
+{
+  "slug": "ratgeber/waermepumpe/mit-heizkoerpern",
+  "kind": "cluster",
+  "cluster": "waermepumpe",
+  "title": "Wärmepumpe mit Heizkörpern: Geht das? | Axtner",
+  "description": "Eine Wärmepumpe braucht nicht zwingend Fußbodenheizung. So prüfen Sie Ihre Heizkörper und welche einzeln getauscht werden sollten.",
+  "h1": "Wärmepumpe mit Heizkörpern betreiben",
+  "navLabel": "Wärmepumpe mit Heizkörpern",
+  "eyebrow": "Ratgeber · Wärmepumpe",
+  "lead": "Ja, Sie können eine Wärmepumpe mit Heizkörpern betreiben, auch mit ganz normalen – vorausgesetzt, diese bekommen Ihr Haus an kalten Tagen mit einer Vorlauftemperatur von {{f:wp-vorlauf}} oder weniger warm. Meist reicht es, die zwei oder drei Räume mit den knappsten Heizkörpern zu finden und dort gezielt größere Modelle einzubauen. Eine Fußbodenheizung im ganzen Haus ist dafür nicht nötig.",
+  "primaryKeyword": "Wärmepumpe mit Heizkörpern",
+  "secondaryKeywords": ["Wärmepumpe ohne Fußbodenheizung", "Niedertemperatur-Heizkörper", "Heizkörper für Wärmepumpe", "Wärmepumpe Heizkörper zu klein"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-waermepumpe-mit-heizkoerpern", "alt": "Großer weißer Flachheizkörper unter einem Fenster in einem hellen Wohnzimmer mit Eichenparkett" },
+  "body": [
+    { "type": "h2", "id": "kurzantwort", "text": "Warum die Vorlauftemperatur entscheidet, nicht der Heizkörpertyp" },
+    { "type": "p", "text": "Die Vorlauftemperatur ist die Temperatur, mit der das Heizungswasser zu den Heizkörpern fließt. Alte Gas- und Ölheizungen laufen oft mit deutlich höheren Temperaturen, als das Haus bräuchte, weil das für einen Kessel kaum einen Unterschied macht. Für eine Wärmepumpe ist es ein großer: Je höher sie das Wasser erhitzen muss, desto mehr Strom braucht sie dafür. Jedes Grad weniger Vorlauf verbessert die Effizienz um {{f:wp-effizienz-je-kelvin}}." },
+    { "type": "p", "text": "Ob ein Heizkörper zur Wärmepumpe passt, hängt deshalb nicht von seiner Bauart ab, sondern davon, ob er bei niedriger Temperatur genug Wärme an den Raum abgibt. Ein großer Plattenheizkörper unter dem Fenster schafft das oft problemlos, ein kleiner Heizkörper in einem Raum mit großer Glasfläche nicht. Mehr zum Begriff im Glossar unter [Vorlauftemperatur](/glossar/vorlauftemperatur)." },
+
+    { "type": "h2", "id": "leistung", "text": "Wie viel Wärme ein Heizkörper bei niedriger Temperatur abgibt" },
+    { "type": "p", "text": "Hersteller geben die Leistung eines Heizkörpers als Normwärmeleistung bei 75/65/20 °C an: 75 °C Vorlauf, 65 °C Rücklauf, 20 °C Raumtemperatur. Bei niedrigeren Temperaturen sinkt die Leistung überproportional, nämlich {{f:heizkoerper-leistung-nt}}." },
+    { "type": "table", "caption": "Rechenbeispiel: Heizkörper mit 1.500 W Normwärmeleistung", "head": ["Systemtemperaturen (Vorlauf/Rücklauf/Raum)", "Ungefähre Leistung", "Reicht für einen Raum mit …"], "rows": [
+      ["75/65/20 °C (Norm)", "1.500 W", "1.500 W Heizlast"],
+      ["55/45/20 °C", "rund 770 W", "etwa der Hälfte"],
+      ["45/35/20 °C", "rund 450 W", "knapp einem Drittel"]
+    ], "note": "Rechenbeispiel mit Heizkörperexponent 1,3; die genauen Werte stehen in den Leistungstabellen des Herstellers." },
+    { "type": "p", "text": "Das klingt zunächst ernüchternd. In der Praxis sind viele Heizkörper in Bestandshäusern aber deutlich größer, als sie sein müssten: Sie wurden einst für ein ungedämmtes Haus mit Sicherheitszuschlag ausgelegt. Seitdem sind oft Fenster getauscht, das Dach gedämmt oder die Fassade saniert worden. Die Heizlast ist gesunken, die Heizkörper sind geblieben. Genau diese Reserve nutzt die Wärmepumpe." },
+
+    { "type": "h2", "id": "pruefen", "text": "So prüfen Sie Ihre Heizkörper selbst" },
+    { "type": "p", "text": "Den zuverlässigsten Test liefert Ihr Haus selbst, und zwar im Winter mit der bestehenden Heizung. So gehen Sie vor:" },
+    { "type": "steps", "items": [
+      { "title": "Alle Thermostatventile voll öffnen", "text": "Stellen Sie die Thermostate in den Wohnräumen auf die höchste Stufe, damit nicht die Ventile, sondern die Vorlauftemperatur die Raumtemperatur bestimmt." },
+      { "title": "Vorlauftemperatur schrittweise senken", "text": "Verringern Sie an einem kalten Tag die Vorlauftemperatur oder die Heizkurve Ihres Kessels in kleinen Schritten, etwa um 5 °C pro Tag. Notieren Sie Außentemperatur und Vorlauf." },
+      { "title": "Kritische Räume beobachten", "text": "Achten Sie darauf, welche Räume zuerst nicht mehr warm werden. Häufig sind das Bad, Eckzimmer und Räume mit großen Fenstern." },
+      { "title": "Ergebnis festhalten", "text": "Bleiben alle Räume bei rund {{f:wp-vorlauf}} Vorlauf an einem kalten Tag warm, sind Ihre Heizkörper gut geeignet. Fallen nur einzelne Räume ab, wissen Sie, wo nachgebessert werden muss." }
+    ] },
+    { "type": "callout", "variant": "tip", "title": "Tipp: Heizkurve statt Festwert", "text": "Moderne Kessel regeln die Vorlauftemperatur über eine [Heizkurve](/glossar/heizkurve) nach der Außentemperatur. Senken Sie die Kurve über eine ganze Kälteperiode ab. So sehen Sie, ob das Haus auch an den kältesten Tagen mitkommt, und nicht nur an milden." },
+    { "type": "p", "text": "Ergänzend lohnt eine rechnerische Prüfung: Fachbetriebe ermitteln mit einer raumweisen Heizlastberechnung nach DIN EN 12831, wie viel Wärme jeder Raum braucht, und vergleichen das mit der Leistung des vorhandenen Heizkörpers bei der geplanten Vorlauftemperatur. Wie das funktioniert, erklärt der Artikel [Heizlast berechnen](/ratgeber/heizung/heizlast-berechnen)." },
+    { "type": "checklist", "title": "Checkliste: Was Sie für die Prüfung notieren sollten", "items": [
+      "Raum, Fläche und Lage (Eckraum, Dachgeschoss, Nordseite)",
+      "Typ und Maße jedes Heizkörpers (Bauhöhe, Baulänge, Anzahl der Platten und Lamellen)",
+      "Fenster: Größe und Alter, Einfach- oder Mehrfachverglasung",
+      "Gewünschte Raumtemperatur, besonders im Bad",
+      "Ergebnis des Absenkversuchs: bei welcher Vorlauftemperatur der Raum noch warm wurde",
+      "Auffälligkeiten wie Heizkörper, die oben warm und unten kalt bleiben"
+    ] },
+
+    { "type": "h2", "id": "nachruesten", "text": "Welche Heizkörper sollten getauscht werden?" },
+    { "type": "p", "text": "Getauscht werden nur die Heizkörper, die bei der Zieltemperatur zu wenig leisten. Für den Ersatz gibt es mehrere Möglichkeiten:" },
+    { "type": "table", "caption": "Optionen für Räume mit zu kleinen Heizkörpern", "head": ["Lösung", "Wie sie hilft", "Geeignet für", "Zu beachten"], "rows": [
+      ["Größerer Plattenheizkörper", "mehr Fläche und mehr Platten (z. B. Typ 33 statt Typ 22) erhöhen die Leistung", "die meisten Wohnräume", "passt nicht immer in die vorhandene Nische; Anschlüsse eventuell versetzen"],
+      ["Gebläsekonvektor (Wärmepumpen-Heizkörper)", "kleiner Lüfter verstärkt die Wärmeabgabe bei niedrigem Vorlauf deutlich", "Räume mit wenig Wandfläche", "braucht Stromanschluss, leises Betriebsgeräusch; teils auch zum Kühlen nutzbar"],
+      ["Wand- oder Deckenheizung", "große Flächen geben auch bei sehr niedrigem Vorlauf viel Wärme ab", "Sanierung einzelner Räume", "höherer Aufwand, Putz- oder Trockenbauarbeiten"],
+      ["Fußbodenheizung nachrüsten", "größte Heizfläche, sehr niedrige Vorlauftemperatur möglich", "Räume, in denen ohnehin der Boden erneuert wird", "Aufbauhöhe und Kosten; siehe [Fußbodenheizung nachrüsten](/ratgeber/heizung/fussbodenheizung-nachruesten)"]
+    ] },
+    { "type": "p", "text": "Ein häufiger Sonderfall ist das Bad. Dort wird es wärmer gewünscht als im Wohnzimmer, und der Handtuchheizkörper hat oft wenig Leistung. Abhilfe schafft ein größerer Badheizkörper, eine kleine Fußbodenheizungsfläche oder ein zusätzlicher elektrischer Heizstab für die kurzen Spitzen am Morgen." },
+    { "type": "p", "text": "Wie Sie die passende Größe bestimmen und welche Bauarten es gibt, erklärt der Artikel [Heizkörper austauschen](/ratgeber/heizung/heizkoerper-austauschen). Die Kosten je Heizkörper liegen bei uns bei {{f:preis-heizkoerper-tausch}}; der Preis hängt von Größe, Anschluss und Wandbeschaffenheit ab." },
+
+    { "type": "h2", "id": "abgleich", "text": "Hydraulischer Abgleich und Rohrnetz nicht vergessen" },
+    { "type": "p", "text": "Selbst ausreichend große Heizkörper helfen wenig, wenn sie nicht gleichmäßig durchströmt werden. Ohne hydraulischen Abgleich bekommen die Heizkörper nahe am Wärmeerzeuger zu viel Wasser, die entfernten zu wenig. Die Folge: Die Vorlauftemperatur wird angehoben, bis auch der letzte Raum warm wird, und die Wärmepumpe arbeitet ineffizient. Der [hydraulische Abgleich](/ratgeber/heizung/hydraulischer-abgleich) gehört deshalb zu jedem Wärmepumpenprojekt." },
+    { "type": "ul", "items": [
+      "**Voreinstellbare Ventile:** Alte Thermostatventile ohne Voreinstellung müssen meist getauscht werden.",
+      "**Einrohrheizung:** In manchen Häusern der 1960er- und 1970er-Jahre sind die Heizkörper hintereinandergeschaltet. Hier kommt am letzten Heizkörper deutlich weniger Temperatur an. Das muss bei der Planung gesondert betrachtet werden.",
+      "**Rohrquerschnitte:** Bei niedrigerer Spreizung zwischen Vor- und Rücklauf fließt mehr Wasser durch die Leitungen. Sehr dünne Rohre können zum Engpass werden.",
+      "**Wassermenge:** Viele Wärmepumpen brauchen ein Mindestvolumen im Heizkreis, etwa für den Abtaubetrieb. Ob ein [Pufferspeicher](/glossar/pufferspeicher) nötig ist, klärt die Planung."
+    ] },
+
+    { "type": "h2", "id": "foerderung", "text": "Förderung für neue Heizkörper" },
+    { "type": "p", "text": "Werden Heizkörper im Zuge des Heizungstauschs angepasst, können die Kosten als Umfeldmaßnahme in die Förderung der neuen Heizung einfließen [PRÜFEN: Heizkörpertausch als Umfeldmaßnahme in KfW 458 nach Reform 2026]. Als eigenständige Maßnahme kommt die Heizungsoptimierung beim BAFA infrage:" },
+    { "type": "programs", "ids": ["kfw-458", "bafa-heizungsoptimierung"] },
+    { "type": "p", "text": "Wichtig: Für geförderte Wärmepumpen gilt eine rechnerische Mindest-Jahresarbeitszahl von {{f:beg-wp-jaz-min}}. Niedrigere Vorlauftemperaturen durch passende Heizkörper helfen, diese Anforderung sicher zu erfüllen. Mehr zu den Kennzahlen im Artikel [JAZ, COP und SCOP erklärt](/ratgeber/waermepumpe/jaz-cop-erklaert), alle Kosten im Überblick unter [Wärmepumpe: Kosten im Detail](/ratgeber/waermepumpe/kosten)." },
+    { "type": "praxis", "text": null },
+    { "type": "p", "text": "Wir prüfen Ihre Heizkörper raumweise und tauschen nur dort, wo es nötig ist. Wie wir Wärmepumpen planen und einbauen, lesen Sie auf der Seite [Regenerativ heizen](/leistungen/heizung/regenerativ-heizen). Wann eine Wärmepumpe im älteren Haus generell passt, erklärt der Artikel [Wärmepumpe im Altbau](/ratgeber/waermepumpe/altbau); den Gesamtüberblick bietet der [Wärmepumpen-Ratgeber](/ratgeber/waermepumpe). Damit die Anlage effizient bleibt, gehört auch eine regelmäßige Kontrolle dazu: siehe [Wärmepumpe warten](/ratgeber/waermepumpe/wartung)." }
+  ],
+  "faq": [
+    { "question": "Brauche ich für eine Wärmepumpe eine Fußbodenheizung?", "answer": "Nein. Eine Fußbodenheizung erleichtert sehr niedrige Vorlauftemperaturen, ist aber keine Voraussetzung. Entscheidend ist, ob Ihre Heizkörper die Räume an kalten Tagen mit einem Vorlauf von {{f:wp-vorlauf}} oder weniger warm bekommen. Oft genügt es, einzelne Heizkörper zu tauschen." },
+    { "question": "Wie erkenne ich, ob meine Heizkörper zu klein sind?", "answer": "Senken Sie im Winter die Vorlauftemperatur Ihrer bestehenden Heizung schrittweise ab und öffnen Sie alle Thermostate voll. Räume, die dabei zuerst kalt werden, haben im Verhältnis zur Heizlast zu kleine Heizkörper. Eine raumweise Heizlastberechnung bestätigt das Ergebnis." },
+    { "question": "Was sind Niedertemperatur-Heizkörper?", "answer": "So werden Heizkörper bezeichnet, die bei niedrigen Vorlauftemperaturen viel Wärme abgeben, etwa große Plattenheizkörper mit mehreren Platten oder Heizkörper mit eingebautem Lüfter. Technisch ist es kein geschützter Begriff; maßgeblich ist die Leistung bei Ihrer geplanten Vorlauftemperatur." },
+    { "question": "Müssen alle Heizkörper getauscht werden?", "answer": "Fast nie. In vielen Bestandshäusern reichen die meisten Heizkörper aus, weil sie früher großzügig ausgelegt wurden und das Haus inzwischen besser gedämmt ist. Getauscht werden nur die Heizkörper in Räumen, die bei der Zieltemperatur nicht warm werden." },
+    { "question": "Sind Heizkörper mit Lüfter laut?", "answer": "Gebläsekonvektoren haben einen kleinen Lüfter, der im Normalbetrieb leise läuft, aber hörbar sein kann. Im Schlafzimmer achten Sie deshalb auf ein Modell mit sehr niedriger Drehzahl oder setzen auf einen größeren Plattenheizkörper ohne Lüfter." }
+  ],
+  "sources": [
+    { "title": "Fraunhofer ISE: Wärmepumpen in Bestandsgebäuden (Feldmessungen)", "url": "https://www.ise.fraunhofer.de/de/forschungsprojekte/wpsmart-im-bestand.html", "accessedOn": "2026-12-07" },
+    { "title": "KfW: Heizungsförderung für Privatpersonen (458)", "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/", "accessedOn": "2026-12-07" },
+    { "title": "BAFA: Bundesförderung für effiziente Gebäude, Einzelmaßnahmen", "url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/effiziente_gebaeude_node.html", "accessedOn": "2026-12-07" }  ],
+  "related": [
+    { "label": "Wärmepumpe: der große Ratgeber", "href": "/ratgeber/waermepumpe", "text": "Technik, Kosten, Förderung und Planung" },
+    { "label": "Wärmepumpe im Altbau", "href": "/ratgeber/waermepumpe/altbau", "text": "Wann es ohne Komplettsanierung funktioniert" },
+    { "label": "Heizkörper austauschen", "href": "/ratgeber/heizung/heizkoerper-austauschen", "text": "Größe bestimmen und Bauart wählen" },
+    { "label": "Heizlast-Rechner", "href": "/rechner/heizlast-schaetzung", "text": "Heizleistung Ihres Hauses grob schätzen" },
+    { "label": "Regenerativ heizen mit Axtner", "href": "/leistungen/heizung/regenerativ-heizen", "text": "Wärmepumpe planen und einbauen lassen" },
+    { "label": "Heizungsanfrage-Assistent", "href": "/leistungen/planungshilfen/heizungsanfrage-assistent", "text": "In drei Schritten zur Anfrage" }
+  ],
+  "cta": "heizung-assistent",
+  "disclaimer": true,
+  "noindex": false
+}

@@ -1,0 +1,52 @@
+/* Leistungen hero "Durch das Wort hinein": one huge word on stone, the workshop photo visible only through its letters.
+   Scrolling (one screen) zooms through the word into the photo; then the promise appears over it.
+   WortZoom.tsx writes the progress as --p (0…1) and sets data-zoom="on"; from a quarter on the dive finishes on its own.
+   Without JavaScript, with reduced motion or "Reduziert": the still first view (word filled with the photo, text below). */
+
+.frame { position: relative; overflow: hidden; min-height: min(92svh, 60rem); }
+.after { display: none; }
+
+.zoom[data-zoom="on"] { --p: 0; height: 170svh; }
+/* pinned below the sticky header (4 rem when scrolled), so the bottom of the frame is never cut off */
+.zoom[data-zoom="on"] .frame { position: sticky; top: 4rem; height: calc(100svh - 4rem); min-height: 0; }
+
+/* the stone fades from the first scroll on while the word grows; gone at 70 % */
+.zoom[data-zoom="on"] .mask {
+  transform-origin: 50% 50%;
+  transform: scale(calc(1 + 15 * var(--p)));
+  opacity: clamp(0, 1 - var(--p) / 0.7, 1);
+  will-change: transform, opacity;
+}
+/* first-view text leaves in the first 22 % */
+.zoom[data-zoom="on"] .copy {
+  opacity: clamp(0, 1 - var(--p) / 0.22, 1);
+  transform: translateY(calc(-2.5rem * min(var(--p) / 0.22, 1)));
+}
+/* once it has faded, its links must not be clickable over the photo */
+.zoom[data-zoom="on"][data-deep] .copy { visibility: hidden; }
+/* the photo settles from slightly zoomed in */
+.zoom[data-zoom="on"] .photo :global(img) { transform: scale(calc(1.18 - 0.18 * var(--p))); }
+/* ───────── the final scene, built up between 60 % and 100 % ───────── */
+.zoom[data-zoom="on"] .after {
+  display: flex;
+  opacity: clamp(0, (var(--p) - 0.6) / 0.15, 1);
+}
+/* hidden (and out of the tab order) until it is there */
+.zoom[data-zoom="on"]:not([data-open]) .after { visibility: hidden; }
+
+/* three entrances one after another: eyebrow + first line, italic line, the card */
+.in1, .in2, .in3 { --t: 0; opacity: var(--t); transform: translateY(calc(2.5rem * (1 - var(--t)))); }
+.zoom[data-zoom="on"] .in1 { --t: clamp(0, (var(--p) - 0.64) / 0.14, 1); }
+.zoom[data-zoom="on"] .in2 { --t: clamp(0, (var(--p) - 0.72) / 0.14, 1); }
+.zoom[data-zoom="on"] .in3 { --t: clamp(0, (var(--p) - 0.8) / 0.16, 1); }
+
+/* "1975": outlined figure that drifts in from the right */
+.year {
+  -webkit-text-stroke: 1.5px rgb(248 247 244 / 0.35);
+  opacity: clamp(0, (var(--p) - 0.62) / 0.3, 1);
+  transform: translateX(calc(12% * (1 - clamp(0, (var(--p) - 0.62) / 0.38, 1))));
+}
+
+/* the pipe draws across, then the red drop lands */
+.pipe { transform-origin: left; transform: scaleX(clamp(0, (var(--p) - 0.66) / 0.26, 1)); }
+.dot { opacity: clamp(0, (var(--p) - 0.92) / 0.06, 1); }

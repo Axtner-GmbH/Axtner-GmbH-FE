@@ -1,0 +1,125 @@
+{
+  "preis-bad-gaeste-wc": { "value": null, "label": "Richtwert Sanierung Gäste-WC inkl. Montage (Axtner-Preisdaten)", "stand": "12/2026", "verified": false, "source": null, "note": "Axtner-Preisdaten" },
+  "preis-bad-bis-8qm": { "value": null, "label": "Richtwert Komplettsanierung Bad bis 8 m² inkl. aller Gewerke (Axtner-Preisdaten)", "stand": "12/2026", "verified": false, "source": null, "note": "Axtner-Preisdaten" },
+  "preis-bad-8-15qm": { "value": null, "label": "Richtwert Komplettsanierung Bad 8 bis 15 m² inkl. aller Gewerke (Axtner-Preisdaten)", "stand": "12/2026", "verified": false, "source": null, "note": "Axtner-Preisdaten" },
+  "preis-bad-ueber-15qm": { "value": null, "label": "Richtwert Komplettsanierung Bad über 15 m² inkl. aller Gewerke (Axtner-Preisdaten)", "stand": "12/2026", "verified": false, "source": null, "note": "Axtner-Preisdaten" },
+  "preis-bad-teilsanierung": { "value": null, "label": "Richtwert Teilsanierung Bad, z. B. Wanne gegen Dusche, Anschlüsse bleiben (Axtner-Preisdaten)", "stand": "12/2026", "verified": false, "source": null, "note": "Axtner-Preisdaten" },
+  "preis-bad-pro-qm": { "value": null, "label": "Grober Richtwert Komplettsanierung je m² Bodenfläche (Axtner-Preisdaten)", "stand": "12/2026", "verified": false, "source": null, "note": "Axtner-Preisdaten" },
+  "preis-bad-rueckbau": { "value": null, "label": "Richtwert Rückbau und Entsorgung eines Bades (Axtner-Preisdaten)", "stand": "12/2026", "verified": false, "source": null, "note": "Axtner-Preisdaten" },
+  "preis-bad-rohinstallation": { "value": null, "label": "Richtwert Rohinstallation Wasser/Abwasser inkl. Vorwandelemente (Axtner-Preisdaten)", "stand": "12/2026", "verified": false, "source": null, "note": "Axtner-Preisdaten" },
+  "preis-bad-fliesen": { "value": null, "label": "Richtwert Abdichtung und Fliesenarbeiten je m² inkl. Material (Axtner-Preisdaten)", "stand": "12/2026", "verified": false, "source": null, "note": "Axtner-Preisdaten" },
+  "preis-bad-ausstattung": { "value": null, "label": "Richtwert Sanitärobjekte, Armaturen und Möbel je Ausstattungslinie (Axtner-Preisdaten)", "stand": "12/2026", "verified": false, "source": null, "note": "Axtner-Preisdaten" },
+  "preis-bodengleiche-dusche": { "value": null, "label": "Richtwert Einbau bodengleiche Dusche inkl. Ablauf, Abdichtung und Fliesen (Axtner-Preisdaten)", "stand": "12/2026", "verified": false, "source": null, "note": "Axtner-Preisdaten" },
+  "pflege-40-mehrere": {
+    "value": "bis zum Vierfachen des Einzelbetrags je Maßnahme",
+    "label": "Zuschuss der Pflegekasse, wenn mehrere Pflegebedürftige in einer Wohnung leben (§ 40 Abs. 4 SGB XI)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "Bundesgesundheitsministerium – Zuschüsse zur Wohnungsanpassung", "url": "https://www.bundesgesundheitsministerium.de/pflege-zu-hause/zuschuesse-zur-wohnungsanpassung.html" },
+    "note": "Beim Stand 4.180 € je Person entspricht das bis zu 16.720 €. Gegen § 40 SGB XI prüfen."
+  },
+  "din18040-ueberlagerung": {
+    "value": "Bewegungsflächen dürfen sich überlagern; ein niveaugleicher Duschplatz darf Teil der Bewegungsfläche sein",
+    "label": "Überlagerung von Bewegungsflächen im Bad nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen", "url": "https://nullbarriere.de/din18040-2-bad.htm" }
+  },
+  "din18040-dusche-niveau": {
+    "value": "stufenlos; Absenkung höchstens 2 cm, nur mit abgeschrägtem Übergang",
+    "label": "Niveaugleicher Duschplatz nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen", "url": "https://nullbarriere.de/din18040-2-bad.htm" }
+  },
+  "din18040-wc-seite": {
+    "value": "rollstuhlgerecht: auf einer Seite 90 cm breit und 70 cm tief, auf der anderen 30 cm; sonst mindestens 20 cm zu Wänden und Objekten",
+    "label": "Seitliche Abstände und Bewegungsflächen am WC nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen", "url": "https://nullbarriere.de/din18040-2-bad.htm" }
+  },
+  "din18040-wc-hoehe": {
+    "value": "46 bis 48 cm einschließlich Sitz",
+    "label": "Sitzhöhe WC im rollstuhlgerechten Bad nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen", "url": "https://nullbarriere.de/din18040-2-bad.htm" },
+    "note": "Wert in der Praxis umstritten; mit Rollstuhlnutzern individuell abstimmen."
+  },
+  "din18040-wc-tiefe": {
+    "value": "70 cm von der Beckenvorderkante bis zur Wand; Rückenstütze 55 cm hinter der Vorderkante",
+    "label": "Tiefe des WC-Beckens und Rückenstütze (rollstuhlgerecht) nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen", "url": "https://nullbarriere.de/din18040-2-bad.htm" }
+  },
+  "din18040-griffe": {
+    "value": "Oberkante 28 cm über Sitzhöhe, lichter Abstand 65 bis 70 cm, belastbar mit 1 kN am Griffende",
+    "label": "Stützklappgriffe am WC (rollstuhlgerecht) nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen", "url": "https://nullbarriere.de/din18040-2-bad.htm" }
+  },
+  "din18040-waschtisch": {
+    "value": "Oberkante höchstens 80 cm, unterfahrbar mit Beinfreiraum",
+    "label": "Waschtisch im rollstuhlgerechten Bad nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen", "url": "https://nullbarriere.de/din18040-2-bad.htm" },
+    "note": "Maße des Beinfreiraums nur in der Normgrafik; aus dem Normtext ergänzen."
+  },
+  "din18040-spiegel": {
+    "value": "mindestens 100 cm hoch, unmittelbar über dem Waschtisch",
+    "label": "Spiegel für Einsicht im Stehen und Sitzen nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen", "url": "https://nullbarriere.de/din18040-2-bad.htm" }
+  },
+  "din18040-rutsch": {
+    "value": "Bewertungsgruppe B (barfuß) bzw. R 10",
+    "label": "Rutschhemmung des Bodens im Duschplatz (Empfehlung zur DIN 18040-2)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen", "url": "https://nullbarriere.de/din18040-2-bad.htm" },
+    "note": "Verweis auf DGUV Information 207-006 und DGUV Regel 108-003; prüfen."
+  },
+  "din18040-tuer-aufschlag": {
+    "value": "nicht in den Sanitärraum aufschlagend und von außen entriegelbar",
+    "label": "Tür von Bad/WC nach DIN 18040-2",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen", "url": "https://nullbarriere.de/din18040-2-bad.htm" }
+  },
+  "din18040-neufassung": {
+    "value": "Neufassung DIN 18040-2:2027-01 in Vorbereitung",
+    "label": "Stand der Norm DIN 18040-2 (Barrierefreie Wohnungen)",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "nullbarriere.de: DIN 18040-2", "url": "https://nullbarriere.de/din18040-2.htm" },
+    "note": "Prüfen, ob und mit welchen geänderten Maßen die Neufassung erschienen ist."
+  },
+  "din18534-dusche": {
+    "value": "Wassereinwirkungsklasse W2-I (hoch)",
+    "label": "Abdichtung des Bodens einer bodengleichen Dusche im häuslichen Bad nach DIN 18534-1",
+    "stand": "12/2026",
+    "verified": false,
+    "source": null,
+    "note": "Normtext DIN 18534-1 (DIN Media) kostenpflichtig; Zuordnung aus Fachveröffentlichungen. Gegen Norm prüfen."
+  },
+  "gefaelle-dusche": {
+    "value": "meist 1 bis 2 %",
+    "label": "Übliches Gefälle im bodengleichen Duschplatz zum Ablauf",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "nullbarriere.de: DIN 18040-2 – Bad/WC in Wohnungen", "url": "https://nullbarriere.de/din18040-2-bad.htm" },
+    "note": "nullbarriere nennt 0,5 bis 1,5 %, möglichst nicht deutlich über 2 %. Gegen ZDB-Merkblatt/Herstellerangaben prüfen."
+  },
+  "uba-sparduschkopf": {
+    "value": "6 bis 9 Liter pro Minute statt 12 bis 15 Liter",
+    "label": "Durchfluss eines Sparduschkopfs im Vergleich zu einem herkömmlichen Duschkopf",
+    "stand": "12/2026",
+    "verified": false,
+    "source": { "title": "Umweltbundesamt – Bewusster Umgang mit Warmwasser", "url": "https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/bewusster-umgang-warmwasser-schont-umwelt" }
+  }
+}

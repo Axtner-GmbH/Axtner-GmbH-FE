@@ -1,0 +1,36 @@
+/* Selection: the chosen part stays, the rest steps back. Only once the house is assembled. */
+.part {
+  transition: opacity var(--duration-short, 240ms) var(--ease-settle, ease-out);
+}
+.root[data-assembled="true"] .part[data-dim="true"] {
+  opacity: 0.22;
+}
+.flow {
+  transition: opacity var(--duration-medium, 420ms) linear;
+}
+.root[data-assembled="false"] .flow {
+  opacity: 0;
+}
+.dash {
+  stroke-dasharray: 3 9;
+}
+.hit {
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-near="true"] .dash {
+    animation: fluss 0.9s linear infinite;
+  }
+}
+@keyframes fluss {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+/* Large screens: cap the drawing so the section stays compact on the homepage. */
+@media (min-width: 1024px) {
+  .drawing {
+    max-height: 38rem;
+  }
+}

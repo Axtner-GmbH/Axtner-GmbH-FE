@@ -1,0 +1,128 @@
+{
+  "slug": "ratgeber/bad/badsanierung-kosten",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "Badsanierung Kosten: Richtwerte pro m² & Bad | Axtner",
+  "description": "Was ein neues Bad kostet – nach Größe, Ausstattung und Umfang, mit Richtwerten, Kostentreibern und Tipps zum Sparen. Jetzt Preisrahmen berechnen.",
+  "h1": "Was kostet eine Badsanierung?",
+  "navLabel": "Kosten",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Bei den Kosten einer Badsanierung entscheidet weniger die Quadratmeterzahl als der Umfang: Wie viel hinter Wänden und Boden erneuert werden muss, welche Ausstattung Sie wählen und wie viele Gewerke beteiligt sind. Ein kleines Bad mit bodengleicher Dusche und versetzten Anschlüssen kann deshalb mehr kosten als ein großes Bad, in dem alles an seinem Platz bleibt. Hier sehen Sie, aus welchen Positionen sich der Preis zusammensetzt und wo Sie sinnvoll sparen können.",
+  "primaryKeyword": "Badsanierung Kosten",
+  "secondaryKeywords": ["Bad renovieren Kosten pro qm", "Kosten neues Bad", "Badsanierung Preis"],
+  "intent": "commercial/informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-badsanierung-kosten", "alt": "Rohbauzustand eines Badezimmers mit neuen Wasserleitungen und Vorwandelementen vor dem Fliesen" },
+  "body": [
+    { "type": "h2", "id": "richtwerte", "text": "Richtwerte nach Badgröße und Umfang" },
+    { "type": "p", "text": "Die folgenden Richtwerte gelten für eine Ausführung durch einen Fachbetrieb, inklusive Material, Montage und Koordination der Gewerke. Sie geben einen ersten Rahmen, ersetzen aber kein Aufmaß: Erst vor Ort zeigt sich, in welchem Zustand Leitungen, Estrich und Wände sind." },
+    { "type": "table", "caption": "Richtwerte für Badprojekte inklusive Montage", "head": ["Vorhaben", "Richtwert", "Was typischerweise enthalten ist"], "rows": [
+      ["Teilsanierung (z. B. Wanne gegen Dusche)", "{{f:preis-bad-teilsanierung}}", "Rückbau Wanne, Dusche mit Abdichtung, Fliesen ergänzen, Anschlüsse bleiben"],
+      ["Gäste-WC komplett", "{{f:preis-bad-gaeste-wc}}", "Vorwand mit Wand-WC, Handwaschbecken, Fliesen, Licht"],
+      ["Bad bis 8 m² komplett", "{{f:preis-bad-bis-8qm}}", "Rückbau, neue Leitungen, Abdichtung, Fliesen, Dusche oder Wanne, WC, Waschtisch"],
+      ["Bad 8 bis 15 m² komplett", "{{f:preis-bad-8-15qm}}", "zusätzlich Doppelwaschtisch, Dusche und Wanne, mehr Möbel und Fliesenfläche"],
+      ["Bad über 15 m² komplett", "{{f:preis-bad-ueber-15qm}}", "freistehende Wanne, große Dusche, Lichtplanung, Sonderanfertigungen"]
+    ], "note": "Richtwerte aus Axtner-Projekten, Stand 12/2026. Ihr persönlicher Rahmen hängt von Bestand, Ausstattung und Zugänglichkeit ab." },
+    { "type": "p", "text": "Einen Rahmen für Ihr eigenes Bad berechnen Sie in wenigen Schritten mit dem [Bad-Budgetkalkulator](/leistungen/planungshilfen/bad-budgetkalkulator). Er fragt Größe, Umfang und Ausstattungslinie ab und zeigt Ihnen eine Spanne, mit der Sie in das Beratungsgespräch gehen können." },
+
+    { "type": "h2", "id": "pro-quadratmeter", "text": "Warum ein Preis pro Quadratmeter wenig aussagt" },
+    { "type": "p", "text": "Viele suchen nach einem Preis pro Quadratmeter. Als grobe Orientierung kann er dienen – {{f:preis-bad-pro-qm}} –, er führt aber oft in die Irre. Der Grund: Die teuren Positionen eines Bades wachsen nicht mit der Fläche." },
+    { "type": "ul", "items": [
+      "**Fixkosten fallen in jedem Bad an:** Ein WC, ein Waschtisch, eine Dusche und die Leitungen dorthin brauchen Sie in 4 m² genauso wie in 12 m².",
+      "**Kleine Bäder sind aufwendiger pro Fläche:** Mehr Ecken, mehr Zuschnitt bei den Fliesen, weniger Platz zum Arbeiten.",
+      "**Ausstattung schlägt Fläche:** Eine Armatur oder ein Waschtisch kann in der einfachen und der gehobenen Linie ein Vielfaches kosten, unabhängig von der Raumgröße."
+    ] },
+    { "type": "p", "text": "Aussagekräftiger ist es, die Kosten nach Bausteinen zu betrachten – so sehen Sie auch, wo Ihr Geld tatsächlich hingeht." },
+
+    { "type": "h2", "id": "kostenbausteine", "text": "Aus diesen Bausteinen setzen sich die Kosten zusammen" },
+    { "type": "table", "caption": "Kostenbausteine einer Komplettsanierung", "head": ["Baustein", "Was dazugehört", "Richtwert"], "rows": [
+      ["Rückbau und Entsorgung", "Sanitärobjekte, Fliesen, ggf. Estrich ausbauen; Bauschutt entsorgen; Schutz von Laufwegen", "{{f:preis-bad-rueckbau}}"],
+      ["Rohinstallation Sanitär", "Trinkwasser- und Abwasserleitungen, Vorwandelemente für WC und Waschtisch, Anschluss Badheizkörper", "{{f:preis-bad-rohinstallation}}"],
+      ["Vorwand mit Wand-WC", "Montageelement, Beplankung, Betätigungsplatte, WC-Keramik", "{{f:preis-vorwand-wc}}"],
+      ["Abdichtung und Fliesen", "Untergrund vorbereiten, Abdichtung der Nassbereiche, Wand- und Bodenfliesen, Fugen, Silikon", "{{f:preis-bad-fliesen}}"],
+      ["Bodengleiche Dusche", "Ablauf oder Duschrinne, Gefälle, Abdichtung, Glasabtrennung", "{{f:preis-bodengleiche-dusche}}"],
+      ["Ausstattung", "Waschtisch, Möbel, Armaturen, Dusche oder Wanne, Spiegel, Accessoires", "{{f:preis-bad-ausstattung}}"],
+      ["Elektro, Trockenbau, Maler", "Leitungen und Steckdosen, Licht, Lüfter, Decke, Anstrich", "im Angebot je nach Umfang"]
+    ], "note": "Richtwerte aus Axtner-Projekten, Stand 12/2026. Die Bausteine überschneiden sich teilweise und lassen sich nicht einfach addieren." },
+    { "type": "p", "text": "Der Anteil, den man später sieht – Fliesen, Möbel, Armaturen – ist oft kleiner, als man erwartet. Ein großer Teil des Budgets steckt in Arbeiten hinter den Oberflächen: Leitungen, Vorwand, Abdichtung. Genau dort sollten Sie nicht sparen, weil Fehler erst nach Jahren als Wasserschaden sichtbar werden." },
+
+    { "type": "h2", "id": "kostentreiber", "text": "Die größten Kostentreiber" },
+    { "type": "p", "text": "Wenn zwei gleich große Bäder sehr unterschiedlich viel kosten, liegt es fast immer an einem dieser Punkte:" },
+    { "type": "ol", "items": [
+      "**Anschlüsse versetzen.** Wandert das WC an eine andere Wand, muss das Fallrohr erreicht werden – mit Gefälle. Das kann Estricharbeiten oder eine höhere Vorwand nach sich ziehen.",
+      "**Bodengleiche Dusche im Altbau.** Reicht die Aufbauhöhe für Ablauf und Gefälle nicht, braucht es flache Spezialabläufe, einen Wandablauf oder Eingriffe in den Boden. Details im Artikel [Bodengleiche Dusche: Aufbau, Gefälle, Kosten](/ratgeber/bad/bodengleiche-dusche).",
+      "**Zustand des Bestands.** Alte verzinkte Wasserleitungen, ein feuchter Estrich oder lose Wandfliesen auf Gipsputz zeigen sich oft erst beim Rückbau.",
+      "**Fliesenformat und Verlegeart.** Großformate ab etwa 120 cm Kantenlänge brauchen einen sehr ebenen Untergrund und oft zwei Personen beim Verlegen; Mosaik ist arbeitsintensiv.",
+      "**Sonderanfertigungen.** Maßgefertigte Glasabtrennungen, Möbel auf Maß oder Naturstein erhöhen Kosten und Lieferzeiten.",
+      "**Zugänglichkeit.** Ein Bad im Dachgeschoss ohne Aufzug oder mit engem Treppenhaus erhöht den Aufwand für Rückbau und Materialtransport."
+    ] },
+    { "type": "callout", "variant": "warn", "title": "Puffer einplanen", "text": "Rechnen Sie mit einem Puffer für Überraschungen im Bestand, besonders bei Bädern, die älter als 30 Jahre sind. [PRÜFEN: empfohlene Höhe des Puffers in Prozent aus Axtner-Erfahrung] Ein gutes Angebot benennt die Positionen, die erst nach dem Rückbau sicher feststehen." },
+
+    { "type": "h2", "id": "sparen", "text": "Wo Sie sparen können – und wo nicht" },
+    { "type": "table", "caption": "Sinnvoll sparen bei der Badsanierung", "head": ["Hier lohnt sich Sparen", "Hier besser nicht sparen"], "rows": [
+      ["Anschlüsse an ihrem Platz lassen", "Abdichtung der Nassbereiche"],
+      ["Gängige Fliesenformate statt Sonderformate", "Wasser- und Abwasserleitungen"],
+      ["Wandflächen außerhalb der Dusche streichen statt fliesen", "Vorwandelemente und Befestigung"],
+      ["Möbel aus dem Programm statt Maßanfertigung", "Lüftung, besonders im innenliegenden Bad"],
+      ["Eine gute Armatur statt vieler Extras", "Ausreichend Steckdosen und Leitungen für spätere Nachrüstungen"]
+    ] },
+    { "type": "p", "text": "Ein weiterer Hebel ist die Planung selbst: Je genauer Sie vorher wissen, was Sie wollen, desto weniger Änderungen fallen während der Bauzeit an. Änderungen auf der Baustelle sind fast immer teurer als in der Planung. Die [Checkliste Badplanung](/ratgeber/bad/badplanung-checkliste) hilft Ihnen, alle Entscheidungen vor dem Angebot zu treffen. Wie Sie gerade auf wenig Fläche mit einfachen Mitteln viel erreichen, zeigt der Artikel [kleines Bad gestalten](/ratgeber/bad/kleines-bad-gestalten)." },
+    { "type": "p", "text": "Auch beim Betrieb lässt sich sparen: Ein Sparduschkopf braucht laut Umweltbundesamt {{f:uba-sparduschkopf}}. Bei warmem Wasser senkt das Wasser- und Energiekosten jeden Tag." },
+
+    { "type": "h2", "id": "angebot-vergleichen", "text": "Angebote richtig vergleichen" },
+    { "type": "p", "text": "Ein niedriger Endpreis ist nur dann günstig, wenn er dieselbe Leistung enthält. Die Verbraucherzentrale empfiehlt, mehrere detaillierte Angebote einzuholen und Umfang, Termine und Zahlungsmodalitäten schriftlich festzuhalten. Prüfen Sie beim Vergleich:" },
+    { "type": "checklist", "title": "Checkliste Angebotsvergleich", "items": [
+      "Sind Rückbau, Entsorgung und Schutz der Laufwege enthalten?",
+      "Ist die Abdichtung als eigene Position aufgeführt, mit Fläche?",
+      "Sind Fliesen mit Format, Fläche und Verlegeart beschrieben?",
+      "Sind Elektro, Trockenbau, Maler und Glaser enthalten oder fehlen sie?",
+      "Sind Sanitärobjekte mit Hersteller und Serie benannt statt nur „Waschtisch“?",
+      "Gibt es einen Terminplan mit Übergabedatum?",
+      "Wie werden Mehr- oder Minderleistungen abgerechnet?"
+    ] },
+    { "type": "p", "text": "Ein Angebot aus einer Hand, das alle Gewerke koordiniert, wirkt auf den ersten Blick manchmal teurer als die Summe einzelner Angebote. Dafür entfallen Abstimmungslücken zwischen den Gewerken, die sonst Zeit und Geld kosten. Wie wir das organisieren, beschreibt die Seite [Badmodernisierung](/leistungen/bad/badmodernisierung)." },
+    { "type": "praxis", "text": null },
+
+    { "type": "h2", "id": "foerderung-steuer", "text": "Förderung und Steuerbonus" },
+    { "type": "p", "text": "Eine reine Modernisierung wird nicht bezuschusst. Zwei Wege senken die Kosten trotzdem: Zuschüsse für barrierereduzierende Maßnahmen und der Steuerbonus für Handwerkerleistungen." },
+    { "type": "programs", "ids": ["pflegekasse-40", "kfw-455b", "kfw-159", "steuer-35a"] },
+    { "type": "ul", "items": [
+      "**Pflegekasse:** Bei anerkanntem Pflegegrad gibt es {{f:pflege-40}} für Maßnahmen wie den Umbau der Wanne zur bodengleichen Dusche. Der Antrag gehört vor den Baubeginn.",
+      "**KfW-Zuschuss 455-B:** {{f:kfw-455b}}. Der KfW-Kredit 159 für altersgerechtes Umbauen bleibt möglich: {{f:kfw-159}}.",
+      "**Steuerbonus nach § 35a EStG:** {{f:steuer-35a}}. Absetzbar sind Arbeits-, Fahrt- und Maschinenkosten, nicht das Material. Voraussetzung sind eine Rechnung und eine Überweisung; für Kosten, die bereits öffentlich gefördert werden, gilt der Bonus nicht."
+    ] },
+    { "type": "p", "text": "Was für ein Bad überhaupt gefördert wird, erklärt die Seite [Förderung Badsanierung](/foerderung/foerderung-badsanierung). Alle Programme finden Sie im Überblick unter [Förderung für Heizung und Bad](/foerderung). Wird bei der Sanierung auch die Heizung im Bad erneuert, lohnt ein Blick auf die passenden [Badheizkörper](/ratgeber/bad/badheizkoerper)." },
+
+    { "type": "h2", "id": "dauer", "text": "Was die Bauzeit mit den Kosten zu tun hat" },
+    { "type": "p", "text": "Jeder Tag, an dem ein Gewerk wartet, kostet. Eine gut geplante Komplettsanierung dauert meist zwei bis vier Wochen Bauzeit. Wie die Phasen ineinandergreifen und wo Wartezeiten entstehen, beschreibt der Artikel [Badsanierung: Ablauf und Dauer](/ratgeber/bad/badsanierung-ablauf-dauer). Den Gesamtüberblick über Planung, Gestaltung und Technik bietet der [Ratgeber Badsanierung](/ratgeber/bad)." }
+  ],
+  "faq": [
+    { "question": "Was kostet eine Badsanierung pro Quadratmeter?", "answer": "Als grobe Orientierung gibt es einen Wert pro Quadratmeter, er sagt aber wenig aus: WC, Waschtisch, Dusche und Leitungen kosten in einem kleinen Bad fast genauso viel wie in einem großen. Aussagekräftiger ist ein Kostenrahmen nach Umfang und Ausstattung, wie ihn der Bad-Budgetkalkulator liefert." },
+    { "question": "Ist eine Teilsanierung deutlich günstiger?", "answer": "Ja, wenn Leitungen und Abdichtung in gutem Zustand sind und die Anschlüsse bleiben. Typisch ist der Tausch der Wanne gegen eine Dusche oder ein neuer Waschplatz. Ist das Bad älter als 25 bis 30 Jahre, lohnt sich meist die Komplettsanierung, weil die Leitungen sonst unter neuen Fliesen altern." },
+    { "question": "Welche Kosten kann ich von der Steuer absetzen?", "answer": "Nach § 35a EStG {{f:steuer-35a}}. Material zählt nicht dazu. Sie brauchen eine Rechnung mit ausgewiesenem Lohnanteil und müssen per Überweisung zahlen." },
+    { "question": "Warum sind Angebote für dasselbe Bad so unterschiedlich?", "answer": "Meist, weil sie nicht dasselbe enthalten. Prüfen Sie, ob Rückbau, Entsorgung, Abdichtung, Elektro und Trockenbau enthalten sind und ob die Ausstattung mit Hersteller und Serie benannt ist. Erst dann lassen sich Preise vergleichen." },
+    { "question": "Wie hoch sollte der Puffer für unvorhergesehene Kosten sein?", "answer": "Das hängt vom Alter und Zustand des Bades ab. In alten Bädern zeigen sich Schäden an Leitungen, Estrich oder Putz oft erst beim Rückbau. Ein gutes Angebot benennt solche Positionen vorab, damit Sie den Puffer realistisch einplanen können." },
+    { "question": "Zahlt die Pflegekasse einen Teil der Badsanierung?", "answer": "Nur bei anerkanntem Pflegegrad und nur für Maßnahmen, die die häusliche Pflege erleichtern, etwa eine bodengleiche Dusche statt Wanne. Den Antrag stellen Sie vor Beginn der Arbeiten mit einem Kostenvoranschlag." }
+  ],
+  "sources": [
+    { "title": "Verbraucherzentrale: Handwerker – was bei einem Auftrag zu beachten ist", "url": "https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/handwerker-was-bei-einem-auftrag-zu-beachten-ist-12762", "accessedOn": "2026-12-07" },
+    { "title": "§ 35a EStG – Steuerermäßigung für Handwerkerleistungen", "url": "https://www.gesetze-im-internet.de/estg/__35a.html", "accessedOn": "2026-12-07" },
+    { "title": "Bundesgesundheitsministerium: Zuschüsse zur Wohnungsanpassung", "url": "https://www.bundesgesundheitsministerium.de/pflege-zu-hause/zuschuesse-zur-wohnungsanpassung.html", "accessedOn": "2026-12-07" },
+    { "title": "KfW: Altersgerecht Umbauen – Barrierereduzierung (455-B)", "url": "https://www.kfw.de/455-b", "accessedOn": "2026-12-07" },
+    { "title": "Umweltbundesamt: Bewusster Umgang mit Warmwasser", "url": "https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/bewusster-umgang-warmwasser-schont-umwelt", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Bad-Budgetkalkulator", "href": "/leistungen/planungshilfen/bad-budgetkalkulator", "text": "Ihren Kostenrahmen in wenigen Schritten" },
+    { "label": "Badsanierung: Ablauf und Dauer", "href": "/ratgeber/bad/badsanierung-ablauf-dauer", "text": "Jede Phase mit Zeitbedarf" },
+    { "label": "Checkliste Badplanung", "href": "/ratgeber/bad/badplanung-checkliste", "text": "Alle Entscheidungen vor dem Angebot" },
+    { "label": "Förderung Badsanierung", "href": "/foerderung/foerderung-badsanierung", "text": "Was für ein Bad gefördert wird" },
+    { "label": "Badmodernisierung mit Axtner", "href": "/leistungen/bad/badmodernisierung", "text": "Planung, Gewerke und Montage aus einer Hand" }
+  ],
+  "cta": "bad-budget",
+  "disclaimer": true,
+  "noindex": false,
+  "haeufig": true
+}

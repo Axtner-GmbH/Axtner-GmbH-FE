@@ -1,0 +1,111 @@
+{
+  "slug": "ratgeber/bad/badheizkoerper",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "Badheizkörper: Arten, Größe & Anschluss | Axtner",
+  "description": "Handtuchheizkörper wasser- oder elektrisch betrieben, mit oder ohne Fußbodenheizung: Welche Größe und Leistung Ihr Bad braucht.",
+  "h1": "Badheizkörper: Arten und richtige Größe",
+  "navLabel": "Badheizkörper",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Ein Badheizkörper muss zwei Aufgaben erfüllen: das Bad auf eine angenehme Temperatur bringen – in der Heizlastberechnung sind das {{f:din12831-bad-temperatur}} – und Handtücher trocknen. Am effizientesten ist meist ein wassergeführter Handtuchheizkörper am Heizkreis, im Mischbetrieb mit Heizstab für die Übergangszeit. Die Größe richtet sich nach der Heizlast des Raumes und nach der Vorlauftemperatur Ihrer Heizung, nicht nach der Wandbreite.",
+  "primaryKeyword": "Badheizkörper",
+  "secondaryKeywords": ["Handtuchheizkörper elektrisch", "Badheizkörper Größe", "Handtuchheizkörper Mischbetrieb", "Badheizkörper Leistung"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-badheizkoerper", "alt": "Schlanker anthrazitfarbener Handtuchheizkörper mit gefalteten Handtüchern neben einem Waschtisch aus Eiche" },
+  "body": [
+    { "type": "h2", "id": "arten", "text": "Welche Badheizkörper gibt es?" },
+    { "type": "p", "text": "Badheizkörper unterscheiden sich vor allem in der Energiequelle: Sie hängen am Warmwasser-Heizkreis, werden elektrisch beheizt oder können beides. Dazu kommen Bauformen von der klassischen Handtuchleiter bis zur flachen Designplatte." },
+    { "type": "table", "caption": "Badheizkörper im Vergleich", "head": ["Art", "Funktionsweise", "Stärken", "Grenzen"], "rows": [
+      ["Wassergeführt", "am Heizkreis wie jeder andere Heizkörper", "günstig im Betrieb, heizt den Raum", "außerhalb der Heizperiode kalt"],
+      ["Mischbetrieb", "wassergeführt mit zusätzlichem elektrischem Heizstab", "warme Handtücher auch im Sommer", "Heizstab braucht Stromanschluss"],
+      ["Rein elektrisch", "Heizstab oder Heizleiter, ohne Wasseranschluss", "flexibel platzierbar, kein Heizungsrohr nötig", "Strom als Heizenergie, höhere Betriebskosten bei Dauerbetrieb"],
+      ["Designheizkörper", "flache oder gestaltete Front, wasser- oder elektrisch", "ruhige Optik, auch als Wandelement", "oft weniger Handtuchfläche"],
+      ["Fußbodenheizung plus Handtuchwärmer", "Fläche heizt, kleiner Heizkörper trocknet Handtücher", "warme Füße, freie Wände", "Fußbodenheizung reagiert träge"]
+    ] },
+
+    { "type": "h2", "id": "wassergefuehrt", "text": "Wassergeführt: die Standardlösung" },
+    { "type": "p", "text": "Der wassergeführte Handtuchheizkörper wird wie ein normaler Heizkörper an Vor- und Rücklauf der Zentralheizung angeschlossen. Er nutzt dieselbe Energiequelle wie das restliche Haus – ob Gas-Brennwertkessel, Pelletheizung oder Wärmepumpe – und ist im Betrieb daher meist am günstigsten." },
+    { "type": "p", "text": "Der Nachteil zeigt sich im Frühjahr und Sommer: Ist die Heizung im Sommerbetrieb, bleibt der Heizkörper kalt und Handtücher trocknen langsamer. Dafür gibt es den Mischbetrieb." },
+    { "type": "h3", "text": "Anschlussarten" },
+    { "type": "ul", "items": [
+      "**Seitenanschluss:** Vor- und Rücklauf links und rechts unten – klassisch, wenn die Rohre aus dem Boden kommen.",
+      "**Mittelanschluss:** Beide Anschlüsse nebeneinander in der Mitte – praktisch beim Austausch, weil sie oft auf vorhandene Rohrabstände passen.",
+      "**Anschluss aus der Wand:** Rohre kommen unsichtbar aus der Wand oder einer [Vorwandinstallation](/ratgeber/bad/vorwandinstallation) – die sauberste Lösung bei einer Sanierung."
+    ] },
+
+    { "type": "h2", "id": "mischbetrieb-elektrisch", "text": "Mischbetrieb und rein elektrische Heizkörper" },
+    { "type": "p", "text": "Beim **Mischbetrieb** steckt ein elektrischer Heizstab im unteren Teil des wassergeführten Heizkörpers. In der Heizperiode heizt die Zentralheizung, außerhalb davon der Heizstab – etwa für eine Stunde am Morgen per Zeitschaltung. Wichtig: Der Heizkörper muss für den Mischbetrieb geeignet sein, und Ventile oder Verschraubungen dürfen im Elektrobetrieb nicht so geschlossen sein, dass sich das Wasser darin unkontrolliert ausdehnen kann. Das klären wir bei der Planung." },
+    { "type": "p", "text": "**Rein elektrische** Badheizkörper haben keinen Anschluss an die Heizung. Sie sind sinnvoll, wo kein Heizungsrohr hinführt – im Gäste-WC, im ausgebauten Dachgeschoss – oder als Ergänzung zur Fußbodenheizung. Als alleinige Heizung eines täglich genutzten Bades sind sie wegen der Stromkosten meist die teurere Wahl." },
+    { "type": "callout", "variant": "warn", "title": "Strom im Bad: Elektrofachkraft und Schutzbereiche", "text": "Heizstab und Elektroheizkörper werden per Steckdose oder Festanschluss betrieben. Wo im Bad welche Geräte zulässig sind, regelt DIN VDE 0100-701 mit ihren Schutzbereichen um Dusche und Wanne. Den Anschluss plant und setzt eine Elektrofachkraft. Die Schutzbereiche erklärt der Ratgeber [Badbeleuchtung planen](/ratgeber/bad/badbeleuchtung-planen)." },
+
+    { "type": "h2", "id": "groesse-leistung", "text": "Welche Größe und Leistung braucht Ihr Bad?" },
+    { "type": "p", "text": "Die richtige Leistung ergibt sich aus der Heizlast des Raumes: Wie viel Wärme verliert das Bad über Außenwände, Fenster und Lüftung, wenn es draußen sehr kalt ist? Weil man sich im Bad unbekleidet aufhält, rechnet die Heizlastberechnung nach DIN EN 12831 hier mit einer höheren Raumtemperatur als in Wohnräumen: {{f:din12831-bad-temperatur}}." },
+    { "type": "p", "text": "Faustformeln pro Quadratmeter sind ungenau, weil ein Bad unter dem Dach mit zwei Außenwänden ganz anders auskühlt als ein innenliegendes Bad. Bei einer Sanierung berechnen wir die Heizlast für den Raum oder übernehmen sie aus vorhandenen Unterlagen." },
+    { "type": "h3", "text": "Achtung bei der Normleistung" },
+    { "type": "p", "text": "Hersteller geben die Wärmeleistung meist unter Normbedingungen nach DIN EN 442 an: {{f:en442-normleistung}}. Moderne Heizungen – vor allem Wärmepumpen – arbeiten aber mit deutlich niedrigeren Vorlauftemperaturen. Dann liefert derselbe Heizkörper spürbar weniger Wärme. Die tatsächliche Leistung bei Ihren Temperaturen lässt sich aus den Herstellertabellen ablesen." },
+    { "type": "table", "caption": "Was die Leistung eines Badheizkörpers beeinflusst", "head": ["Faktor", "Wirkung"], "rows": [
+      ["Vorlauftemperatur der Heizung", "je niedriger, desto größer muss der Heizkörper sein"],
+      ["Aufgehängte Handtücher", "decken Fläche ab und mindern die Wärmeabgabe in den Raum"],
+      ["Lage im Raum", "unter dem Fenster oder an der Außenwand gleicht er Kälteabfall besser aus"],
+      ["Bauform", "Rohrabstand, Tiefe und Fläche bestimmen die Abgabe"],
+      ["Zusätzliche Fußbodenheizung", "übernimmt einen Teil der Heizlast, der Heizkörper kann kleiner sein"]
+    ] },
+    { "type": "p", "text": "Wer auf eine Wärmepumpe umsteigt oder umsteigen möchte, sollte den Badheizkörper deshalb gleich passend dimensionieren. Wie Wärmepumpe und Heizkörper zusammenarbeiten, erklärt der Ratgeber [Wärmepumpe mit Heizkörpern](/ratgeber/waermepumpe/mit-heizkoerpern)." },
+    { "type": "callout", "variant": "tip", "title": "Handtücher und Raumwärme trennen", "text": "Ein voll behängter Handtuchheizkörper heizt den Raum kaum noch. Planen Sie entweder genug Fläche ein, die frei bleibt, oder kombinieren Sie einen kleineren Handtuchwärmer mit einer Fußbodenheizung." },
+
+    { "type": "h2", "id": "fussbodenheizung", "text": "Kombination mit Fußbodenheizung" },
+    { "type": "p", "text": "Warme Fliesen unter den Füßen sind im Bad ein großer Komfortgewinn. Eine Fußbodenheizung allein reicht in kleinen Bädern aber oft nicht, um auf die gewünschte Temperatur zu kommen: Die freie Bodenfläche ist durch Dusche, Wanne, WC und Möbel gering, und die Oberflächentemperatur des Bodens ist aus Komfortgründen begrenzt. Bewährt hat sich die Kombination aus Fußbodenheizung für die Grundwärme und Handtuchheizkörper für Spitzen und Handtücher." },
+    { "type": "p", "text": "Im Altbau lässt sich eine Fußbodenheizung auch nachträglich einbauen – mit Fräs-, Trocken- oder Dünnschichtsystemen. Welche Aufbauhöhe nötig ist, lesen Sie im Ratgeber [Fußbodenheizung nachrüsten](/ratgeber/heizung/fussbodenheizung-nachruesten)." },
+
+    { "type": "h2", "id": "position-montage", "text": "Position und Montage" },
+    { "type": "checklist", "title": "Checkliste für die Platzierung", "items": [
+      "Gut erreichbar von Dusche oder Wanne aus, ohne im Spritzwasser zu hängen",
+      "Bei Elektro- oder Mischbetrieb: Lage zu den Schutzbereichen mit der Elektrofachkraft klären",
+      "Möglichst an einer Außenwand oder unter dem Fenster, um kalte Flächen auszugleichen",
+      "Nicht hinter der geöffneten Tür, wo Handtücher stören",
+      "Ausreichend Abstand zu Boden und Decke für die Luftzirkulation laut Herstellerangabe",
+      "Thermostatventil gut erreichbar, nicht hinter Handtüchern versteckt"
+    ] },
+    { "type": "p", "text": "Ein warmes Bad hilft übrigens auch gegen Schimmel: Warme Wandoberflächen lassen weniger Feuchtigkeit kondensieren. Wie Heizen und Lüften zusammenspielen, zeigt der Ratgeber [Lüftung und Schimmel im Bad](/ratgeber/bad/lueftung-schimmel-im-bad)." },
+
+    { "type": "h2", "id": "regelung", "text": "Regelung: warm, wenn Sie es brauchen" },
+    { "type": "ul", "items": [
+      "**Thermostatventil:** Regelt die Raumtemperatur am wassergeführten Heizkörper automatisch.",
+      "**Elektronischer Regler am Heizstab:** Mit Zeitprogramm oder Boost-Taste, etwa für warme Handtücher am Morgen.",
+      "**Smarte Thermostate:** Senken die Temperatur, wenn das Bad nicht genutzt wird, und heizen rechtzeitig vor.",
+      "**Hydraulischer Abgleich:** Sorgt dafür, dass auch der Badheizkörper ausreichend Heizwasser bekommt – gerade bei einem Heizungstausch wichtig."
+    ] },
+
+    { "type": "h2", "id": "kosten", "text": "Was kostet ein Badheizkörper?" },
+    { "type": "p", "text": "Die Kosten hängen von Bauform, Größe, Betriebsart und vom Aufwand für Anschlüsse ab. Unser Richtwert inklusive Montage: {{f:preis-badheizkoerper}}. Teurer wird es, wenn neue Heizungsrohre verlegt oder eine Steckdose bzw. ein Festanschluss für den Heizstab gesetzt werden müssen. Wie sich ein Heizkörper in die Gesamtkosten Ihres Bades einfügt, zeigt der Ratgeber [Badsanierung Kosten](/ratgeber/bad/badsanierung-kosten); einen ersten Rahmen liefert der [Bad-Budgetkalkulator](/leistungen/planungshilfen/bad-budgetkalkulator)." },
+    { "type": "p", "text": "Eine Auswahl an Modellen, die wir einbauen, finden Sie unter [Heizkörper](/produkte/heizkoerper). Gestalterische Ideen, etwa matte Oberflächen in Schwarz oder Anthrazit, stellt der Ratgeber [Badtrends](/ratgeber/bad/badtrends) vor." },
+    { "type": "praxis", "text": null },
+    { "type": "p", "text": "Der Badheizkörper ist Teil der Gesamtplanung. Den Überblick gibt der [Ratgeber Badsanierung](/ratgeber/bad); wie wir Bäder im Unterallgäu modernisieren, zeigt die Seite [Badmodernisierung](/leistungen/bad/badmodernisierung)." }
+  ],
+  "faq": [
+    { "question": "Wie warm sollte ein Bad sein?", "answer": "In der Heizlastberechnung nach DIN EN 12831 wird für Bäder mit einer höheren Raumtemperatur gerechnet als für Wohnräume, weil man sich dort unbekleidet aufhält. Als angenehm gelten Werte um 22 bis 24 °C während der Nutzung." },
+    { "question": "Ist ein elektrischer Handtuchheizkörper sinnvoll?", "answer": "Als Ergänzung oder dort, wo kein Heizungsrohr hinführt, ja – etwa im Gäste-WC oder in Kombination mit einer Fußbodenheizung. Als alleinige Dauerheizung eines Bades verursacht er meist höhere Betriebskosten als ein wassergeführter Heizkörper." },
+    { "question": "Was bedeutet Mischbetrieb beim Badheizkörper?", "answer": "Ein wassergeführter Heizkörper bekommt zusätzlich einen elektrischen Heizstab. In der Heizperiode heizt die Zentralheizung, im Sommer der Heizstab. Der Heizkörper muss dafür geeignet sein, und den Stromanschluss setzt eine Elektrofachkraft." },
+    { "question": "Reicht ein Badheizkörper mit einer Wärmepumpe?", "answer": "Ja, wenn er für die niedrigere Vorlauftemperatur ausgelegt ist. Die Herstellerleistung bezieht sich meist auf 75/65/20 °C; bei Wärmepumpen-Temperaturen gibt derselbe Heizkörper deutlich weniger Wärme ab. Deshalb wird er größer gewählt oder mit einer Fußbodenheizung kombiniert." },
+    { "question": "Kann ich einen alten Heizkörper im Bad einfach austauschen?", "answer": "Oft ja. Modelle mit passendem Anschlussabstand, etwa mit Mittelanschluss, lassen sich ohne neue Rohre montieren. Bei einer Badsanierung lohnt es sich, die Anschlüsse gleich neu und unsichtbar aus der Wand zu führen." }
+  ],
+  "sources": [
+    { "title": "BauNetz Wissen: Raumtemperatur und Feuchtigkeit im Bad", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/heizung---lueftung/raumtemperatur-und-feuchtigkeit-im-bad-172684", "accessedOn": "2026-12-07" },
+    { "title": "licht.de: Installation im Bad (Schutzbereiche nach DIN VDE 0100-701)", "url": "https://www.licht.de/de/lichtplanung/normen-und-vorschriften/installation-im-bad", "accessedOn": "2026-12-07" },
+    { "title": "BauNetz Wissen: Strom in Bädern – DIN VDE 0100-701 und DIN VDE 0100-702", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/regelwerke/strom-in-baedern---din-vde-0100-701-und-din-vde-0100-702-172848", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Ratgeber Badsanierung", "href": "/ratgeber/bad", "text": "Planung, Kosten und Ablauf im Überblick" },
+    { "label": "Fußbodenheizung nachrüsten", "href": "/ratgeber/heizung/fussbodenheizung-nachruesten", "text": "Systeme und Aufbauhöhen" },
+    { "label": "Heizkörper ansehen", "href": "/produkte/heizkoerper", "text": "Badheizkörper und Designmodelle" },
+    { "label": "Lüftung und Schimmel im Bad", "href": "/ratgeber/bad/lueftung-schimmel-im-bad", "text": "Warm und trocken durch den Winter" },
+    { "label": "Badmodernisierung mit Axtner", "href": "/leistungen/bad/badmodernisierung", "text": "Planung, Gewerke und Montage aus einer Hand" }
+  ],
+  "cta": "bad-budget",
+  "disclaimer": false,
+  "noindex": false
+}

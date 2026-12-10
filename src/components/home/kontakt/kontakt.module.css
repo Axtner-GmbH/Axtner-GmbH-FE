@@ -1,0 +1,61 @@
+/* "Anfrage gesendet": a drop falls, splashes, and the splash draws the check mark.
+   Without motion (or with reduced motion) only the finished check is shown. */
+.water {
+  color: color-mix(in oklab, var(--color-wasser), var(--color-keramik) 45%);
+}
+.drop,
+.ring,
+.bead {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.check {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drop { animation: k-drop 460ms cubic-bezier(0.55, 0, 0.9, 0.4) both; }
+  .ring { animation: k-ring 760ms var(--ease-settle) 430ms both; }
+  .bead { animation: k-bead 720ms var(--ease-flow) 430ms both; }
+  .check { animation: k-draw 520ms var(--ease-flow) 520ms both, k-pop 460ms var(--ease-snap) 1040ms both; }
+  .text { animation: k-text 600ms var(--ease-settle) 820ms both; }
+  .chip { animation: k-chip 300ms var(--ease-snap); }
+}
+
+/* stretch while falling, squash on impact */
+@keyframes k-drop {
+  0% { opacity: 0; transform: translateY(-84px) scale(0.85, 1.25); }
+  20% { opacity: 1; }
+  86% { opacity: 1; transform: translateY(40px) scale(0.9, 1.2); }
+  100% { opacity: 0; transform: translateY(52px) scale(1.7, 0.3); }
+}
+@keyframes k-ring {
+  0% { opacity: 0.9; transform: scale(0.15); }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+/* droplets leave on an arc: out and up first, then down */
+@keyframes k-bead {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.4); }
+  45% { opacity: 1; transform: translate(calc(var(--dx) * 0.7), var(--dy)) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) * 0.35 + 10px)) scale(0.3); }
+}
+@keyframes k-draw {
+  from { stroke-dashoffset: 1.01; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes k-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.1, 0.94); }
+  100% { transform: scale(1); }
+}
+@keyframes k-text {
+  from { opacity: 0.001; transform: translateY(18px); }
+}
+@keyframes k-chip {
+  0% { transform: scale(0.94, 0.9); }
+  100% { transform: none; }
+}

@@ -1,0 +1,49 @@
+/*
+ * Homepage hero after design-for-homepage-banner.jpeg: dark curved panel with brushed satin fold,
+ * outer smoked-glass crescent, single tapered fading red curve line, and bathroom photo on the right.
+ * Orchestrated entrance:
+ *   1. Photo settles from a gentle zoom (scale 1.09 -> 1)
+ *   2. Dark curved panel sweeps in smoothly from the left
+ *   3. Translucent outer crescent glides into place
+ *   4. Red accent line draws itself cleanly along the curve from top to bottom via clip-path
+ *   5. Eyebrow bar extends, headline reveals character by character
+ *   6. Body copy, CTA buttons, three service items, and stats band stagger in
+ *   7. Subtle ambient light drift glides calmly along the inner highlight
+ * Everything respects prefers-reduced-motion and html[data-quality="reduziert"].
+ */
+.photo { transform-origin: 65% 50%; }
+.panel { transform-origin: left center; }
+.eyebrowBar { transform-origin: left center; }
+.redline { clip-path: inset(0); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo { animation: photo 2000ms var(--ease-flow) both; }
+  .panel { animation: panel 1150ms var(--ease-settle) 80ms both; }
+  .outerRibbon { animation: outerRibbon 1250ms var(--ease-settle) 220ms both; }
+  .redline { animation: drawLine 1350ms cubic-bezier(0.65, 0, 0.35, 1) 460ms both; }
+  .sheen { animation: sheen 16s ease-in-out 1.6s infinite alternate; }
+  .eyebrowBar { animation: barDraw 700ms var(--ease-settle) 520ms both; }
+  .line { animation: line 780ms var(--ease-settle) both; animation-delay: calc(640ms + var(--i) * 115ms); }
+  .char { animation: char 760ms var(--ease-settle) both; animation-delay: calc(280ms + var(--c) * 20ms); }
+  .icon { animation: icon 850ms var(--ease-spring) both; animation-delay: calc(1120ms + var(--i) * 120ms); }
+  .stat { animation: stat 760ms var(--ease-settle) both; animation-delay: calc(1180ms + var(--i) * 95ms); }
+}
+
+:global(html[data-quality="reduziert"]) :is(.photo, .panel, .outerRibbon, .redline, .sheen, .eyebrowBar, .line, .char, .icon, .stat) {
+  animation: none;
+}
+
+@keyframes photo { from { transform: scale(1.09); } }
+@keyframes panel { from { transform: translateX(-7%); opacity: 0.92; } }
+@keyframes outerRibbon { from { opacity: 0; transform: translateX(-3%); } }
+@keyframes drawLine { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes sheen { to { transform: translate3d(-1.8%, 1.4%, 0); } }
+@keyframes barDraw { from { transform: scaleX(0); } }
+@keyframes line { from { opacity: 0; transform: translateY(1rem); } }
+@keyframes char { from { transform: translateY(105%) rotate(6deg); } }
+@keyframes icon { from { opacity: 0; transform: translateY(14px) scale(0.88); } }
+@keyframes stat { from { opacity: 0; transform: translateY(12px); } }
+
+/* letters rise cleanly out of their own line */
+.word { display: inline-block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; vertical-align: top; }
+.char { display: inline-block; }

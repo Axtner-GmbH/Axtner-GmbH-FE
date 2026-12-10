@@ -1,0 +1,49 @@
+/* Home › Karriere: the headline as a band that runs on its own (CSS only). Two identical groups, the track moves by one group. */
+.track {
+  display: flex;
+  width: max-content;
+}
+.group {
+  display: flex;
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    animation: laufband 36s linear infinite;
+    will-change: transform;
+  }
+  .paused {
+    animation-play-state: paused;
+  }
+}
+@keyframes laufband {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.item {
+  flex: none;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: clamp(3.25rem, 11vw, 10.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: nowrap;
+}
+/* every second copy is drawn as an outline (decorative, aria-hidden) */
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 0.014em #fff;
+}
+@supports not (-webkit-text-stroke: 1px #fff) {
+  .outline { color: #fff; }
+}
+/* pipe joint between the copies */
+.joint {
+  flex: none;
+  width: 0.2em;
+  height: 0.2em;
+  margin-inline: 0.32em;
+  border: 0.035em solid #fff;
+  border-radius: 50%;
+}

@@ -1,0 +1,153 @@
+{
+  "slug": "ratgeber/bad/vorwandinstallation",
+  "kind": "cluster",
+  "cluster": "bad",
+  "title": "Vorwandinstallation im Bad: Aufbau & Vorteile | Axtner",
+  "description": "Was eine Vorwand ist, wie sie aufgebaut wird, wofür sie Platz bietet und warum sie bei Wand-WC und Badsanierung meist die beste Lösung ist.",
+  "h1": "Vorwandinstallation: Aufbau und Vorteile",
+  "navLabel": "Vorwandinstallation",
+  "eyebrow": "Ratgeber · Bad",
+  "lead": "Eine Vorwandinstallation ist ein Montagegestell vor der eigentlichen Wand, in dem Wasser- und Abwasserleitungen, Spülkasten und Befestigungen für WC und Waschtisch verschwinden. Danach wird das Gestell beplankt, abgedichtet und gefliest oder verputzt. Bei einer Badsanierung ist sie meist die sauberste Lösung: Sie müssen keine Schlitze in alte Wände stemmen, können Leitungen neu führen und gewinnen eine Ablage obendrauf.",
+  "primaryKeyword": "Vorwandinstallation",
+  "secondaryKeywords": ["Vorwand WC", "Vorwandelement Kosten", "Vorwand Bad", "Installationswand"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-bad-vorwandinstallation", "alt": "Halbhohe, geflieste Vorwand mit wandhängendem WC und schmaler Ablage in einem hellen Bad" },
+  "body": [
+    { "type": "h2", "id": "was-ist-eine-vorwand", "text": "Was ist eine Vorwandinstallation?" },
+    { "type": "p", "text": "Eine Vorwandinstallation – kurz Vorwand – ist eine zweite, schlanke Wand, die vor eine vorhandene Wand gesetzt wird. Ihr Kern sind Montageelemente aus Stahl: Gestelle, an denen Spülkasten, Abwasseranschluss, Wasserleitungen und die Gewindestangen für ein wandhängendes WC oder einen Waschtisch bereits vormontiert sind. Die Elemente werden am Boden und an der Wand verschraubt, dann mit Platten verkleidet." },
+    { "type": "p", "text": "Der Unterschied zur klassischen Unterputz-Installation: Dort werden Schlitze in das Mauerwerk gestemmt, Leitungen hineingelegt und wieder zugeputzt. Das ist laut, staubig und in alten oder dünnen Wänden oft gar nicht sinnvoll möglich. Die Vorwand lässt das Mauerwerk weitgehend in Ruhe." },
+    { "type": "table", "caption": "Vorwand und Unterputz-Installation im Vergleich", "head": ["Kriterium", "Vorwandinstallation", "Unterputz im Mauerwerk"], "rows": [
+      ["Eingriff in die Wand", "kaum, Element wird nur befestigt", "Schlitze stemmen, Statik und Schallschutz beachten"],
+      ["Leitungsführung", "frei wählbar innerhalb der Vorwand", "an vorhandene Wandstärke gebunden"],
+      ["Platzbedarf", "einige Zentimeter Raumtiefe", "keine zusätzliche Tiefe"],
+      ["Wand-WC und Einbauspülkasten", "Standardlösung", "nur mit dicker Wand oder Sonderlösung"],
+      ["Ablage", "bei halbhoher Vorwand inklusive", "nur mit zusätzlichem Möbel"],
+      ["Baustellenzeit", "kurz, überwiegend Trockenbau", "länger, mit Putz- und Trocknungszeiten"]
+    ] },
+    { "type": "p", "text": "Im Fachjargon heißen raumhohe Konstruktionen, die Leitungen auch durch mehrere Geschosse führen, oft Installationswand. Im Bad meint man mit Vorwand meist die halb- oder raumhohe Lösung direkt hinter WC, Waschtisch oder Dusche." },
+
+    { "type": "h2", "id": "aufbau", "text": "Wie eine Vorwand aufgebaut wird" },
+    { "type": "p", "text": "Der Aufbau folgt bei allen gängigen Systemen dem gleichen Prinzip. Bei einer Badsanierung passiert er nach dem Rückbau und vor dem Fliesenleger:" },
+    { "type": "steps", "items": [
+      { "title": "Planung und Aufmaß", "text": "Lage von WC, Waschtisch und Dusche festlegen, Höhen bestimmen, Abwasser- und Wasseranschlüsse sowie Steckdosen für Dusch-WC oder Licht einplanen." },
+      { "title": "Rohinstallation", "text": "Neue Wasser- und Abwasserleitungen bis an die Vorwand führen. Bei alten Bädern ist das die Gelegenheit, verrostete Stahlrohre oder Bleileitungen zu ersetzen." },
+      { "title": "Montageelemente setzen", "text": "Die Stahlgestelle werden ausgerichtet, am Boden und an der Wand verankert und angeschlossen. Freistehende Systeme tragen sich selbst und brauchen keine tragfähige Rückwand." },
+      { "title": "Druckprüfung", "text": "Bevor etwas verschlossen wird, prüfen wir die Leitungen auf Dichtheit. Später ist der Zugang nur noch über Revisionsöffnungen möglich." },
+      { "title": "Beplankung", "text": "Verkleidung mit feuchtraumgeeigneten Gipsplatten oder zementgebundenen Platten. In Spritzwasserbereichen folgt die Abdichtung, bevor gefliest wird." },
+      { "title": "Oberfläche und Endmontage", "text": "Fliesen, Putz oder fugenlose Beschichtung, danach WC, Waschtisch, Armaturen und Betätigungsplatte montieren." }
+    ] },
+    { "type": "callout", "variant": "info", "title": "Abdichtung nicht vergessen", "text": "Eine Vorwand im Duschbereich ist eine Wand wie jede andere: Sie braucht eine fachgerechte Abdichtung unter den Fliesen. Was dabei zu beachten ist, erklärt unser Glossar unter [Abdichtung im Bad](/glossar/abdichtung-im-bad)." },
+
+    { "type": "h2", "id": "varianten", "text": "Halbhoch, raumhoch oder als Raumteiler" },
+    { "type": "p", "text": "Wie hoch und wie breit die Vorwand wird, entscheiden Grundriss, Fensterlage und Ihr Geschmack. Diese Varianten kommen am häufigsten vor:" },
+    { "type": "table", "caption": "Varianten der Vorwandinstallation", "head": ["Variante", "Typischer Einsatz", "Hinweis"], "rows": [
+      ["Halbhoch", "hinter WC und Waschtisch, unter einem Fenster", "oberer Abschluss wird zur Ablage; endet meist gut einen Meter über dem Boden"],
+      ["Raumhoch", "über die ganze Wandhöhe, oft kombiniert mit Spiegelschrank oder Nischen", "ruhige, durchgehende Fläche; Platz für Unterputz-Spiegelschrank und Beleuchtung"],
+      ["Teilhoch mit Nische", "über der Badewanne oder in der Dusche", "Nische für Shampoo und Seife statt Ablagekorb"],
+      ["Freistehend als Raumteiler", "zwischen WC und Dusche oder hinter einer frei stehenden Wanne", "trennt Zonen optisch, braucht Leitungen aus dem Boden"],
+      ["Vorwand für die Dusche", "Unterputz-Armatur, Wandablauf", "ermöglicht bodengleiche Duschen mit Wandablauf statt Bodenablauf"]
+    ] },
+    { "type": "p", "text": "Gerade bei kleinen Bädern lohnt es sich, die Vorwand über die ganze Wandbreite zu ziehen: WC und Waschtisch stehen dann an einer durchgehenden Fläche, die Ablage verbindet beides, und das Bad wirkt ruhiger. Ideen dazu finden Sie im Ratgeber [kleines Bad gestalten](/ratgeber/bad/kleines-bad-gestalten)." },
+
+    { "type": "h2", "id": "vorteile-nachteile", "text": "Vorteile und Nachteile" },
+    { "type": "h3", "text": "Was für die Vorwand spricht" },
+    { "type": "ul", "items": [
+      "**Wand-WC möglich:** Spülkasten und Befestigung sitzen unsichtbar in der Vorwand, der Boden unter dem WC bleibt frei und lässt sich leicht reinigen.",
+      "**Höhe frei wählbar:** Wand-WC und Waschtisch werden in der Höhe montiert, die zu Ihnen passt – auch erhöht für mehr Komfort im Alter.",
+      "**Leitungen neu ordnen:** Objekte lassen sich innerhalb der Vorwand versetzen, ohne den Estrich großflächig zu öffnen.",
+      "**Ablage und Stauraum:** Die Oberkante einer halbhohen Vorwand ersetzt eine Konsole; Nischen schaffen Platz ohne zusätzliche Möbel.",
+      "**Weniger Lärm auf der Baustelle:** Kein Stemmen in tragenden Wänden, überwiegend Trockenbau.",
+      "**Schallschutz:** Gängige Systeme entkoppeln Leitungen und Gestelle vom Mauerwerk, sodass Spülgeräusche weniger in andere Räume übertragen werden."
+    ] },
+    { "type": "h3", "text": "Was Sie einplanen sollten" },
+    { "type": "ul", "items": [
+      "**Raumtiefe:** Die Vorwand kostet einige Zentimeter. Wie viel, hängt vom System und von den Leitungen ab, die darin Platz finden müssen [PRÜFEN: typische Bautiefe gängiger Systeme angeben].",
+      "**Revision:** Der Spülkasten ist nur über die Öffnung hinter der Betätigungsplatte zugänglich. Absperrventile und Verschleißteile müssen dort erreichbar bleiben.",
+      "**Kosten:** Montageelement, Beplankung und Fliesen sind teurer als ein einfaches Stand-WC an einem vorhandenen Anschluss."
+    ] },
+
+    { "type": "h2", "id": "was-passt-hinein", "text": "Was alles in die Vorwand passt" },
+    { "type": "p", "text": "Die Vorwand ist der beste Ort für alles, was im fertigen Bad nicht zu sehen sein soll. Denken Sie bei der Planung schon an spätere Wünsche – nachträglich etwas einzubauen, heißt Fliesen öffnen." },
+    { "type": "checklist", "title": "Checkliste: Was soll in Ihre Vorwand?", "items": [
+      "Einbauspülkasten mit Zwei-Mengen-Spülung für das Wand-WC",
+      "Stromanschluss für ein Dusch-WC oder eine Geruchsabsaugung, auch wenn Sie das erst später nachrüsten möchten",
+      "Anschlüsse und Befestigung für Waschtisch, eventuell Doppelwaschtisch",
+      "Unterputz-Körper für Dusch- oder Wannenarmatur",
+      "Wandablauf für eine bodengleiche Dusche",
+      "Leerrohre und Dosen für Spiegelbeleuchtung, LED-Streifen in der Ablage oder einen Unterputz-Spiegelschrank",
+      "Vor- und Rücklauf für einen wassergeführten Badheizkörper",
+      "Verstärkungen für spätere Haltegriffe oder einen Duschklappsitz"
+    ] },
+    { "type": "callout", "variant": "warn", "title": "Strom gehört in die Hand der Elektrofachkraft", "text": "Steckdosen für Dusch-WC, Leuchten oder Spiegelschrank in der Vorwand plant und schließt eine Elektrofachkraft an. Im Bad gelten Schutzbereiche nach DIN VDE 0100-701; welche Leuchten wo erlaubt sind, lesen Sie im Ratgeber [Badbeleuchtung planen](/ratgeber/bad/badbeleuchtung-planen)." },
+    { "type": "p", "text": "Wer ein Dusch-WC jetzt noch nicht möchte, sollte trotzdem Strom und einen Wasseranschluss in die Vorwand legen lassen. Ein späterer Einbau wird dann zum Tausch des WC-Körpers statt zu einer kleinen Baustelle. Welche WC-Typen in Frage kommen, vergleicht der Ratgeber [WC-Arten](/ratgeber/bad/wc-arten); wie ein Dusch-WC nachgerüstet wird, zeigt unser Beitrag [Dusch-WC nachrüsten](/news/dusch-wc-nachruesten)." },
+    { "type": "p", "text": "Auch der Badheizkörper profitiert: Seine Anschlüsse lassen sich in der Vorwand sauber verstecken. Welche Bauarten es gibt, lesen Sie im Ratgeber [Badheizkörper](/ratgeber/bad/badheizkoerper)." },
+
+    { "type": "h2", "id": "masse-und-hoehen", "text": "Maße und Höhen richtig festlegen" },
+    { "type": "p", "text": "Weil die Montageelemente höhenverstellbar sind, können WC und Waschtisch genau auf die Nutzer abgestimmt werden. Die Höhe wird bei der Montage festgelegt – danach ist sie nur mit Aufwand zu ändern." },
+    { "type": "table", "caption": "Höhen bei der Vorwandinstallation (Orientierungswerte)", "head": ["Objekt", "Übliche Höhe", "Hinweis"], "rows": [
+      ["Wand-WC (Sitzhöhe)", "etwa 40 bis 42 cm, komfortabel höher", "im rollstuhlgerechten Bad nach DIN 18040-2: {{f:din18040-wc-hoehe}}"],
+      ["Waschtisch (Oberkante)", "etwa 85 bis 90 cm", "nach Körpergröße der Hauptnutzer anpassen"],
+      ["Ablage einer halbhohen Vorwand", "meist gut ein Meter", "unter Fenstern auf die Brüstung abstimmen"],
+      ["Betätigungsplatte", "über dem WC, mittig", "bei raumhoher Vorwand auch seitlich möglich"]
+    ] },
+    { "type": "p", "text": "Weitere Abstände – etwa wie viel Platz seitlich neben dem WC bleiben sollte – finden Sie im Ratgeber [Maße im Bad](/ratgeber/bad/masse-im-bad). Wer barrierefrei plant, setzt in der Vorwand gleich Verstärkungen für Stütz- und Haltegriffe; mehr dazu im Ratgeber [barrierefreies Bad planen](/ratgeber/bad/barrierefreies-bad-planen)." },
+
+    { "type": "h2", "id": "altbau", "text": "Vorwand in der Badsanierung und im Altbau" },
+    { "type": "p", "text": "In älteren Häusern ist die Vorwand oft der Schlüssel zu einem modernen Bad. Typische Ausgangslagen und Lösungen:" },
+    { "type": "ul", "items": [
+      "**Stand-WC soll Wand-WC werden:** Der Abwasseranschluss kommt meist aus dem Boden oder knapp über dem Boden. In der Vorwand wird er mit einem neuen Bogen an das Montageelement geführt.",
+      "**Dünne oder nicht tragfähige Wand:** Selbsttragende Elemente stehen auf dem Boden und brauchen die Rückwand nur zur Lagesicherung.",
+      "**Fallrohr an der falschen Stelle:** Innerhalb der Vorwand lassen sich Leitungen über einige Meter mit Gefälle verziehen. Wie weit, hängt von Höhe und Gefälle ab – das prüfen wir beim Aufmaß.",
+      "**Unebene Altbauwände:** Die Vorwand schafft eine gerade, lotrechte Fläche, auf der großformatige Fliesen oder Paneele sauber liegen."
+    ] },
+    { "type": "p", "text": "Wenn ohnehin neue Leitungen gelegt werden, lohnt ein Blick auf das ganze System: Wie weit ist der Warmwasserspeicher entfernt, braucht es eine Zirkulation, ist das Wasser sehr hart? Antworten darauf gibt der Ratgeber [Warmwasserbereitung](/ratgeber/haustechnik/warmwasserbereitung)." },
+    { "type": "p", "text": "Eine Vorwand ist fast immer Teil einer Komplett- oder Teilsanierung. Wie sie sich in den Ablauf einfügt, zeigt der [Ratgeber Badsanierung](/ratgeber/bad); wie wir das im Unterallgäu umsetzen, unsere Seite [Badmodernisierung](/leistungen/bad/badmodernisierung)." },
+    { "type": "praxis", "text": null },
+
+    { "type": "h2", "id": "kosten", "text": "Was kostet eine Vorwandinstallation?" },
+    { "type": "p", "text": "Die Kosten für eine Vorwand mit Wand-WC hängen weniger vom Montageelement ab als von allem drumherum. Unser Richtwert inklusive Montage: {{f:preis-vorwand-wc}}. Diese Faktoren verschieben den Preis:" },
+    { "type": "table", "caption": "Kostenfaktoren einer Vorwandinstallation", "head": ["Faktor", "Wirkt sich aus auf"], "rows": [
+      ["Breite und Höhe der Vorwand", "Material für Beplankung, Abdichtung und Fliesen"],
+      ["Anzahl der Elemente", "WC, Waschtisch, Bidet oder Urinal brauchen jeweils eigene Gestelle"],
+      ["Zustand der Leitungen", "ob alte Rohre erneuert und neu verlegt werden müssen"],
+      ["Strom in der Vorwand", "Leitungen und Anschlüsse durch die Elektrofachkraft"],
+      ["Oberfläche", "Fliesenformat, Naturstein oder fugenlose Beschichtung"],
+      ["Sonderlösungen", "Nischen, Raumteiler, Unterputz-Spiegelschrank, Wandablauf"]
+    ] },
+    { "type": "p", "text": "Einen ersten Kostenrahmen für Ihr ganzes Bad liefert der [Bad-Budgetkalkulator](/leistungen/planungshilfen/bad-budgetkalkulator). Wo die Vorwand im Raum sitzt und wie viel Tiefe sie kostet, sehen Sie im [3D-Planer](/leistungen/planungshilfen/3d-planer)." },
+
+    { "type": "links", "title": "Passend zur Vorwand", "items": [
+      { "label": "WC-Arten im Vergleich", "href": "/ratgeber/bad/wc-arten", "text": "Wand-WC, Dusch-WC, spülrandlos" },
+      { "label": "Badbeleuchtung planen", "href": "/ratgeber/bad/badbeleuchtung-planen", "text": "Licht in Ablage und Spiegel" },
+      { "label": "Badheizkörper wählen", "href": "/ratgeber/bad/badheizkoerper", "text": "Anschlüsse sauber verstecken" },
+      { "label": "WCs und Waschtische", "href": "/produkte/wcs", "text": "Produktauswahl ansehen" }
+    ] }
+  ],
+  "faq": [
+    { "question": "Wie tief ist eine Vorwand im Bad?", "answer": "Das hängt vom Montagesystem und von den Leitungen ab, die darin verlaufen. Rechnen Sie mit einigen Zentimetern Raumtiefe; bei Leitungen, die in der Vorwand verzogen werden, wird sie tiefer. Beim Aufmaß legen wir die genaue Tiefe fest." },
+    { "question": "Kann ich eine Vorwand selbst bauen?", "answer": "Die Trockenbauarbeiten sind handwerklich machbar, der Anschluss an Trinkwasser und Abwasser, die Druckprüfung und die Abdichtung gehören aber in die Hand eines Fachbetriebs. Fehler zeigen sich oft erst Jahre später als Wasserschaden hinter den Fliesen." },
+    { "question": "Ist ein Wand-WC ohne Vorwand möglich?", "answer": "Nur mit Sonderlösungen, etwa wenn ein Einbauspülkasten in eine ausreichend dicke Massivwand eingelassen wird, oder mit flachen, vor die Wand gestellten Komplettmodulen. In den meisten Bädern ist die Vorwand der einfachere und sicherere Weg." },
+    { "question": "Wie komme ich später an den Spülkasten?", "answer": "Über die Revisionsöffnung hinter der Betätigungsplatte. Dort sitzen Absperrventil, Füll- und Ablaufventil. Die Platte lässt sich abnehmen, ohne Fliesen zu beschädigen." },
+    { "question": "Hält ein Wand-WC an einer Vorwand genug Gewicht aus?", "answer": "Ja. Die Montageelemente sind für die Belastung im Alltag ausgelegt und werden am Boden verankert. Die zulässige Belastung steht in den Herstellerangaben des jeweiligen Systems." }
+  ],
+  "sources": [
+    { "title": "BauNetz Wissen: Vorwandinstallation", "url": "https://www.baunetzwissen.de/bad-und-sanitaer/fachwissen/wcs---urinale/vorwandinstallation-172762", "accessedOn": "2026-12-07" },
+    { "title": "BauNetz Wissen: Installationswände", "url": "https://www.baunetzwissen.de/bauen-im-bestand/fachwissen/innenausbau/installationswaende-2897769", "accessedOn": "2026-12-07" },
+    { "title": "licht.de: Installation im Bad (DIN VDE 0100-701)", "url": "https://www.licht.de/de/lichtplanung/normen-und-vorschriften/installation-im-bad", "accessedOn": "2026-12-07" },
+    { "title": "nullbarriere.de: DIN 18040-2 – Barrierefreies Bauen, Wohnungen", "url": "https://nullbarriere.de/din18040-2.htm", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Ratgeber Badsanierung", "href": "/ratgeber/bad", "text": "Planung, Kosten und Ablauf im Überblick" },
+    { "label": "WC-Arten im Vergleich", "href": "/ratgeber/bad/wc-arten", "text": "Welches WC zu Ihrer Vorwand passt" },
+    { "label": "Maße im Bad", "href": "/ratgeber/bad/masse-im-bad", "text": "Höhen und Abstände auf einen Blick" },
+    { "label": "Badmodernisierung mit Axtner", "href": "/leistungen/bad/badmodernisierung", "text": "Planung, Gewerke und Montage aus einer Hand" },
+    { "label": "Bad-Budgetkalkulator", "href": "/leistungen/planungshilfen/bad-budgetkalkulator", "text": "Kostenrahmen in wenigen Schritten" }
+  ],
+  "cta": "bad-budget",
+  "disclaimer": false,
+  "noindex": false
+}

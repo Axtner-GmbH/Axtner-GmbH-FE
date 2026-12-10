@@ -1,0 +1,139 @@
+/* Glazed ceramic ("Glasur"): one light source top-left, a soft highlight on the upper edge, a soft inner shade bottom-right. */
+.root {
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --glaze-hi: rgb(255 255 255 / 0.95);
+  --glaze-lo: rgb(7 6 4 / 0.08);
+  --well: #e3e0d8;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  .root {
+    --spring: linear(
+      0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161,
+      1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%,
+      1.003 76.9%, 1.004 83.8%, 1
+    );
+  }
+}
+
+.tile {
+  border-radius: var(--radius-float);
+  background: linear-gradient(145deg, #fffefc 0%, var(--color-keramik) 42%, #efece5 100%);
+  box-shadow:
+    inset 1px 1px 0 var(--glaze-hi),
+    inset -2px -3px 6px var(--glaze-lo),
+    4px 8px 16px -6px rgb(7 6 4 / 0.14);
+}
+
+/* A pressed-in channel in the tile */
+.well {
+  background: var(--well);
+  box-shadow:
+    inset 2px 3px 5px rgb(7 6 4 / 0.16),
+    inset -1px -1px 0 rgb(255 255 255 / 0.85);
+}
+
+/* A raised, glazed piece that sits in a well */
+.knob {
+  background: linear-gradient(145deg, #ffffff 0%, #f4f1eb 60%, #e9e5dd 100%);
+  box-shadow:
+    inset 1px 1px 0 var(--glaze-hi),
+    inset -1px -2px 3px var(--glaze-lo),
+    2px 3px 6px rgb(7 6 4 / 0.2);
+}
+
+/* Segmented control: the thumb slides with overshoot */
+.thumb {
+  transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+/* Rolling digits */
+.reel {
+  transition: transform 700ms var(--spring);
+}
+
+/* Native range, restyled: the part up to the thumb is filled (--p is set inline), the thumb is a clear dark-rimmed knob. */
+.range {
+  --thumb: 1.75rem;
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2.75rem; /* 44 px touch target */
+  margin: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.range:active {
+  cursor: grabbing;
+}
+.range::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-ink) var(--p), var(--well) var(--p));
+  box-shadow: inset 0 1px 2px rgb(7 6 4 / 0.18);
+}
+.range::-moz-range-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--well);
+  box-shadow: inset 0 1px 2px rgb(7 6 4 / 0.18);
+}
+.range::-moz-range-progress {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-ink);
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: -0.625rem;
+  border: 3px solid var(--color-ink);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 8px rgb(7 6 4 / 0.28);
+  transition: transform 240ms var(--spring), box-shadow 160ms linear;
+}
+.range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 3px solid var(--color-ink);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 8px rgb(7 6 4 / 0.28);
+  transition: transform 240ms var(--spring), box-shadow 160ms linear;
+}
+.range:hover::-webkit-slider-thumb,
+.range:active::-webkit-slider-thumb {
+  transform: scale(1.14);
+  box-shadow: 0 0 0 8px rgb(7 6 4 / 0.08), 0 3px 8px rgb(7 6 4 / 0.28);
+}
+.range:hover::-moz-range-thumb,
+.range:active::-moz-range-thumb {
+  transform: scale(1.14);
+  box-shadow: 0 0 0 8px rgb(7 6 4 / 0.08), 0 3px 8px rgb(7 6 4 / 0.28);
+}
+.range:focus-visible {
+  outline: none;
+}
+.range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+.range:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb,
+  .reel,
+  .range::-webkit-slider-thumb,
+  .range::-moz-range-thumb {
+    transition: none;
+  }
+}

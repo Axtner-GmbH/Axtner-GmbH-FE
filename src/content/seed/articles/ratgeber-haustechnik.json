@@ -1,0 +1,112 @@
+{
+  "slug": "ratgeber/haustechnik",
+  "kind": "pillar",
+  "cluster": "haustechnik",
+  "title": "Haustechnik im Haus: Wasser, Luft & Steuerung | Axtner",
+  "description": "Trinkwasser, Lüftung, Warmwasser und smarte Steuerung: Was moderne Haustechnik leistet, was sie kostet und worauf Sie achten sollten.",
+  "h1": "Haustechnik: der Ratgeber",
+  "navLabel": "Haustechnik",
+  "eyebrow": "Ratgeber · Haustechnik",
+  "lead": "Haustechnik umfasst alle technischen Anlagen, die ein Haus mit Wasser, Wärme, Luft und Strom versorgen und diese Versorgung steuern. Neben der Heizung sind das vor allem die Trinkwasserinstallation, die Warmwasserbereitung, die Lüftung und zunehmend die digitale Steuerung. Dieser Ratgeber zeigt, welche Anlagen ein Einfamilienhaus heute braucht, was sie leisten und welche Pflichten Sie als Eigentümer haben.",
+  "primaryKeyword": "Haustechnik",
+  "secondaryKeywords": ["Haustechnik Einfamilienhaus", "Gebäudetechnik Überblick", "Trinkwasserinstallation", "Wohnraumlüftung"],
+  "intent": "informational (Pillar)",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-07",
+  "updatedOn": "2026-12-07",
+  "image": { "name": "ratgeber-haustechnik", "alt": "Technikraum eines Einfamilienhauses mit Wasserfilter, Lüftungsgerät und sauber verlegten Leitungen" },
+  "body": [
+    { "type": "h2", "id": "ueberblick", "text": "Was gehört zur Haustechnik?" },
+    { "type": "p", "text": "Fachleute sprechen auch von technischer Gebäudeausrüstung (TGA). Im Einfamilienhaus lassen sich die Anlagen in fünf Bereiche gliedern, die eng zusammenhängen:" },
+    { "type": "table", "caption": "Bereiche der Haustechnik im Einfamilienhaus", "head": ["Bereich", "Aufgabe", "Typische Anlagen"], "rows": [
+      ["Wärme", "Räume heizen, teils kühlen", "Wärmepumpe, Kessel, Heizkörper, Fußbodenheizung"],
+      ["Wasser", "Trinkwasser verteilen, Abwasser ableiten", "Hausanschluss, Filter, Druckminderer, Leitungen, Enthärtung"],
+      ["Warmwasser", "warmes Wasser an allen Zapfstellen", "Speicher, Frischwasserstation, Durchlauferhitzer, Zirkulation"],
+      ["Luft", "Feuchte und Schadstoffe abführen, frische Luft zuführen", "Abluftventilatoren, Wohnraumlüftung, Klimageräte"],
+      ["Strom und Steuerung", "Energie erzeugen, verteilen und regeln", "Photovoltaik, Speicher, Smart-Home-Regelung"]
+    ] },
+    { "type": "p", "text": "Wer saniert, sollte die Bereiche zusammen denken. Ein Beispiel: Neue, dichte Fenster verbessern die Dämmung, erhöhen aber die Feuchte im Haus – eine Lüftungslösung wird dann wichtiger. Und eine Wärmepumpe verändert die Warmwasserbereitung, weil sie mit niedrigeren Temperaturen am effizientesten arbeitet. Wie wir diese Gewerke bei Axtner zusammenführen, zeigt unsere Seite [Haustechnik](/leistungen/haustechnik)." },
+
+    { "type": "h2", "id": "trinkwasser", "text": "Trinkwasser: Hygiene und Legionellen" },
+    { "type": "p", "text": "Trinkwasser ist in Deutschland bis zum Hausanschluss streng kontrolliert. Für die Leitungen dahinter ist der Eigentümer verantwortlich. Das größte Risiko für die Wasserqualität im Haus ist stehendes oder lauwarmes Wasser: Bei Temperaturen zwischen etwa 25 und 50 °C können sich Legionellen vermehren. Diese Bakterien sind beim Einatmen von feinen Wassertröpfchen, etwa beim Duschen, gesundheitsgefährdend." },
+    { "type": "p", "text": "Für größere Warmwasseranlagen gelten deshalb Temperaturregeln: {{f:dvgw-w551-temperatur}}. Wird bei einer Untersuchung der technische Maßnahmenwert von {{f:trinkwv-legionellen}} überschritten, muss der Betreiber handeln. Vermieter von Mehrfamilienhäusern mit Großanlage müssen das Trinkwasser regelmäßig untersuchen lassen [PRÜFEN: Untersuchungspflicht und Intervall nach TrinkwV 2023]." },
+    { "type": "checklist", "title": "So halten Sie Ihr Trinkwasser sauber", "items": [
+      "Selten genutzte Zapfstellen (Gäste-WC, Außenhahn, Gästedusche) regelmäßig durchspülen.",
+      "Nicht mehr genutzte Leitungen (Totleitungen) vom Fachbetrieb abtrennen lassen.",
+      "Warmwasserspeicher nicht dauerhaft unter 60 °C betreiben, wenn kein anderes Hygienekonzept besteht.",
+      "Nach längerer Abwesenheit alle Zapfstellen einige Minuten laufen lassen.",
+      "Hauswasserfilter regelmäßig rückspülen oder den Einsatz wechseln."
+    ] },
+    { "type": "p", "text": "Mehr dazu im Artikel [Trinkwasserhygiene und Legionellen](/ratgeber/haustechnik/trinkwasserhygiene-legionellen) und auf unserer Seite [Wasser und Trinkwasser](/leistungen/haustechnik/wasser-trinkwasser)." },
+
+    { "type": "h2", "id": "enthaertung", "text": "Hartes Wasser und Enthärtung" },
+    { "type": "p", "text": "Die Wasserhärte gibt an, wie viel Calcium und Magnesium im Wasser gelöst sind. Gesetzlich gelten diese Härtebereiche: {{f:wasserhaerte-bereiche}}. Ihren Wert erfahren Sie bei Ihrem Wasserversorger." },
+    { "type": "p", "text": "Hartes Wasser ist gesundheitlich unbedenklich, lässt aber Kalk in Leitungen, Warmwasserbereitern, Armaturen und Duschen entstehen. Kalk auf Heizstäben und Wärmetauschern kostet Energie, und Haushaltsgeräte verschleißen schneller. Eine Enthärtungsanlage nach dem Ionenaustauschverfahren entfernt einen Teil der Härtebildner. Sie braucht Regeneriersalz und regelmäßige Wartung; das Wasser sollte nicht vollständig enthärtet werden. Ob sich eine Anlage für Sie lohnt, erklärt der Artikel [Wasserenthärtung](/ratgeber/haustechnik/wasserenthaertung)." },
+
+    { "type": "h2", "id": "warmwasser", "text": "Warmwasser: zentral oder dezentral?" },
+    { "type": "p", "text": "Warmwasser wird entweder zentral für das ganze Haus oder dezentral direkt an der Zapfstelle erzeugt. Welche Lösung passt, hängt von der Heizung, den Wegen im Haus und dem Verbrauch ab:" },
+    { "type": "table", "caption": "Arten der Warmwasserbereitung", "head": ["System", "Funktionsweise", "Geeignet für"], "rows": [
+      ["Speicher an der Heizung", "Heizung erwärmt einen Trinkwasserspeicher", "Einfamilienhäuser mit zentraler Heizung"],
+      ["Frischwasserstation", "Heizwasser im Puffer erwärmt Trinkwasser erst beim Zapfen im Durchlauf", "Häuser mit Pufferspeicher, Wärmepumpe oder Solar; hygienisch vorteilhaft"],
+      ["Elektrischer Durchlauferhitzer", "erwärmt Wasser direkt an der Zapfstelle", "lange Leitungswege, einzelne Bäder, Wohnungen ohne zentrale Anlage"],
+      ["Warmwasser-Wärmepumpe", "eigene kleine Wärmepumpe nur für Warmwasser", "Ergänzung zu einer Heizung, die im Sommer abgeschaltet werden soll"]
+    ] },
+    { "type": "p", "text": "Mit einer Wärmepumpe sinkt die Effizienz, je höher die Warmwassertemperatur ist. Gute Planung kombiniert deshalb kurze Leitungswege, einen passend dimensionierten Speicher und ein Hygienekonzept. Mehr im Artikel [Warmwasserbereitung](/ratgeber/haustechnik/warmwasserbereitung)." },
+
+    { "type": "h2", "id": "lueftung", "text": "Lüftung: frische Luft ohne Wärmeverlust" },
+    { "type": "p", "text": "Je dichter ein Haus ist, desto wichtiger wird das Lüften. Feuchtigkeit aus Kochen, Duschen und Atmen muss nach draußen, sonst drohen Schimmel und schlechte Luft. Die Norm DIN 1946-6 verlangt bei Neubauten und bei umfangreichen Sanierungen – etwa wenn ein großer Teil der Fenster getauscht wird – ein Lüftungskonzept [PRÜFEN: Schwellenwerte der DIN 1946-6 für Sanierungen]. Es zeigt, ob Fensterlüftung reicht oder ob lüftungstechnische Maßnahmen nötig sind." },
+    { "type": "ul", "items": [
+      "**Abluftventilatoren:** saugen Feuchte in Bad und Küche ab; Pflicht in innenliegenden Bädern ohne Fenster.",
+      "**Dezentrale Lüftungsgeräte:** werden in die Außenwand einzelner Räume eingebaut, oft paarweise mit Wärmerückgewinnung; gut für die Sanierung.",
+      "**Zentrale Wohnraumlüftung:** ein Gerät versorgt das ganze Haus über Luftkanäle und gewinnt einen Großteil der Wärme aus der Abluft zurück."
+    ] },
+    { "type": "p", "text": "Lüftungsanlagen mit Wärmerückgewinnung sind als Einzelmaßnahme förderfähig ({{f:beg-em-huelle}}). Alles zu Systemen, Kosten und Wartung im Artikel [Kontrollierte Wohnraumlüftung](/ratgeber/haustechnik/kontrollierte-wohnraumlueftung). Klimageräte zum Kühlen beschreibt unsere Seite [Lüftung, Klima und Kältetechnik](/leistungen/lueftung-klima-und-kaeltetechnik)." },
+
+    { "type": "h2", "id": "steuerung", "text": "Smarte Steuerung von Heizung und Haustechnik" },
+    { "type": "p", "text": "Eine gute Regelung sorgt dafür, dass Wärme nur dann und dort ankommt, wo sie gebraucht wird. Smarte Heizkörperthermostate und Einzelraumregelungen senken die Raumtemperatur automatisch in Zeiten, in denen niemand zu Hause ist. Moderne Wärmepumpen und Photovoltaikanlagen lassen sich über ein Energiemanagement verbinden, damit Warmwasser vor allem mit Solarstrom erzeugt wird." },
+    { "type": "p", "text": "Achten Sie bei der Auswahl auf offene Standards und darauf, dass die Heizung auch ohne Internetverbindung zuverlässig weiterläuft. Einsparungen entstehen vor allem durch eine gut eingestellte Heizkurve und einen hydraulischen Abgleich – die smarte Steuerung ergänzt das. Mehr im Artikel [Smart Home für die Heizung](/ratgeber/haustechnik/smart-home-heizung)." },
+
+    { "type": "h2", "id": "strom", "text": "Photovoltaik und Speicher" },
+    { "type": "p", "text": "Eine Photovoltaikanlage macht das Haus zum eigenen Kraftwerk. Am meisten bringt sie, wenn ein großer Teil des Stroms im Haus verbraucht wird – etwa von Wärmepumpe, Warmwasserbereitung oder E-Auto. Ein Batteriespeicher verschiebt Solarstrom in die Abendstunden. Wie wir Photovoltaik, Speicher und Wärmepumpe aufeinander abstimmen, zeigt unsere Seite [Photovoltaik](/leistungen/haustechnik/photovoltaik)." },
+
+    { "type": "h2", "id": "wasser-sparen", "text": "Regenwasser nutzen und Wasserschäden vermeiden" },
+    { "type": "p", "text": "Für Garten, Toilettenspülung und Waschmaschine braucht es kein Trinkwasser. Eine Regenwasseranlage mit Zisterne, Filter und eigenem Leitungsnetz spart Trinkwasser und in manchen Gemeinden Abwassergebühren. Wichtig: Regenwasser- und Trinkwassernetz müssen strikt getrennt sein, und alle Regenwasser-Zapfstellen werden gekennzeichnet. Mehr im Artikel [Regenwassernutzung](/ratgeber/haustechnik/regenwassernutzung)." },
+    { "type": "p", "text": "Leitungswasserschäden gehören zu den häufigsten Schäden an Wohngebäuden. Ein Leckageschutz mit Sensoren und automatischer Absperrung schließt die Hauptleitung, sobald Wasser austritt. Dazu kommen einfache Maßnahmen: regelmäßige Sichtkontrolle von Schläuchen und Anschlüssen, ein funktionierender Haupthahn und die Absperrung der Leitungen bei längerer Abwesenheit. Mehr dazu im Artikel [Wasserschaden vorbeugen](/ratgeber/haustechnik/wasserschaden-vorbeugen)." },
+
+    { "type": "h2", "id": "wartung", "text": "Wartung und Pflichten als Eigentümer" },
+    { "type": "p", "text": "Haustechnik arbeitet im Verborgenen – bis etwas ausfällt. Eine regelmäßige Wartung verhindert die meisten Störungen und hält die Anlagen effizient. Diese Intervalle haben sich bewährt:" },
+    { "type": "table", "caption": "Empfohlene Wartung im Einfamilienhaus", "head": ["Anlage", "Empfohlenes Intervall", "Was gemacht wird"], "rows": [
+      ["Heizung", "jährlich", "Reinigung, Einstellung, Sicherheitsprüfung"],
+      ["Hauswasserfilter", "nach Herstellerangabe, meist alle 2 bis 6 Monate", "Rückspülen oder Filtereinsatz wechseln"],
+      ["Enthärtungsanlage", "jährlich, Salz nach Verbrauch", "Kontrolle von Härte, Ventilen und Hygiene"],
+      ["Lüftungsanlage", "Filterwechsel 1 bis 2 Mal pro Jahr", "Filter, Ventilatoren, Kondensatablauf"],
+      ["Sicherheitsgruppe am Speicher", "jährlich", "Funktion des Sicherheitsventils prüfen"]
+    ], "note": "Orientierungswerte; maßgeblich sind die Angaben der Hersteller und die anerkannten Regeln der Technik." },
+    { "type": "p", "text": "Für Gebäude mit mehreren Wohnungen übernimmt unser [Gebäudemanagement](/leistungen/haustechnik/gebaeudemanagement) die Betreuung der Haustechnik. Für Ihre Heizung finden Sie alles Nötige unter [Wartung und Service](/leistungen/heizung/wartung-und-service)." },
+    { "type": "praxis", "text": null }
+  ],
+  "faq": [
+    { "question": "Was versteht man unter Haustechnik?", "answer": "Haustechnik umfasst alle technischen Anlagen, die ein Gebäude mit Wärme, Wasser, Luft und Strom versorgen: Heizung, Trinkwasser- und Abwasserinstallation, Warmwasserbereitung, Lüftung, Klima, Photovoltaik und die Steuerung. Fachleute sprechen auch von technischer Gebäudeausrüstung." },
+    { "question": "Wie oft sollte die Trinkwasserinstallation überprüft werden?", "answer": "Im Einfamilienhaus gibt es keine feste Prüfpflicht. Sinnvoll sind eine regelmäßige Kontrolle von Filter, Druckminderer und Sicherheitsventil sowie das Spülen selten genutzter Zapfstellen. Für vermietete Mehrfamilienhäuser mit Großanlage gelten Untersuchungspflichten auf Legionellen." },
+    { "question": "Brauche ich eine Lüftungsanlage, wenn ich neue Fenster einbaue?", "answer": "Nicht unbedingt, aber Sie sollten es prüfen lassen. Nach DIN 1946-6 ist bei umfangreichem Fenstertausch ein Lüftungskonzept zu erstellen. Es zeigt, ob regelmäßiges Fensterlüften reicht oder ob Lüftungsgeräte nötig sind, um Schimmel zu vermeiden." },
+    { "question": "Lohnt sich eine Wasserenthärtungsanlage?", "answer": "Bei hartem Wasser oft ja, weil sie Kalk in Warmwasserbereitern, Armaturen und Geräten reduziert. Dem stehen Kosten für Anschaffung, Salz und Wartung gegenüber. Bei weichem oder mittelhartem Wasser ist eine Anlage meist nicht nötig." },
+    { "question": "Wie warm muss das Warmwasser sein, um Legionellen zu vermeiden?", "answer": "Für größere Anlagen gilt als Regel: {{f:dvgw-w551-temperatur}}. Auch im Einfamilienhaus ist es sinnvoll, den Speicher regelmäßig auf diese Temperatur zu bringen und selten genutzte Leitungen zu spülen, sofern kein anderes Hygienekonzept geplant ist." }
+  ],
+  "sources": [
+    { "title": "Trinkwasserverordnung (TrinkwV)", "url": "https://www.gesetze-im-internet.de/trinkwv_2023/", "accessedOn": "2026-12-07" },
+    { "title": "DVGW: Legionellen in der Trinkwasser-Installation", "url": "https://www.dvgw.de/themen/wasser/trinkwasserinstallation/legionellen", "accessedOn": "2026-12-07" },
+    { "title": "Wasch- und Reinigungsmittelgesetz § 9 (Härtebereiche)", "url": "https://www.gesetze-im-internet.de/wrmg/__9.html", "accessedOn": "2026-12-07" },
+    { "title": "BAFA: Bundesförderung für effiziente Gebäude – Einzelmaßnahmen", "url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/effiziente_gebaeude_node.html", "accessedOn": "2026-12-07" }
+  ],
+  "related": [
+    { "label": "Haustechnik von Axtner", "href": "/leistungen/haustechnik", "text": "Wasser, Gebäudemanagement, Photovoltaik" },
+    { "label": "Wasser und Trinkwasser", "href": "/leistungen/haustechnik/wasser-trinkwasser", "text": "Filter, Enthärtung, Trinkwasserinstallation" },
+    { "label": "Lüftung, Klima und Kältetechnik", "href": "/leistungen/lueftung-klima-und-kaeltetechnik", "text": "Raumklima und Klimageräte" },
+    { "label": "Wärmepumpe: der große Ratgeber", "href": "/ratgeber/waermepumpe", "text": "Heizen mit Umweltwärme" },
+    { "label": "Förderung für Heizung und Bad", "href": "/foerderung", "text": "Zuschüsse für Lüftung und Heizung" }
+  ],
+  "cta": "kontakt",
+  "disclaimer": false,
+  "noindex": false
+}
