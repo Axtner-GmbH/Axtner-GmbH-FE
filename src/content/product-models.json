@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "einbau-badewannen-kaldewei-asymmetric-duo",
+    "group": "Einbau-Badewannen",
+    "nr": 0,
+    "brand": "Kaldewei",
+    "model": "Asymmetric Duo",
+    "finish": "alpinweiß",
+    "glb": "/models/produkte/einbau-badewannen-kaldewei-asymmetric-duo.glb",
+    "size": [
+      1700,
+      800,
+      429
+    ],
+    "image": "/images/produkte/einbau-badewannen-kaldewei-asymmetric-duo.webp",
+    "source": "ASYMMETRICDUO_800x1700x425/3DS/ASYMMETRICDUO_800x1700x425.3ds"
+  }
+]

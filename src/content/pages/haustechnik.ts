@@ -746,7 +746,7 @@ export const haustechnikPages: ServicePage[] = [
         heading: "Lassen Sie uns Ihre Solarlösung gemeinsam planen",
         text: "Wir prüfen Dachfläche, Verbrauch und Kombinationsmöglichkeiten mit Ihrer Heizung.",
         primary: { label: "Beratung anfragen", href: "/kontakt?betreff=Photovoltaik" },
-        secondary: { label: "Wärmepumpe dazu planen", href: "/leistungen/heizung/regenerativ-heizen" },
+        secondary: { label: "Wärmepumpe dazu planen", href: "/leistungen/heizung/waermepumpe" },
         image: img("waermepumpe-pv", "Haus mit Photovoltaikanlage und Wärmepumpe", "4:3"),
       },
       {
@@ -755,7 +755,7 @@ export const haustechnikPages: ServicePage[] = [
         items: [
           { label: "Wärmepumpe mit Photovoltaik", href: "/ratgeber/waermepumpe/mit-photovoltaik", text: "Solarstrom zum Heizen" },
           { label: "Stromverbrauch und Stromtarif", href: "/ratgeber/waermepumpe/stromverbrauch-stromtarif", text: "Was die Wärmepumpe braucht" },
-          { label: "Regenerativ heizen", href: "/leistungen/heizung/regenerativ-heizen", text: "Wärmepumpe vom Fachbetrieb" },
+          { label: "Wärmepumpe", href: "/leistungen/heizung/waermepumpe", text: "Wärmepumpe vom Fachbetrieb" },
           { label: "Haustechnik: der Ratgeber", href: "/ratgeber/haustechnik", text: "Alle Anlagen im Überblick" },
         ],
       },

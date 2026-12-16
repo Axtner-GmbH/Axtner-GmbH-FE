@@ -68,7 +68,7 @@ export default function WaermepumpeKostenPage() {
         { label: "Was kostet eine Wärmepumpe?", href: "/ratgeber/waermepumpe/kosten" },
         { label: "Heizungsförderung-Rechner", href: "/rechner/heizungsfoerderung", text: "Zuschuss nach Grundförderung und Boni schätzen." },
         { label: "Heizkostenvergleich", href: "/rechner/heizkostenvergleich", text: "Wärmepumpe, Gas, Öl und Pellets mit Ihren Preisen vergleichen." },
-        { label: "Wärmepumpe vom Fachbetrieb", href: "/leistungen/heizung/regenerativ-heizen", text: "Planung, Einbau und Förderantrag im Unterallgäu." },
+        { label: "Wärmepumpe vom Fachbetrieb", href: "/leistungen/heizung/waermepumpe", text: "Planung, Einbau und Förderantrag im Unterallgäu." },
         { label: "Förderung für Heizung und Bad", href: "/foerderung" },
       ]}
       cta={{

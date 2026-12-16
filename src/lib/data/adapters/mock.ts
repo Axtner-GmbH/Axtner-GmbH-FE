@@ -5,13 +5,14 @@ import { news } from "@/content/news";
 import { badPages } from "@/content/pages/bad";
 import { haustechnikPages } from "@/content/pages/haustechnik";
 import { heizungPages } from "@/content/pages/heizung";
+import { erneuerbarPages } from "@/content/pages/heizung-erneuerbar";
 import { miscPages } from "@/content/pages/misc";
 import { mainNav, settings } from "@/content/settings";
 import { seed } from "@/content/seed";
 import { articleSchema, authorSchema, clusterSchema, factsSchema, fundingProgramSchema } from "../content-schema";
 import type { Product, ProductFilters } from "../types";
 
-const pages = [...haustechnikPages, ...badPages, ...heizungPages, ...miscPages];
+const pages = [...haustechnikPages, ...badPages, ...heizungPages, ...erneuerbarPages, ...miscPages];
 
 export function getHome() {
   return home;
@@ -52,6 +53,7 @@ export function getJob(slug: string) {
 }
 
 export function matchesFilters(p: Product, f: ProductFilters) {
+  if (p.hidden) return false;
   if (f.room && !p.roomTypes.includes(f.room)) return false;
   if (f.brand && p.brand !== f.brand) return false;
   if (f.style && !p.styles.includes(f.style)) return false;
@@ -73,10 +75,11 @@ export function getProduct(slug: string) {
 }
 
 export function getProductFacets() {
+  const listed = products.filter((p) => !p.hidden);
   return {
-    brands: [...new Set(products.map((p) => p.brand))].sort(),
-    categories: [...new Set(products.map((p) => p.category))],
-    maxPrice: Math.max(...products.map((p) => p.price)),
+    brands: [...new Set(listed.map((p) => p.brand))].sort(),
+    categories: [...new Set(listed.map((p) => p.category))],
+    maxPrice: Math.max(...listed.map((p) => p.price)),
   };
 }
 

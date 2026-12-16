@@ -60,7 +60,7 @@ function Banner() {
       </h2>
       <p className="mt-3 text-sm leading-relaxed text-ink-700">
         Wir verwenden nur notwendige Cookies, solange Sie nichts anderes wählen. Mit Ihrer Zustimmung laden wir zusätzlich
-        externe Inhalte wie Google Maps und messen anonym die Ladezeiten. Sie können Ihre Auswahl jederzeit über das
+        externe Inhalte wie Google Maps und messen auf unserem eigenen Server die Ladezeiten. Sie können Ihre Auswahl jederzeit über das
         Cookie-Symbol unten links ändern. Mehr in der{" "}
         <Link href="/datenschutz" className="font-semibold underline underline-offset-4">
           Datenschutzerklärung

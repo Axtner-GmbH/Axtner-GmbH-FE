@@ -4,7 +4,7 @@ export type Pt = [number, number];
 export type Wall = { a: Pt; b: Pt; length: number; angle: number; index: number };
 
 export const GRID = 50; // mm snap
-export const WALL_THICKNESS = 120; // mm (drawn/extruded outward-neutral)
+export const WALL_THICKNESS = 120; // mm, outside the room outline; also the gap between two rooms that share a wall
 
 export const snap = (v: number, step = GRID) => Math.round(v / step) * step;
 
@@ -33,6 +33,38 @@ export function walls(room: Room): Wall[] {
     const dx = b[0] - a[0];
     const dy = b[1] - a[1];
     return { a: a as Pt, b, length: Math.hypot(dx, dy), angle: Math.atan2(dy, dx), index: i };
+  });
+}
+
+/**
+ * Interior angle at every corner of a room (degrees, 0–360: an inner corner of an L-shaped room is 270°),
+ * with unit vectors along both walls and the bisector pointing into the room – for angle labels and arcs.
+ */
+export function cornerAngles(room: Room): { deg: number; along: [Pt, Pt]; inward: Pt; sweep: 0 | 1 }[] {
+  const pts = room.points as Pt[];
+  let signed = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const [x1, y1] = pts[i];
+    const [x2, y2] = pts[(i + 1) % pts.length];
+    signed += x1 * y2 - x2 * y1;
+  }
+  const dir = signed >= 0 ? 1 : -1;
+  const unit = ([x, y]: Pt): Pt => {
+    const l = Math.hypot(x, y) || 1;
+    return [x / l, y / l];
+  };
+  return pts.map((c, i) => {
+    const p = pts[(i - 1 + pts.length) % pts.length];
+    const n = pts[(i + 1) % pts.length];
+    const u = unit([p[0] - c[0], p[1] - c[1]]); // towards the previous corner
+    const v = unit([n[0] - c[0], n[1] - c[1]]); // towards the next corner
+    // angle turning from v to u; the room's winding decides which side is inside
+    let a = Math.atan2(v[0] * u[1] - v[1] * u[0], v[0] * u[0] + v[1] * u[1]);
+    if (a < 0) a += 2 * Math.PI;
+    const inner = dir > 0 ? a : 2 * Math.PI - a;
+    const half = (dir * inner) / 2;
+    const inward: Pt = [v[0] * Math.cos(half) - v[1] * Math.sin(half), v[0] * Math.sin(half) + v[1] * Math.cos(half)];
+    return { deg: (inner * 180) / Math.PI, along: [v, u], inward, sweep: dir > 0 ? 1 : 0 };
   });
 }
 
@@ -129,7 +161,7 @@ export function openingsOnWall(plan: Plan, room: Room, w: Wall): Opening[] {
     if (!c) continue;
     const along = (c[0] - w.a[0]) * dx + (c[1] - w.a[1]) * dy;
     const perp = Math.abs(-(c[0] - w.a[0]) * dy + (c[1] - w.a[1]) * dx);
-    if (perp < 5 && along > 0 && along < w.length) res.push({ ...o, offset: along });
+    if (perp < 265 && Math.abs(Math.sin(walls(r)[o.wall].angle - w.angle)) < 0.01 && along > 0 && along < w.length) res.push({ ...o, offset: along });
   }
   return res.sort((a, b) => a.offset - b.offset);
 }

@@ -22,8 +22,8 @@ export default async function ProduktePage() {
       <PageHero heading="Produkte für Bad, Heizung und Wohnen" text="Filtern Sie nach Raum, Stil, Marke und Preis – und übernehmen Sie Ihre Auswahl direkt in den 3D Planer." image={img("produkte", "Ausstellungsfläche mit Waschtischen und Armaturen in warmem Licht")} breadcrumbs={crumbs} compact />
       <section className="section-y">
         <div className="container-x">
-          <p className="mb-10 max-w-3xl rounded-card border border-dashed border-schiefer/50 p-5 text-sm text-schiefer">
-            Hinweis: Der Katalog zeigt derzeit neutrale Beispielprodukte. Das echte Sortiment wird aus dem Großhandels-Export übernommen.
+          <p className="measure mb-10 text-schiefer">
+            Eine Auswahl aus unserem Sortiment für Bad und Sanitär. Preise nennen wir Ihnen im persönlichen Angebot, abgestimmt auf Ausführung und Einbau.
           </p>
           {/* useSearchParams needs a Suspense boundary: the static shell shows the full list. */}
           <Suspense

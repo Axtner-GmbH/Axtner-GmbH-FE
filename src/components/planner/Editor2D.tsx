@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { usePlanner } from "@/lib/planner/store";
-import { centroid, formatMm, inwardNormal, nearestWall, planBounds, pointInPolygon, snap, walls, WALL_THICKNESS, areaM2, type Pt } from "@/lib/planner/geometry";
-import { rotationFacing } from "@/lib/planner/furnish";
+import { centroid, cornerAngles, formatMm, inwardNormal, planBounds, pointInPolygon, snap, walls, WALL_THICKNESS, areaM2, type Pt } from "@/lib/planner/geometry";
+import { convexCorner, dockOutline, fitOpening, segmentAt, settleOutline, wallSegments } from "@/lib/planner/rooms";
+import { placeItem, removeCorner, splitWall } from "@/lib/planner/shapes";
 import type { PlanItem, Room } from "@/lib/planner/schema";
 import { roomLabels } from "@/content/catalog";
 
@@ -42,7 +43,12 @@ export function Editor2D() {
 
   const svgRef = useRef<SVGSVGElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
-  const [view, setView] = useState<View>({ x: -500, y: -500, w: 6000, h: 4000 });
+  const [view, setView] = useState<View>({
+    x: -500,
+    y: -500,
+    w: 6000,
+    h: 4000,
+  });
   const drag = useRef<Drag | null>(null);
   const [hint, setHint] = useState("");
   const [pxWidth, setPxWidth] = useState(1000);
@@ -66,7 +72,12 @@ export function Editor2D() {
     const aspect = el.clientWidth / Math.max(1, el.clientHeight);
     const vw = Math.max(w, h * aspect);
     const vh = vw / aspect;
-    setView({ x: b.minX - pad - (vw - w) / 2, y: b.minY - pad - (vh - h) / 2, w: vw, h: vh });
+    setView({
+      x: b.minX - pad - (vw - w) / 2,
+      y: b.minY - pad - (vh - h) / 2,
+      w: vw,
+      h: vh,
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plan.id, plan.rooms.length]);
 
@@ -96,14 +107,25 @@ export function Editor2D() {
       setView((v) => {
         const w = Math.min(60000, Math.max(800, v.w * f));
         const k = w / v.w;
-        return { x: px - (px - v.x) * k, y: py - (py - v.y) * k, w, h: v.h * k };
+        return {
+          x: px - (px - v.x) * k,
+          y: py - (py - v.y) * k,
+          w,
+          h: v.h * k,
+        };
       });
     };
     svg.addEventListener("wheel", onWheel, { passive: false });
     return () => svg.removeEventListener("wheel", onWheel);
   }, [toPlan]);
 
-  const zoom = (f: number) => setView((v) => ({ x: v.x + (v.w * (1 - f)) / 2, y: v.y + (v.h * (1 - f)) / 2, w: v.w * f, h: v.h * f }));
+  const zoom = (f: number) =>
+    setView((v) => ({
+      x: v.x + (v.w * (1 - f)) / 2,
+      y: v.y + (v.h * (1 - f)) / 2,
+      w: v.w * f,
+      h: v.h * f,
+    }));
 
   const k = view.w / Math.max(1, pxWidth); // mm per px
 
@@ -118,12 +140,21 @@ export function Editor2D() {
   };
 
   const snapVertex = (p: Pt, roomId: string): Pt => {
-    // snap to other rooms' corners within 150 mm, else to the grid
-    for (const r of plan.rooms) {
-      if (r.id === roomId) continue;
-      for (const q of r.points) if (Math.hypot(q[0] - p[0], q[1] - p[1]) < 150) return [q[0], q[1]];
-    }
-    return [snap(p[0]), snap(p[1])];
+    // line up with other rooms' corners, flush or one wall thickness apart; else the grid
+    const axis = (i: 0 | 1) => {
+      let best = snap(p[i]);
+      let bestD = 100;
+      for (const r of plan.rooms) {
+        if (r.id === roomId) continue;
+        for (const q of r.points)
+          for (const c of [q[i], q[i] - WALL_THICKNESS, q[i] + WALL_THICKNESS]) {
+            const d = Math.abs(c - p[i]);
+            if (d < bestD) [best, bestD] = [c, d];
+          }
+      }
+      return best;
+    };
+    return [axis(0), axis(1)];
   };
 
   const onMove = (e: RPointerEvent) => {
@@ -139,15 +170,38 @@ export function Editor2D() {
       setView({ ...d.view, x: d.view.x - dx, y: d.view.y - dy });
     } else if (d.kind === "vertex") {
       const q = snapVertex(p, d.roomId);
-      live((pl) => ({ ...pl, rooms: pl.rooms.map((r) => (r.id === d.roomId ? { ...r, points: r.points.map((pt, i) => (i === d.index ? q : pt)) } : r)) }));
-      setHint(`Ecke: ${formatMm(q[0])} / ${formatMm(q[1])}`);
+      live((pl) => ({
+        ...pl,
+        rooms: pl.rooms.map((r) =>
+          r.id === d.roomId
+            ? {
+                ...r,
+                points: r.points.map((pt, i) => (i === d.index ? q : pt)),
+              }
+            : r,
+        ),
+      }));
+      const dragged = plan.rooms.find((r) => r.id === d.roomId);
+      const corner = dragged && cornerAngles({ ...dragged, points: dragged.points.map((pt, i) => (i === d.index ? q : pt)) })[d.index];
+      setHint(`Ecke: ${formatMm(q[0])} / ${formatMm(q[1])}${corner ? ` · Winkel ${Math.round(corner.deg)}°` : ""}`);
     } else if (d.kind === "room") {
-      const dx = snap(p[0] - d.start[0]);
-      const dy = snap(p[1] - d.start[1]);
+      // magnetic: rooms click together with exactly one wall between them
+      const raw = d.orig.points.map(([x, y]) => [x + snap(p[0] - d.start[0]), y + snap(p[1] - d.start[1])] as Pt);
+      const docked = dockOutline(plan, d.roomId, raw);
+      const dx = docked[0][0] - d.orig.points[0][0];
+      const dy = docked[0][1] - d.orig.points[0][1];
+      setHint(docked !== raw ? "Rastet ein: gemeinsame Wand" : "Raum verschieben");
       const ids = new Set(d.items.map((i) => i.id));
       live((pl) => ({
         ...pl,
-        rooms: pl.rooms.map((r) => (r.id === d.roomId ? { ...r, points: d.orig.points.map(([x, y]) => [x + dx, y + dy] as Pt) } : r)),
+        rooms: pl.rooms.map((r) =>
+          r.id === d.roomId
+            ? {
+                ...r,
+                points: d.orig.points.map(([x, y]) => [x + dx, y + dy] as Pt),
+              }
+            : r,
+        ),
         items: pl.items.map((it) => {
           if (!ids.has(it.id)) return it;
           const o = d.items.find((x) => x.id === it.id)!;
@@ -158,22 +212,12 @@ export function Editor2D() {
       const it = plan.items.find((x) => x.id === d.id);
       const product = it && productMap.get(it.productSlug);
       if (!it || !product) return;
-      let x = snap(p[0] - d.offset[0], 10);
-      let y = snap(p[1] - d.offset[1], 10);
-      let rotation = it.rotation;
-      // Wall snapping for wall/corner mounted products: back against the nearest wall, facing into the room
-      if (product.mount === "wall" || product.mount === "corner") {
-        const room = plan.rooms.find((r) => pointInPolygon([x, y], r.points as Pt[]));
-        const near = room && nearestWall(room, [x, y]);
-        if (room && near && near.dist < product.depth / 2 + 250) {
-          const n = inwardNormal(room, near.wall);
-          const along = Math.max(product.width / 2, Math.min(near.wall.length - product.width / 2, near.along));
-          x = Math.round(near.wall.a[0] + Math.cos(near.wall.angle) * along + n[0] * (product.depth / 2 + 5));
-          y = Math.round(near.wall.a[1] + Math.sin(near.wall.angle) * along + n[1] * (product.depth / 2 + 5));
-          rotation = Math.round(rotationFacing(n));
-        }
-      }
-      live((pl) => ({ ...pl, items: pl.items.map((i) => (i.id === d.id ? { ...i, x, y, rotation } : i)) }));
+      // Wall/corner mounted products snap with their back to the nearest wall
+      const { x, y, rotation } = placeItem(plan, product, snap(p[0] - d.offset[0], 10), snap(p[1] - d.offset[1], 10), it.rotation);
+      live((pl) => ({
+        ...pl,
+        items: pl.items.map((i) => (i.id === d.id ? { ...i, x, y, rotation } : i)),
+      }));
       setHint(`${product.name}: ${formatMm(x)} / ${formatMm(y)}`);
     } else if (d.kind === "rotate") {
       const it = plan.items.find((x) => x.id === d.id);
@@ -181,7 +225,10 @@ export function Editor2D() {
       let deg = (Math.atan2(p[1] - it.y, p[0] - it.x) * 180) / Math.PI + 90;
       if (!e.altKey) deg = Math.round(deg / 15) * 15;
       deg = ((deg % 360) + 360) % 360;
-      live((pl) => ({ ...pl, items: pl.items.map((i) => (i.id === d.id ? { ...i, rotation: deg } : i)) }));
+      live((pl) => ({
+        ...pl,
+        items: pl.items.map((i) => (i.id === d.id ? { ...i, rotation: deg } : i)),
+      }));
       setHint(`Drehung: ${Math.round(deg)}°`);
     } else if (d.kind === "opening") {
       const room = plan.rooms.find((r) => r.id === d.roomId);
@@ -189,13 +236,29 @@ export function Editor2D() {
       const o = plan.openings.find((x) => x.id === d.id);
       if (!w || !o) return;
       const along = (p[0] - w.a[0]) * Math.cos(w.angle) + (p[1] - w.a[1]) * Math.sin(w.angle);
-      const offset = Math.max(o.width / 2 + 50, Math.min(w.length - o.width / 2 - 50, snap(along, 10)));
-      live((pl) => ({ ...pl, openings: pl.openings.map((x) => (x.id === d.id ? { ...x, offset } : x)) }));
+      const offset = fitOpening(plan, room, w, o.width, along, o.id) ?? o.offset;
+      live((pl) => ({
+        ...pl,
+        openings: pl.openings.map((x) => (x.id === d.id ? { ...x, offset } : x)),
+      }));
       setHint(`Abstand zur Ecke: ${formatMm(offset - o.width / 2)}`);
     }
   };
 
   const onUp = () => {
+    const d = drag.current;
+    if (d?.kind === "room") {
+      // dropped on top of another room: move to the nearest free place beside it
+      const s = usePlanner.getState();
+      const room = s.plan?.rooms.find((r) => r.id === d.roomId);
+      if (s.plan && room) {
+        const pts = settleOutline(s.plan, room.id, room.points as Pt[]);
+        const mx = pts[0][0] - room.points[0][0];
+        const my = pts[0][1] - room.points[0][1];
+        const ids = new Set(d.items.map((i) => i.id));
+        if (mx || my) live((pl) => ({ ...pl, rooms: pl.rooms.map((r) => (r.id === room.id ? { ...r, points: pts } : r)), items: pl.items.map((it) => (ids.has(it.id) ? { ...it, x: it.x + mx, y: it.y + my } : it)) }));
+      }
+    }
     drag.current = null;
     setHint("");
   };
@@ -223,12 +286,22 @@ export function Editor2D() {
       const it = plan.items.find((i) => i.id === selection.id);
       if (!it) return;
       const step = e.shiftKey ? 100 : 10;
-      const moves: Record<string, Pt> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+      const moves: Record<string, Pt> = {
+        ArrowLeft: [-step, 0],
+        ArrowRight: [step, 0],
+        ArrowUp: [0, -step],
+        ArrowDown: [0, step],
+      };
       if (moves[e.key]) {
         e.preventDefault();
-        s.updateItem(it.id, { x: it.x + moves[e.key][0], y: it.y + moves[e.key][1] });
+        s.updateItem(it.id, {
+          x: it.x + moves[e.key][0],
+          y: it.y + moves[e.key][1],
+        });
       } else if (e.key.toLowerCase() === "r") {
-        s.updateItem(it.id, { rotation: (it.rotation + (e.shiftKey ? 345 : 15)) % 360 });
+        s.updateItem(it.id, {
+          rotation: (it.rotation + (e.shiftKey ? 345 : 15)) % 360,
+        });
       } else if (mod && e.key.toLowerCase() === "d") {
         e.preventDefault();
         s.duplicateItem(it.id);
@@ -239,15 +312,7 @@ export function Editor2D() {
   };
 
   /* ───────── wall double-click: insert a corner ───────── */
-  const insertCorner = (room: Room, wallIndex: number, p: Pt) => {
-    const q: Pt = [snap(p[0]), snap(p[1])];
-    commit((pl) => ({
-      ...pl,
-      rooms: pl.rooms.map((r) => (r.id === room.id ? { ...r, points: [...r.points.slice(0, wallIndex + 1), q, ...r.points.slice(wallIndex + 1)] } : r)),
-      // openings on later walls shift by one index
-      openings: pl.openings.map((o) => (o.roomId === room.id && o.wall > wallIndex ? { ...o, wall: o.wall + 1 } : o)),
-    }));
-  };
+  const insertCorner = (room: Room, wallIndex: number, p?: Pt) => commit((pl) => splitWall(pl, room.id, wallIndex, p && [snap(p[0]), snap(p[1])]));
 
   const editRooms = step === "grundriss";
   const editOpenings = step === "ausbau";
@@ -303,7 +368,17 @@ export function Editor2D() {
                   if (editRooms) {
                     const p = toPlan(e);
                     const inRoom = plan.items.filter((it) => pointInPolygon([it.x, it.y], room.points as Pt[]));
-                    onDown(e, { kind: "room", roomId: room.id, start: p, orig: room, items: inRoom }, { kind: "room", id: room.id });
+                    onDown(
+                      e,
+                      {
+                        kind: "room",
+                        roomId: room.id,
+                        start: p,
+                        orig: room,
+                        items: inRoom,
+                      },
+                      { kind: "room", id: room.id },
+                    );
                   } else if (!editItems) {
                     e.stopPropagation();
                     select({ kind: "room", id: room.id });
@@ -328,16 +403,25 @@ export function Editor2D() {
             const wallSelected = selection?.kind === "wall" && selection.id === room.id && selection.wall === w.index;
             let angle = (w.angle * 180) / Math.PI;
             if (angle > 90 || angle < -90) angle += 180;
+            // clear inner dimension, written inside the room along its wall
+            const label: Pt = [mid[0] + n[0] * fs * 1.1, mid[1] + n[1] * fs * 1.1];
+            const dir: Pt = [Math.cos(w.angle), Math.sin(w.angle)];
+            const at = (along: number, side: number) => `${w.a[0] + dir[0] * along + n[0] * side},${w.a[1] + dir[1] * along + n[1] * side}`;
+            const segs = wallSegments(plan, room, w);
+            const band = segs
+              .map((g, i) => {
+                const s = i === 0 && convexCorner(room, w.index) ? g.from - g.out : g.from;
+                const e = i === segs.length - 1 && convexCorner(room, (w.index + 1) % room.points.length) ? g.to + g.out : g.to;
+                return `M${at(s, -g.out)}L${at(e, -g.out)}L${at(e, g.inn)}L${at(s, g.inn)}Z`;
+              })
+              .join("");
             return (
               <g key={`${room.id}-w${w.index}`}>
-                <line
-                  x1={w.a[0]}
-                  y1={w.a[1]}
-                  x2={w.b[0]}
-                  y2={w.b[1]}
+                <path
+                  d={band}
+                  fill={wallSelected ? "#cb241e" : "#070604"}
                   stroke={wallSelected ? "#cb241e" : "#070604"}
-                  strokeWidth={WALL_THICKNESS}
-                  strokeLinecap="square"
+                  strokeWidth={0.5 * k}
                   className={editOpenings || editRooms ? "cursor-pointer" : ""}
                   onPointerDown={(e) => {
                     if (editOpenings) {
@@ -348,13 +432,13 @@ export function Editor2D() {
                   onDoubleClick={(e) => editRooms && insertCorner(room, w.index, toPlan(e))}
                 />
                 <text
-                  x={mid[0] - n[0] * (WALL_THICKNESS + fs * 1.2)}
-                  y={mid[1] - n[1] * (WALL_THICKNESS + fs * 1.2)}
+                  x={label[0]}
+                  y={label[1]}
                   textAnchor="middle"
                   dominantBaseline="middle"
                   fontSize={fs}
                   fill="#070604"
-                  transform={`rotate(${angle} ${mid[0] - n[0] * (WALL_THICKNESS + fs * 1.2)} ${mid[1] - n[1] * (WALL_THICKNESS + fs * 1.2)})`}
+                  transform={`rotate(${angle} ${label[0]} ${label[1]})`}
                   pointerEvents="none"
                 >
                   {formatMm(w.length)}
@@ -372,8 +456,12 @@ export function Editor2D() {
           const dx = Math.cos(w.angle);
           const dy = Math.sin(w.angle);
           const n = inwardNormal(room, w);
-          const a: Pt = [w.a[0] + dx * (o.offset - o.width / 2), w.a[1] + dy * (o.offset - o.width / 2)];
-          const b: Pt = [w.a[0] + dx * (o.offset + o.width / 2), w.a[1] + dy * (o.offset + o.width / 2)];
+          // centre line of the wall the opening sits in
+          const seg = segmentAt(plan, room, w, o.offset);
+          const thick = seg.shared ? Math.max(60, seg.out * 2) : seg.out + seg.inn;
+          const c = seg.shared ? -seg.out : -seg.out / 2;
+          const a: Pt = [w.a[0] + dx * (o.offset - o.width / 2) + n[0] * c, w.a[1] + dy * (o.offset - o.width / 2) + n[1] * c];
+          const b: Pt = [w.a[0] + dx * (o.offset + o.width / 2) + n[0] * c, w.a[1] + dy * (o.offset + o.width / 2) + n[1] * c];
           const selected = selection?.kind === "opening" && selection.id === o.id;
           const stroke = selected ? "#cb241e" : "#070604";
           return (
@@ -382,7 +470,7 @@ export function Editor2D() {
               className={editOpenings ? "cursor-ew-resize" : ""}
               onPointerDown={(e) => editOpenings && onDown(e, { kind: "opening", id: o.id, roomId: room.id, wall: o.wall }, { kind: "opening", id: o.id })}
             >
-              <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#f7f6f3" strokeWidth={WALL_THICKNESS + 4} />
+              <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#f7f6f3" strokeWidth={thick + 4} />
               {o.kind === "window" ? (
                 <>
                   <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={stroke} strokeWidth={2 * k} />
@@ -414,7 +502,17 @@ export function Editor2D() {
               {ceiling ? (
                 <circle r={Math.max(p.width / 2, 60)} fill="#fff7e6" stroke={selected ? "#cb241e" : "#b9a37b"} strokeWidth={(selected ? 3 : 1.5) * k} strokeDasharray={`${6 * k} ${4 * k}`} />
               ) : (
-                <rect x={-p.width / 2} y={-p.depth / 2} width={p.width} height={p.depth} rx={Math.min(40, p.depth / 6)} fill={color} stroke={selected ? "#cb241e" : "#070604"} strokeOpacity={selected ? 1 : 0.5} strokeWidth={(selected ? 3 : 1.5) * k} />
+                <rect
+                  x={-p.width / 2}
+                  y={-p.depth / 2}
+                  width={p.width}
+                  height={p.depth}
+                  rx={Math.min(40, p.depth / 6)}
+                  fill={color}
+                  stroke={selected ? "#cb241e" : "#070604"}
+                  strokeOpacity={selected ? 1 : 0.5}
+                  strokeWidth={(selected ? 3 : 1.5) * k}
+                />
               )}
               {/* front marker */}
               {!ceiling && <line x1={-p.width / 4} y1={p.depth / 2 - 4 * k} x2={p.width / 4} y2={p.depth / 2 - 4 * k} stroke="#070604" strokeOpacity=".35" strokeWidth={2 * k} />}
@@ -428,7 +526,15 @@ export function Editor2D() {
                 onPointerDown={(e) => {
                   if (!editItems) return;
                   const q = toPlan(e);
-                  onDown(e, { kind: "item", id: it.id, offset: [q[0] - it.x, q[1] - it.y] }, { kind: "item", id: it.id });
+                  onDown(
+                    e,
+                    {
+                      kind: "item",
+                      id: it.id,
+                      offset: [q[0] - it.x, q[1] - it.y],
+                    },
+                    { kind: "item", id: it.id },
+                  );
                 }}
               >
                 <title>{p.name}</title>
@@ -442,6 +548,63 @@ export function Editor2D() {
             </g>
           );
         })}
+
+        {/* Corner angles of the selected room (2D only): right-angle mark for 90°, arc otherwise */}
+        {editRooms &&
+          selection?.kind === "room" &&
+          plan.rooms
+            .filter((r) => r.id === selection.id)
+            .flatMap((room) =>
+              cornerAngles(room).map(({ deg, along: [v, u], inward, sweep }, i) => {
+                const [cx, cy] = room.points[i];
+                const right = Math.abs(deg - 90) < 0.5;
+                const half = WALL_THICKNESS / 2;
+                // distance from the corner point to the inner corner of the wall faces, along the bisector
+                const face = half / Math.max(0.3, Math.sin((deg * Math.PI) / 360));
+                const r = half + fs * 1.6; // arc radius, clear of the wall
+                const label = Math.abs(deg - Math.round(deg)) < 0.05 ? `${Math.round(deg)}°` : `${deg.toLocaleString("de-DE", { maximumFractionDigits: 1 })}°`;
+                const tx = cx + inward[0] * (Math.max(face, r) + fs * 1.4),
+                  ty = cy + inward[1] * (Math.max(face, r) + fs * 1.4);
+                // right-angle mark sits in the inner corner of the wall faces
+                const ox = cx + (v[0] + u[0]) * half,
+                  oy = cy + (v[1] + u[1]) * half,
+                  m = fs * 0.9;
+                return (
+                  <g key={`${room.id}-a${i}`} pointerEvents="none">
+                    {right ? (
+                      <path
+                        d={`M${ox + v[0] * m},${oy + v[1] * m}L${ox + (v[0] + u[0]) * m},${oy + (v[1] + u[1]) * m}L${ox + u[0] * m},${oy + u[1] * m}`}
+                        fill="none"
+                        stroke="#cb241e"
+                        strokeWidth={1.5 * k}
+                      />
+                    ) : (
+                      <path
+                        d={`M${cx + v[0] * r},${cy + v[1] * r}A${r},${r} 0 ${deg > 180 ? 1 : 0} ${sweep} ${cx + u[0] * r},${cy + u[1] * r}`}
+                        fill="none"
+                        stroke="#cb241e"
+                        strokeWidth={1.5 * k}
+                      />
+                    )}
+                    <text
+                      x={tx}
+                      y={ty}
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                      fontSize={fs}
+                      fontWeight={700}
+                      fill="#cb241e"
+                      stroke="#f7f6f3"
+                      strokeWidth={3 * k}
+                      paintOrder="stroke"
+                      style={{ fontVariantNumeric: "tabular-nums" }}
+                    >
+                      {label}
+                    </text>
+                  </g>
+                );
+              }),
+            )}
 
         {/* Vertex handles */}
         {editRooms &&
@@ -460,16 +623,46 @@ export function Editor2D() {
                   strokeWidth={3 * k}
                   className="cursor-move"
                   onPointerDown={(e) => onDown(e, { kind: "vertex", roomId: room.id, index: i })}
-                  onDoubleClick={() =>
-                    room.points.length > 3 &&
-                    commit((pl) => ({
-                      ...pl,
-                      rooms: pl.rooms.map((r) => (r.id === room.id ? { ...r, points: r.points.filter((_, j) => j !== i) } : r)),
-                      openings: pl.openings.filter((o) => !(o.roomId === room.id && (o.wall === i || o.wall === (i - 1 + room.points.length) % room.points.length))),
-                    }))
-                  }
-                />
+                  onDoubleClick={() => commit((pl) => removeCorner(pl, room.id, i))}
+                >
+                  <title>Ecke {i + 1}: ziehen verschiebt, Doppelklick entfernt</title>
+                </circle>
               )),
+            )}
+
+        {/* Wall midpoints: click adds a corner there */}
+        {editRooms &&
+          selection?.kind === "room" &&
+          plan.rooms
+            .filter((r) => r.id === selection.id && r.points.length < 64)
+            .flatMap((room) =>
+              walls(room)
+                .filter((w) => w.length > 400)
+                .map((w) => {
+                  const m: Pt = [(w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2];
+                  const r = 7 * k;
+                  return (
+                    <g
+                      key={`${room.id}-m${w.index}`}
+                      className="cursor-copy"
+                      onPointerDown={(e) => {
+                        e.stopPropagation();
+                        beginGesture();
+                        live((pl) => splitWall(pl, room.id, w.index, m));
+                        drag.current = {
+                          kind: "vertex",
+                          roomId: room.id,
+                          index: w.index + 1,
+                        };
+                        svgRef.current?.setPointerCapture(e.pointerId);
+                      }}
+                    >
+                      <circle cx={m[0]} cy={m[1]} r={r} fill="#cb241e" fillOpacity={0.85} stroke="#fff" strokeWidth={2 * k} />
+                      <path d={`M${m[0] - r * 0.5},${m[1]}H${m[0] + r * 0.5}M${m[0]},${m[1] - r * 0.5}V${m[1] + r * 0.5}`} stroke="#fff" strokeWidth={2 * k} pointerEvents="none" />
+                      <title>Neue Ecke einfügen (klicken und ziehen)</title>
+                    </g>
+                  );
+                }),
             )}
       </svg>
 
@@ -502,4 +695,3 @@ function EmptyHint() {
     </div>
   );
 }
-

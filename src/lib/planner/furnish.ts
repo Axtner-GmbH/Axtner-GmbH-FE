@@ -1,5 +1,5 @@
 import type { PlacementRule, Product, StylePackage } from "@/lib/data/types";
-import { centroid, inwardNormal, openingsOf, walls, type Pt, type Wall } from "./geometry";
+import { centroid, inwardNormal, openingsOnWall, walls, type Pt, type Wall } from "./geometry";
 import type { Plan, PlanItem, Room } from "./schema";
 
 const MARGIN = 50;
@@ -39,7 +39,7 @@ export function autoFurnish(plan: Plan, room: Room, pkg: StylePackage, catalog: 
   const out: PlanItem[] = [];
 
   const blocked = (w: Wall, p: Product): Interval[] =>
-    openingsOf(plan, room.id, w.index)
+    openingsOnWall(plan, room, w)
       .filter((o) => o.kind === "door" || (p.elevation ?? 0) + p.height > o.sill)
       .map((o) => [o.offset - o.width / 2 - MARGIN, o.offset + o.width / 2 + MARGIN, 0, 99999] as Interval);
 
@@ -104,10 +104,10 @@ export function autoFurnish(plan: Plan, room: Room, pkg: StylePackage, catalog: 
       }
       pos ??= onWall(byFreeLength(), p);
     } else if (rule === "next-to-window") {
-      const withWindow = ws.filter((w) => openingsOf(plan, room.id, w.index).some((o) => o.kind === "window"));
+      const withWindow = ws.filter((w) => openingsOnWall(plan, room, w).some((o) => o.kind === "window"));
       pos = onWall([...withWindow, ...byFreeLength()], p);
     } else if (rule === "opposite-door") {
-      const door = ws.find((w) => openingsOf(plan, room.id, w.index).some((o) => o.kind === "door"));
+      const door = ws.find((w) => openingsOnWall(plan, room, w).some((o) => o.kind === "door"));
       const opposite = door ? [...ws].sort((a, b) => Math.abs(Math.cos(b.angle - door.angle) + 1) - Math.abs(Math.cos(a.angle - door.angle) + 1)) : [];
       pos = onWall([...opposite.reverse(), ...byFreeLength()], p);
     } else if (rule === "longest-wall") {

@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // a second build folder (e.g. NEXT_DIST_DIR=.next-check) lets a test build run next to a running `next start`
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   cacheComponents: true,
   partialPrefetching: true,
   async redirects() {

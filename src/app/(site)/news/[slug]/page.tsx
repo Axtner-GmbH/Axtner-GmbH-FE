@@ -8,6 +8,7 @@ import { NewsCard } from "@/components/news/NewsCard";
 import { Icon } from "@/components/ui/Icon";
 import { formatDate, vtName } from "@/lib/utils";
 import { RichNodes } from "@/components/content/RichNodes";
+import { RichText } from "@/components/content/RichText";
 import type { NewsArticle } from "@/lib/data/types";
 
 /** Related Ratgeber/service pages per news category (wave 1: news link into the topic clusters). Unpublished targets are skipped. */
@@ -36,10 +37,13 @@ const RELATED_BY_SLUG: Record<string, { label: string; href: string; text?: stri
     { label: "Heizen mit Gas und Hybrid", href: "/leistungen/heizung/heizen-mit-gas", text: "Brennwert und Hybrid vom Fachbetrieb" },
     { label: "Hybridheizung erklärt", href: "/ratgeber/heizung/hybridheizung", text: "Wärmepumpe und Gas kombiniert" },
   ],
-  "broetje_waermepumpe_eco1": [{ label: "Wärmepumpe: der große Ratgeber", href: "/ratgeber/waermepumpe", text: "Technik, Kosten und Eignung" }],
+  "broetje_waermepumpe_eco1": [
+    { label: "Wärmepumpe: der große Ratgeber", href: "/ratgeber/waermepumpe", text: "Technik, Kosten und Eignung" },
+    { label: "Wärmepumpe vom Fachbetrieb", href: "/leistungen/heizung/waermepumpe", text: "Planung, Einbau und Förderantrag" },
+  ],
   "froeling-die-kombiheizung-fuer-pellets-und-holz": [
-    { label: "Pelletheizung", href: "/ratgeber/heizung/pelletheizung", text: "Heizen mit Holz" },
-    { label: "Regenerativ heizen", href: "/leistungen/heizung/regenerativ-heizen", text: "Wärmepumpe, Pellets, Solar" },
+    { label: "Pelletheizung vom Fachbetrieb", href: "/leistungen/heizung/pelletheizung", text: "Kessel, Lager und Speicher aus einer Hand" },
+    { label: "Regenerativ heizen", href: "/leistungen/heizung/regenerativ-heizen", text: "Wärmepumpe, Pellets, Solar im Überblick" },
   ],
 };
 
@@ -104,11 +108,17 @@ export default async function NewsArticlePage({ params }: PageProps<"/news/[slug
                 return (
                   <ul key={i}>
                     {n.items.map((it) => (
-                      <li key={it}>{it}</li>
+                      <li key={it}>
+                        <RichText text={it} />
+                      </li>
                     ))}
                   </ul>
                 );
-              return <p key={i}>{n.text}</p>;
+              return (
+                <p key={i}>
+                  <RichText text={n.text} />
+                </p>
+              );
             })}
             {article.manufacturerLinks.length > 0 && (
               <>

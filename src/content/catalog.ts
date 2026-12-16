@@ -1,3 +1,4 @@
+import { photoMaterials, photoProducts } from "./catalog-photos";
 import type { BudgetRule, CatalogCategory, PlannerMaterial, Product, RoomType, Style, StylePackage } from "@/lib/data/types";
 
 export const roomLabels: Record<RoomType, string> = {
@@ -20,6 +21,10 @@ export const styleLabels: Record<Style, string> = {
 };
 
 /*
+ * Bathroom products come from Axtner's product photos (./catalog-photos.ts, npm run produkte).
+ * The neutral items below cover furniture, kitchen, light and decor; their bathroom items are hidden from the
+ * catalogue (kept so older plans still render).
+ *
  * PLACEHOLDER catalogue. Real products come only from the GC-Gruppe DATANORM/BMEcat export
  * (/data/import) and manufacturer 3D downloads (/data/models) – see the brief's hard rule.
  * Until the importer runs, these neutral items keep the catalogue and planner usable.
@@ -30,6 +35,8 @@ export const categoryLabels: Record<CatalogCategory, string> = {
   badewanne: "Badewannen",
   dusche: "Duschen & Duschwände",
   waschtisch: "Waschtische & Unterschränke",
+  armatur: "Armaturen",
+  badmoebel: "Badmöbel",
   spiegel: "Spiegel & Spiegelschränke",
   wc: "WCs",
   bidet: "Bidets & Urinale",
@@ -89,14 +96,23 @@ const seeds: Seed[] = [
   { key: "wandleuchte", name: "Wandleuchte", category: "licht", roomTypes: ["bad", "wohnen", "schlafen", "flur"], styles: ["klassisch", "natuerlich"], price: 129, description: "Wandleuchte mit Opalglas.", width: 250, depth: 120, height: 250, mount: "wall", elevation: 1800, shape: "lamp-wall", variants: [white, black], light: { lumen: 800, kelvin: 2700 } },
 ];
 
-export const products: Product[] = seeds.map(({ key, ...p }, i) => ({
-  ...p,
-  slug: key,
-  sku: `PH-${String(1000 + i)}`,
-  brand: "Platzhalter",
-  categoryLabel: categoryLabels[p.category],
-  placeholder: true,
-}));
+/** Bathroom categories now filled from the product photos; the placeholders there are hidden. */
+const PHOTO_CATEGORIES = new Set<CatalogCategory>(["badewanne", "dusche", "waschtisch", "spiegel", "wc", "heizkoerper", "accessoire"]);
+/** Placeholder bathroom items still used: no photo of that kind yet. */
+const KEEP = new Set(["bidet-wand", "flachheizkoerper"]);
+
+export const products: Product[] = [
+  ...photoProducts(categoryLabels),
+  ...seeds.map(({ key, ...p }, i) => ({
+    ...p,
+    slug: key,
+    sku: `PH-${String(1000 + i)}`,
+    brand: "Platzhalter",
+    categoryLabel: categoryLabels[p.category],
+    placeholder: true,
+    hidden: PHOTO_CATEGORIES.has(p.category) && !KEEP.has(key) ? true : undefined,
+  })),
+];
 
 export const materials: PlannerMaterial[] = [
   { id: "fliese-weiss-60", name: "Fliese Weiß matt 60 × 60", type: "tile", color: "#efece6", accent: "#d8d2c8", roughness: 0.6, tileSize: [0.6, 0.6], pricePerM2: 55 },
@@ -113,49 +129,50 @@ export const materials: PlannerMaterial[] = [
   { id: "farbe-salbei", name: "Wandfarbe Salbei", type: "paint", color: "#b4bcab", roughness: 0.9, pricePerM2: 14 },
   { id: "farbe-terracotta", name: "Wandfarbe Terracotta", type: "paint", color: "#c27a5a", roughness: 0.9, pricePerM2: 14 },
   { id: "tapete-leinen", name: "Tapete Leinen", type: "wallpaper", color: "#e6ddcf", accent: "#d6cab8", roughness: 0.95, pricePerM2: 28 },
+  ...photoMaterials,
 ];
 
 export const stylePackages: StylePackage[] = [
   {
     id: "bad-modern", name: "Modern", style: "modern", roomType: "bad", floorMaterial: "fliese-anthrazit-60", wallMaterial: "fliese-weiss-60",
     items: [
-      { productSlug: "dusche-bodengleich-120", rule: "corner" },
-      { productSlug: "waschtisch-60", rule: "longest-wall", variant: "anthrazit" },
-      { productSlug: "spiegel-led-80", rule: "longest-wall" },
-      { productSlug: "wc-wandhaengend", rule: "any-wall" },
-      { productSlug: "handtuchheizkoerper", rule: "next-to-window", variant: "anthrazit" },
+      { productSlug: "duschabtrennungen-walk-in-ronal-bathrooms-easy-2-0", rule: "corner" },
+      { productSlug: "waschtischunterschraenke-mit-aufsatzschale-geberit-caluna", rule: "longest-wall" },
+      { productSlug: "spiegel-emco-pure", rule: "longest-wall" },
+      { productSlug: "wcs-geberit-one", rule: "any-wall" },
+      { productSlug: "badheizkoerper-cosmo-piato-spa", rule: "next-to-window" },
       { productSlug: "einbauspot", rule: "centered" },
     ],
   },
   {
     id: "bad-natuerlich", name: "Natürlich", style: "natuerlich", roomType: "bad", floorMaterial: "eiche-natur", wallMaterial: "fliese-sand-30",
     items: [
-      { productSlug: "badewanne-freistehend-180", rule: "centered" },
-      { productSlug: "waschtisch-doppel-120", rule: "longest-wall", variant: "eiche" },
-      { productSlug: "spiegel-led-80", rule: "longest-wall" },
-      { productSlug: "wc-wandhaengend", rule: "any-wall" },
+      { productSlug: "freistehende-badewannen-knief-fresh", rule: "centered" },
+      { productSlug: "waschtisch-sets-burgbad-eqio", rule: "longest-wall" },
+      { productSlug: "spiegel-emco-pure", rule: "longest-wall" },
+      { productSlug: "wcs-geberit-one", rule: "any-wall" },
       { productSlug: "pflanze", rule: "corner" },
       { productSlug: "pendelleuchte", rule: "centered" },
     ],
   },
   {
-    id: "bad-klassisch", name: "Klassisch", style: "klassisch", roomType: "bad", floorMaterial: "fliese-weiss-60", wallMaterial: "metro-weiss",
+    id: "bad-klassisch", name: "Klassisch", style: "klassisch", roomType: "bad", floorMaterial: "fliese-weiss-60", wallMaterial: "fliesen-the-mosaic-factory-kitkat-fingers-mini",
     items: [
-      { productSlug: "badewanne-rechteck-170", rule: "longest-wall" },
-      { productSlug: "waschtisch-60", rule: "any-wall", variant: "weiss" },
-      { productSlug: "spiegelschrank-100", rule: "any-wall" },
-      { productSlug: "wc-wandhaengend", rule: "any-wall" },
+      { productSlug: "einbau-badewannen-kaldewei-puro-duo", rule: "longest-wall" },
+      { productSlug: "waschtischunterschraenke-mit-aufsatzschale-geberit-caluna", rule: "any-wall" },
+      { productSlug: "spiegelschraenke-keuco-somaris", rule: "any-wall" },
+      { productSlug: "wcs-geberit-one", rule: "any-wall" },
       { productSlug: "bidet-wand", rule: "any-wall" },
       { productSlug: "deckenleuchte", rule: "centered" },
     ],
   },
   {
-    id: "bad-abwechslungsreich", name: "Abwechslungsreich", style: "abwechslungsreich", roomType: "bad", floorMaterial: "travertin", wallMaterial: "mosaik-salbei",
+    id: "bad-abwechslungsreich", name: "Abwechslungsreich", style: "abwechslungsreich", roomType: "bad", floorMaterial: "travertin", wallMaterial: "fliesen-the-mosaic-factory-paris",
     items: [
-      { productSlug: "dusche-bodengleich-120", rule: "corner", variant: "schwarz" },
-      { productSlug: "waschtisch-doppel-120", rule: "longest-wall", variant: "salbei" },
-      { productSlug: "aufsatzbecken-rund", rule: "longest-wall" },
-      { productSlug: "wc-wandhaengend", rule: "any-wall", variant: "schwarz" },
+      { productSlug: "duschabtrennungen-walk-in-ronal-bathrooms-easy-2-0", rule: "corner" },
+      { productSlug: "waschtisch-sets-burgbad-eqio", rule: "longest-wall" },
+      { productSlug: "aufsatzschalen-kaldewei-miena", rule: "longest-wall" },
+      { productSlug: "wcs-geberit-one", rule: "any-wall" },
       { productSlug: "bild-90", rule: "any-wall" },
       { productSlug: "pendelleuchte", rule: "centered", variant: "schwarz" },
     ],

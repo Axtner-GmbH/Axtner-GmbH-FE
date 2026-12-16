@@ -21,7 +21,7 @@ export function NewsBlock({ items }: { items: NewsItem[] }) {
   return (
     <section className="section-y bg-kalk" aria-labelledby="news-titel">
       <div className="container-x">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <div data-stagger="up" className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-schiefer">
               <span aria-hidden className="h-0.5 w-8 bg-signal" />
@@ -40,7 +40,7 @@ export function NewsBlock({ items }: { items: NewsItem[] }) {
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+        <div data-stagger="up" className="mt-8 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
           <Link
             href={`/news/${lead.slug}`}
             className="group relative isolate flex min-h-[24rem] flex-col justify-end overflow-hidden rounded-card bg-ink p-6 text-keramik shadow-2 sm:min-h-[30rem] sm:p-9"
@@ -73,7 +73,7 @@ export function NewsBlock({ items }: { items: NewsItem[] }) {
               <li key={n.slug} className="flex">
                 <Link
                   href={`/news/${n.slug}`}
-                  className="group grid w-full grid-cols-[38%_1fr] overflow-hidden rounded-card bg-white shadow-1 ring-1 ring-fuge transition-[box-shadow,--tw-ring-color] duration-(--duration-short) hover:shadow-2 hover:ring-ink"
+                  className="lift group grid w-full grid-cols-[38%_1fr] overflow-hidden rounded-card bg-white shadow-1 ring-1 ring-fuge transition-[box-shadow,--tw-ring-color] duration-(--duration-short) hover:shadow-2 hover:ring-ink"
                 >
                   <Img
                     image={n.cover}

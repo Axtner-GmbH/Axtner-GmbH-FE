@@ -14,13 +14,13 @@ export function HomeFaq() {
   return (
     <section aria-labelledby="faq-titel" className="section-y bg-keramik">
       <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
-        <div>
+        <div data-anim="up">
           <h2 id="faq-titel" className="text-h2 font-bold">
             {c.title}
           </h2>
           <p className="measure mt-5 text-lg text-ink-700">{c.intro}</p>
         </div>
-        <div className={cn("border-y border-fuge", s.list)}>
+        <div data-stagger="up" className={cn("border-y border-fuge", s.list)}>
           {c.items.map((it, i) => (
             <details key={it.id} className={cn("group/faq", i > 0 && "border-t border-fuge", s.item)}>
               <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-6 py-5">

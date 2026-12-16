@@ -122,19 +122,25 @@ export function productLd(p: Product) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: p.name,
-    sku: p.sku,
+    ...(p.sku ? { sku: p.sku } : {}),
     description: p.description,
     category: p.categoryLabel,
     brand: { "@type": "Brand", name: p.brand },
     width: { "@type": "QuantitativeValue", value: p.width, unitCode: "MMT" },
     depth: { "@type": "QuantitativeValue", value: p.depth, unitCode: "MMT" },
     height: { "@type": "QuantitativeValue", value: p.height, unitCode: "MMT" },
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "EUR",
-      price: p.price,
-      availability: "https://schema.org/InStock",
-      url: absoluteUrl(`/produkte/${p.slug}`),
-    },
+    ...(p.image ? { image: absoluteUrl(p.image.src) } : {}),
+    // Offer only with a real price (brief: Product + Offer only with a real price)
+    ...(p.price > 0
+      ? {
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "EUR",
+            price: p.price,
+            availability: "https://schema.org/InStock",
+            url: absoluteUrl(`/produkte/${p.slug}`),
+          },
+        }
+      : {}),
   };
 }

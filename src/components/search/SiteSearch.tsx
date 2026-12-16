@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { SearchEntry } from "@/lib/search-index";
+import { meldeSuche } from "@/lib/analytics/melden";
 import { cn } from "@/lib/utils";
 
 /**
@@ -106,6 +107,14 @@ export function SiteSearch() {
     return rank(index, query);
   }, [index, query]);
   const current = Math.min(active, Math.max(0, results.length - 1));
+
+  // heatmap (only with consent, see lib/analytics/melden): the settled search term and how many hits it found
+  const treffer = query.trim() ? results.length : -1;
+  useEffect(() => {
+    if (!index || treffer < 0) return;
+    const t = window.setTimeout(() => meldeSuche(query, treffer), 1500);
+    return () => window.clearTimeout(t);
+  }, [index, query, treffer]);
 
   const go = (e: SearchEntry) => {
     dialog.current?.close();

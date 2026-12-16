@@ -725,7 +725,24 @@ Eigene Motive für die vier Schritte. Bis die Bilder da sind, zeigt die Seite `s
   - Done: 1440x1080
 
 ## Startseite – Hero „Bad | Heizung“ (geteiltes Bild mit Ventil-Regler)
-- [ ] *home-hero-heizung* → /public/images/home-hero-heizung.webp
+- [-] *home-hero-heizung* (nicht mehr benötigt, siehe .ai/wave3.md) → /public/images/home-hero-heizung.webp
   - Ratio: 16:9 · Min width: 1920 · Used in: src/app/(site)/page.tsx <HeroVentil /> (right half, next to home-hero.webp)
   - Alt (German): Wohnraum am Abend mit warmem Licht und flachem Heizkörper unter dem Fenster
   - Prompt: The same mood as home-hero.webp (evening, 2700–3000 K, dark and calm): a lived-in German living room at dusk, a slim white flat-panel radiator under a large window with a deep blue evening sky outside, a wooden bench with a folded wool blanket, oak floor, limestone-coloured walls lit by a single warm lamp. The radiator and the warm light sit in the right half of the frame; the left third is dark and quiet. Photorealistic editorial interior photography, shallow depth of field. Generic, unbranded radiator and fittings. No text, logos, brand names or watermarks; no people.
+
+## Homepage chapters ("Die Leitung") – still lifes as art (one series: same light, same dark stone ground)
+- [x] *kapitel-bad* (→ .ai/wave3.md, Abschnitt D) → /public/images/kapitel-bad.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/app/(site)/page.tsx <Kapitel nr="01" wort="Bad" />
+  - Alt (German): Armaturen, Brausekopf und Fittings aus Messing und Chrom, als Stillleben auf dunklem Stein angeordnet
+  - Prompt: Studio still life seen from above, like a product-art photograph: generic, unbranded bathroom fittings – a single-lever basin mixer body, a round rain shower head, short chrome and brushed brass pipe elbows, a few rubber seals and a coiled shower hose – arranged in a calm, precise grid on a near-black (#070604) honed stone slab. One thin water-blue accent (a short blue-coated pipe) as the only colour. Soft warm key light from the upper left, gentle long shadows, crisp metal reflections. Photorealistic, minimal, gallery-like. No text, logos, brand marks or recognisable manufacturer designs.
+  - Done: 1440x1080
+- [x] *kapitel-heizung* (→ .ai/wave3.md, Abschnitt D) → /public/images/kapitel-heizung.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/app/(site)/page.tsx <Kapitel nr="02" wort="Heizung" />
+  - Alt (German): Heizkörperventil, Thermostatkopf und Kupferbögen als Stillleben auf dunklem Grund
+  - Prompt: Same series and light as kapitel-bad: generic, unbranded heating parts – a radiator valve body, a white thermostatic head without markings, polished copper pipe bends and press fittings, a short section of a flat panel radiator in white – laid out as art on the same near-black stone slab. One red accent (#CB241E): a red handwheel on a small ball valve. Warm key light from the upper left, soft shadows, copper glowing. Photorealistic, minimal. No text, numbers, logos or brand marks.
+  - Done: 1440x1080
+- [x] *kapitel-wartung* (→ .ai/wave3.md, Abschnitt D) → /public/images/kapitel-wartung.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/app/(site)/page.tsx <Kapitel nr="03" wort="Wartung" />
+  - Alt (German): Manometer, Rohrzange und Dichtungen als Stillleben auf dunklem Grund
+  - Prompt: Same series and light as kapitel-bad: an analogue pressure gauge with a plain dial (no brand, no readable numbers), a well-used pipe wrench, a set of fibre and rubber seals, a small brass filter cartridge and a bleed key for radiators, arranged in a tidy composition on the near-black stone slab. Warm key light from the upper left, soft shadows. Photorealistic, calm, craftsmanlike. No text, logos or brand marks.
+  - Done: 1440x1080

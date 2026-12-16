@@ -9,8 +9,10 @@ export function WartungJahr() {
   return (
     <section aria-labelledby="wartung-titel" className={cn("section-y text-keramik", s.ground)}>
       <div className="container-x grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
-        <WartungDial months={c.months} className="mx-auto w-full max-w-[17rem] sm:max-w-xs lg:max-w-sm" />
-        <div>
+        <div data-anim="scale">
+          <WartungDial months={c.months} className="mx-auto w-full max-w-[17rem] sm:max-w-xs lg:max-w-sm" />
+        </div>
+        <div data-stagger="up">
           <h2 id="wartung-titel" className="text-h2 font-bold">
             {c.title}
           </h2>

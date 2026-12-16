@@ -1,7 +1,7 @@
 import s from "./design.module.css";
 
 /**
- * The dark curved panel of the homepage banner (design-for-homepage-banner.jpeg), shared so every hero that uses it
+ * The dark curved panel of the homepage banner (approved design), shared so every hero that uses it
  * looks exactly the same: deep charcoal base, satin fold and diagonal smoke wave, the smoked-glass crescent over the
  * photo, and the tapered red line that is revealed from top to bottom. Large screens only; lies over the photo.
  * `id` keeps the SVG ids unique per page.

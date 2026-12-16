@@ -91,7 +91,10 @@ export async function RechnerPage({
       </section>
 
       <section className="pb-16 md:pb-24" aria-label="Rechner">
-        <div className="container-x">{children}</div>
+        {/* data-werkzeug: the heatmap counts "start" and "genutzt" of this calculator (only with consent) */}
+        <div className="container-x" data-werkzeug={`rechner-${slug}`}>
+          {children}
+        </div>
       </section>
 
       <section id="methode" className="section-y scroll-mt-28 bg-kalk">

@@ -1,0 +1,125 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:package_id",
+ "creation": "2026-12-15 14:00:00.000000",
+ "description": "",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "package_id",
+  "package_name",
+  "style",
+  "room_type",
+  "sp_col",
+  "floor_material",
+  "wall_material",
+  "sp_items",
+  "items"
+ ],
+ "fields": [
+  {
+   "fieldname": "package_id",
+   "fieldtype": "Data",
+   "label": "ID",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "package_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "style",
+   "fieldtype": "Select",
+   "label": "Stil",
+   "options": "modern\nnatuerlich\nklassisch\nabwechslungsreich",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "room_type",
+   "fieldtype": "Select",
+   "label": "Raumtyp",
+   "options": "bad\nwc\nkueche\nwohnen\nschlafen\nflur\nkinder\nabstell\nbalkon",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sp_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "floor_material",
+   "fieldtype": "Link",
+   "label": "Boden",
+   "options": "Axtner Planner Material"
+  },
+  {
+   "fieldname": "wall_material",
+   "fieldtype": "Link",
+   "label": "Wände",
+   "options": "Axtner Planner Material"
+  },
+  {
+   "fieldname": "sp_items",
+   "fieldtype": "Section Break",
+   "label": "Produkte"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Produkte und Platzierung",
+   "options": "Axtner Style Item"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-15 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Axtner Planner",
+ "name": "Axtner Style Package",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "package_name",
+ "track_changes": 0,
+ "quick_entry": 0
+}

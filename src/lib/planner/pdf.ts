@@ -3,6 +3,7 @@
 import type { Product } from "@/lib/data/types";
 import { roomLabels } from "@/content/catalog";
 import { areaM2, centroid, formatMm, planBounds, walls, type Pt } from "./geometry";
+import { wallMaterialOf } from "./rooms";
 import type { Plan } from "./schema";
 import { estimatePlan, type Catalog } from "./store";
 
@@ -255,7 +256,7 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
   heading("Räume und Oberflächen");
   for (const r of plan.rooms) {
     const floor = catalog.materials.find((m) => m.id === r.floorMaterial)?.name ?? "–";
-    const wall = catalog.materials.find((m) => m.id === r.wallMaterial)?.name ?? "–";
+    const wall = [...new Set(walls(r).map((w) => wallMaterialOf(r, w.index)))].map((id) => catalog.materials.find((m) => m.id === id)?.name ?? "–").join(", ");
     row(`${r.name || roomLabels[r.type]}  ·  Boden: ${floor}  ·  Wand: ${wall}`, `${areaM2(r).toLocaleString("de-DE")} m²`);
   }
   y += 6;
@@ -265,7 +266,7 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
   for (const it of plan.items) counts.set(it.productSlug, (counts.get(it.productSlug) ?? 0) + 1);
   for (const [slug, n] of counts) {
     const p = productMap.get(slug);
-    if (p) row(`${n} × ${p.name}  (${p.sku})`, eur(p.price * n));
+    if (p) row(`${n} × ${p.name}${p.sku ? `  (${p.sku})` : ""}`, p.price > 0 ? eur(p.price * n) : "auf Anfrage");
   }
   if (!counts.size) row("Noch keine Produkte ausgewählt.");
   y += 6;

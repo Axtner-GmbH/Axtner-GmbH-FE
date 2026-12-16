@@ -1,0 +1,59 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-12-15 14:00:00.000000",
+ "description": "",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "block_type",
+  "heading",
+  "data"
+ ],
+ "fields": [
+  {
+   "fieldname": "block_type",
+   "fieldtype": "Select",
+   "label": "Blocktyp",
+   "options": "intro\ntextImage\nfeatures\nsteps\ntiles\nfaq\nbrands\ncta\nphotoCards\nband\neinwaende\ngallery\nproductList\nstats\nstory\nanfrage\nablauf\nform\nplanningTools\nsubsidy\nprose\nfoerderBox\nrelated\nh2\nh3\np\nul\nol\nchecklist\ntable\ncallout\npraxis\ndiagram\nprograms\nlinks",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "heading",
+   "fieldtype": "Data",
+   "label": "Überschrift",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "data",
+   "fieldtype": "JSON",
+   "label": "Inhalt (JSON)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 5,
+   "description": "Der vollständige Block, wie ihn die Website erwartet."
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-15 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Axtner Content",
+ "name": "Axtner Content Block",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "quick_entry": 0
+}

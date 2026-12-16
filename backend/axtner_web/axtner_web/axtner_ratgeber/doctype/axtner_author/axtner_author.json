@@ -1,0 +1,124 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:author_id",
+ "creation": "2026-12-15 14:00:00.000000",
+ "description": "",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "author_id",
+  "author_name",
+  "author_type",
+  "role",
+  "qualification",
+  "confirmed",
+  "photo",
+  "bio",
+  "same_as"
+ ],
+ "fields": [
+  {
+   "fieldname": "author_id",
+   "fieldtype": "Data",
+   "label": "ID",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "author_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "author_type",
+   "fieldtype": "Select",
+   "label": "Typ",
+   "options": "Person\nOrganization",
+   "default": "Person",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "role",
+   "fieldtype": "Data",
+   "label": "Rolle",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "qualification",
+   "fieldtype": "Data",
+   "label": "Qualifikation",
+   "description": "z. B. Installateur- und Heizungsbaumeister"
+  },
+  {
+   "fieldname": "confirmed",
+   "fieldtype": "Check",
+   "label": "Bestätigt",
+   "description": "Erst aktivieren, wenn Axtner die Person bestätigt hat."
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "Foto"
+  },
+  {
+   "fieldname": "bio",
+   "fieldtype": "Text",
+   "label": "Kurzbiografie"
+  },
+  {
+   "fieldname": "same_as",
+   "fieldtype": "Table",
+   "label": "Profile (sameAs)",
+   "options": "Axtner Link"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-15 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Axtner Ratgeber",
+ "name": "Axtner Author",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "author_name",
+ "track_changes": 0,
+ "quick_entry": 0
+}

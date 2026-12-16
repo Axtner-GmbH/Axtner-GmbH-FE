@@ -19,6 +19,7 @@ import { vtName } from "@/lib/utils";
 import { getFacts } from "@/lib/data/adapters/mock";
 import { HausSchnitt } from "@/components/signature/HausSchnitt";
 import { WegDesWassers } from "@/components/signature/WegDesWassers";
+import { WaermepumpeSignatur } from "@/components/home/waermepumpe/WaermepumpeSignatur";
 import { Blocks } from "./Blocks";
 import { Kurzantwort } from "./Kurzantwort";
 import { Quellen } from "./Quellen";
@@ -31,6 +32,7 @@ function ServiceSignature({ slug }: { slug: string }) {
     if (!vl?.value) return null;
     return <HausSchnitt vorlauf={vl.value} ungeprueft={!vl.verified} />;
   }
+  if (slug === "leistungen/heizung/waermepumpe") return <WaermepumpeSignatur />;
   if (slug === "leistungen/haustechnik") return <WegDesWassers />;
   if (slug === "leistungen/haustechnik/photovoltaik") return <SolarHaus />;
   if (slug === "leistungen/bad/badmodernisierung") {

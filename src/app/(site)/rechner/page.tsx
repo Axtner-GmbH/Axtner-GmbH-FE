@@ -50,7 +50,7 @@ export default function RechnerHubPage() {
         eyebrow="Kostenlos und ohne Anmeldung"
         heading="Rechner für Heizung und Bad"
         text="Rechnen Sie Ihr Projekt vorab durch – mit Ihren eigenen Zahlen und offen gelegten Annahmen. Ergebnisse sehen Sie sofort, ohne Kontaktdaten."
-        image={img("rechner", "Taschenrechner, Zollstock und Grundriss auf einem Eichentisch neben einem Fenster")}
+        image={img("rechner", "Zollstock, Fliesenmuster und ein Thermostatkopf auf einer Fensterbank im Morgenlicht")}
         breadcrumbs={crumbs}
         compact
       />

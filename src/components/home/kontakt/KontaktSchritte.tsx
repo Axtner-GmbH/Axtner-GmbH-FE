@@ -7,6 +7,7 @@ import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { submitLead, type LeadResult } from "@/app/actions/lead";
+import { SpamSchutz, turnstileErneuern, turnstileToken } from "@/components/forms/SpamSchutz";
 import { Honeypot } from "@/components/forms/fields";
 import { Button } from "@/components/ui/Button";
 import { useReducedMotion } from "@/lib/motion/hooks";
@@ -100,7 +101,8 @@ export function KontaktSchritte({ className }: { className?: string }) {
     startTransition(async () => {
       const { anliegen: topic, nachricht, ...rest } = v;
       const message = [`Anliegen: ${topic}`, nachricht?.trim()].filter(Boolean).join("\n\n");
-      const res = await submitLead("home", { ...rest, nachricht: message }, { utm: utm(), path: location.pathname });
+      const res = await submitLead("home", { ...rest, nachricht: message }, { utm: utm(), path: location.pathname, turnstile: turnstileToken() });
+      turnstileErneuern();
       if (!res.ok && res.fieldErrors) {
         const keys = Object.keys(res.fieldErrors) as Field[];
         for (const k of keys) setError(k, { message: res.fieldErrors[k]?.[0] });
@@ -265,6 +267,7 @@ export function KontaktSchritte({ className }: { className?: string }) {
                 </Link>
               </p>
               <Fehler id={id("datenschutz-e")} text={err("datenschutz")} />
+              <SpamSchutz />
             </div>
             <Honeypot {...register("fax")} />
             {result && !result.ok && (

@@ -1,14 +1,15 @@
 import { expect, test, type Page } from "@playwright/test";
 
 async function rejectCookies(page: Page) {
+  // the banner appears after hydration: wait for it (it may also be absent, e.g. after an earlier choice)
   const btn = page.getByRole("button", { name: "Alle ablehnen" });
-  if (await btn.isVisible().catch(() => false)) await btn.click();
+  await btn.waitFor({ state: "visible", timeout: 5000 }).then(() => btn.click(), () => {});
 }
 
 test("Startseite: genau eine H1 und Hauptnavigation", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.locator("h1")).toContainText("seit 1975");
+  await expect(page.locator("h1")).toContainText("Wir planen und bauen");
   await expect(page.getByRole("link", { name: "Zum Seiteninhalt springen" })).toBeAttached();
 });
 
@@ -37,7 +38,7 @@ test("Kontaktformular: Pflichtfelder und erfolgreicher Versand", async ({ page }
 test("Bad-Budgetkalkulator zeigt einen Preisrahmen", async ({ page }) => {
   await page.goto("/leistungen/planungshilfen/bad-budgetkalkulator");
   await rejectCookies(page);
-  await expect(page.locator("h1")).toHaveText("Ihr Badanfrage-Assistent");
+  await expect(page.locator("h1")).toHaveText("Was kostet Ihr neues Bad?");
   const result = page.getByRole("heading", { name: "Ihr geschätzter Preisrahmen" });
   // Each answer auto-advances to the next question
   for (let i = 0; i < 12 && !(await result.isVisible()); i++) {
@@ -76,6 +77,7 @@ test.describe("Startseite", () => {
 
   test("Situationswahl, Zeitleiste und Kurzformular funktionieren", async ({ page }) => {
     await page.goto("/");
+    await rejectCookies(page); // on small screens the banner covers the form
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.getByRole("link", { name: /Meine Heizung ist alt oder defekt/ })).toHaveAttribute("href", "/leistungen/planungshilfen/heizungsanfrage-assistent");
     await expect(page.getByRole("link", { name: /Es eilt/ })).toHaveAttribute("href", /^tel:/);

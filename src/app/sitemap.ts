@@ -31,6 +31,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...articles.filter((a) => !a.noindex).map((a) => ({ url: absoluteUrl(`/${a.slug}`), lastModified: a.updatedOn, changeFrequency: "monthly" as const, priority: a.kind === "cluster" ? 0.6 : 0.8 })),
     ...news.map((n) => ({ url: absoluteUrl(`/news/${n.slug}`), lastModified: n.publishedOn, changeFrequency: "yearly" as const, priority: 0.5 })),
     ...jobs.map((j) => ({ url: absoluteUrl(`/${j.slug}`), lastModified: j.datePosted, changeFrequency: "weekly" as const, priority: 0.6 })),
-    ...products.filter((p) => !p.placeholder).map((p) => ({ url: absoluteUrl(`/produkte/${p.slug}`), changeFrequency: "monthly" as const, priority: 0.4 })),
+    ...products.filter((p) => !p.placeholder && (p.hasProductData || !p.approxDimensions)).map((p) => ({ url: absoluteUrl(`/produkte/${p.slug}`), changeFrequency: "monthly" as const, priority: 0.4 })),
   ];
 }

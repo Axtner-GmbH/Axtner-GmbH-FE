@@ -18,8 +18,13 @@ export function KarriereBand({ jobs, heading, text }: { jobs: { slug: string; ti
     <section aria-labelledby="karriere-titel" className="section-y overflow-hidden bg-signal text-white selection:bg-white selection:text-ink">
       <KarriereLaufband heading={heading} />
       <div className="container-x mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[1fr_1.9fr] lg:gap-12">
-        <div className="flex flex-col">
-          <Img image={img("jobs", "Team-Fahrzeug und Werkzeugkoffer vor einer Werkstatt", "4:3")} sizes="(min-width: 1024px) 30vw, 100vw" className="aspect-[16/10] rounded-card shadow-3" />
+        <div data-anim="up" className="flex flex-col">
+          <Img
+            image={img("jobs", "Team-Fahrzeug und Werkzeugkoffer vor einer Werkstatt", "4:3")}
+            sizes="(min-width: 1024px) 30vw, 100vw"
+            className="aspect-[16/10] rounded-card shadow-3"
+            imgClassName="parallax-img"
+          />
           <p className="mt-6 text-lead font-semibold">{text}</p>
           <p className="mt-1 text-lg">{count}</p>
           <Link
@@ -32,12 +37,12 @@ export function KarriereBand({ jobs, heading, text }: { jobs: { slug: string; ti
             </svg>
           </Link>
         </div>
-        <ul className="grid content-start gap-3 sm:grid-cols-2">
+        <ul data-stagger="scale" className="grid content-start gap-3 sm:grid-cols-2">
           {jobs.map((j) => (
             <li key={j.slug} className="flex">
               <Link
                 href={`/${j.slug}`}
-                className="group flex w-full items-center justify-between gap-4 rounded-card bg-white px-5 py-4 text-ink shadow-2 transition-[transform,box-shadow] duration-(--duration-short) ease-(--ease-settle) hover:-translate-y-0.5 hover:shadow-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="group flex w-full items-center justify-between gap-4 rounded-card bg-white px-5 py-4 text-ink shadow-2 lift transition-shadow duration-(--duration-short) hover:shadow-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 <span>
                   <span className="block text-lg font-bold leading-snug">{j.title}</span>

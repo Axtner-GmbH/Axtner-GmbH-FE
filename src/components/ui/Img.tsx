@@ -13,6 +13,7 @@ export function Img({
   priority,
   fill = true,
   imgClassName,
+  raw = false,
 }: {
   image: ImageRef;
   className?: string;
@@ -20,6 +21,8 @@ export function Img({
   priority?: boolean;
   fill?: boolean;
   imgClassName?: string;
+  /** skip the site-wide photo treatment (.foto), e.g. for drawings or renders */
+  raw?: boolean;
 }) {
   return (
     <div className={cn("relative overflow-hidden bg-kalk text-transparent", className)}>
@@ -31,10 +34,10 @@ export function Img({
           sizes={sizes}
           priority={priority}
           fetchPriority={priority ? "high" : undefined}
-          className={cn("object-cover", imgClassName)}
+          className={cn("object-cover", !raw && "foto", imgClassName)}
         />
       ) : (
-        <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={sizes} priority={priority} className={imgClassName} />
+        <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={sizes} priority={priority} className={cn(!raw && "foto", imgClassName)} />
       )}
     </div>
   );

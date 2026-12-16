@@ -25,6 +25,11 @@ export function formatEuro(value: number, opts: Intl.NumberFormatOptions = {}) {
   }).format(value);
 }
 
+/** Product price; 0 means the price is given on request (no real price yet). */
+export function formatPrice(value: number, prefix = "") {
+  return value > 0 ? `${prefix}${formatEuro(value)}` : "Preis auf Anfrage";
+}
+
 export function formatDate(iso: string) {
   return new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "long", year: "numeric" }).format(
     new Date(iso),

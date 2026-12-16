@@ -1,0 +1,162 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-12-15 14:00:00.000000",
+ "description": "",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "slug",
+  "employment_type",
+  "date_posted",
+  "start_date",
+  "job_col",
+  "published",
+  "salary_min",
+  "salary_max",
+  "job_text",
+  "description",
+  "intro",
+  "tasks",
+  "profile",
+  "benefits"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Stelle",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "label": "Pfad",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "employment_type",
+   "fieldtype": "Select",
+   "label": "Arbeitszeit",
+   "options": "FULL_TIME\nPART_TIME\nAPPRENTICESHIP",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "date_posted",
+   "fieldtype": "Date",
+   "label": "Ausgeschrieben am"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Data",
+   "label": "Beginn"
+  },
+  {
+   "fieldname": "job_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "published",
+   "fieldtype": "Check",
+   "label": "Veröffentlicht",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "salary_min",
+   "fieldtype": "Currency",
+   "label": "Gehalt von (€/Monat)",
+   "options": "EUR"
+  },
+  {
+   "fieldname": "salary_max",
+   "fieldtype": "Currency",
+   "label": "Gehalt bis (€/Monat)",
+   "options": "EUR"
+  },
+  {
+   "fieldname": "job_text",
+   "fieldtype": "Section Break",
+   "label": "Ausschreibung"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Meta-Beschreibung"
+  },
+  {
+   "fieldname": "intro",
+   "fieldtype": "Text",
+   "label": "Einleitung"
+  },
+  {
+   "fieldname": "tasks",
+   "fieldtype": "Text",
+   "label": "Aufgaben",
+   "description": "Eine pro Zeile"
+  },
+  {
+   "fieldname": "profile",
+   "fieldtype": "Text",
+   "label": "Profil",
+   "description": "Eine Anforderung pro Zeile"
+  },
+  {
+   "fieldname": "benefits",
+   "fieldtype": "Text",
+   "label": "Wir bieten",
+   "description": "Eine pro Zeile"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-15 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Axtner Content",
+ "name": "Axtner Job Opening",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 0,
+ "quick_entry": 0
+}

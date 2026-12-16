@@ -8,6 +8,7 @@ import { Celebration } from "./Celebration";
 import { ContactStep, preventEarlySubmit } from "./ContactStep";
 import { ChoiceCards, FormMessage, Honeypot } from "./fields";
 import { useLeadSubmit } from "./useLeadSubmit";
+import { meldeWerkzeug } from "@/lib/analytics/melden";
 import { WizardShell } from "./WizardShell";
 
 const questionKeys = ["eigentum", "gebaeudetyp", "zeitraum"] as const;
@@ -35,6 +36,7 @@ export function HeizungWizard() {
   const go = (d: 1 | -1) => {
     setDir(d);
     setStep((s) => s + d);
+    meldeWerkzeug("heizungsassistent", `schritt-${step + d + 1}`);
   };
   const next = async () => {
     const keys = step < questionKeys.length ? [questionKeys[step]] : contactKeys;

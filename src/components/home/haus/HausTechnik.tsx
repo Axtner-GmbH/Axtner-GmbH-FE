@@ -111,7 +111,7 @@ export function HausTechnik() {
       <div ref={trackRef} className={styles.track}>
         <div className={styles.stage}>
           <div className="container-x grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start xl:gap-x-16">
-            <header className="lg:col-start-2 lg:row-start-1">
+            <header data-anim="right" className="lg:col-start-2 lg:row-start-1">
               <h2 id="haus-titel" className="text-h2 font-bold">
                 {haus.title}
               </h2>

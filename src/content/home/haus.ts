@@ -28,8 +28,8 @@ export const haus: { title: string; intro: string; note: string; drawingAlt: str
       id: "waermepumpe",
       label: "Wärmepumpe",
       text: "Die Wärmepumpe holt Wärme aus der Außenluft, dem Erdreich oder dem Grundwasser und bringt sie mit Strom auf Heiztemperatur. Je kühler das Heizwasser sein darf, desto sparsamer arbeitet sie.",
-      href: "/leistungen/heizung/regenerativ-heizen",
-      link: "Mehr zum regenerativen Heizen",
+      href: "/leistungen/heizung/waermepumpe",
+      link: "Mehr zur Wärmepumpe",
       flow: "waerme",
     },
     {

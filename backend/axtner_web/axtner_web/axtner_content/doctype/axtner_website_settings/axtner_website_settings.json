@@ -1,0 +1,362 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-12-15 14:00:00.000000",
+ "description": "Firmendaten, Öffnungszeiten, Einzugsgebiet und technische Einstellungen der Website.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "company_section",
+  "company_name",
+  "owner_name",
+  "tagline",
+  "founded_year",
+  "company_col",
+  "phone",
+  "phone_href",
+  "email",
+  "address_section",
+  "street",
+  "zip",
+  "city",
+  "address_col",
+  "latitude",
+  "longitude",
+  "legal_section",
+  "register_court",
+  "register_number",
+  "vat_id",
+  "content_responsible",
+  "data_protection_officer",
+  "hosting_provider",
+  "legal_col",
+  "chamber_name",
+  "chamber_address",
+  "chamber_phone",
+  "chamber_email",
+  "chamber_url",
+  "hours_section",
+  "opening_hours",
+  "showrooms",
+  "socials",
+  "area_section",
+  "service_radius_km",
+  "nationwide_services",
+  "outside_area_message",
+  "lead_notification_email",
+  "web_section",
+  "default_og_image",
+  "main_navigation",
+  "legal_navigation",
+  "web_col",
+  "website_url",
+  "revalidate_url",
+  "revalidate_secret",
+  "indexnow_key",
+  "google_site_verification",
+  "bing_site_verification",
+  "analytics_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "company_section",
+   "fieldtype": "Section Break",
+   "label": "Unternehmen"
+  },
+  {
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "label": "Firmenname",
+   "reqd": 1
+  },
+  {
+   "fieldname": "owner_name",
+   "fieldtype": "Data",
+   "label": "Inhaber / Geschäftsführung"
+  },
+  {
+   "fieldname": "tagline",
+   "fieldtype": "Data",
+   "label": "Claim"
+  },
+  {
+   "fieldname": "founded_year",
+   "fieldtype": "Int",
+   "label": "Gegründet"
+  },
+  {
+   "fieldname": "company_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Telefon (Anzeige)",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "phone_href",
+   "fieldtype": "Data",
+   "label": "Telefon (Link, z. B. tel:+49…)"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "E-Mail",
+   "options": "Email"
+  },
+  {
+   "fieldname": "address_section",
+   "fieldtype": "Section Break",
+   "label": "Adresse"
+  },
+  {
+   "fieldname": "street",
+   "fieldtype": "Data",
+   "label": "Straße und Hausnummer"
+  },
+  {
+   "fieldname": "zip",
+   "fieldtype": "Data",
+   "label": "PLZ"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "Ort"
+  },
+  {
+   "fieldname": "address_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Breitengrad",
+   "precision": "6"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Längengrad",
+   "precision": "6"
+  },
+  {
+   "fieldname": "legal_section",
+   "fieldtype": "Section Break",
+   "label": "Impressum und Datenschutz"
+  },
+  {
+   "fieldname": "register_court",
+   "fieldtype": "Data",
+   "label": "Registergericht"
+  },
+  {
+   "fieldname": "register_number",
+   "fieldtype": "Data",
+   "label": "Registernummer (z. B. HRB 5215)"
+  },
+  {
+   "fieldname": "vat_id",
+   "fieldtype": "Data",
+   "label": "USt-IdNr."
+  },
+  {
+   "fieldname": "content_responsible",
+   "fieldtype": "Data",
+   "label": "Verantwortlich nach § 18 Abs. 2 MStV (Name, Anschrift)"
+  },
+  {
+   "fieldname": "data_protection_officer",
+   "fieldtype": "Small Text",
+   "label": "Datenschutzbeauftragte/r (Name, Kontakt)",
+   "description": "Leer lassen, wenn keine/r benannt ist."
+  },
+  {
+   "fieldname": "hosting_provider",
+   "fieldtype": "Small Text",
+   "label": "Hosting-Anbieter (Name, Anschrift)",
+   "description": "Wird in der Datenschutzerklärung genannt."
+  },
+  {
+   "fieldname": "legal_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "chamber_name",
+   "fieldtype": "Data",
+   "label": "Kammer / Aufsichtsbehörde"
+  },
+  {
+   "fieldname": "chamber_address",
+   "fieldtype": "Data",
+   "label": "Anschrift der Kammer"
+  },
+  {
+   "fieldname": "chamber_phone",
+   "fieldtype": "Data",
+   "label": "Telefon der Kammer"
+  },
+  {
+   "fieldname": "chamber_email",
+   "fieldtype": "Data",
+   "label": "E-Mail der Kammer",
+   "options": "Email"
+  },
+  {
+   "fieldname": "chamber_url",
+   "fieldtype": "Data",
+   "label": "Website der Kammer"
+  },
+  {
+   "fieldname": "hours_section",
+   "fieldtype": "Section Break",
+   "label": "Öffnungszeiten und Ausstellungen"
+  },
+  {
+   "fieldname": "opening_hours",
+   "fieldtype": "Table",
+   "label": "Öffnungszeiten",
+   "options": "Axtner Opening Hour"
+  },
+  {
+   "fieldname": "showrooms",
+   "fieldtype": "Table",
+   "label": "Ausstellungen",
+   "options": "Axtner Showroom"
+  },
+  {
+   "fieldname": "socials",
+   "fieldtype": "Table",
+   "label": "Social Media",
+   "options": "Axtner Social Link"
+  },
+  {
+   "fieldname": "area_section",
+   "fieldtype": "Section Break",
+   "label": "Einzugsgebiet und Anfragen"
+  },
+  {
+   "fieldname": "service_radius_km",
+   "fieldtype": "Int",
+   "label": "Einzugsgebiet: Radius (km)",
+   "description": "Zusätzlich zur PLZ-Liste unter „Axtner Service Area“."
+  },
+  {
+   "fieldname": "nationwide_services",
+   "fieldtype": "Small Text",
+   "label": "Deutschlandweite Leistungen",
+   "description": "Eine Leistung pro Zeile, z. B. Online-Badplanung"
+  },
+  {
+   "fieldname": "outside_area_message",
+   "fieldtype": "Text Editor",
+   "label": "Hinweis außerhalb des Einzugsgebiets"
+  },
+  {
+   "fieldname": "lead_notification_email",
+   "fieldtype": "Data",
+   "label": "Anfragen per E-Mail an",
+   "options": "Email"
+  },
+  {
+   "fieldname": "web_section",
+   "fieldtype": "Section Break",
+   "label": "Website und Technik",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "default_og_image",
+   "fieldtype": "Data",
+   "label": "Standard-OG-Bild"
+  },
+  {
+   "fieldname": "main_navigation",
+   "fieldtype": "JSON",
+   "label": "Hauptnavigation (JSON)"
+  },
+  {
+   "fieldname": "legal_navigation",
+   "fieldtype": "JSON",
+   "label": "Rechtliche Links (JSON)"
+  },
+  {
+   "fieldname": "web_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "website_url",
+   "fieldtype": "Data",
+   "label": "Adresse der Website",
+   "length": 500,
+   "options": "URL",
+   "description": "z. B. https://www.axtner-gmbh.de (für „Auf der Website ansehen“)"
+  },
+  {
+   "fieldname": "revalidate_url",
+   "fieldtype": "Data",
+   "label": "Website: Revalidate-URL",
+   "description": "z. B. https://www.axtner-gmbh.de/api/revalidate"
+  },
+  {
+   "fieldname": "revalidate_secret",
+   "fieldtype": "Password",
+   "label": "Website: Revalidate-Secret"
+  },
+  {
+   "fieldname": "indexnow_key",
+   "fieldtype": "Data",
+   "label": "IndexNow-Key"
+  },
+  {
+   "fieldname": "google_site_verification",
+   "fieldtype": "Data",
+   "label": "Google Search Console Verifizierung"
+  },
+  {
+   "fieldname": "bing_site_verification",
+   "fieldtype": "Data",
+   "label": "Bing Webmaster Verifizierung"
+  },
+  {
+   "fieldname": "analytics_id",
+   "fieldtype": "Data",
+   "label": "Analytics-ID (nur nach Einwilligung geladen)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-15 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Axtner Content",
+ "name": "Axtner Website Settings",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "quick_entry": 0
+}

@@ -12,8 +12,11 @@ import { cn } from "@/lib/utils";
 import { DropLoader } from "@/components/illustrations";
 import { Editor2D } from "./Editor2D";
 import { KontaktStep } from "./KontaktStep";
+import { PlanChecks } from "./PlanChecks";
 import { PanelAnsehen, PanelAusbau, PanelEinrichten, PanelGrundriss } from "./Panels";
 import { StartScreen } from "./StartScreen";
+import { meldeWerkzeug } from "@/lib/analytics/melden";
+import { LegalLinks } from "@/components/legal/LegalLinks";
 
 const Scene3D = dynamic(() => import("./Scene3D"), {
   ssr: false,
@@ -144,12 +147,18 @@ export function Planner({ catalog, phone }: { catalog: Catalog; phone: string })
     return () => window.removeEventListener("keydown", onKey);
   }, [undo, redo]);
 
+  // heatmap (only with consent): which planner steps visitors reach
+  useEffect(() => {
+    if (plan) meldeWerkzeug("3d-planer", step);
+  }, [step, Boolean(plan)]); // eslint-disable-line react-hooks/exhaustive-deps
+
   if (!plan) return <StartScreen saved={saved} />;
 
   const doShare = () =>
     startSave(async () => {
       const res = await savePlan(plan, shareCode ?? undefined);
       if (res.ok) {
+        meldeWerkzeug("3d-planer", "gespeichert");
         usePlanner.getState().setShareCode(res.code);
         try {
           localStorage.setItem(`axtner-plan-${res.code}`, JSON.stringify(plan));
@@ -173,7 +182,7 @@ export function Planner({ catalog, phone }: { catalog: Catalog; phone: string })
   const tool = "inline-flex h-10 items-center justify-center rounded-lg px-3 text-sm font-bold transition-colors disabled:opacity-35";
 
   return (
-    <div className="flex h-svh flex-col bg-paper">
+    <div className="flex h-svh flex-col bg-paper" data-no-track>
       {/* Top bar */}
       <header className="flex flex-wrap items-center gap-2 border-b border-stone-200 px-3 py-2 lg:flex-nowrap lg:px-4">
         <h1 className="sr-only">3D Planer: {plan.name}</h1>
@@ -234,6 +243,7 @@ export function Planner({ catalog, phone }: { catalog: Catalog; phone: string })
       {step === "kontakt" ? (
         <main className="flex-1 overflow-y-auto">
           <KontaktStep />
+          <LegalLinks className="justify-center pb-8" />
         </main>
       ) : (
         <div className="flex min-h-0 flex-1 flex-col-reverse lg:flex-row">
@@ -252,8 +262,9 @@ export function Planner({ catalog, phone }: { catalog: Catalog; phone: string })
                 Weiter: {steps[steps.findIndex((s) => s.id === step) + 1].label} →
               </button>
             </div>
+            <LegalLinks className="px-5 pb-20 lg:pb-5" />
           </aside>
-          <main className="relative min-h-[50svh] flex-1">
+          <main className="relative min-h-[50svh] flex-1" data-planner-stage>
             {view === "2d" ? (
               <Editor2D />
             ) : (
@@ -261,6 +272,7 @@ export function Planner({ catalog, phone }: { catalog: Catalog; phone: string })
                 <Scene3D />
               </SceneBoundary>
             )}
+            <PlanChecks />
           </main>
         </div>
       )}

@@ -5,7 +5,7 @@ import { z } from "zod";
  * Units: millimetres, degrees. Y axis of the 2D plan = Z axis in 3D.
  * Every change to the shape bumps SCHEMA_VERSION and adds a migration below.
  */
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 const roomType = z.enum(["bad", "wc", "kueche", "wohnen", "schlafen", "flur", "kinder", "abstell", "balkon"]);
 const point = z.tuple([z.number().finite(), z.number().finite()]);
@@ -19,6 +19,10 @@ export const roomSchema = z.object({
   height: z.number().min(2000).max(4500),
   floorMaterial: z.string().max(60),
   wallMaterial: z.string().max(60),
+  /** Walls with their own covering: wall index → material id (all others use wallMaterial) */
+  wallMaterials: z.record(z.string(), z.string().max(60)).optional(),
+  /** Interior room, deliberately without a window (no reminder) */
+  noWindow: z.boolean().optional(),
 });
 
 export const openingSchema = z.object({
@@ -70,6 +74,8 @@ const migrations: Record<number, (p: Raw) => Raw> = {
     lighting: "tag",
     items: ((p.items as Raw[]) ?? []).map(({ rot, ...it }) => ({ ...it, rotation: typeof rot === "number" ? (rot * 180) / Math.PI : (it.rotation ?? 0) })),
   }),
+  // v3 added optional wall coverings per wall and "noWindow"
+  2: (p) => ({ ...p, schemaVersion: 3 }),
 };
 
 /** Parses unknown JSON (storage, share code, Frappe) into a current plan, or returns null. */

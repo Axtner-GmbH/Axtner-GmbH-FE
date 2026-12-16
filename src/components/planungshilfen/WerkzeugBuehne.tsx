@@ -39,7 +39,7 @@ export function WerkzeugBuehne({
 }) {
   const dark = tone === "dunkel";
   const c: Record<string, string> = dark
-    ? { section: "bg-ink text-keramik", muted: "text-keramik/75", line: "bg-kupfer", dot: "border-keramik/30 bg-ink", pipe: "bg-keramik/20", link: "text-[#e8cfb0]", rule: "border-keramik/15" }
+    ? { section: "bg-ink text-keramik", muted: "text-keramik/75", line: "bg-kupfer", dot: "border-keramik/30 bg-ink", pipe: "bg-keramik/20", link: "text-keramik", rule: "border-keramik/15" }
     : { section: "bg-kalk text-ink", muted: "text-ink-700", line: "bg-wasser", dot: "border-ink/25 bg-white", pipe: "bg-fuge", link: "text-wasser", rule: "border-fuge" };
 
   if (flow) c.line = flow;

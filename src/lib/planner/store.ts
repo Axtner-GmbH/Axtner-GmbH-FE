@@ -4,7 +4,9 @@ import { nanoid } from "nanoid";
 import { create } from "zustand";
 import type { PlannerMaterial, Product, StylePackage } from "@/lib/data/types";
 import { autoFurnish } from "./furnish";
-import { centroid, roomAt, snap, type Pt } from "./geometry";
+import { pointInPolygon, roomAt, snap, type Pt } from "./geometry";
+import { placeNewRoom, resizeRoom, wallMaterialOf } from "./rooms";
+import { findFreeSpot, placeItem } from "./shapes";
 import type { Opening, Plan, PlanItem, Room } from "./schema";
 
 export type Step = "grundriss" | "ausbau" | "einrichten" | "ansehen" | "kontakt";
@@ -26,6 +28,14 @@ type State = {
   snapshot: string | null;
   /** Photorealistic AI image of the last snapshot (data URL), kept for the PDF */
   render: string | null;
+  /** 3D: a door/window waiting for a click on a wall; `moveId` = an existing one changes its place */
+  placing: { kind: Opening["kind"]; moveId?: string } | null;
+  /** 3D: room the camera looks at */
+  viewRoom: string | null;
+  /** 3D: guided presentation (camera travels, tools hidden) */
+  presenting: boolean;
+  /** 3D: counts up when the camera should return to the best picture (after furnishing a room) */
+  reframe: number;
 };
 
 type Actions = {
@@ -45,6 +55,15 @@ type Actions = {
   setShareCode: (c: string | null) => void;
   setSnapshot: (s: string | null) => void;
   setRender: (s: string | null) => void;
+  setPlacing: (p: State["placing"]) => void;
+  setViewRoom: (id: string | null) => void;
+  setPresenting: (on: boolean) => void;
+  /** New size: neighbours move along, so shared walls stay shared */
+  resizeRoom: (id: string, points: Pt[]) => void;
+  /** Covering for one wall, or for all walls of the room */
+  setWallMaterial: (roomId: string, material: string, wall?: number) => void;
+  /** Replace an object by another product in the same place */
+  swapItem: (id: string, productSlug: string) => void;
 
   addRoom: (room: Omit<Room, "id">) => string;
   updateRoom: (id: string, patch: Partial<Room>) => void;
@@ -77,9 +96,13 @@ export const usePlanner = create<State & Actions>()((set, get) => ({
   shareCode: null,
   snapshot: null,
   render: null,
+  placing: null,
+  viewRoom: null,
+  presenting: false,
+  reframe: 0,
 
   setCatalog: (c) => set({ catalog: c, productMap: new Map(c.products.map((p) => [p.slug, p])) }),
-  load: (plan, opts) => set({ plan, past: [], future: [], selection: null, step: opts?.step ?? (plan.rooms.length ? "einrichten" : "grundriss"), view: "2d", shareCode: null, snapshot: null }),
+  load: (plan, opts) => set({ plan, past: [], future: [], selection: null, step: opts?.step ?? (plan.rooms.length ? "einrichten" : "grundriss"), view: "2d", shareCode: null, snapshot: null, render: null, placing: null, viewRoom: null, presenting: false }),
   close: () => set({ plan: null, past: [], future: [], selection: null }),
 
   commit: (recipe) => {
@@ -108,16 +131,38 @@ export const usePlanner = create<State & Actions>()((set, get) => ({
     set({ plan: future[0], past: [...past, plan], future: future.slice(1), selection: null });
   },
   select: (selection) => set({ selection }),
-  setStep: (step) => set({ step, view: step === "ansehen" ? "3d" : get().view, selection: null }),
-  setView: (view) => set({ view }),
+  setStep: (step) => set({ step, view: step === "ansehen" ? "3d" : get().view, selection: null, placing: null, presenting: false }),
+  setView: (view) => set({ view, placing: null, presenting: false }),
   setCamera: (camera) => set({ camera }),
   setShareCode: (shareCode) => set({ shareCode }),
   setSnapshot: (snapshot) => set({ snapshot }),
   setRender: (render) => set({ render }),
+  setPlacing: (placing) => set(placing && !placing.moveId ? { placing, selection: null } : { placing }),
+  setViewRoom: (viewRoom) => {
+    if (get().viewRoom !== viewRoom) set({ viewRoom });
+  },
+  setPresenting: (presenting) => set({ presenting, placing: null, selection: null }),
+  resizeRoom: (id, points) => get().commit((p) => resizeRoom(p, id, points)),
+  setWallMaterial: (roomId, material, wall) =>
+    get().commit((p) => ({
+      ...p,
+      rooms: p.rooms.map((r) => (r.id !== roomId ? r : wall === undefined ? { ...r, wallMaterial: material, wallMaterials: undefined } : { ...r, wallMaterials: { ...r.wallMaterials, [wall]: material } })),
+    })),
+  swapItem: (id, productSlug) => {
+    const { plan, productMap } = get();
+    const it = plan?.items.find((x) => x.id === id);
+    const product = productMap.get(productSlug);
+    if (!plan || !it || !product) return;
+    // a deeper or shallower product stays with its back against the wall
+    const spot = placeItem(plan, product, it.x, it.y, it.rotation);
+    get().updateItem(id, { productSlug, variant: product.variants[0]?.id, ...spot });
+  },
 
   addRoom: (room) => {
     const id = newId();
-    get().commit((p) => ({ ...p, rooms: [...p.rooms, { ...room, id }] }));
+    const sel = get().selection;
+    const host = sel && (sel.kind === "room" || sel.kind === "wall") ? sel.id : undefined;
+    get().commit((p) => ({ ...p, rooms: [...p.rooms, { ...room, id, points: placeNewRoom(p, room.points as Pt[], host) }] }));
     set({ selection: { kind: "room", id } });
     return id;
   },
@@ -144,13 +189,21 @@ export const usePlanner = create<State & Actions>()((set, get) => ({
     if (!plan) return;
     const product = productMap.get(productSlug);
     if (!product) return;
-    let pos = at;
-    if (!pos) {
-      const room = (selection?.kind === "room" && plan.rooms.find((r) => r.id === selection.id)) || plan.rooms[0];
-      pos = room ? centroid(room.points as Pt[]) : [1000, 1000];
+    let spot: { x: number; y: number; rotation: number };
+    if (at) {
+      // dropped at a point: wall products still snap to the nearest wall
+      spot = placeItem(plan, product, snap(at[0], 10), snap(at[1], 10), 0);
+    } else {
+      // from the catalogue: the selected room (or the room of the selected item), else the first room; a free spot, never on top of another item
+      const selItem = selection?.kind === "item" ? plan.items.find((i) => i.id === selection.id) : undefined;
+      const room =
+        (selection && (selection.kind === "room" || selection.kind === "wall") && plan.rooms.find((r) => r.id === selection.id)) ||
+        (selItem && plan.rooms.find((r) => pointInPolygon([selItem.x, selItem.y], r.points as Pt[]))) ||
+        plan.rooms[0];
+      spot = room ? findFreeSpot(plan, room, product, productMap) : { x: 1000, y: 1000, rotation: 0 };
     }
     const id = newId();
-    get().commit((p) => ({ ...p, items: [...p.items, { id, productSlug, variant: variant ?? product.variants[0]?.id, x: snap(pos[0], 10), y: snap(pos[1], 10), rotation: 0 }] }));
+    get().commit((p) => ({ ...p, items: [...p.items, { id, productSlug, variant: variant ?? product.variants[0]?.id, ...spot }] }));
     set({ selection: { kind: "item", id } });
   },
   updateItem: (id, patch) => get().commit((p) => ({ ...p, items: p.items.map((it) => (it.id === id ? { ...it, ...patch } : it)) })),
@@ -179,8 +232,9 @@ export const usePlanner = create<State & Actions>()((set, get) => ({
     get().commit((p) => ({
       ...p,
       items: [...others, ...placed],
-      rooms: p.rooms.map((r) => (r.id === roomId ? { ...r, floorMaterial: pkg.floorMaterial, wallMaterial: pkg.wallMaterial } : r)),
+      rooms: p.rooms.map((r) => (r.id === roomId ? { ...r, floorMaterial: pkg.floorMaterial, wallMaterial: pkg.wallMaterial, wallMaterials: undefined } : r)),
     }));
+    set((s) => ({ viewRoom: roomId, reframe: s.reframe + 1, selection: null }));
   },
 }));
 
@@ -190,18 +244,17 @@ export function estimatePlan(plan: Plan, catalog: Catalog, productMap: Map<strin
   let materials = 0;
   for (const r of plan.rooms) {
     const floor = catalog.materials.find((m) => m.id === r.floorMaterial);
-    const wall = catalog.materials.find((m) => m.id === r.wallMaterial);
     let a = 0;
-    let per = 0;
+    let wallCost = 0;
     for (let i = 0; i < r.points.length; i++) {
       const [x1, y1] = r.points[i];
       const [x2, y2] = r.points[(i + 1) % r.points.length];
       a += x1 * y2 - x2 * y1;
-      per += Math.hypot(x2 - x1, y2 - y1);
+      const m2 = (Math.hypot(x2 - x1, y2 - y1) * r.height) / 1e6;
+      wallCost += m2 * (catalog.materials.find((m) => m.id === wallMaterialOf(r, i))?.pricePerM2 ?? 0);
     }
     const floorM2 = Math.abs(a / 2) / 1e6;
-    const wallM2 = (per * r.height) / 1e6;
-    materials += floorM2 * (floor?.pricePerM2 ?? 0) + wallM2 * (wall?.pricePerM2 ?? 0);
+    materials += floorM2 * (floor?.pricePerM2 ?? 0) + wallCost;
   }
   return { products, materials: Math.round(materials), total: Math.round(products + materials) };
 }

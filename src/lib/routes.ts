@@ -1,10 +1,12 @@
 import * as source from "@/lib/data/adapters/mock";
+import { frappeEnabled, frappeGet } from "@/lib/frappe";
 
 /**
  * Valid paths of the dynamic routes ([jobSlug], news/[slug], jobs/[slug], produkte/[slug], leistungen/[[...slug]], ratgeber/[...slug]).
  * proxy.ts uses this to answer unknown slugs with a real 404 status: with Cache Components a notFound()
  * inside the page runs after the shell has been sent with status 200 (soft 404).
- * Frappe phase: replace with a cached slug list from the API.
+ * With FRAPPE_URL the published addresses also come from Frappe (get_paths, refreshed every 60 s),
+ * so a news post or Ratgeber article published in Frappe is reachable without a new build.
  */
 const STATIC_TOP = new Set(["", "kontakt", "impressum", "datenschutz", "agb", "produkte", "leistungen", "ueber-uns", "samsung-klimaanlage", "ratgeber", "foerderung", "rechner", "opengraph-image", "sitemap.xml", "robots.txt", "icon.svg", "favicon.ico"]);
 
@@ -50,19 +52,50 @@ function dynamicPaths() {
   return set;
 }
 
+const REMOTE_TTL = 60_000;
+let remote: { at: number; set: Set<string> } | null = null;
+let loading: Promise<void> | null = null;
+
+/** Published addresses from Frappe; on an error the last known list (or none) is used. */
+async function remotePaths(): Promise<Set<string> | null> {
+  if (!frappeEnabled()) return null;
+  if (!remote || Date.now() - remote.at > REMOTE_TTL) {
+    loading ??= frappeGet<string[]>("get_paths")
+      .then((list) => {
+        remote = { at: Date.now(), set: new Set(list ?? []) };
+      })
+      .catch(() => {
+        if (remote) remote.at = Date.now() - REMOTE_TTL + 10_000; // retry in 10 s
+      })
+      .finally(() => {
+        loading = null;
+      });
+    await loading;
+  }
+  return remote?.set ?? null;
+}
+
+/** Like isKnownPath, but also knows what was published in Frappe (used by proxy.ts). */
+export async function isKnownPathLive(pathname: string) {
+  if (isKnownPath(pathname)) return true;
+  const set = await remotePaths();
+  return set ? isKnownPath(pathname, set) : false;
+}
+
 /** false = the path belongs to a dynamic route but no content exists for it. */
-export function isKnownPath(pathname: string) {
+export function isKnownPath(pathname: string, extra?: Set<string>) {
   const path = pathname.replace(/\/+$/, "") || "/";
+  const has = (p: string) => dynamicPaths().has(p) || Boolean(extra?.has(p));
   const segs = path.split("/").filter(Boolean);
   if (segs.length === 0) return true;
-  if (segs.length === 1) return STATIC_TOP.has(segs[0]) || dynamicPaths().has(path);
+  if (segs.length === 1) return STATIC_TOP.has(segs[0]) || has(path);
   const [first] = segs;
-  if (first === "news" || first === "jobs" || first === "produkte") return segs.length === 2 && dynamicPaths().has(path);
-  if (first === "ratgeber") return dynamicPaths().has(path);
+  if (first === "news" || first === "jobs" || first === "produkte") return segs.length === 2 && has(path);
+  if (first === "ratgeber") return has(path);
   if (first === "rechner") return STATIC_PAGES.includes(path);
   if (first === "leistungen") {
     if (path.startsWith("/leistungen/planungshilfen")) return true; // static routes; unknown ones 404 on their own
-    return dynamicPaths().has(path);
+    return has(path);
   }
   return true; // other paths have no dynamic segment: Next.js returns 404 itself
 }
@@ -73,5 +106,5 @@ export function isKnownPath(pathname: string) {
  */
 export function isPublishedPath(href: string) {
   const path = (href.split(/[?#]/)[0] ?? "").replace(/\/+$/, "") || "/";
-  return STATIC_PAGES.includes(path) || dynamicPaths().has(path);
+  return STATIC_PAGES.includes(path) || dynamicPaths().has(path) || Boolean(remote?.set.has(path));
 }

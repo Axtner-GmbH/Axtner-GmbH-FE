@@ -1,0 +1,123 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:fact_id",
+ "creation": "2026-12-15 14:00:00.000000",
+ "description": "Ein Ort für Preise, Sätze und Rechtsangaben. Seiten verweisen mit {{f:fakt-id}} darauf.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "fact_id",
+  "label",
+  "value",
+  "stand",
+  "verified",
+  "fact_col",
+  "source_title",
+  "source_url",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "fact_id",
+   "fieldtype": "Data",
+   "label": "ID",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Small Text",
+   "label": "Bezeichnung",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "value",
+   "fieldtype": "Small Text",
+   "label": "Wert",
+   "in_list_view": 1,
+   "description": "Leer = noch nicht belegt (wird nicht angezeigt)"
+  },
+  {
+   "fieldname": "stand",
+   "fieldtype": "Data",
+   "label": "Stand (MM/JJJJ)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "verified",
+   "fieldtype": "Check",
+   "label": "Geprüft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fact_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source_title",
+   "fieldtype": "Data",
+   "label": "Quelle: Titel"
+  },
+  {
+   "fieldname": "source_url",
+   "fieldtype": "Data",
+   "label": "Quelle: URL",
+   "length": 500,
+   "options": "URL"
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "Hinweis für die Redaktion"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-15 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Axtner Content",
+ "name": "Axtner Fact",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "label",
+ "track_changes": 0,
+ "quick_entry": 0
+}

@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { forwardRef, useId, type ComponentProps, type ReactNode } from "react";
 import { CONSENT_TEXT } from "@/lib/validation/forms";
 import { spring } from "@/lib/motion/tokens";
+import { SpamSchutz } from "./SpamSchutz";
 import { cn } from "@/lib/utils";
 
 const inputCls =
@@ -178,6 +179,8 @@ export const ConsentField = forwardRef<HTMLInputElement, { error?: string } & Co
         </label>
       </div>
       <FieldError id={`${id}-e`} message={error} />
+      {/* every lead form has this consent field: the spam check (Turnstile, when configured) sits right below it */}
+      <SpamSchutz />
     </div>
   );
 });

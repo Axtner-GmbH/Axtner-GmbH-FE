@@ -95,7 +95,7 @@ export function SektionHero({
             <span className="block">
               <Split text={lines[0]} offset={0} />
             </span>
-            <span className="block text-[#e8cfb0]">
+            <span className="block text-keramik/60">
               <Split text={lines[1]} offset={lines[0].length} />
             </span>
           </h1>

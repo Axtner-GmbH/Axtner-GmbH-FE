@@ -1,0 +1,270 @@
+{
+ "doctype": "Axtner Style Package",
+ "key": "package_id",
+ "docs": [
+  {
+   "package_id": "bad-modern",
+   "package_name": "Modern",
+   "style": "modern",
+   "room_type": "bad",
+   "floor_material": "fliese-anthrazit-60",
+   "wall_material": "fliese-weiss-60",
+   "items": [
+    {
+     "product": "dusche-bodengleich-120",
+     "rule": "corner"
+    },
+    {
+     "product": "waschtisch-60",
+     "rule": "longest-wall",
+     "variant": "anthrazit"
+    },
+    {
+     "product": "spiegel-led-80",
+     "rule": "longest-wall"
+    },
+    {
+     "product": "wc-wandhaengend",
+     "rule": "any-wall"
+    },
+    {
+     "product": "handtuchheizkoerper",
+     "rule": "next-to-window",
+     "variant": "anthrazit"
+    },
+    {
+     "product": "einbauspot",
+     "rule": "centered"
+    }
+   ]
+  },
+  {
+   "package_id": "bad-natuerlich",
+   "package_name": "Natürlich",
+   "style": "natuerlich",
+   "room_type": "bad",
+   "floor_material": "eiche-natur",
+   "wall_material": "fliese-sand-30",
+   "items": [
+    {
+     "product": "badewanne-freistehend-180",
+     "rule": "centered"
+    },
+    {
+     "product": "waschtisch-doppel-120",
+     "rule": "longest-wall",
+     "variant": "eiche"
+    },
+    {
+     "product": "spiegel-led-80",
+     "rule": "longest-wall"
+    },
+    {
+     "product": "wc-wandhaengend",
+     "rule": "any-wall"
+    },
+    {
+     "product": "pflanze",
+     "rule": "corner"
+    },
+    {
+     "product": "pendelleuchte",
+     "rule": "centered"
+    }
+   ]
+  },
+  {
+   "package_id": "bad-klassisch",
+   "package_name": "Klassisch",
+   "style": "klassisch",
+   "room_type": "bad",
+   "floor_material": "fliese-weiss-60",
+   "wall_material": "metro-weiss",
+   "items": [
+    {
+     "product": "badewanne-rechteck-170",
+     "rule": "longest-wall"
+    },
+    {
+     "product": "waschtisch-60",
+     "rule": "any-wall",
+     "variant": "weiss"
+    },
+    {
+     "product": "spiegelschrank-100",
+     "rule": "any-wall"
+    },
+    {
+     "product": "wc-wandhaengend",
+     "rule": "any-wall"
+    },
+    {
+     "product": "bidet-wand",
+     "rule": "any-wall"
+    },
+    {
+     "product": "deckenleuchte",
+     "rule": "centered"
+    }
+   ]
+  },
+  {
+   "package_id": "bad-abwechslungsreich",
+   "package_name": "Abwechslungsreich",
+   "style": "abwechslungsreich",
+   "room_type": "bad",
+   "floor_material": "travertin",
+   "wall_material": "mosaik-salbei",
+   "items": [
+    {
+     "product": "dusche-bodengleich-120",
+     "rule": "corner",
+     "variant": "schwarz"
+    },
+    {
+     "product": "waschtisch-doppel-120",
+     "rule": "longest-wall",
+     "variant": "salbei"
+    },
+    {
+     "product": "aufsatzbecken-rund",
+     "rule": "longest-wall"
+    },
+    {
+     "product": "wc-wandhaengend",
+     "rule": "any-wall",
+     "variant": "schwarz"
+    },
+    {
+     "product": "bild-90",
+     "rule": "any-wall"
+    },
+    {
+     "product": "pendelleuchte",
+     "rule": "centered",
+     "variant": "schwarz"
+    }
+   ]
+  },
+  {
+   "package_id": "wohnen-modern",
+   "package_name": "Modern",
+   "style": "modern",
+   "room_type": "wohnen",
+   "floor_material": "eiche-natur",
+   "wall_material": "farbe-weiss",
+   "items": [
+    {
+     "product": "sofa-3",
+     "rule": "longest-wall",
+     "variant": "anthrazit"
+    },
+    {
+     "product": "teppich",
+     "rule": "centered"
+    },
+    {
+     "product": "esstisch-160",
+     "rule": "next-to-window"
+    },
+    {
+     "product": "regal",
+     "rule": "any-wall"
+    },
+    {
+     "product": "pendelleuchte",
+     "rule": "centered"
+    }
+   ]
+  },
+  {
+   "package_id": "schlafen-natuerlich",
+   "package_name": "Natürlich",
+   "style": "natuerlich",
+   "room_type": "schlafen",
+   "floor_material": "eiche-hell",
+   "wall_material": "farbe-greige",
+   "items": [
+    {
+     "product": "bett-180",
+     "rule": "longest-wall",
+     "variant": "sand"
+    },
+    {
+     "product": "kleiderschrank-200",
+     "rule": "any-wall",
+     "variant": "eiche"
+    },
+    {
+     "product": "pflanze",
+     "rule": "corner"
+    },
+    {
+     "product": "deckenleuchte",
+     "rule": "centered"
+    }
+   ]
+  },
+  {
+   "package_id": "kinder-abwechslungsreich",
+   "package_name": "Abwechslungsreich",
+   "style": "abwechslungsreich",
+   "room_type": "kinder",
+   "floor_material": "eiche-hell",
+   "wall_material": "farbe-salbei",
+   "items": [
+    {
+     "product": "bett-90",
+     "rule": "longest-wall"
+    },
+    {
+     "product": "regal",
+     "rule": "any-wall"
+    },
+    {
+     "product": "teppich",
+     "rule": "centered",
+     "variant": "salbei"
+    },
+    {
+     "product": "deckenleuchte",
+     "rule": "centered"
+    }
+   ]
+  },
+  {
+   "package_id": "kueche-modern",
+   "package_name": "Modern",
+   "style": "modern",
+   "room_type": "kueche",
+   "floor_material": "fliese-anthrazit-60",
+   "wall_material": "farbe-weiss",
+   "items": [
+    {
+     "product": "kueche-unterschrank-60",
+     "rule": "longest-wall"
+    },
+    {
+     "product": "kueche-unterschrank-60",
+     "rule": "longest-wall"
+    },
+    {
+     "product": "kueche-unterschrank-60",
+     "rule": "longest-wall"
+    },
+    {
+     "product": "kueche-oberschrank-60",
+     "rule": "longest-wall"
+    },
+    {
+     "product": "esstisch-160",
+     "rule": "centered"
+    },
+    {
+     "product": "einbauspot",
+     "rule": "centered"
+    }
+   ]
+  }
+ ]
+}

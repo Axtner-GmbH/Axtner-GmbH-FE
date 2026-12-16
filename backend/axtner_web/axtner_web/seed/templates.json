@@ -1,0 +1,38 @@
+{
+ "doctype": "Axtner Planner Template",
+ "key": "template_id",
+ "docs": [
+  {
+   "template_id": "bad-kompakt",
+   "template_name": "Kompaktes Bad",
+   "mode": "bad",
+   "description": "2,0 × 2,5 m · Dusche, WC, Waschtisch",
+   "area": 5,
+   "plan_json": "{\"schemaVersion\":2,\"id\":\"tpl-bad-kompakt\",\"name\":\"Kompaktes Bad\",\"mode\":\"bad\",\"rooms\":[{\"id\":\"r1\",\"name\":\"Bad\",\"type\":\"bad\",\"points\":[[0,0],[2000,0],[2000,2500],[0,2500]],\"height\":2500,\"floorMaterial\":\"fliese-anthrazit-60\",\"wallMaterial\":\"fliese-weiss-60\"}],\"openings\":[{\"id\":\"o1\",\"roomId\":\"r1\",\"wall\":2,\"kind\":\"door\",\"offset\":1400,\"width\":800,\"height\":2010,\"sill\":0},{\"id\":\"o2\",\"roomId\":\"r1\",\"wall\":0,\"kind\":\"window\",\"offset\":1000,\"width\":800,\"height\":900,\"sill\":1100}],\"items\":[],\"lighting\":\"tag\"}"
+  },
+  {
+   "template_id": "bad-familie",
+   "template_name": "Familienbad",
+   "mode": "bad",
+   "description": "3,0 × 3,2 m · Wanne, Dusche, Doppelwaschtisch",
+   "area": 9.6,
+   "plan_json": "{\"schemaVersion\":2,\"id\":\"tpl-bad-familie\",\"name\":\"Familienbad\",\"mode\":\"bad\",\"rooms\":[{\"id\":\"r1\",\"name\":\"Bad\",\"type\":\"bad\",\"points\":[[0,0],[3000,0],[3000,3200],[0,3200]],\"height\":2500,\"floorMaterial\":\"eiche-natur\",\"wallMaterial\":\"fliese-sand-30\"}],\"openings\":[{\"id\":\"o1\",\"roomId\":\"r1\",\"wall\":3,\"kind\":\"door\",\"offset\":2400,\"width\":885,\"height\":2010,\"sill\":0},{\"id\":\"o2\",\"roomId\":\"r1\",\"wall\":0,\"kind\":\"window\",\"offset\":1500,\"width\":1200,\"height\":1200,\"sill\":900}],\"items\":[],\"lighting\":\"tag\"}"
+  },
+  {
+   "template_id": "bad-l",
+   "template_name": "Bad in L-Form",
+   "mode": "bad",
+   "description": "L-förmiger Grundriss mit Nische",
+   "area": 8.3,
+   "plan_json": "{\"schemaVersion\":2,\"id\":\"tpl-bad-l\",\"name\":\"Bad in L-Form\",\"mode\":\"bad\",\"rooms\":[{\"id\":\"r1\",\"name\":\"Bad\",\"type\":\"bad\",\"points\":[[0,0],[3400,0],[3400,1800],[1800,1800],[1800,3000],[0,3000]],\"height\":2600,\"floorMaterial\":\"travertin\",\"wallMaterial\":\"farbe-greige\"}],\"openings\":[{\"id\":\"o1\",\"roomId\":\"r1\",\"wall\":4,\"kind\":\"door\",\"offset\":900,\"width\":885,\"height\":2010,\"sill\":0},{\"id\":\"o2\",\"roomId\":\"r1\",\"wall\":0,\"kind\":\"window\",\"offset\":2400,\"width\":1000,\"height\":1100,\"sill\":1000}],\"items\":[],\"lighting\":\"tag\"}"
+  },
+  {
+   "template_id": "wohnung-2zi",
+   "template_name": "2-Zimmer-Wohnung",
+   "mode": "wohnung",
+   "description": "ca. 58 m² · Wohnen, Schlafen, Küche, Bad, Flur",
+   "area": 58.5,
+   "plan_json": "{\"schemaVersion\":2,\"id\":\"tpl-wohnung-2zi\",\"name\":\"2-Zimmer-Wohnung\",\"mode\":\"wohnung\",\"rooms\":[{\"id\":\"r1\",\"name\":\"Wohnzimmer\",\"type\":\"wohnen\",\"points\":[[0,0],[5000,0],[5000,4200],[0,4200]],\"height\":2500,\"floorMaterial\":\"eiche-natur\",\"wallMaterial\":\"farbe-weiss\"},{\"id\":\"r2\",\"name\":\"Schlafzimmer\",\"type\":\"schlafen\",\"points\":[[5000,0],[8600,0],[8600,4200],[5000,4200]],\"height\":2500,\"floorMaterial\":\"eiche-hell\",\"wallMaterial\":\"farbe-greige\"},{\"id\":\"r3\",\"name\":\"Küche\",\"type\":\"kueche\",\"points\":[[0,4200],[3000,4200],[3000,6800],[0,6800]],\"height\":2500,\"floorMaterial\":\"fliese-sand-30\",\"wallMaterial\":\"farbe-weiss\"},{\"id\":\"r4\",\"name\":\"Flur\",\"type\":\"flur\",\"points\":[[3000,4200],[5600,4200],[5600,6800],[3000,6800]],\"height\":2500,\"floorMaterial\":\"eiche-natur\",\"wallMaterial\":\"farbe-weiss\"},{\"id\":\"r5\",\"name\":\"Bad\",\"type\":\"bad\",\"points\":[[5600,4200],[8600,4200],[8600,6800],[5600,6800]],\"height\":2500,\"floorMaterial\":\"fliese-weiss-60\",\"wallMaterial\":\"fliese-weiss-60\"}],\"openings\":[{\"id\":\"o1\",\"roomId\":\"r1\",\"wall\":0,\"kind\":\"window\",\"offset\":2500,\"width\":1800,\"height\":1400,\"sill\":800},{\"id\":\"o2\",\"roomId\":\"r2\",\"wall\":0,\"kind\":\"window\",\"offset\":1800,\"width\":1200,\"height\":1400,\"sill\":800},{\"id\":\"o3\",\"roomId\":\"r4\",\"wall\":0,\"kind\":\"door\",\"offset\":1300,\"width\":885,\"height\":2010,\"sill\":0},{\"id\":\"o4\",\"roomId\":\"r4\",\"wall\":2,\"kind\":\"door\",\"offset\":1300,\"width\":1000,\"height\":2010,\"sill\":0},{\"id\":\"o5\",\"roomId\":\"r3\",\"wall\":1,\"kind\":\"door\",\"offset\":1300,\"width\":885,\"height\":2010,\"sill\":0},{\"id\":\"o6\",\"roomId\":\"r5\",\"wall\":3,\"kind\":\"door\",\"offset\":1300,\"width\":885,\"height\":2010,\"sill\":0},{\"id\":\"o7\",\"roomId\":\"r2\",\"wall\":2,\"kind\":\"door\",\"offset\":2800,\"width\":885,\"height\":2010,\"sill\":0}],\"items\":[],\"lighting\":\"tag\"}"
+  }
+ ]
+}

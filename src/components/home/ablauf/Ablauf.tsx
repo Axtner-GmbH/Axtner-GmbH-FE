@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Img } from "@/components/ui/Img";
 import { ablauf } from "@/content/home/ablauf";
 import { cn } from "@/lib/utils";
@@ -60,10 +60,10 @@ export function Ablauf() {
     <section ref={rootRef} aria-labelledby="ablauf-titel" className="group/ablauf section-y relative bg-kalk">
       <div aria-hidden className={styles.raster} />
       <div className="container-x relative">
-        <h2 id="ablauf-titel" className="max-w-3xl text-h2 font-bold">
+        <h2 id="ablauf-titel" data-anim="up" className="max-w-3xl text-h2 font-bold">
           {ablauf.title}
         </h2>
-        <p className="measure mt-4 text-lead text-ink-700">{ablauf.intro}</p>
+        <p data-anim="up" style={{ "--i": 1 } as CSSProperties} className="measure mt-4 text-lead text-ink-700">{ablauf.intro}</p>
 
         <div className="mt-10 grid gap-x-16 lg:mt-14 lg:grid-cols-[1fr_1fr]">
           {/* Photo stage (large screens): stays in view while the steps scroll past */}

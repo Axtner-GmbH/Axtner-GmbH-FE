@@ -35,6 +35,22 @@ export type SiteSettings = {
   foundedYear: number;
   defaultOgImage: string;
   showrooms: Showroom[];
+  legal: LegalInfo;
+};
+
+/** Impressum data (§ 5 DDG, § 2 DL-InfoV, § 18 Abs. 2 MStV) and Datenschutz contacts. */
+export type LegalInfo = {
+  registerCourt: string;
+  registerNumber: string;
+  vatId: string;
+  /** Zuständige Kammer / Aufsichtsbehörde for a Handwerksbetrieb */
+  chamber: { name: string; address: string; phone: string; email: string; url: string };
+  /** Verantwortlich für journalistisch-redaktionelle Inhalte (§ 18 Abs. 2 MStV) */
+  contentResponsible: string;
+  /** Datenschutzbeauftragte/r (name + contact) – empty if none is appointed */
+  dataProtectionOfficer: string;
+  /** Hosting provider of the website, as named in the Datenschutzerklärung */
+  hostingProvider: string;
 };
 
 export type Showroom = { name: string; city: string; url?: string };
@@ -195,6 +211,8 @@ export type CatalogCategory =
   | "badewanne"
   | "dusche"
   | "waschtisch"
+  | "armatur"
+  | "badmoebel"
   | "spiegel"
   | "wc"
   | "bidet"
@@ -229,7 +247,15 @@ export type PrimitiveShape =
   | "picture"
   | "shelf"
   | "kitchen-base"
-  | "kitchen-wall";
+  | "kitchen-wall"
+  | "bathtub-freestanding"
+  | "shower-tray"
+  | "shower-column"
+  | "tap"
+  | "tap-wall"
+  | "tap-floor"
+  | "accessory"
+  | "flush-plate";
 
 export type Product = {
   slug: string;
@@ -256,6 +282,23 @@ export type Product = {
   light?: { lumen: number; kelvin: number };
   placeholder: boolean;
   glb?: string;
+  /** Product photo (cut-out on white), shown in the catalogue, planner and product page */
+  image?: { src: string; alt: string };
+  /** Further photos (file name + _2, _3 …) */
+  gallery?: { src: string; alt: string }[];
+  /** Dimensions are typical values for the product group, not the manufacturer's exact data */
+  approxDimensions?: boolean;
+  /** Kept only so older plans still render; not listed in the catalogue */
+  hidden?: boolean;
+  /** Product type within the category, e.g. "Aufsatzschalen" (filter on /produkte) */
+  productType?: string;
+  /** Feature lines from Axtner's product data */
+  features?: string[];
+  /** Dimensions as stated in the product data, e.g. "165x600x470 mm" */
+  manufacturerDims?: string;
+  manufacturerNumber?: string;
+  /** Real product data (description, article number) is available: the product page may be indexed */
+  hasProductData?: boolean;
 };
 
 export type ProductFilters = {
@@ -277,8 +320,17 @@ export type PlannerMaterial = {
   accent?: string;
   roughness: number;
   metalness?: number;
+  /** One tile (or plank) in metres: width × height on a wall, width × depth on the floor */
   tileSize?: [number, number];
+  /** Real size in metres of one repeat of `texture` (it can hold several tiles); defaults to tileSize */
+  textureSize?: [number, number];
+  /** 0 = price on request */
   pricePerM2: number;
+  /** Photo texture (repeats every tileSize) instead of the procedural pattern */
+  texture?: string;
+  /** Product photo for the swatch */
+  image?: string;
+  brand?: string;
 };
 
 /* ───────── Planner Style Package ───────── */

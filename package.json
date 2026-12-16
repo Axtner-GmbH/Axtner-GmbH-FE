@@ -9,6 +9,8 @@
     "lint": "eslint",
     "test:e2e": "playwright test",
     "qa:content": "node scripts/content-qa.mjs",
+    "produkte": "node scripts/import-product-photos.mjs",
+    "modelle": "node scripts/convert-models.mjs",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {

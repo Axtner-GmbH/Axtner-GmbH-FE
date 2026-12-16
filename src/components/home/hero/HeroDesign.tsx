@@ -8,7 +8,7 @@ import { Zaehler } from "./Zaehler";
 import s from "./design.module.css";
 
 /**
- * Homepage hero matching design-for-homepage-banner.jpeg:
+ * Homepage hero matching the approved homepage banner design:
  * a dark panel on the left with a smooth sweeping curve, brushed charcoal satin fold on the left,
  * translucent smoked-glass outer crescent, and a single tapered red line fading out smoothly before the bottom;
  * the warm bathroom photo framed on the right; two-line promise (white + sand), text, two action buttons,
@@ -36,7 +36,7 @@ function Split({ text, offset }: { text: string; offset: number }) {
   );
 }
 
-/** line icons for the three services (1.5 stroke, matching design-for-homepage-banner.jpeg) */
+/** line icons for the three services (1.5 stroke, matching the approved homepage banner design) */
 const ICONS: Record<"bad" | "heizung" | "haustechnik", ReactNode> = {
   bad: (
     <>
@@ -116,7 +116,7 @@ export function HeroDesign({
               <span className="block">
                 <Split text={promise[0]} offset={0} />
               </span>
-              <span className="block text-[#e8cfb0]">
+              <span className="block text-keramik/60">
                 <Split text={promise[1]} offset={promise[0].length + 3} />
               </span>
             </h1>

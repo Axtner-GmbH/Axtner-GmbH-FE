@@ -12,7 +12,8 @@ const BEFORE = img("bad-vorher", "Altes Badezimmer mit kleinen, farbigen Fliesen
 /**
  * Badmodernisierung hero "Heute | Neu": the whole banner is a before/after comparison, full-bleed, with the huge words
  * HEUTE and NEU that swap as the handle moves. The text floats over it as a card (the card of the Leistungen final scene);
- * on phones the card overlaps the lower edge of the picture.
+ * on phones the card overlaps the lower edge of the picture. On desktop the card leaves out the phone block (it is in the
+ * top bar and the side tab) and the banner keeps a minimum height, so the card always ends well above HEUTE.
  */
 export function ModernisierungHero({
   image,
@@ -27,7 +28,7 @@ export function ModernisierungHero({
   const after = image ?? img("badmodernisierung", "Modernisiertes Badezimmer", "16:9");
   return (
     <section className="relative bg-kalk text-ink" aria-labelledby={`${text.id}-h1`}>
-      <div className="relative flex flex-col lg:block lg:h-[calc(100svh-4rem)] lg:max-h-[62rem] lg:min-h-[40rem]">
+      <div className="relative flex flex-col lg:block lg:h-[calc(100svh-4rem)] lg:max-h-[62rem] lg:min-h-[52rem]">
         <VorherNachher
           before={realBefore ? own : after}
           after={after}
@@ -39,6 +40,7 @@ export function ModernisierungHero({
           <HeroText
             {...text}
             split={false}
+            contactClassName="lg:hidden"
             className="hero-open rounded-float bg-keramik/95 p-6 shadow-3 backdrop-blur-md md:p-8 lg:pointer-events-auto lg:max-w-[34rem]"
           />
         </div>

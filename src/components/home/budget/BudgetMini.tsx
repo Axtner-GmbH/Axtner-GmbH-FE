@@ -8,13 +8,15 @@ export async function BudgetMini() {
   return (
     <section aria-labelledby="budget-titel" className="section-y bg-kalk">
       <div className="container-x">
-        <div className="max-w-3xl">
+        <div data-stagger="up" className="max-w-3xl">
           <h2 id="budget-titel" className="text-h2 font-bold">
             {budgetContent.title}
           </h2>
           <p className="measure mt-5 text-lead text-ink-700">{budgetContent.intro}</p>
         </div>
-        <BudgetMiniPanel rules={rules} />
+        <div data-anim="scale">
+          <BudgetMiniPanel rules={rules} />
+        </div>
       </div>
     </section>
   );

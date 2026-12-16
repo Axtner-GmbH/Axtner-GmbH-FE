@@ -36,7 +36,7 @@ const PATHS = [
 
 export function NotFoundContent() {
   return (
-    <section className="grid min-h-[70svh] place-items-center bg-kalk pb-24 pt-24">
+    <section className="grid min-h-[70svh] place-items-center bg-kalk pb-24 pt-24" data-heatmap-404>
       <div className="container-x grid items-center gap-12 md:grid-cols-[auto_1fr]">
         <DrippingTap />
         <div>

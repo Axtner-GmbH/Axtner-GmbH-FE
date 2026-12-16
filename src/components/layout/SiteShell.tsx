@@ -1,10 +1,12 @@
 import { BackToTop } from "@/components/layout/BackToTop";
+import { Leitung } from "@/components/home/leitung/Leitung";
 import { SideContactBar, SkipLink, TopBar } from "@/components/layout/Chrome";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileDock } from "@/components/layout/MobileDock";
 import { SiteSearch } from "@/components/search/SiteSearch";
 import { Cursor } from "@/components/motion/Cursor";
+import { Entrances } from "@/components/motion/Entrances";
 import { PageCurtain } from "@/components/motion/PageCurtain";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { legalNav } from "@/content/settings";
@@ -19,7 +21,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
       <TopBar settings={settings} />
       <Header nav={nav} settings={settings} />
       <main id="inhalt" tabIndex={-1} className="outline-none">
-        {children}
+        <Leitung>{children}</Leitung>
       </main>
       <Footer settings={settings} legal={legalNav} nav={nav} />
       {/* room for the mobile dock, so it never covers the last footer line */}
@@ -29,6 +31,8 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
       <SiteSearch />
       <BackToTop />
       <SmoothScroll />
+      {/* scroll-triggered entrances on every page ([data-anim], [data-stagger] and the automatic pass) */}
+      <Entrances />
       <Cursor />
       <PageCurtain />
     </>

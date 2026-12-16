@@ -135,7 +135,7 @@ export function Chronik({ items, label = "Stationen der Firmengeschichte" }: { i
           if (root.current?.hasAttribute("data-live") && e.currentTarget.scrollLeft !== 0) e.currentTarget.scrollLeft = 0;
         }}
       >
-        <ol data-track aria-label={label} className={s.track}>
+        <ol data-track data-no-anim aria-label={label} className={s.track}>
           {items.map((m, i) => (
             <li key={m.title} data-item data-pos={i % 3} className={s.item}>
               <div className={s.yearBox}>

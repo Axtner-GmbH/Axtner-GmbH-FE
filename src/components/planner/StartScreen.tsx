@@ -1,5 +1,6 @@
 "use client";
 
+import { LegalLinks } from "@/components/legal/LegalLinks";
 import { useState, useTransition } from "react";
 import { loadPlan } from "@/app/actions/plan";
 import { rectRoom } from "@/lib/planner/geometry";
@@ -140,6 +141,7 @@ export function StartScreen({ saved }: { saved: Plan | null }) {
       <p role="alert" className="mt-4 text-sm font-semibold text-signal empty:hidden">
         {msg}
       </p>
+      <LegalLinks className="mt-12" />
     </div>
   );
 }

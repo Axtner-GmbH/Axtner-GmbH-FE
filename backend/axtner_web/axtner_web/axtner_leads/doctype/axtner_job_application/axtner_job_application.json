@@ -1,0 +1,372 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "BEW-.YYYY.-.#####",
+ "creation": "2026-12-15 14:00:00.000000",
+ "description": "Bewerbungsformular auf den Stellenseiten.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "bew_head",
+  "status",
+  "assigned_to_user",
+  "next_contact_on",
+  "next_step",
+  "lost_reason",
+  "bew_head_col",
+  "outside_service_area",
+  "landing_page",
+  "lead_title",
+  "first_response_on",
+  "closed_on",
+  "bew_notes",
+  "notizen",
+  "status_log",
+  "bew_s1",
+  "job_opening",
+  "bewerbung_als",
+  "ausbildung_als",
+  "bew_s1_col",
+  "erfahrung",
+  "startdatum",
+  "lebenslauf",
+  "bew_s2",
+  "vorname",
+  "nachname",
+  "bew_s2_col",
+  "email",
+  "telefon",
+  "plz",
+  "bew_s3",
+  "nachricht",
+  "bew_consent",
+  "datenschutz",
+  "consent_timestamp",
+  "bew_consent_col",
+  "consent_text_version",
+  "consent_text",
+  "bew_origin",
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "bew_origin_col",
+  "answers_json"
+ ],
+ "fields": [
+  {
+   "fieldname": "bew_head",
+   "fieldtype": "Section Break",
+   "label": "Bearbeitung"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Neu\nGesichtet\nGespräch vereinbart\nProbearbeiten\nZusage\nAbsage",
+   "default": "Neu",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "assigned_to_user",
+   "fieldtype": "Link",
+   "label": "Zuständig",
+   "options": "User",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "next_contact_on",
+   "fieldtype": "Date",
+   "label": "Nächster Schritt am",
+   "in_list_view": 1,
+   "description": "Wann melden wir uns wieder? Erscheint auf der Übersicht unter „Heute fällig“."
+  },
+  {
+   "fieldname": "next_step",
+   "fieldtype": "Data",
+   "label": "Nächster Schritt",
+   "description": "z. B. Termin vor Ort bestätigen"
+  },
+  {
+   "fieldname": "lost_reason",
+   "fieldtype": "Small Text",
+   "label": "Grund",
+   "depends_on": "eval:doc.status=='Absage'",
+   "mandatory_depends_on": "eval:doc.status=='Absage'"
+  },
+  {
+   "fieldname": "bew_head_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "outside_service_area",
+   "fieldtype": "Check",
+   "label": "Außerhalb des Einzugsgebiets",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "landing_page",
+   "fieldtype": "Data",
+   "label": "Gesendet von Seite",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lead_title",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "first_response_on",
+   "fieldtype": "Datetime",
+   "label": "Erste Reaktion am",
+   "read_only": 1,
+   "description": "Automatisch, wenn der Status zum ersten Mal weitergesetzt wird"
+  },
+  {
+   "fieldname": "closed_on",
+   "fieldtype": "Datetime",
+   "label": "Abgeschlossen am",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bew_notes",
+   "fieldtype": "Section Break",
+   "label": "Notizen und Verlauf",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "notizen",
+   "fieldtype": "Text Editor",
+   "label": "Interne Notizen"
+  },
+  {
+   "fieldname": "status_log",
+   "fieldtype": "Table",
+   "label": "Statusverlauf",
+   "options": "Axtner Lead Status Log",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bew_s1",
+   "fieldtype": "Section Break",
+   "label": "Ihre Bewerbung",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "job_opening",
+   "fieldtype": "Link",
+   "label": "Ausschreibung",
+   "options": "Axtner Job Opening",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bewerbung_als",
+   "fieldtype": "Data",
+   "label": "Bewerbung als",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ausbildung_als",
+   "fieldtype": "Data",
+   "label": "Abgeschlossene Ausbildung als",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bew_s1_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "erfahrung",
+   "fieldtype": "Select",
+   "label": "Berufserfahrung",
+   "options": "\n0–2 Jahre\nunter 5 Jahre\n5–10 Jahre\nmehr als 10 Jahre\nkeine Erfahrung bisher",
+   "reqd": 1
+  },
+  {
+   "fieldname": "startdatum",
+   "fieldtype": "Select",
+   "label": "Möglicher Start",
+   "options": "\nsofort\nin 1 Monat\nin 2 Monaten\nin 3 Monaten\nkann ich aktuell noch nicht sagen",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lebenslauf",
+   "fieldtype": "Attach",
+   "label": "Lebenslauf / Unterlagen"
+  },
+  {
+   "fieldname": "bew_s2",
+   "fieldtype": "Section Break",
+   "label": "Ihre Daten",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "vorname",
+   "fieldtype": "Data",
+   "label": "Vorname",
+   "reqd": 0,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "nachname",
+   "fieldtype": "Data",
+   "label": "Nachname",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bew_s2_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "E-Mail",
+   "reqd": 1,
+   "options": "Email",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "telefon",
+   "fieldtype": "Data",
+   "label": "Telefon",
+   "reqd": 0,
+   "options": "Phone"
+  },
+  {
+   "fieldname": "plz",
+   "fieldtype": "Data",
+   "label": "PLZ",
+   "reqd": 0,
+   "length": 5,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "bew_s3",
+   "fieldtype": "Section Break",
+   "label": "Ihre Nachricht",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "nachricht",
+   "fieldtype": "Text",
+   "label": "Nachricht"
+  },
+  {
+   "fieldname": "bew_consent",
+   "fieldtype": "Section Break",
+   "label": "Einwilligung",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "datenschutz",
+   "fieldtype": "Check",
+   "label": "Datenschutzerklärung zugestimmt",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "consent_timestamp",
+   "fieldtype": "Datetime",
+   "label": "Zeitpunkt der Zustimmung",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bew_consent_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "consent_text_version",
+   "fieldtype": "Data",
+   "label": "Version des Einwilligungstexts",
+   "read_only": 1
+  },
+  {
+   "fieldname": "consent_text",
+   "fieldtype": "Small Text",
+   "label": "Einwilligungstext",
+   "read_only": 1,
+   "default": "Ich habe die Datenschutzerklärung zur Kenntnis genommen. Ich stimme zu, dass meine Angaben zur Kontaktaufnahme und für Rückfragen gespeichert werden."
+  },
+  {
+   "fieldname": "bew_origin",
+   "fieldtype": "Section Break",
+   "label": "Herkunft",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "utm_source",
+   "fieldtype": "Data",
+   "label": "utm_source",
+   "read_only": 1
+  },
+  {
+   "fieldname": "utm_medium",
+   "fieldtype": "Data",
+   "label": "utm_medium",
+   "read_only": 1
+  },
+  {
+   "fieldname": "utm_campaign",
+   "fieldtype": "Data",
+   "label": "utm_campaign",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bew_origin_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "answers_json",
+   "fieldtype": "JSON",
+   "label": "Alle Angaben, wie gesendet",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-15 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Axtner Leads",
+ "name": "Axtner Job Application",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Axtner Vertrieb",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "lead_title",
+ "track_changes": 1,
+ "quick_entry": 0
+}

@@ -1,0 +1,188 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:plan_code",
+ "creation": "2026-12-15 14:00:00.000000",
+ "description": "Gespeicherte Planungen aus dem 3D-Planer.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "plan_code",
+  "plan_name",
+  "mode",
+  "status",
+  "rp_col",
+  "customer_name",
+  "customer_email",
+  "share_token",
+  "rp_summary",
+  "total_area",
+  "est_price_min",
+  "est_price_max",
+  "rooms",
+  "rp_data",
+  "schema_version",
+  "plan_json",
+  "snapshots",
+  "pdf"
+ ],
+ "fields": [
+  {
+   "fieldname": "plan_code",
+   "fieldtype": "Data",
+   "label": "Planungscode",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "length": 12
+  },
+  {
+   "fieldname": "plan_name",
+   "fieldtype": "Data",
+   "label": "Name der Planung",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "mode",
+   "fieldtype": "Select",
+   "label": "Modus",
+   "options": "bad\nwohnung",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Entwurf\nAngefragt\nIn Prüfung\nAngebot erstellt",
+   "default": "Entwurf",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "rp_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Kunde"
+  },
+  {
+   "fieldname": "customer_email",
+   "fieldtype": "Data",
+   "label": "E-Mail",
+   "options": "Email"
+  },
+  {
+   "fieldname": "share_token",
+   "fieldtype": "Data",
+   "label": "Freigabe-Token",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "rp_summary",
+   "fieldtype": "Section Break",
+   "label": "Zusammenfassung"
+  },
+  {
+   "fieldname": "total_area",
+   "fieldtype": "Float",
+   "label": "Gesamtfläche (m²)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "est_price_min",
+   "fieldtype": "Currency",
+   "label": "Schätzung von",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "est_price_max",
+   "fieldtype": "Currency",
+   "label": "Schätzung bis",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rooms",
+   "fieldtype": "Table",
+   "label": "Räume",
+   "options": "Axtner Room Plan Room",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rp_data",
+   "fieldtype": "Section Break",
+   "label": "Daten",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "schema_version",
+   "fieldtype": "Int",
+   "label": "Schema-Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plan_json",
+   "fieldtype": "JSON",
+   "label": "Planung (plan_json)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "snapshots",
+   "fieldtype": "Table",
+   "label": "Bilder",
+   "options": "Axtner Room Plan Snapshot"
+  },
+  {
+   "fieldname": "pdf",
+   "fieldtype": "Attach",
+   "label": "PDF"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-15 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Axtner Planner",
+ "name": "Axtner Room Plan",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Axtner Vertrieb",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "plan_name",
+ "track_changes": 1,
+ "quick_entry": 0
+}

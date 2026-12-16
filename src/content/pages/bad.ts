@@ -563,7 +563,7 @@ export const badPages: ServicePage[] = [
           { title: "Dusche", text: "Bodengleich, rutschhemmend, mit Sitz und Haltegriffen.", icon: "drop", image: img("ratgeber-bad-bodengleiche-dusche", "Bodengleiche Dusche mit Duschrinne und Klarglas-Abtrennung", "4:5") },
           { title: "WC", text: "Passende Sitzhöhe, Stützklappgriffe, optional Dusch-WC.", icon: "shield", image: img("news-dusch-wc", "Wandhängendes Dusch-WC in einem hellen Bad", "4:5") },
           { title: "Waschtisch", text: "Unterfahrbar, mit Einhebel- oder Sensorarmatur.", icon: "bath", image: img("ratgeber-bad-barrierefreies-bad-planen", "Barrierefreies Bad mit unterfahrbarem Waschtisch, Klappsitz und Stützklappgriffen", "4:5") },
-          { title: "Bewegungsflächen", text: "Ausreichend Platz nach DIN 18040-2 zum Wenden.", icon: "users", image: img("ratgeber-bad-masse-im-bad", "Helles Bad mit wandhängendem WC, Waschtisch und bodengleicher Dusche in Frontalansicht", "4:5") },
+          { title: "Bewegungsflächen", text: "Ausreichend Platz nach DIN 18040-2 zum Wenden.", icon: "users", image: img("ratgeber-bad-masse-im-bad", "Helles Bad in Frontalansicht mit wandhängendem WC, Waschtisch und bodengleicher Dusche, ein aufgeklappter Zollstock auf dem Boden zeigt die freie Bewegungsfläche", "4:5") },
         ],
       },
       {

@@ -5,10 +5,12 @@ import Link from "next/link";
 import { useId, useMemo, useState, type ReactNode } from "react";
 import type { CatalogCategory, RoomType } from "@/lib/data/types";
 import { categoryLabels, roomLabels } from "@/content/catalog";
-import { areaM2, formatMm, perimeter, planBounds, rectRoom, walls } from "@/lib/planner/geometry";
+import { areaM2, formatMm, perimeter, rectRoom, walls } from "@/lib/planner/geometry";
+import { fitOpening, OPENING_DEFAULT } from "@/lib/planner/rooms";
 import type { Room } from "@/lib/planner/schema";
+import { flattestCorner, longestWall, removeCorner, roomBox, setRoomPoints, shapePoints, SHAPES, splitWall, type ShapeId } from "@/lib/planner/shapes";
 import { sceneCapture, usePlanner } from "@/lib/planner/store";
-import { cn, formatEuro } from "@/lib/utils";
+import { cn, formatEuro, formatPrice } from "@/lib/utils";
 import { ProductThumb } from "@/components/products/ProductCard";
 
 /* ───────── small form helpers ───────── */
@@ -27,7 +29,9 @@ const inputCls = "h-10 w-full rounded-lg border border-stone-300 bg-paper px-3 t
 export function MmField({ label, value, onChange, unit = "m", min, max }: { label: string; value: number; onChange: (mm: number) => void; unit?: "m" | "cm"; min?: number; max?: number }) {
   const id = useId();
   const factor = unit === "m" ? 1000 : 10;
-  const shown = (value / factor).toLocaleString("de-DE", { maximumFractionDigits: unit === "m" ? 2 : 0 });
+  const shown = (value / factor).toLocaleString("de-DE", {
+    maximumFractionDigits: unit === "m" ? 2 : 0,
+  });
   const [draft, setDraft] = useState<string | null>(null);
   const commit = () => {
     if (draft === null) return;
@@ -96,24 +100,30 @@ function RoomPicker() {
 function useCurrentRoom() {
   const plan = usePlanner((s) => s.plan)!;
   const selection = usePlanner((s) => s.selection);
-  if (selection?.kind === "room" || selection?.kind === "wall") return plan.rooms.find((r) => r.id === selection.id) ?? plan.rooms[0];
-  return plan.rooms[0];
+  const viewRoom = usePlanner((s) => (s.view === "3d" ? s.viewRoom : null));
+  const id = selection?.kind === "room" || selection?.kind === "wall" ? selection.id : viewRoom;
+  return plan.rooms.find((r) => r.id === id) ?? plan.rooms[0];
 }
 
 /* ───────── Step 1: Grundriss ───────── */
 export function PanelGrundriss() {
   const plan = usePlanner((s) => s.plan)!;
   const selection = usePlanner((s) => s.selection);
-  const { addRoom, updateRoom, deleteRoom, select } = usePlanner.getState();
+  const { addRoom, updateRoom, resizeRoom, deleteRoom, select } = usePlanner.getState();
   const [type, setType] = useState<RoomType>(plan.mode === "bad" ? "bad" : "wohnen");
   const [w, setW] = useState(3000);
   const [d, setD] = useState(2500);
   const room = selection?.kind === "room" ? plan.rooms.find((r) => r.id === selection.id) : undefined;
 
   const add = () => {
-    const b = planBounds(plan);
-    const x = plan.rooms.length ? b.maxX : 0;
-    addRoom({ name: roomLabels[type], type, points: rectRoom(x, plan.rooms.length ? b.minY : 0, w, d), height: 2500, floorMaterial: type === "bad" || type === "wc" ? "fliese-weiss-60" : "eiche-natur", wallMaterial: type === "bad" || type === "wc" ? "fliese-weiss-60" : "farbe-weiss" });
+    addRoom({
+      name: roomLabels[type],
+      type,
+      points: rectRoom(0, 0, w, d),
+      height: 2500,
+      floorMaterial: type === "bad" || type === "wc" ? "fliese-weiss-60" : "eiche-natur",
+      wallMaterial: type === "bad" || type === "wc" ? "fliese-weiss-60" : "farbe-weiss",
+    });
   };
 
   return (
@@ -136,6 +146,7 @@ export function PanelGrundriss() {
         <SmallButton variant="primary" onClick={add}>
           + Raum hinzufügen
         </SmallButton>
+        {plan.rooms.length > 0 && <p className="text-xs text-schiefer">Der neue Raum wird an den gewählten Raum angebaut. Ziehen Sie Räume aneinander: Sie rasten ein und teilen sich eine gemeinsame Wand.</p>}
       </Section>
 
       <Section title="Räume">
@@ -179,16 +190,22 @@ export function PanelGrundriss() {
                 value={walls(room)[0].length}
                 min={800}
                 max={20000}
-                onChange={(v) => updateRoom(room.id, { points: rectRoom(Math.min(...room.points.map((p) => p[0])), Math.min(...room.points.map((p) => p[1])), v, walls(room)[1].length) })}
+                onChange={(v) => resizeRoom(room.id, rectRoom(Math.min(...room.points.map((p) => p[0])), Math.min(...room.points.map((p) => p[1])), v, walls(room)[1].length))}
               />
-              <MmField label="Länge" value={walls(room)[1].length} min={800} max={20000} onChange={(v) => updateRoom(room.id, { points: rectRoom(Math.min(...room.points.map((p) => p[0])), Math.min(...room.points.map((p) => p[1])), walls(room)[0].length, v) })} />
+              <MmField
+                label="Länge"
+                value={walls(room)[1].length}
+                min={800}
+                max={20000}
+                onChange={(v) => resizeRoom(room.id, rectRoom(Math.min(...room.points.map((p) => p[0])), Math.min(...room.points.map((p) => p[1])), walls(room)[0].length, v))}
+              />
             </div>
           )}
           <MmField label="Raumhöhe" unit="cm" value={room.height} min={2000} max={4500} onChange={(v) => updateRoom(room.id, { height: v })} />
           <p className="text-xs text-schiefer">
             Fläche {areaM2(room).toLocaleString("de-DE")} m², Umfang {formatMm(perimeter(room))}
           </p>
-          <p className="text-xs text-schiefer">Tipp: Doppelklick auf eine Wand fügt eine Ecke ein (z. B. für L-Formen), Doppelklick auf eine Ecke entfernt sie.</p>
+          <RoomShape room={room} />
           <SmallButton variant="danger" onClick={() => deleteRoom(room.id)}>
             Raum löschen
           </SmallButton>
@@ -198,30 +215,103 @@ export function PanelGrundriss() {
   );
 }
 
+/* Room outline: recommended shapes + free number of corners */
+function RoomShape({ room }: { room: Room }) {
+  const { commit } = usePlanner.getState();
+  const box = roomBox(room);
+  const apply = (id: ShapeId) => commit((p) => setRoomPoints(p, room.id, shapePoints(id, box.x, box.y, Math.max(box.w, 1500), Math.max(box.d, 1500))));
+  const [tip, setTip] = useState<string | null>(null);
+  return (
+    <div className="space-y-3 rounded-card border border-stone-200 p-3">
+      <fieldset>
+        <legend className="text-xs font-bold">Raumform</legend>
+        <p className="mt-1 text-xs text-schiefer">Empfohlene Formen als Ausgangspunkt. Danach können Sie jede Ecke frei ziehen.</p>
+        <div className="mt-2 grid grid-cols-3 gap-2">
+          {SHAPES.map((sh) => {
+            const pts = shapePoints(sh.id, 0, 0, 100, 80);
+            return (
+              <button
+                key={sh.id}
+                type="button"
+                onClick={() => apply(sh.id)}
+                onMouseEnter={() => setTip(sh.tip)}
+                onFocus={() => setTip(sh.tip)}
+                onMouseLeave={() => setTip(null)}
+                title={sh.tip}
+                className="group flex flex-col items-center gap-1 rounded-lg border border-stone-300 p-2 text-[11px] font-bold transition-colors hover:border-ink"
+              >
+                <svg viewBox="-8 -8 116 116" className="h-10 w-full" aria-hidden>
+                  <polygon points={pts.map((p) => p.join(",")).join(" ")} fill="#dfe9ea" stroke="#070604" strokeWidth={6} strokeLinejoin="round" />
+                </svg>
+                {sh.label}
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-2 min-h-8 text-xs text-schiefer" aria-live="polite">
+          {tip ?? "Tür- und Fensterpositionen bleiben erhalten, solange sie auf die neue Wand passen."}
+        </p>
+      </fieldset>
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs font-bold">
+          Ecken: <span className="tabular-nums">{room.points.length}</span>
+        </span>
+        <div className="flex gap-2">
+          <SmallButton disabled={room.points.length <= 3} onClick={() => commit((p) => removeCorner(p, room.id, flattestCorner(room)))}>
+            − Ecke
+          </SmallButton>
+          <SmallButton disabled={room.points.length >= 64} onClick={() => commit((p) => splitWall(p, room.id, longestWall(room)))}>
+            + Ecke
+          </SmallButton>
+        </div>
+      </div>
+      <p className="text-xs text-schiefer">Im Grundriss: rote Plus-Punkte auf den Wänden fügen eine Ecke ein (anklicken und ziehen), Doppelklick auf eine Ecke entfernt sie.</p>
+    </div>
+  );
+}
+
 /* ───────── Step 2: Ausbau (Türen, Fenster, Materialien) ───────── */
 export function PanelAusbau() {
   const plan = usePlanner((s) => s.plan)!;
   const selection = usePlanner((s) => s.selection);
   const materials = usePlanner((s) => s.catalog.materials);
-  const { addOpening, updateOpening, deleteSelection, updateRoom } = usePlanner.getState();
+  const { addOpening, updateOpening, deleteSelection, updateRoom, setWallMaterial } = usePlanner.getState();
   const room = useCurrentRoom();
   const opening = selection?.kind === "opening" ? plan.openings.find((o) => o.id === selection.id) : undefined;
   const wall = selection?.kind === "wall" ? walls(plan.rooms.find((r) => r.id === selection.id)!)[selection.wall] : undefined;
+  const add = (kind: "door" | "window") => {
+    const host = selection?.kind === "wall" && plan.rooms.find((r) => r.id === selection.id);
+    if (!host || !wall) return;
+    const size = OPENING_DEFAULT[kind];
+    const width = Math.min(size.width, wall.length - 100);
+    const offset = fitOpening(plan, host, wall, width, wall.length / 2);
+    if (offset !== null) addOpening({ roomId: host.id, wall: wall.index, kind, ...size, width, offset });
+  };
 
   return (
     <>
       <Section title="Türen & Fenster">
-        {!wall && !opening && <p className="text-sm text-schiefer">Klicken Sie im Grundriss auf eine Wand, um dort eine Tür oder ein Fenster einzusetzen. Vorhandene Öffnungen können Sie entlang der Wand ziehen.</p>}
+        {!wall && !opening && (
+          <p className="text-sm text-schiefer">Klicken Sie auf eine Wand, um dort eine Tür oder ein Fenster einzusetzen, in 2D oder in 3D. Vorhandene Öffnungen können Sie entlang der Wand ziehen.</p>
+        )}
         {wall && selection?.kind === "wall" && (
           <>
             <p className="text-sm">
               Wand {selection.wall + 1}, {formatMm(wall.length)}
             </p>
             <div className="flex flex-wrap gap-2">
-              <SmallButton variant="primary" onClick={() => addOpening({ roomId: selection.id, wall: selection.wall, kind: "door", offset: Math.max(500, wall.length / 2), width: Math.min(885, wall.length - 200), height: 2010, sill: 0 })}>
+              <SmallButton
+                variant="primary"
+                disabled={wall.length < 735}
+                onClick={() => add("door")}
+              >
                 + Tür
               </SmallButton>
-              <SmallButton variant="primary" onClick={() => addOpening({ roomId: selection.id, wall: selection.wall, kind: "window", offset: wall.length / 2, width: Math.min(1000, wall.length - 200), height: 1200, sill: 900 })}>
+              <SmallButton
+                variant="primary"
+                disabled={wall.length < 500}
+                onClick={() => add("window")}
+              >
                 + Fenster
               </SmallButton>
             </div>
@@ -246,15 +336,37 @@ export function PanelAusbau() {
       {room && (
         <Section title={`Böden & Wände: ${room.name || roomLabels[room.type]}`}>
           <RoomPicker />
-          <MaterialPicker label="Boden" value={room.floorMaterial} options={materials.filter((m) => m.type !== "paint" && m.type !== "wallpaper")} onChange={(id) => updateRoom(room.id, { floorMaterial: id })} />
-          <MaterialPicker label="Wände" value={room.wallMaterial} options={materials.filter((m) => m.type !== "wood")} onChange={(id) => updateRoom(room.id, { wallMaterial: id })} />
+          <MaterialPicker
+            label="Boden"
+            value={room.floorMaterial}
+            options={materials.filter((m) => m.type !== "paint" && m.type !== "wallpaper")}
+            onChange={(id) => updateRoom(room.id, { floorMaterial: id })}
+          />
+          <MaterialPicker label="Wände" value={room.wallMaterial} options={materials.filter((m) => m.type !== "wood")} onChange={(id) => setWallMaterial(room.id, id)} />
         </Section>
       )}
     </>
   );
 }
 
-function MaterialPicker({ label, value, options, onChange }: { label: string; value: string; options: { id: string; name: string; color: string; accent?: string; pricePerM2: number }[]; onChange: (id: string) => void }) {
+function MaterialPicker({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  options: {
+    id: string;
+    name: string;
+    color: string;
+    accent?: string;
+    pricePerM2: number;
+    image?: string;
+  }[];
+  onChange: (id: string) => void;
+}) {
   const current = options.find((o) => o.id === value);
   return (
     <fieldset>
@@ -268,9 +380,11 @@ function MaterialPicker({ label, value, options, onChange }: { label: string; va
             type="button"
             onClick={() => onChange(m.id)}
             aria-pressed={m.id === value}
-            title={`${m.name}, ca. ${formatEuro(m.pricePerM2)}/m²`}
+            title={m.pricePerM2 > 0 ? `${m.name}, ca. ${formatEuro(m.pricePerM2)}/m²` : `${m.name}, Preis auf Anfrage`}
             className="aspect-square rounded-lg border-2 border-transparent transition-transform hover:scale-110 aria-pressed:border-red"
-            style={{ background: m.accent ? `linear-gradient(135deg, ${m.color} 60%, ${m.accent})` : m.color }}
+            style={{
+              background: m.image ? `center / cover url(${m.image}) ${m.color}` : m.accent ? `linear-gradient(135deg, ${m.color} 60%, ${m.accent})` : m.color,
+            }}
           >
             <span className="sr-only">{m.name}</span>
           </button>
@@ -296,19 +410,52 @@ export function PanelEinrichten() {
 
   const list = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return catalog.products.filter((p) => (!onlyRoom || !room || p.roomTypes.includes(room.type)) && (!cat || p.category === cat) && (!s || `${p.name} ${p.categoryLabel}`.toLowerCase().includes(s)));
+    return catalog.products.filter(
+      (p) => !p.hidden && (!onlyRoom || !room || p.roomTypes.includes(room.type)) && (!cat || p.category === cat) && (!s || `${p.name} ${p.categoryLabel} ${p.brand} ${p.variants[0]?.label ?? ""}`.toLowerCase().includes(s)),
+    );
   }, [catalog.products, q, cat, onlyRoom, room]);
+  /** Categories with at least one product for the current filters, with counts, for the chips. */
+  const counts = useMemo(() => {
+    const s = q.trim().toLowerCase();
+    const m = new Map<CatalogCategory, number>();
+    for (const p of catalog.products) {
+      if (p.hidden || (onlyRoom && room && !p.roomTypes.includes(room.type))) continue;
+      if (s && !`${p.name} ${p.categoryLabel} ${p.brand}`.toLowerCase().includes(s)) continue;
+      m.set(p.category, (m.get(p.category) ?? 0) + 1);
+    }
+    return m;
+  }, [catalog.products, q, onlyRoom, room]);
   const packages = catalog.stylePackages.filter((p) => room && p.roomType === room.type);
 
   return (
     <>
       {item && product && (
         <Section title="Gewähltes Objekt" className="bg-stone-50">
-          <p className="text-sm font-bold">{product.name}</p>
+          <div className="flex gap-3">
+            <span className="block size-20 shrink-0 overflow-hidden rounded-lg border border-stone-200 bg-white">
+              <ProductThumb product={product} />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-bold">{product.name}</span>
+              <span className="block text-xs text-schiefer">
+                {product.variants.find((v) => v.id === item.variant)?.label ?? product.variants[0]?.label}
+                {product.approxDimensions ? " · Richtmaße " : " · "}
+                {product.width} × {product.depth} × {product.height} mm
+              </span>
+            </span>
+          </div>
           {product.variants.length > 1 && (
             <div className="flex flex-wrap gap-2" role="group" aria-label="Ausführung">
               {product.variants.map((v) => (
-                <button key={v.id} type="button" onClick={() => updateItem(item.id, { variant: v.id })} aria-pressed={item.variant === v.id} title={v.label} className="size-8 rounded-full border-2 border-stone-300 aria-pressed:border-red" style={{ background: v.color }}>
+                <button
+                  key={v.id}
+                  type="button"
+                  onClick={() => updateItem(item.id, { variant: v.id })}
+                  aria-pressed={item.variant === v.id}
+                  title={v.label}
+                  className="size-8 rounded-full border-2 border-stone-300 aria-pressed:border-red"
+                  style={{ background: v.color }}
+                >
                   <span className="sr-only">{v.label}</span>
                 </button>
               ))}
@@ -319,7 +466,17 @@ export function PanelEinrichten() {
             <MmField label="Y" value={item.y} onChange={(v) => updateItem(item.id, { y: v })} />
             <label className="block">
               <span className="text-xs font-bold">Drehung</span>
-              <input type="number" step={15} className={cn(inputCls, "mt-1")} value={Math.round(item.rotation)} onChange={(e) => updateItem(item.id, { rotation: ((Number(e.target.value) % 360) + 360) % 360 })} />
+              <input
+                type="number"
+                step={15}
+                className={cn(inputCls, "mt-1")}
+                value={Math.round(item.rotation)}
+                onChange={(e) =>
+                  updateItem(item.id, {
+                    rotation: ((Number(e.target.value) % 360) + 360) % 360,
+                  })
+                }
+              />
             </label>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -330,7 +487,7 @@ export function PanelEinrichten() {
             </SmallButton>
           </div>
           <Link href={`/produkte/${product.slug}`} target="_blank" className="block text-xs font-semibold text-wasser underline">
-            Produktdetails ({formatEuro(product.price)})
+            Produktdetails ({formatPrice(product.price)})
           </Link>
         </Section>
       )}
@@ -350,21 +507,24 @@ export function PanelEinrichten() {
       )}
 
       <Section title="Katalog">
-        <input type="search" placeholder="Produkt suchen" aria-label="Produkt suchen" className={inputCls} value={q} onChange={(e) => setQ(e.target.value)} />
-        <div className="grid grid-cols-2 gap-2">
-          <select aria-label="Kategorie" className={inputCls} value={cat} onChange={(e) => setCat(e.target.value as CatalogCategory | "")}>
-            <option value="">Alle Kategorien</option>
-            {Object.entries(categoryLabels).map(([k, v]) => (
-              <option key={k} value={k}>
-                {v}
-              </option>
-            ))}
-          </select>
-          <label className="flex items-center gap-2 text-xs font-bold">
-            <input type="checkbox" checked={onlyRoom} onChange={(e) => setOnlyRoom(e.target.checked)} className="size-4 accent-[#cb241e]" />
-            Nur passend
-          </label>
+        <input type="search" placeholder="Produkt oder Marke suchen" aria-label="Produkt oder Marke suchen" className={inputCls} value={q} onChange={(e) => setQ(e.target.value)} />
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Kategorie">
+          {[["", "Alle", [...counts.values()].reduce((a, b) => a + b, 0)] as const, ...(Object.keys(categoryLabels) as CatalogCategory[]).filter((k) => counts.has(k)).map((k) => [k, categoryLabels[k], counts.get(k)!] as const)].map(([k, label, n]) => (
+            <button
+              key={k || "alle"}
+              type="button"
+              onClick={() => setCat(k as CatalogCategory | "")}
+              aria-pressed={cat === k}
+              className="rounded-full border border-stone-300 px-2.5 py-1 text-xs font-semibold transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+            >
+              {label} <span className="opacity-60">{n}</span>
+            </button>
+          ))}
         </div>
+        <label className="flex items-center gap-2 text-xs font-bold">
+          <input type="checkbox" checked={onlyRoom} onChange={(e) => setOnlyRoom(e.target.checked)} className="size-4 accent-[#cb241e]" />
+          Nur Produkte für diesen Raum
+        </label>
         <ul className="grid grid-cols-2 gap-3">
           {list.map((p) => (
             <li key={p.slug}>
@@ -375,11 +535,11 @@ export function PanelEinrichten() {
                 onClick={() => addItem(p.slug)}
                 className="group w-full rounded-card border border-stone-200 p-2 text-left transition-colors hover:border-ink"
               >
-                <span className="block aspect-square overflow-hidden rounded-lg">
+                <span className="block aspect-square overflow-hidden rounded-lg bg-white">
                   <ProductThumb product={p} />
                 </span>
                 <span className="mt-2 line-clamp-2 block text-xs font-bold">{p.name}</span>
-                <span className="block text-xs text-schiefer">{formatEuro(p.price)}</span>
+                <span className="block text-xs text-schiefer">{p.brand !== "Platzhalter" ? p.brand : formatPrice(p.price)}</span>
               </button>
             </li>
           ))}
@@ -427,13 +587,19 @@ export function PanelAnsehen() {
               ["walk", "Begehen"],
             ] as const
           ).map(([k, l]) => (
-            <button key={k} type="button" aria-pressed={camera === k} onClick={() => setCamera(k)} className="h-10 rounded-lg border border-stone-300 text-xs font-bold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper">
+            <button
+              key={k}
+              type="button"
+              aria-pressed={camera === k}
+              onClick={() => setCamera(k)}
+              className="h-10 rounded-lg border border-stone-300 text-xs font-bold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+            >
               {l}
             </button>
           ))}
         </div>
         {camera === "walk" && <p className="text-xs text-schiefer">Mit W A S D oder den Pfeiltasten gehen, mit gedrückter Maus umsehen. Umschalt = schneller.</p>}
-        {camera !== "walk" && <p className="text-xs text-schiefer">Ziehen dreht die Ansicht, Mausrad zoomt. Wände vor der Kamera werden ausgeblendet.</p>}
+        {camera !== "walk" && <p className="text-xs text-schiefer">Linke Maustaste dreht die Ansicht, rechte Maustaste (oder Umschalt + Ziehen) verschiebt sie über den ganzen Plan, das Mausrad zoomt zum Mauszeiger. W A S D bewegt, Q und E drehen. Wände vor der Kamera werden ausgeblendet.</p>}
       </Section>
       <Section title="Licht">
         <div className="grid grid-cols-2 gap-2" role="group" aria-label="Lichtstimmung">
@@ -443,7 +609,13 @@ export function PanelAnsehen() {
               ["abend", "Abendlicht"],
             ] as const
           ).map(([k, l]) => (
-            <button key={k} type="button" aria-pressed={plan.lighting === k} onClick={() => commit((p) => ({ ...p, lighting: k }))} className="h-10 rounded-lg border border-stone-300 text-xs font-bold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper">
+            <button
+              key={k}
+              type="button"
+              aria-pressed={plan.lighting === k}
+              onClick={() => commit((p) => ({ ...p, lighting: k }))}
+              className="h-10 rounded-lg border border-stone-300 text-xs font-bold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+            >
               {l}
             </button>
           ))}

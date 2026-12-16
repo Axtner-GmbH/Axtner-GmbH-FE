@@ -48,8 +48,8 @@ export function SideContactBar({ settings }: { settings: SiteSettings }) {
     { href: "/kontakt#anfahrt", label: "Anfahrt und Karte", icon: "pin" as const },
   ];
   return (
-    <aside aria-label="Schnellkontakt" className="fixed left-0 top-1/2 z-40 hidden -translate-y-1/2 md:block">
-      <ul className="flex flex-col overflow-hidden rounded-r-card border border-l-0 border-fuge bg-keramik text-ink shadow-2">
+    <aside aria-label="Schnellkontakt" className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 md:block">
+      <ul className="flex flex-col overflow-hidden rounded-l-card border border-r-0 border-fuge bg-keramik text-ink shadow-2">
         {items.map((i) => (
           <li key={i.icon}>
             <a

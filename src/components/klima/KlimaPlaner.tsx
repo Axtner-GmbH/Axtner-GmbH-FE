@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useId, useMemo, useState, useTransition } from "react";
 import { submitLead } from "@/app/actions/lead";
+import { SpamSchutz, turnstileErneuern, turnstileToken } from "@/components/forms/SpamSchutz";
 import { CONSENT_TEXT } from "@/lib/validation/forms";
 import { KLIMA_PARAMS, berechneRaum, kw, m2, zusammenfassung, type KlimaRaum, type Sonne } from "@/lib/klima/kuehllast";
 import { useIdle, useReducedMotion } from "@/lib/motion/hooks";
@@ -58,7 +59,7 @@ export function KlimaPlaner() {
   const patch = (p: Partial<KlimaRaum>) => setRaeume((list) => list.map((r) => (r.id === raum.id ? { ...r, ...p } : r)));
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-10">
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-10" data-werkzeug="klima-planer">
       {/* ── inputs ── */}
       <div className="space-y-6">
         <div role="group" aria-label="Betriebsart" className="grid grid-cols-2 rounded-chip border border-ink p-0.5">
@@ -297,8 +298,9 @@ function AnfrageForm({ nachricht }: { nachricht: string }) {
           const res = await submitLead(
             "kontakt",
             { vorname: v("vorname"), nachname: v("nachname"), email: v("email"), telefon: v("telefon"), plz: v("plz"), betreff: "Klima-Planer: Angebot", nachricht, datenschutz: f.get("datenschutz") === "on", fax: v("fax") },
-            { path: location.pathname },
+            { path: location.pathname, turnstile: turnstileToken() },
           );
+          turnstileErneuern();
           setState(res.ok ? { ok: res.reference } : { message: res.message, errors: res.fieldErrors });
         });
       }}
@@ -333,6 +335,9 @@ function AnfrageForm({ nachricht }: { nachricht: string }) {
           {err("datenschutz") && <span className="mt-1 block text-signal">{err("datenschutz")}</span>}
         </span>
       </label>
+      <div className="sm:col-span-2">
+        <SpamSchutz />
+      </div>
       {state.message && (
         <p role="alert" className="text-sm font-semibold text-signal sm:col-span-2">
           {state.message}
