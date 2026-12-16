@@ -746,3 +746,23 @@ Eigene Motive für die vier Schritte. Bis die Bilder da sind, zeigt die Seite `s
   - Alt (German): Manometer, Rohrzange und Dichtungen als Stillleben auf dunklem Grund
   - Prompt: Same series and light as kapitel-bad: an analogue pressure gauge with a plain dial (no brand, no readable numbers), a well-used pipe wrench, a set of fibre and rubber seals, a small brass filter cartridge and a bleed key for radiators, arranged in a tidy composition on the near-black stone slab. Warm key light from the upper left, soft shadows. Photorealistic, calm, craftsmanlike. No text, logos or brand marks.
   - Done: 1440x1080
+
+## Förderung und Heizungstausch – eigene Titelbilder (4 Seiten)
+Bis die Bilder da sind, zeigen die Seiten vorhandene Motive (`ueber-uns-foerderung`, `bad-ablauf-3`, `barrierefrei-beratung`, `heizung-zeitpunkt`). Danach tauscht Claude `image.name` und `image.alt` in den vier Artikeln.
+
+- [ ] *foerderung-heizungsfoerderung* → /public/images/foerderung-heizungsfoerderung.webp
+  - Ratio: 16:9 · Min width: 1920 · Used in: src/content/seed/articles/foerderung-heizungsfoerderung.json <ArtikelHero />
+  - Alt (German): Paar sitzt mit Unterlagen am Küchentisch, im Garten steht eine Wärmepumpe
+  - Prompt: A couple in their fifties seen from behind at an oak kitchen table, going through a few printed sheets (illegible) and a calculator; through the large window behind them a generic unbranded air-source heat pump stands beside the house wall in a lived-in garden. Soft natural morning light, limestone and oak tones, faces not visible. Photorealistic editorial photography, shallow depth of field; no readable text, logos, brand names or watermarks.
+- [ ] *foerderung-foerderung-badsanierung* → /public/images/foerderung-foerderung-badsanierung.webp
+  - Ratio: 16:9 · Min width: 1920 · Used in: src/content/seed/articles/foerderung-foerderung-badsanierung.json <ArtikelHero />
+  - Alt (German): Fliesenmuster, Zollstock und Angebot auf der Fensterbank eines Bades vor der Sanierung
+  - Prompt: The windowsill of an older, clean bathroom before renovation: three stone and sand coloured tile samples, a folding ruler, a pencil and a folded quotation (illegible), the dated beige bathroom softly blurred behind. Calm daylight from the left, warm neutral palette. No people. Photorealistic editorial photography, shallow depth of field; no readable text, logos, brand names or watermarks.
+- [ ] *foerderung-zuschuss-barrierefreies-bad* → /public/images/foerderung-zuschuss-barrierefreies-bad.webp
+  - Ratio: 16:9 · Min width: 1920 · Used in: src/content/seed/articles/foerderung-zuschuss-barrierefreies-bad.json <ArtikelHero />
+  - Alt (German): Ältere Person hält sich beim Betreten einer bodengleichen Dusche an einem Haltegriff fest
+  - Prompt: Close view of an older person's hand resting on a matt black grab rail at the entrance of a level-access shower in a warm, home-like bathroom with limestone tiles and an oak shower seat; a linen towel within reach. Face out of frame, dignified and calm, no hospital look. Soft daylight, about 3000 K accents. Photorealistic editorial photography, shallow depth of field; no readable text, logos, brand names or watermarks.
+- [ ] *ratgeber-heizung-heizung-tauschen-ablauf* → /public/images/ratgeber-heizung-heizung-tauschen-ablauf.webp
+  - Ratio: 16:9 · Min width: 1920 · Used in: src/content/seed/articles/ratgeber-heizung-heizung-tauschen-ablauf.json <ArtikelHero />
+  - Alt (German): Monteur schließt im Keller einen neuen Speicher an, daneben steht der ausgebaute alte Kessel
+  - Prompt: A heating installer in dark workwear, seen from behind, connects insulated copper pipes to a new white storage cylinder in a tidy basement; the old dismantled boiler stands on a hand truck near the stairs, floor protected with sheets. Warm work light mixed with daylight from a small cellar window. Generic unbranded equipment, face not visible. Photorealistic editorial photography, shallow depth of field; no readable text, logos, brand names or watermarks.

@@ -9,8 +9,8 @@ import { img } from "@/content/images";
 import { PageHero } from "@/components/blocks/PageHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { MapEmbed } from "@/components/layout/MapEmbed";
 import { Icon } from "@/components/ui/Icon";
+import { Anfahrt } from "./Anfahrt";
 
 export const metadata = pageMetadata({ ...pageMeta.kontakt, path: "/kontakt" });
 
@@ -21,6 +21,7 @@ export default async function KontaktPage() {
     { name: "Kontakt", href: "/kontakt" },
   ];
   const address = [s.street, `${s.zip} ${s.city}`].filter(Boolean);
+  const ziel = `${s.companyName}, ${address.join(", ")}`;
   // answers only repeat what the site states elsewhere (service area, showrooms, tools)
   const faq = [
     { question: "In welchem Gebiet sind Sie vor Ort?", answer: "Einbau, Wartung und Kundendienst übernehmen wir im Unterallgäu, Ostallgäu, in Memmingen und Kaufbeuren – etwa 50 Kilometer rund um Bad Wörishofen." },
@@ -58,6 +59,19 @@ export default async function KontaktPage() {
                   </span>
                 </a>
               </li>
+              <li>
+                <a href="#anfahrt" className="group flex items-center gap-4 py-6">
+                  <Icon name="pin" className="shrink-0 text-schiefer" />
+                  <span>
+                    <span className="label block text-schiefer">Adresse</span>
+                    {address.map((zeile) => (
+                      <span key={zeile} className="block text-lg font-bold underline-offset-4 group-hover:underline">
+                        {zeile}
+                      </span>
+                    ))}
+                  </span>
+                </a>
+              </li>
               <li className="py-6">
                 <p className="flex items-center gap-4 font-bold">
                   <Icon name="clock" className="shrink-0 text-schiefer" /> Öffnungszeiten
@@ -81,13 +95,27 @@ export default async function KontaktPage() {
           </div>
         </div>
       </section>
-      <section id="anfahrt" className="bg-kalk py-24">
-        <div className="container-x">
-          <h2 className="text-h3 font-bold">Anfahrt</h2>
-          <address className="mt-2 not-italic text-schiefer">
-            {s.companyName}, {address.join(", ")}
-          </address>
-          <MapEmbed query={`${s.companyName}, ${address.join(", ")}`} className="mt-6 aspect-[21/9] min-h-80 w-full rounded-card" />
+      <section id="anfahrt" aria-labelledby="anfahrt-titel" className="scroll-mt-20 bg-kalk py-14 md:py-20">
+        <div className="container-x grid items-start gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.6fr]">
+          <div>
+            <h2 id="anfahrt-titel" className="text-h2 font-bold">
+              Anfahrt
+            </h2>
+            <address className="mt-5 text-lg not-italic leading-relaxed">
+              <strong>{s.companyName}</strong>
+              {address.map((zeile) => (
+                <span key={zeile} className="block">
+                  {zeile}
+                </span>
+              ))}
+            </address>
+            <p className="measure mt-4 text-schiefer">Für eine Beratung vereinbaren Sie bitte vorher einen Termin, dann nehmen wir uns Zeit für Sie.</p>
+            {/* a plain link: nothing is sent to Google before the visitor follows it */}
+            <LinkButton href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ziel)}`} variant="dark" className="mt-6">
+              Route in Google Maps öffnen
+            </LinkButton>
+          </div>
+          <Anfahrt ziel={ziel} />
         </div>
       </section>
       <section aria-labelledby="kontakt-faq" className="section-y">

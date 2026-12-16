@@ -54,6 +54,8 @@
   --text-h3--line-height: 1.25;
   --text-lead: clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem);
   --text-lead--line-height: 1.55;
+  --text-xs: 0.8125rem;     /* 13 px: the smallest text on the site */
+  --text-xs--line-height: 1.4;
   --text-label: 0.875rem;
   --text-label--line-height: 1.4;
 
@@ -129,7 +131,25 @@ html.lenis, html.lenis body { height: auto; }
   padding-inline: var(--pad-x);
 }
 @utility section-y {
-  padding-block: clamp(3rem, 2rem + 3vw, 5rem);
+  padding-block: clamp(2.5rem, 1.75rem + 2.4vw, 4.25rem);
+}
+/* Swipe row on phones: the items sit side by side, the next one peeks in, the row runs to the
+   screen edges. From the breakpoint on the class does nothing and the grid classes next to it take over. */
+@media (max-width: 767.98px) {
+  .wisch {
+    display: flex;
+    gap: 0.875rem;
+    margin-inline: calc(var(--pad-x) * -1);
+    padding-inline: var(--pad-x);
+    padding-block: 0.25rem 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad-x);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .wisch::-webkit-scrollbar { display: none; }
+  .wisch > * { flex: 0 0 var(--wisch, 82%); scroll-snap-align: start; }
 }
 /* Sentence-case label (replaces the ALL-CAPS eyebrow). Only where it carries information. */
 @utility label {
@@ -264,8 +284,13 @@ html.lenis, html.lenis body { height: auto; }
   html.ax-motion [data-anim][data-wait]:not([data-in]) { opacity: 0; }
   html.ax-motion [data-anim="up"][data-wait]:not([data-in]) { transform: translate3d(0, 2.25rem, 0); }
   html.ax-motion [data-anim="scale"][data-wait]:not([data-in]) { transform: scale(0.92); }
-  html.ax-motion [data-anim="left"][data-wait]:not([data-in]) { transform: translate3d(-2.5rem, 0, 0); }
-  html.ax-motion [data-anim="right"][data-wait]:not([data-in]) { transform: translate3d(2.5rem, 0, 0); }
+  /* from the side only where the page margin has room for the shift; on narrow screens it would push the page wider than
+     the screen while the element waits, so it rises there */
+  html.ax-motion :is([data-anim="left"], [data-anim="right"])[data-wait]:not([data-in]) { transform: translate3d(0, 2.25rem, 0); }
+  @media (min-width: 1280px) {
+    html.ax-motion [data-anim="left"][data-wait]:not([data-in]) { transform: translate3d(-2.5rem, 0, 0); }
+    html.ax-motion [data-anim="right"][data-wait]:not([data-in]) { transform: translate3d(2.5rem, 0, 0); }
+  }
   /* chapter words: the word itself stays, its letters spring up one by one with a slight tilt */
   html.ax-motion [data-anim="letters"] { opacity: 1; transition: none; }
   html.ax-motion [data-anim="letters"] [data-letter] { display: inline-block; }
@@ -286,7 +311,8 @@ html.lenis, html.lenis body { height: auto; }
 }
 /* Die Leitung measures its targets where they will end up (Leitung.tsx sets this for one frame) */
 html.ax-measure [data-anim],
-html.ax-measure [data-letter] { transform: none !important; transition: none !important; }
+html.ax-measure [data-letter],
+html.ax-measure [data-schritt] { transform: none !important; translate: none !important; transition: none !important; }
 @keyframes parallax-y { from { transform: translate3d(0, -6%, 0) scale(1.14); } to { transform: translate3d(0, 6%, 0) scale(1.14); } }
 
 /* Hover lift: clickable cards rise under the pointer and spring back (pointer devices only) */

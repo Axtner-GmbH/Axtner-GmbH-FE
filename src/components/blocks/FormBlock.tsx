@@ -17,10 +17,10 @@ export async function FormBlock({ form, heading, intro }: { form: FormId; headin
   return (
     <section id={form === "samsung" ? "angebot" : "anfrage"} className="section-y scroll-mt-20 bg-kalk">
       {/* same frame as the Anfrage block: title and direct contact left (sticky), the form as a white card right */}
-      <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] lg:gap-16">
+      <div className="container-x grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           {heading && <SectionTitle eyebrow="Anfrage" title={heading} intro={intro} />}
-          {form !== "jobs" && <DirektKontakt className="mt-10" />}
+          {form !== "jobs" && <DirektKontakt className="mt-6" />}
         </div>
         {form.endsWith("-wizard") ? (
           // the wizards bring their own card

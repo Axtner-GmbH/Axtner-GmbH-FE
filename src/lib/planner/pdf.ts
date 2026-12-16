@@ -2,12 +2,12 @@
 
 import type { Product } from "@/lib/data/types";
 import { roomLabels } from "@/content/catalog";
+import { formatEuro } from "@/lib/utils";
 import { areaM2, centroid, formatMm, planBounds, walls, type Pt } from "./geometry";
 import { wallMaterialOf } from "./rooms";
 import type { Plan } from "./schema";
-import { estimatePlan, type Catalog } from "./store";
-
-const eur = (n: number) => new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+import { estimatePlan, estimateText, priceLabel } from "./price";
+import type { Catalog } from "./store";
 
 type RGB = [number, number, number];
 const INK: RGB = [7, 6, 4];
@@ -266,13 +266,15 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
   for (const it of plan.items) counts.set(it.productSlug, (counts.get(it.productSlug) ?? 0) + 1);
   for (const [slug, n] of counts) {
     const p = productMap.get(slug);
-    if (p) row(`${n} × ${p.name}${p.sku ? `  (${p.sku})` : ""}`, p.price > 0 ? eur(p.price * n) : "auf Anfrage");
+    if (p) row(`${n} × ${p.name}${p.sku && !p.placeholder ? `  (${p.sku})` : ""}`, priceLabel({ price: p.price * n, placeholder: p.placeholder }));
   }
   if (!counts.size) row("Noch keine Produkte ausgewählt.");
   y += 6;
 
   // estimate: a limestone box with the pipe on top
-  ensure(52);
+  ensure(66);
+  const price = estimateText(est);
+  const part = (sum: number, open: number) => (open ? `${sum > 0 ? `${formatEuro(sum)}, dazu ` : ""}${open} ohne Preis` : formatEuro(sum));
   fill(KALK);
   doc.rect(M, y, CW, 44, "F");
   pipe(M, y, CW, 1.1);
@@ -280,20 +282,21 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
   font("normal", 9.5);
   ink(INK);
   doc.text("Produkte", M + 5, y + 18);
-  doc.text(eur(est.products), W - M - 5, y + 18, { align: "right" });
+  doc.text(part(est.products, est.openProducts), W - M - 5, y + 18, { align: "right" });
   doc.text("Boden- und Wandbeläge (Material)", M + 5, y + 25);
-  doc.text(eur(est.materials), W - M - 5, y + 25, { align: "right" });
+  doc.text(part(est.materials, est.openMaterials), W - M - 5, y + 25, { align: "right" });
   stroke(INK);
   doc.setLineWidth(0.4);
   doc.line(M + 5, y + 29, W - M - 5, y + 29);
-  font("bold", 13);
-  doc.text("Summe ohne Montage", M + 5, y + 38);
-  doc.text(eur(est.total), W - M - 5, y + 38, { align: "right" });
+  font("bold", 12);
+  doc.text(price.title, M + 5, y + 38);
+  doc.text(price.amount, W - M - 5, y + 38, { align: "right" });
   y += 49;
-  font("normal", 7.5);
-  ink(SCHIEFER);
-  doc.text(doc.splitTextToSize("Die Schätzung basiert auf Beispielpreisen und ersetzt kein Angebot. Montage, Rückbau und Installation kalkulieren wir nach einem Termin vor Ort.", CW), M, y);
-  y += 14;
+  font("normal", 8);
+  ink(est.complete ? SCHIEFER : INK);
+  const note = doc.splitTextToSize(price.note, CW) as string[];
+  doc.text(note, M, y);
+  y += note.length * 3.6 + 8;
 
   // second view, when the cover shows the AI image
   if (opts.render && opts.snapshot) {

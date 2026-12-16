@@ -1,8 +1,9 @@
 import * as source from "@/lib/data/adapters/mock";
 import { frappeEnabled, frappeGet } from "@/lib/frappe";
+import { kategorienMit } from "@/content/catalog-kategorien";
 
 /**
- * Valid paths of the dynamic routes ([jobSlug], news/[slug], jobs/[slug], produkte/[slug], leistungen/[[...slug]], ratgeber/[...slug]).
+ * Valid paths of the dynamic routes ([jobSlug], news/[slug], jobs/[slug], produkte/[slug], leistungen/[[...slug]], ratgeber/[...slug], foerderung/[...slug]).
  * proxy.ts uses this to answer unknown slugs with a real 404 status: with Cache Components a notFound()
  * inside the page runs after the shell has been sent with status 200 (soft 404).
  * With FRAPPE_URL the published addresses also come from Frappe (get_paths, refreshed every 60 s),
@@ -18,6 +19,7 @@ const STATIC_PAGES = [
   "/datenschutz",
   "/agb",
   "/produkte",
+  "/produkte/merkliste",
   "/ueber-uns",
   "/ueber-uns/partner",
   "/ueber-uns/aktuelles",
@@ -47,7 +49,9 @@ function dynamicPaths() {
   for (const a of source.getArticles()) set.add(`/${a.slug}`);
   for (const n of source.getNews(1, 10_000).items) set.add(`/news/${n.slug}`);
   for (const j of source.getJobs()) set.add(`/${j.slug}`);
-  for (const p of source.getProducts({})) set.add(`/produkte/${p.slug}`);
+  // placeholders of the 3D planner keep a (noindex) page because the planner links to it
+  for (const p of source.getPlannerCatalog().products) if (!p.hidden) set.add(`/produkte/${p.slug}`);
+  for (const k of kategorienMit(source.getProducts({}))) set.add(`/produkte/${k.slug}`);
   cache = set;
   return set;
 }
@@ -90,8 +94,8 @@ export function isKnownPath(pathname: string, extra?: Set<string>) {
   if (segs.length === 0) return true;
   if (segs.length === 1) return STATIC_TOP.has(segs[0]) || has(path);
   const [first] = segs;
-  if (first === "news" || first === "jobs" || first === "produkte") return segs.length === 2 && has(path);
-  if (first === "ratgeber") return has(path);
+  if (first === "news" || first === "jobs" || first === "produkte") return segs.length === 2 && (STATIC_PAGES.includes(path) || has(path));
+  if (first === "ratgeber" || first === "foerderung") return has(path);
   if (first === "rechner") return STATIC_PAGES.includes(path);
   if (first === "leistungen") {
     if (path.startsWith("/leistungen/planungshilfen")) return true; // static routes; unknown ones 404 on their own
@@ -100,11 +104,20 @@ export function isKnownPath(pathname: string, extra?: Set<string>) {
   return true; // other paths have no dynamic segment: Next.js returns 404 itself
 }
 
+/** Pages, articles, news and jobs as the data layer serves them with Frappe connected (set by ziele.ts before a page renders). */
+let live: Set<string> | null = null;
+export function setLivePaths(paths: string[]) {
+  live = new Set(paths);
+}
+
 /**
  * true = an internal link target exists and is published. Content is written once with its final links;
  * a link to a page of a later content wave renders as plain text until that page exists.
  */
 export function isPublishedPath(href: string) {
   const path = (href.split(/[?#]/)[0] ?? "").replace(/\/+$/, "") || "/";
-  return STATIC_PAGES.includes(path) || dynamicPaths().has(path) || Boolean(remote?.set.has(path));
+  if (STATIC_PAGES.includes(path)) return true;
+  // with Frappe a page that only exists in the local content answers 404: only what the data layer serves counts
+  if (live && !path.startsWith("/produkte/")) return live.has(path);
+  return dynamicPaths().has(path) || Boolean(remote?.set.has(path));
 }

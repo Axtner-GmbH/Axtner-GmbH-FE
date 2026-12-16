@@ -57,11 +57,11 @@ export function StilWahl({ items, planHref, planLabel, allHref, allLabel, childr
   };
 
   return (
-    <div className="container-x grid gap-x-16 gap-y-10 lg:grid-cols-[0.82fr_1.3fr] lg:items-center">
+    <div className="container-x grid gap-x-16 gap-y-6 lg:grid-cols-[0.82fr_1.3fr] lg:items-center">
       <div>
         {children}
 
-        <div role="tablist" aria-label="Badstile" aria-orientation="vertical" className="mt-8 grid gap-2">
+        <div role="tablist" aria-label="Badstile" aria-orientation="vertical" className="wisch mt-4 [--wisch:auto] md:mt-6 md:grid md:gap-2">
           {items.map((it, i) => {
             const on = i === active;
             return (
@@ -79,18 +79,15 @@ export function StilWahl({ items, planHref, planLabel, allHref, allLabel, childr
                 onClick={() => setActive(i)}
                 onKeyDown={(e) => onKey(e, i)}
                 className={cn(
-                  "group grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-3 rounded-card border px-4 py-3 text-left transition-colors duration-(--duration-short) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal sm:px-5 sm:py-4",
+                  "group flex min-h-11 items-center gap-x-3 rounded-card border px-4 py-2 text-left md:grid md:grid-cols-[1fr_auto] md:py-3 transition-colors duration-(--duration-short) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal md:px-5",
                   on ? "border-ink bg-ink text-keramik shadow-2" : "border-ink/15 bg-white text-ink hover:border-ink",
                 )}
               >
-                <span aria-hidden className={cn("figure text-xl tabular-nums", on ? "text-signal" : "text-schiefer")}>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <span>
-                  <span className="block text-lg font-bold leading-snug">{it.title}</span>
-                  {it.text && <span className={cn("mt-0.5 block text-sm", on ? "text-keramik/85" : "text-ink-700")}>{it.text}</span>}
+                  <span className="block whitespace-nowrap font-bold leading-snug md:whitespace-normal md:text-lg">{it.title}</span>
+                  {it.text && <span className={cn("mt-0.5 hidden text-sm md:block", on ? "text-keramik/85" : "text-ink-700")}>{it.text}</span>}
                 </span>
-                <svg viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" className={cn("size-5 transition-transform duration-(--duration-short)", on ? "translate-x-0 text-signal" : "-translate-x-1 text-ink/30 group-hover:translate-x-0 group-hover:text-ink")}>
+                <svg viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" className={cn("hidden size-5 transition-transform duration-(--duration-short) md:block", on ? "translate-x-0 text-signal" : "-translate-x-1 text-ink/30 group-hover:translate-x-0 group-hover:text-ink")}>
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </button>
@@ -98,7 +95,7 @@ export function StilWahl({ items, planHref, planLabel, allHref, allLabel, childr
           })}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <div className="mt-4 flex flex-wrap items-center gap-3 md:mt-6">
           <LinkButton href={planHref}>
             {planLabel}
             <span className="sr-only">: {current?.title}</span>
@@ -116,7 +113,7 @@ export function StilWahl({ items, planHref, planLabel, allHref, allLabel, childr
         aria-labelledby={`${id}-tab-${active}`}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        className="relative h-[28rem] [--step:7%] [perspective:1600px] sm:h-[36rem] sm:[--step:12%] lg:h-[44rem] lg:max-h-[84svh]"
+        className="relative h-[25rem] [--step:7%] [perspective:1600px] sm:h-[34rem] sm:[--step:12%] lg:h-[36rem]"
       >
         <div
           ref={stack}

@@ -60,7 +60,7 @@ export function SektionHero({
   return (
     <section className="relative isolate flex flex-col-reverse overflow-hidden bg-ink text-keramik lg:block lg:h-[calc(100svh-17.25rem)] lg:min-h-[35rem] lg:max-h-[46rem]">
       {/* the photo, in the right part of the hero (same frame as the homepage banner) */}
-      <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
+      <div className="relative aspect-[16/10] overflow-hidden sm:aspect-[16/8] lg:absolute lg:inset-0 lg:aspect-auto">
         <div className={`${s.photo} absolute inset-y-0 right-0 w-full lg:right-[-5%] lg:w-[97%]`}>
           <Img image={image} priority sizes="100vw" className="h-full w-full" imgClassName="lg:object-[50%_42%]" />
         </div>
@@ -69,7 +69,7 @@ export function SektionHero({
       {/* the exact panel of the homepage banner */}
       <HeroPanel id={id} />
 
-      <div className="container-x relative flex h-full items-center py-12 sm:py-16 lg:py-8">
+      <div className="container-x relative flex h-full items-center py-8 sm:py-12 lg:py-8">
         <div className="max-w-[38rem] lg:max-w-[47%]">
           <nav aria-label="Brotkrumen" {...line(0)} className={`${s.line} flex items-center gap-3.5 text-sm text-keramik/70 md:text-[0.95rem]`}>
             <span aria-hidden className={`${s.eyebrowBar} h-[3.5px] w-10 shrink-0 bg-signal`} />
@@ -105,7 +105,7 @@ export function SektionHero({
           {ctas.length > 0 && (
             <div {...line(2)} className={`${s.line} mt-7 flex flex-wrap items-center gap-4`}>
               {ctas.map((c, i) => (
-                <LinkButton key={c.href} href={c.href} variant={i === 0 ? "primary" : "outline-light"} arrow className="rounded-card px-6 py-3.5">
+                <LinkButton key={c.href} href={c.href} variant={i === 0 ? "primary" : "outline-light"} arrow>
                   {c.label}
                 </LinkButton>
               ))}

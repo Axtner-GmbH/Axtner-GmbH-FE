@@ -45,7 +45,7 @@ const PIPE: Record<
 /**
  * Page hero "Durch das Wort hinein" (used on /leistungen and every service page below it).
  * First view: text on top (breadcrumbs, eyebrow, H1, lead, action, phone), below it one huge word on stone with the page's
- * photo visible only through the letters. Scrolling zooms through the word into the photo (WortZoom.tsx); past a quarter
+ * photo visible only through the letters, toned and outlined so the word reads on every photo. On large screens scrolling zooms through the word into the photo (WortZoom.tsx); past a quarter
  * it finishes on its own and the final scene builds up: statement, "1975", the next-step card and the pipe.
  * Still first view without JavaScript, with reduced motion or with "Reduziert".
  */
@@ -89,9 +89,11 @@ export function WortHero({
   const grad = `${id}-leitung`;
   // short words get a larger font instead of being stretched; long words are set large and gently condensed to the width
   const chars = [...word].length;
-  const fontSize = Math.min(440, 2300 / (chars * 0.7));
+  const fontSize = Math.min(360, 2300 / (chars * 0.7));
   const natural = chars * 0.7 * fontSize;
   const y = 330 + fontSize * 0.36;
+  // the drawing is only as high as the word (umlaut dots included) and the pipe under it
+  const top = y - fontSize * 0.95;
   const pipe = PIPE[flow];
   // one trade, one stone: Heizung sits on dark stone (glowing copper), Haustechnik on light stone with the word drawn
   // as a technical outline with dimension ticks, Bad and the hub keep the light limestone
@@ -105,6 +107,7 @@ export function WortHero({
       className={cn(
         "relative",
         dark ? "bg-ink text-keramik" : "bg-kalk text-ink",
+        dark && s.dunkel,
         s.zoom,
       )}
       aria-labelledby={h1}
@@ -120,6 +123,8 @@ export function WortHero({
             className={cn("absolute inset-0", s.photo)}
           />
         )}
+
+        <span aria-hidden className={s.ton} />
 
         {/* 2 the final scene over the darkened photo (only shown in the moving version) */}
         <div
@@ -212,9 +217,9 @@ export function WortHero({
         {/* 3 stone with the word cut out: the photo shows only through the letters */}
         <svg
           aria-hidden
-          viewBox="0 150 1600 450"
+          viewBox={`0 ${top} 1600 ${y + 76 - top}`}
           overflow="visible"
-          className={cn("absolute inset-x-0 bottom-[6%] h-auto w-full", s.mask)}
+          className={s.mask}
         >
           <defs>
             <mask
@@ -260,21 +265,23 @@ export function WortHero({
             className={dark ? "fill-ink" : "fill-kalk"}
             mask={`url(#${mask})`}
           />
+          {/* the edge of the letters, so the word keeps its shape where the photo comes close to the ground */}
+          <text
+            x="800"
+            y={y}
+            textAnchor="middle"
+            textLength={Math.min(1500, natural)}
+            lengthAdjust="spacingAndGlyphs"
+            fontSize={fontSize}
+            fontWeight="800"
+            className={cn("font-display uppercase", tech ? "stroke-[#8fa3b5]" : dark ? "stroke-keramik" : "stroke-ink")}
+            strokeWidth={tech ? 2.5 : 2}
+            fill="none"
+          >
+            {word}
+          </text>
           {tech && (
             <g stroke="#8fa3b5" fill="none">
-              <text
-                x="800"
-                y={y}
-                textAnchor="middle"
-                textLength={Math.min(1500, natural)}
-                lengthAdjust="spacingAndGlyphs"
-                fontSize={fontSize}
-                fontWeight="800"
-                className="font-display uppercase"
-                strokeWidth="2.5"
-              >
-                {word}
-              </text>
               {[-1, 1].map((d) => (
                 <line
                   key={d}
@@ -298,13 +305,13 @@ export function WortHero({
         </svg>
 
         {/* 4 the text of the first view, on top; the word fills the space below */}
-        <div className={cn("relative", s.copy)}>
-          <div className="container-x pt-8 lg:pt-10">
+        <div className={cn("relative max-lg:order-first", s.copy)}>
+          <div className="container-x pt-6 lg:pt-8">
             <Breadcrumbs items={crumbs} light={dark} />
             {eyebrow && (
               <p
                 className={cn(
-                  "mt-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em]",
+                  "mt-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.12em]",
                   dark ? "text-keramik/75" : "text-schiefer",
                 )}
               >
@@ -312,7 +319,7 @@ export function WortHero({
               </p>
             )}
           </div>
-          <div className="container-x mt-5 grid gap-6 md:grid-cols-[1fr_auto] md:items-end md:gap-16">
+          <div className="container-x mt-4 grid gap-5 md:grid-cols-[1fr_auto] md:items-end md:gap-16">
             <div>
               <h1
                 id={h1}
@@ -359,7 +366,7 @@ export function WortHero({
               <HeroPoints
                 points={points}
                 light={dark}
-                className="mt-0 hidden max-w-[30rem] gap-x-5 text-xs md:flex"
+                className="mt-0 hidden max-w-[30rem] gap-x-5 text-[0.8125rem] lg:flex"
               />
             </div>
           </div>

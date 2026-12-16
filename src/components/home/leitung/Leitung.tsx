@@ -2,13 +2,13 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { route, type Ankunft, type Box, type Marke, type Punkt, type Seite } from "./route";
 
 /** A point the line leads to: a CSS selector inside the wrapper, and the side the line approaches from. */
-export type Ziel = { sel: string; seite: "l" | "r" };
+export type Ziel = { sel: string; seite: Seite };
 
-type Punkt = { x: number; y: number };
-type Marke = { x: number; y: number; stub: number; len: number };
-type Layout = { w: number; h: number; d: string; marken: Marke[]; samples: { len: number; y: number; x: number }[]; total: number };
+type Strecke = { d: string; start: number; len: number };
+type Layout = { w: number; h: number; schmal: boolean; strecken: Strecke[]; marken: (Marke & { len: number })[]; samples: { len: number; y: number; x: number }[]; total: number };
 
 const RADIUS = 28;
 /** where on the screen the head of the line sits while scrolling (share of the viewport height) */
@@ -50,41 +50,76 @@ function sauber(pts: Punkt[]) {
   });
 }
 
-/**
- * "Die Leitung": one red (heat) and one blue (water) line that snake down the page from one point of interest to the
- * next (headings, the price range, the buttons). It draws itself as the visitor scrolls, a little ahead of the reading
- * position, and each point it reaches lights up with a joint and a short branch into the element: so the eye is led
- * through the page in the order we want it read. Decoration only (aria-hidden, no pointer events); with reduced motion
- * or "Reduziert" the line is drawn in full and nothing moves. Only stroke-dashoffset and transforms change.
- */
 /** Automatic targets: the section headings and the red primary buttons. Elements inside [data-leitung-aus]
  *  (banners, navigation, sticky boxes) are skipped; data-leitung="r" on an element lets the line come from the right. */
 const AUTO = "h2, a.btn-squash, [data-leitung]";
 const AUS = "[data-leitung-aus], nav, aside, header, dialog, [role=dialog], .sr-only, [aria-hidden=true]";
+/** What the line keeps clear of besides text. [data-leitung-sperre] marks a whole block (e.g. a moving band). */
+const HINDERNIS = "img, svg, canvas, video, iframe, button, input, select, textarea, table, [class*='rounded-card'], [class*='rounded-float'], .wisch, [data-leitung-sperre]";
 
-function sammeln(el: HTMLElement, ziele?: Ziel[]) {
-  if (ziele) return ziele.flatMap((z) => {
-    const t = el.querySelector(z.sel);
-    return t ? [{ t, seite: z.seite }] : [];
-  });
+type Fund = { t: Element; seite: Seite };
+
+function sammeln(el: HTMLElement, rechts: number, ziele?: Ziel[]): Fund[] {
+  if (ziele)
+    return ziele.flatMap((z) => {
+      const t = el.querySelector(z.sel);
+      return t ? [{ t, seite: z.seite }] : [];
+    });
   // the page banner (the section holding the h1) stays free of the line
   const h1 = el.querySelector("h1");
   const banner = h1?.closest("section") ?? h1?.parentElement ?? null;
   const unter = banner ? banner.getBoundingClientRect().bottom : -Infinity;
-  return Array.from(el.querySelectorAll(AUTO))
-    .filter((t) => !t.closest(AUS) && t.getBoundingClientRect().top >= unter)
-    .map((t) => ({ t, seite: (t.getAttribute("data-leitung") === "r" ? "r" : "l") as Ziel["seite"] }))
-    .sort((a, b) => a.t.getBoundingClientRect().top - b.t.getBoundingClientRect().top);
+  const oben = (t: Element) => t.getBoundingClientRect().top;
+  const out: Fund[] = Array.from(el.querySelectorAll(AUTO))
+    .filter((t) => !t.closest(AUS) && oben(t) >= unter)
+    .map((t) => ({ t, seite: t.getAttribute("data-leitung") === "r" ? "r" : "l" }));
+  // every second section sends the line over to the right edge of its cards, so it still snakes down the page
+  Array.from(el.querySelectorAll("section"))
+    .filter((s) => !s.closest(AUS) && oben(s) >= unter && !s.querySelector("section"))
+    .forEach((s, i) => {
+      if (i % 2) return;
+      const reihe = Array.from(s.querySelectorAll("ul, ol, .grid, figure")).find((g) => !g.closest(AUS) && Math.abs(g.getBoundingClientRect().right - rechts) < 2);
+      if (reihe) out.push({ t: reihe, seite: "r" });
+    });
+  return out.sort((a, b) => oben(a.t) - oben(b.t));
+}
+
+/** Everything on the page the line must not touch, relative to the wrapper. */
+function hindernisse(el: HTMLElement, b: DOMRect): Box[] {
+  const out: Box[] = [];
+  const add = (r: DOMRect) => {
+    if (r.width > 2 && r.height > 2) out.push({ l: r.left - b.left, r: r.right - b.left, t: r.top - b.top, b: r.bottom - b.top });
+  };
+  const sichtbar = (e: Element) => e.checkVisibility?.({ visibilityProperty: true }) ?? true;
+  const texte = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, (n) => (n.nodeValue?.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT));
+  const range = document.createRange();
+  while (texte.nextNode()) {
+    const eltern = texte.currentNode.parentElement;
+    if (!eltern || /^(SCRIPT|STYLE)$/.test(eltern.tagName) || eltern.closest("svg.leitung") || !sichtbar(eltern)) continue;
+    range.selectNodeContents(texte.currentNode);
+    for (const r of range.getClientRects()) add(r);
+  }
+  el.querySelectorAll(HINDERNIS).forEach((e) => {
+    if (!e.closest("svg.leitung") && sichtbar(e)) add(e.getBoundingClientRect());
+  });
+  return out;
 }
 
 /**
+ * "Die Leitung": one red (heat) and one blue (water) line that snake down the page from one point of interest to the
+ * next (headings, the price range, the buttons). It draws itself as the visitor scrolls, a little ahead of the reading
+ * position, and each point it reaches lights up with a joint and a short branch into the element: so the eye is led
+ * through the page in the order we want it read. It runs only in the empty margins and crosses only through empty bands
+ * (route.ts), never over text or pictures; on phones it stays in the left margin as a plain line. Decoration only
+ * (aria-hidden, no pointer events); with reduced motion or "Reduziert" the line is drawn in full and nothing moves.
+ * Only stroke-dashoffset and transforms change.
+ *
  * Without `ziele` the line finds its targets itself (all pages, mounted in SiteShell); a page with its own path (the
  * homepage) marks its wrapper with data-leitung-eigen, and the automatic line on the outside then stays off.
  */
 export function Leitung({ ziele, children }: { ziele?: Ziel[]; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
-  const rot = useRef<SVGPathElement>(null);
-  const blau = useRef<SVGPathElement>(null);
+  const svg = useRef<SVGSVGElement>(null);
   const kopf = useRef<SVGGElement>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
   const [an, setAn] = useState(0);
@@ -96,95 +131,97 @@ export function Leitung({ ziele, children }: { ziele?: Ziel[]; children: ReactNo
     gezeigt.current = null;
   }, [pfad]);
 
-  // measure the targets and build the path
+  // measure the page and build the path
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    let raf = 0;
+    let timer = 0;
     const messen = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const b = el.getBoundingClientRect();
-        const w = el.offsetWidth;
-        const h = el.offsetHeight;
-        const punkte: { x: number; y: number; top: number; kante: number }[] = [];
-        // on narrow screens the content is full width: the line stays in the left margin and only branches in
-        const schmal = window.innerWidth < 1024;
-        if (!ziele && el.querySelector("[data-leitung-eigen]")) return setLayout(null);
-        // measure where the targets end up: entrances (Entrances.tsx) may still hold them shifted or scaled
-        const root = document.documentElement;
-        root.classList.add("ax-measure");
-        for (const z of sammeln(el, ziele)) {
-          const seite = schmal ? "l" : z.seite;
-          const t = z.t;
-          const r = t.getBoundingClientRect();
-          if (r.width < 24 || r.height < 10) continue;
-          // two targets close together in the same column read as one
-          const last = punkte[punkte.length - 1];
-          if (last && r.top - b.top - last.top < 48 && Math.abs((seite === "l" ? r.left - b.left : r.right - b.left) - last.kante) < 4) continue;
-          const left = r.left - b.left;
-          const right = r.right - b.left;
-          const gap = (space: number) => Math.max(6, Math.min(26, space / 2));
-          const x = seite === "l" ? left - gap(left) : right + gap(w - right);
-          punkte.push({ x, y: r.top - b.top + Math.min(r.height / 2, 40), top: r.top - b.top, kante: seite === "l" ? left : right });
-        }
-        root.classList.remove("ax-measure");
-        if (!punkte.length) return setLayout(null);
+      if (!ziele && el.querySelector("[data-leitung-eigen]")) return setLayout(null);
+      const b = el.getBoundingClientRect();
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
+      // the lanes: in the middle of the page margin (--pad-x and the 90rem width of container-x), at most 26 px away from the content
+      const pad = Math.min(64, Math.max(20, w * 0.04));
+      const rand = Math.max(0, (w - 1440) / 2) + pad;
+      const ab = Math.min(26, pad / 2);
+      const spur = { l: rand - ab, r: w - rand + ab };
+      const schmal = window.innerWidth < 1024;
 
-        // the line comes in a little above the first target (never through the page banner)
-        const pts: Punkt[] = [{ x: punkte[0].x, y: Math.max(0, punkte[0].top - 120) }];
-        for (const p of punkte) {
-          const prev = pts[pts.length - 1];
-          if (Math.abs(prev.x - p.x) > 1) {
-            // cross over in the gap just above the next target, never upwards
-            const yc = Math.max(prev.y + RADIUS * 2, p.top - 14);
-            pts.push({ x: prev.x, y: yc }, { x: p.x, y: Math.min(yc, p.y) });
-          }
-          pts.push({ x: p.x, y: Math.max(p.y, pts[pts.length - 1].y) });
-        }
-        const letzte = punkte[punkte.length - 1];
-        pts.push({ x: letzte.kante - Math.sign(letzte.kante - letzte.x) * 4, y: pts[pts.length - 1].y });
+      // measure where things end up: entrances (Entrances.tsx) may still hold them shifted or scaled
+      const root = document.documentElement;
+      root.classList.add("ax-measure");
+      const punkte: Ankunft[] = [];
+      for (const { t, seite } of sammeln(el, b.left + w - rand, ziele)) {
+        const r = t.getBoundingClientRect();
+        if (r.width < 24 || r.height < 10) continue;
+        const q = { l: r.left - b.left, r: r.right - b.left, t: r.top - b.top, b: r.bottom - b.top };
+        // two targets close together in the same column read as one
+        const last = punkte[punkte.length - 1];
+        if (last && last.seite === seite && q.t - last.box.t < 48) continue;
+        punkte.push({ box: q, seite });
+      }
+      const boxes = hindernisse(el, b);
+      const grenzen = Array.from(el.querySelectorAll("section")).flatMap((s) => {
+        const r = s.getBoundingClientRect();
+        return [r.top - b.top, r.bottom - b.top];
+      });
+      root.classList.remove("ax-measure");
 
+      const weg = route(punkte, boxes, spur, !schmal, grenzen);
+      if (!weg.strecken.length) return setLayout(null);
+
+      // sample the real paths for the scroll lookup and the length at every target
+      const probeSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      probeSvg.style.cssText = "position:absolute;width:0;height:0;visibility:hidden";
+      document.body.appendChild(probeSvg);
+      const samples: Layout["samples"] = [];
+      const strecken: Strecke[] = [];
+      let total = 0;
+      for (const pts of weg.strecken) {
         const d = rund(sauber(pts), RADIUS);
-        // sample the real path for the scroll lookup and the length at every target
         const probe = document.createElementNS("http://www.w3.org/2000/svg", "path");
         probe.setAttribute("d", d);
-        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        svg.style.cssText = "position:absolute;width:0;height:0;visibility:hidden";
-        svg.appendChild(probe);
-        document.body.appendChild(svg);
-        const total = probe.getTotalLength();
-        const samples: Layout["samples"] = [];
-        for (let len = 0; len <= total; len += 6) {
-          const q = probe.getPointAtLength(len);
-          samples.push({ len, x: q.x, y: q.y });
+        probeSvg.appendChild(probe);
+        const len = probe.getTotalLength();
+        for (let i = 0; i <= len; i += 6) {
+          const q = probe.getPointAtLength(i);
+          samples.push({ len: total + i, x: q.x, y: q.y });
         }
-        svg.remove();
+        strecken.push({ d, start: total, len });
+        total += len;
+      }
+      probeSvg.remove();
 
-        const marken = punkte.map((p) => {
-          let best = samples[0];
-          for (const s of samples) if (Math.hypot(s.x - p.x, s.y - p.y) < Math.hypot(best.x - p.x, best.y - p.y)) best = s;
-          return { x: p.x, y: best.y, stub: p.kante - p.x, len: best.len };
-        });
-        setLayout({ w, h, d, marken, samples, total });
+      const marken = weg.marken.map((m) => {
+        let best = samples[0];
+        for (const s of samples) if (Math.hypot(s.x - m.x, s.y - m.y) < Math.hypot(best.x - m.x, best.y - m.y)) best = s;
+        return { ...m, len: best.len };
       });
+      setLayout({ w, h, schmal, strecken, marken, samples, total });
     };
-    messen();
-    const ro = new ResizeObserver(messen);
+    // once per burst of changes (accordions, late images, fonts)
+    const bald = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(messen, 120);
+    };
+    bald();
+    const ro = new ResizeObserver(bald);
     ro.observe(el);
-    window.addEventListener("load", messen);
-    document.fonts?.ready.then(messen);
+    window.addEventListener("load", bald);
+    document.fonts?.ready.then(bald);
     return () => {
-      cancelAnimationFrame(raf);
+      clearTimeout(timer);
       ro.disconnect();
-      window.removeEventListener("load", messen);
+      window.removeEventListener("load", bald);
     };
   }, [ziele, pfad]);
 
   // draw with the scroll position
   useEffect(() => {
     if (!layout || !box.current) return;
-    const { samples, total, marken } = layout;
+    const { samples, total, marken, strecken } = layout;
+    const paare = Array.from(svg.current?.querySelectorAll<SVGGElement>("[data-strecke]") ?? []);
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.quality === "reduziert";
     let shown = still ? total : Math.min(gezeigt.current ?? 0, total);
     let goal = shown;
@@ -192,11 +229,21 @@ export function Leitung({ ziele, children }: { ziele?: Ziel[]; children: ReactNo
 
     const zeichnen = (len: number) => {
       gezeigt.current = len;
-      const off = String(total - len);
-      rot.current?.style.setProperty("stroke-dashoffset", off);
-      blau.current?.style.setProperty("stroke-dashoffset", off);
-      const i = Math.min(samples.length - 1, Math.max(0, Math.round(len / 6)));
-      const s = samples[i];
+      paare.forEach((g, i) => {
+        const st = strecken[i];
+        const teil = Math.min(st.len, Math.max(0, len - st.start));
+        g.style.setProperty("stroke-dashoffset", String(st.len - teil));
+        g.style.setProperty("opacity", teil > 0.5 ? "1" : "0");
+      });
+      // last sample at or before the drawn length
+      let lo = 0;
+      let hi = samples.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (samples[mid].len <= len) lo = mid;
+        else hi = mid - 1;
+      }
+      const s = samples[lo];
       if (kopf.current) {
         kopf.current.style.transform = `translate(${s.x}px, ${s.y}px)`;
         kopf.current.style.opacity = len > 2 && len < total - 2 ? "1" : "0";
@@ -253,6 +300,7 @@ export function Leitung({ ziele, children }: { ziele?: Ziel[]; children: ReactNo
       {children}
       {layout && (
         <svg
+          ref={svg}
           aria-hidden
           className="leitung pointer-events-none absolute inset-0 z-30 overflow-visible print:hidden"
           width={layout.w}
@@ -260,38 +308,25 @@ export function Leitung({ ziele, children }: { ziele?: Ziel[]; children: ReactNo
           viewBox={`0 0 ${layout.w} ${layout.h}`}
           fill="none"
         >
-          {/* blue runs beside the red one, offset down-left, so both read as a pair of pipes */}
-          <path
-            ref={blau}
-            d={layout.d}
-            transform="translate(-6 6)"
-            stroke="var(--color-wasser)"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeDasharray={layout.total}
-            strokeDashoffset={layout.total}
-          />
-          <path
-            ref={rot}
-            d={layout.d}
-            stroke="var(--color-signal)"
-            strokeWidth={2.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeDasharray={layout.total}
-            strokeDashoffset={layout.total}
-          />
+          {layout.strecken.map((s) => (
+            <g key={s.start} data-strecke strokeLinecap="round" strokeLinejoin="round" strokeDasharray={s.len} strokeDashoffset={s.len} style={{ opacity: 0 }}>
+              {/* blue runs beside the red one, offset down-left, so both read as a pair of pipes */}
+              <path d={s.d} transform="translate(-6 6)" stroke="var(--color-wasser)" strokeWidth={2} />
+              <path d={s.d} stroke="var(--color-signal)" strokeWidth={2.5} />
+            </g>
+          ))}
+          {/* joints and the branch into the element; on phones the margin is too narrow for both */}
           {layout.marken.map((m, i) => (
             <g key={i} className="leitung-marke" data-an={i < an ? "" : undefined} transform={`translate(${m.x} ${m.y})`}>
-              {/* the branch into the element */}
-              <line className="leitung-stub" x1={0} y1={0} x2={m.stub - Math.sign(m.stub) * 4} y2={0} stroke="var(--color-signal)" strokeWidth={2.5} strokeLinecap="round" />
-              <circle className="leitung-punkt" r={5.5} stroke="var(--color-signal)" strokeWidth={2.5} />
+              {!layout.schmal && (
+                <line className="leitung-stub" x1={0} y1={0} x2={m.stub - Math.sign(m.stub) * 4} y2={0} stroke="var(--color-signal)" strokeWidth={2.5} strokeLinecap="round" />
+              )}
+              <circle className="leitung-punkt" r={layout.schmal ? 3 : 5.5} stroke="var(--color-signal)" strokeWidth={layout.schmal ? 2 : 2.5} />
             </g>
           ))}
           <g ref={kopf} style={{ opacity: 0 }}>
-            <circle className="leitung-puls" r={11} fill="var(--color-signal)" />
-            <circle r={5} fill="var(--color-signal)" />
+            {!layout.schmal && <circle className="leitung-puls" r={11} fill="var(--color-signal)" />}
+            <circle r={layout.schmal ? 3.5 : 5} fill="var(--color-signal)" />
           </g>
         </svg>
       )}

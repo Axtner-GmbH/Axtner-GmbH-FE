@@ -11,7 +11,8 @@ import { LinkButton } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import { leistungen } from "@/content/home/leistungen";
-import { isPublishedPath } from "@/lib/routes";
+import { zielOk } from "@/components/content/ziele";
+import { Schritte } from "@/components/blocks/Schritte";
 import { cn } from "@/lib/utils";
 
 type Blocks = ServicePage["blocks"];
@@ -47,7 +48,7 @@ export async function LeistungenHub({ page, crumbs }: { page: ServicePage; crumb
   const steps = find(page.blocks, "steps");
   const region = find(page.blocks, "prose");
   const related = find(page.blocks, "related");
-  const reading = related?.items.filter((l) => /^https?:/.test(l.href) || isPublishedPath(l.href)) ?? [];
+  const reading = related?.items.filter((l) => zielOk(l.href)) ?? [];
   const tools = TOOLS.flatMap((id) => planningTools.filter((t) => t.id === id));
 
   return (
@@ -109,25 +110,9 @@ export async function LeistungenHub({ page, crumbs }: { page: ServicePage; crumb
               )}
             </div>
             {steps && (
-              <div className="relative">
+              <div>
                 <h3 className="text-h3 font-bold">{steps.heading}</h3>
-                {/* the pipe runs down the steps: water at the start, heat at the end */}
-                <span aria-hidden className="leitung-drop absolute bottom-0 left-[1.4rem] top-16 hidden w-[3px] bg-gradient-to-b from-wasser via-kupfer to-signal sm:block" />
-                <ol className="rise mt-8 border-t border-fuge">
-                  {steps.items.map((s, i) => (
-                    <li key={s.title} className="relative grid grid-cols-[3rem_1fr] gap-x-6 border-b border-fuge py-7 sm:grid-cols-[3rem_1fr] sm:gap-x-10">
-                      <span aria-hidden className="figure relative z-10 bg-kalk py-1 text-center text-3xl leading-none text-ink">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <div>
-                        <p className="text-xl font-bold">{s.title}</p>
-                        <p className="mt-2 text-ink-700">
-                          <RichText text={s.text} />
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
+                <Schritte className="mt-8" ton="ink" titel="h4" items={steps.items.map((s) => ({ title: s.title, text: s.text ? <RichText text={s.text} /> : undefined }))} />
               </div>
             )}
           </div>
@@ -188,7 +173,7 @@ export async function LeistungenHub({ page, crumbs }: { page: ServicePage; crumb
                       <h3 className="mt-8 text-h3 font-bold">{t.title}</h3>
                       <p className="mt-2 flex-1 text-keramik/80">{t.text}</p>
                       <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold">
-                        Starten <Arrow />
+                        {t.start} <Arrow />
                       </span>
                     </Link>
                   </li>
@@ -225,14 +210,11 @@ export async function LeistungenHub({ page, crumbs }: { page: ServicePage; crumb
                       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="group flex h-full flex-col rounded-card bg-white p-6 shadow-1 ring-1 ring-fuge transition-[box-shadow] duration-(--duration-short) hover:shadow-2 hover:ring-ink"
                     >
-                      <h3 className="text-xl font-bold">
+                      <h3 className="text-lg font-bold underline decoration-signal decoration-2 underline-offset-[6px] sm:text-xl">
                         {l.label}
                         {external && <span className="sr-only"> (externer Link)</span>}
                       </h3>
-                      {l.text && <p className="mt-2 flex-1 text-ink-700">{l.text}</p>}
-                      <span className="mt-6 inline-flex items-center gap-2 font-semibold underline decoration-signal decoration-2 underline-offset-8">
-                        Weiterlesen <Arrow />
-                      </span>
+                      {l.text && <p className="mt-2 text-ink-700">{l.text}</p>}
                     </Link>
                   </li>
                 );

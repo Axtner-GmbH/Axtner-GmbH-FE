@@ -1,5 +1,6 @@
 import "server-only";
 import { categoryLabels } from "@/content/catalog";
+import { genauerName } from "@/content/catalog-namen";
 import { settings as seedSettings } from "@/content/settings";
 import type { HomeContent } from "@/content/home";
 import { frappeGet } from "@/lib/frappe";
@@ -102,24 +103,34 @@ function legalFrom(s: Doc): SiteSettings["legal"] {
   };
 }
 
+/**
+ * Company data for the header, footer, contact page and structured data. A required field that is empty in Desk falls
+ * back to src/content/settings.ts, so the site never shows half an address; a value entered in Desk always wins.
+ */
 export async function getSettings(): Promise<SiteSettings> {
   const s = await settingsDoc();
+  const text = (key: string, fallback: string) => str(s[key])?.trim() || fallback;
+  const zip = text("zip", seedSettings.zip);
+  const phone = text("phone", seedSettings.phone);
+  const hours = rows(s.opening_hours).map((h) => ({ days: String(h.days), hours: String(h.hours), dayOfWeek: csv(h.day_of_week), opens: hhmm(h.opens), closes: hhmm(h.closes) }));
+  const geo = { lat: num(s.latitude) ?? 0, lng: num(s.longitude) ?? 0 };
   const socials = Object.fromEntries(rows(s.socials).map((r) => [String(r.platform).toLowerCase(), String(r.url)]));
   return noNulls({
-    companyName: String(s.company_name ?? ""),
-    owner: String(s.owner_name ?? ""),
-    tagline: String(s.tagline ?? ""),
-    street: String(s.street ?? ""),
-    zip: String(s.zip ?? ""),
-    city: String(s.city ?? ""),
-    phone: String(s.phone ?? ""),
-    phoneHref: String(s.phone_href ?? ""),
-    email: String(s.email ?? ""),
-    openingHours: rows(s.opening_hours).map((h) => ({ days: String(h.days), hours: String(h.hours), dayOfWeek: csv(h.day_of_week), opens: hhmm(h.opens), closes: hhmm(h.closes) })),
-    geo: { lat: num(s.latitude) ?? 0, lng: num(s.longitude) ?? 0 },
+    companyName: text("company_name", seedSettings.companyName),
+    owner: text("owner_name", seedSettings.owner),
+    tagline: text("tagline", seedSettings.tagline),
+    // the local street belongs to the local postcode: never mix it with a new address entered in Desk
+    street: text("street", zip === seedSettings.zip ? seedSettings.street : ""),
+    zip,
+    city: text("city", seedSettings.city),
+    phone,
+    phoneHref: text("phone_href", `tel:${phone.replace(/\(0\)|[^+\d]/g, "")}`),
+    email: text("email", seedSettings.email),
+    openingHours: hours.length ? hours : seedSettings.openingHours,
+    geo: geo.lat && geo.lng ? geo : seedSettings.geo,
     socials,
     foundedYear: num(s.founded_year) ?? 1975,
-    defaultOgImage: String(s.default_og_image ?? ""),
+    defaultOgImage: text("default_og_image", seedSettings.defaultOgImage),
     showrooms: rows(s.showrooms).map((r) => ({ name: String(r.showroom_name), city: String(r.city), url: str(r.url) })),
     // Impressum data: Desk value, else the seed (keeps the Impressum complete until the fields are filled in Desk)
     legal: legalFrom(s),
@@ -219,10 +230,11 @@ export async function getJob(slug: string) {
 /* ───────── catalogue + planner ───────── */
 function toProduct(p: Doc): Product {
   const category = p.category as CatalogCategory;
+  const name = genauerName(String(p.product_name), String(p.description ?? ""));
   return noNulls({
     slug: String(p.slug),
     sku: String(p.sku ?? ""),
-    name: String(p.product_name),
+    name,
     brand: String(p.brand ?? ""),
     category,
     categoryLabel: categoryLabels[category] ?? String(category),
@@ -241,9 +253,9 @@ function toProduct(p: Doc): Product {
     light: p.light_lumen ? { lumen: num(p.light_lumen) ?? 0, kelvin: num(p.light_kelvin) ?? 3000 } : undefined,
     placeholder: bool(p.placeholder),
     glb: fileUrl(p.glb) ?? str(p.glb),
-    image: str(p.image) ? { src: fileUrl(p.image) ?? String(p.image), alt: str(p.image_alt) ?? String(p.product_name) } : undefined,
+    image: str(p.image) ? { src: fileUrl(p.image) ?? String(p.image), alt: (str(p.image_alt) ?? name).replace(String(p.product_name), name) } : undefined,
     gallery: rows(p.gallery).length
-      ? rows(p.gallery).map((g, i) => ({ src: fileUrl(g.image) ?? String(g.image), alt: str(g.alt) ?? `${p.product_name}, Ansicht ${i + 2}` }))
+      ? rows(p.gallery).map((g, i) => ({ src: fileUrl(g.image) ?? String(g.image), alt: (str(g.alt) ?? `${name}, Ansicht ${i + 2}`).replace(String(p.product_name), name) }))
       : undefined,
     approxDimensions: bool(p.approx_dimensions) || undefined,
     hidden: bool(p.hidden) || undefined,
@@ -269,15 +281,6 @@ export async function getProducts(filters: ProductFilters) {
 export async function getProduct(slug: string) {
   const p = await frappeGet<Doc>("get_product", { slug });
   return p ? toProduct(p) : null;
-}
-
-export async function getProductFacets() {
-  const products = (await allProducts()).filter((p) => !p.hidden);
-  return {
-    brands: [...new Set(products.map((p) => p.brand))].sort(),
-    categories: [...new Set(products.map((p) => p.category))],
-    maxPrice: Math.max(0, ...products.map((p) => p.price)),
-  };
 }
 
 export async function getPlannerCatalog() {

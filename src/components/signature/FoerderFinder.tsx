@@ -148,7 +148,7 @@ export function FoerderFinder({ programs, stand }: { programs: FinderProgram[]; 
                     <a href={p!.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-wasser underline underline-offset-4">
                       Offizielle Programmseite<span className="sr-only"> von {p!.name} (externer Link)</span>
                     </a>
-                    <span className="text-schiefer">{p!.lastVerified ? `Geprüft am ${p!.lastVerified}` : "Noch nicht gegen die Quelle geprüft"}</span>
+                    <span className="text-schiefer">{p!.lastVerified ? `Geprüft am ${p!.lastVerified}` : `Stand ${stand}. Bitte vor dem Antrag die aktuellen Bedingungen dort nachlesen.`}</span>
                   </p>
                 </li>
               ))}

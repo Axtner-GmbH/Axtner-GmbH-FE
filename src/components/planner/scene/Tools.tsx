@@ -6,8 +6,9 @@ import { roomLabels } from "@/content/catalog";
 import type { PlannerMaterial } from "@/lib/data/types";
 import { walls } from "@/lib/planner/geometry";
 import { fitOpening, wallMaterialOf } from "@/lib/planner/rooms";
-import { usePlanner } from "@/lib/planner/store";
-import { cn, formatEuro } from "@/lib/utils";
+import { useFloorPlan, usePlanner } from "@/lib/planner/store";
+import { coveringLabel } from "@/lib/planner/price";
+import { cn } from "@/lib/utils";
 
 const btn = "inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-3 text-sm font-bold transition-colors hover:bg-stone-100 aria-pressed:bg-ink aria-pressed:text-paper";
 
@@ -23,7 +24,7 @@ const WINDOW = "M3 3h14v14H3zM10 3v14M3 10h14";
 
 /** Tools over the 3D view: what you click on can be changed right there. */
 export function SceneTools() {
-  const plan = usePlanner((s) => s.plan)!;
+  const plan = useFloorPlan();
   const selection = usePlanner((s) => s.selection);
   const placing = usePlanner((s) => s.placing);
   const presenting = usePlanner((s) => s.presenting);
@@ -51,7 +52,7 @@ export function SceneTools() {
 }
 
 function ViewBar() {
-  const plan = usePlanner((s) => s.plan)!;
+  const plan = useFloorPlan();
   const camera = usePlanner((s) => s.camera);
   const viewRoom = usePlanner((s) => s.viewRoom);
   const { setCamera, commit, setPresenting, setViewRoom } = usePlanner.getState();
@@ -146,7 +147,7 @@ function Swatches({ options, value, onPick }: { options: PlannerMaterial[]; valu
           onClick={() => onPick(m.id)}
           aria-pressed={m.id === value}
           aria-label={m.name}
-          title={m.pricePerM2 > 0 ? `${m.name}, ca. ${formatEuro(m.pricePerM2)}/m²` : `${m.name}, Preis auf Anfrage`}
+          title={`${m.name}, ${coveringLabel(m)}`}
           className="size-12 shrink-0 rounded-lg border border-stone-300 outline-2 outline-offset-2 outline-transparent aria-pressed:outline-red"
           style={{ background: m.image ? `center / cover url(${m.image}) ${m.color}` : m.accent ? `linear-gradient(135deg, ${m.color} 60%, ${m.accent})` : m.color }}
         />
@@ -171,7 +172,7 @@ function Head({ title, detail, children }: { title: string; detail?: string; chi
 }
 
 function SurfaceBar({ roomId, wall }: { roomId: string; wall?: number }) {
-  const plan = usePlanner((s) => s.plan)!;
+  const plan = useFloorPlan();
   const materials = usePlanner((s) => s.catalog.materials);
   const { updateRoom, setWallMaterial, setPlacing } = usePlanner.getState();
   const room = plan.rooms.find((r) => r.id === roomId)!;
@@ -224,7 +225,7 @@ function Stepper({ label, value, step, min, max, onChange }: { label: string; va
 }
 
 function OpeningBar({ id }: { id: string }) {
-  const plan = usePlanner((s) => s.plan)!;
+  const plan = useFloorPlan();
   const { updateOpening, deleteSelection, setPlacing } = usePlanner.getState();
   const o = plan.openings.find((x) => x.id === id);
   const room = o && plan.rooms.find((r) => r.id === o.roomId);
@@ -255,7 +256,7 @@ function OpeningBar({ id }: { id: string }) {
 
 /* ───────── product ───────── */
 function ItemBar({ id }: { id: string }) {
-  const plan = usePlanner((s) => s.plan)!;
+  const plan = useFloorPlan();
   const productMap = usePlanner((s) => s.productMap);
   const products = usePlanner((s) => s.catalog.products);
   const { updateItem, duplicateItem, deleteSelection, swapItem } = usePlanner.getState();
@@ -328,7 +329,7 @@ function ItemBar({ id }: { id: string }) {
 
 /* ───────── presentation ───────── */
 function Presentation() {
-  const plan = usePlanner((s) => s.plan)!;
+  const plan = useFloorPlan();
   const viewRoom = usePlanner((s) => s.viewRoom);
   const setPresenting = usePlanner((s) => s.setPresenting);
   const room = plan.rooms.find((r) => r.id === viewRoom) ?? plan.rooms[0];

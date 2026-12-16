@@ -7,12 +7,12 @@
       "value": 30,
       "unit": "%",
       "stand": "12/2026",
-      "verified": false,
+      "verified": true,
       "source": {
         "title": "KfW – Heizungsförderung für Privatpersonen (458)",
         "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
       },
-      "note": "Spiegelt facts.json „beg-heizung-grund“. Mehrere Quellen nennen ab 2027 abweichende Sätze für Wärmepumpen (15 % + 15 % EU-Bonus). Prüfen."
+      "note": "Spiegelt facts.json „beg-heizung-grund“, am 16.12.2026 im KfW-Merkblatt 458 gelesen. Ab dem 1. Quartal 2027 gilt für Wärmepumpen 15 % plus 15 Prozentpunkte bei Ursprung in der EU: dann anpassen."
     },
     {
       "id": "beg-klimabonus",
@@ -20,13 +20,13 @@
       "value": 16,
       "unit": "%",
       "stand": "12/2026",
-      "verified": false,
+      "verified": true,
       "validUntil": "2027-01-31",
       "source": {
         "title": "KfW – Heizungsförderung für Privatpersonen (458)",
         "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
       },
-      "note": "Spiegelt facts.json „beg-heizung-klimabonus“. Vor der Reform 20 %. Laut Fachportalen bis 31.01.2027, danach schrittweise sinkend; der Satz danach ist nicht hinterlegt. Prüfen."
+      "note": "Spiegelt facts.json „beg-heizung-klimabonus“, am 16.12.2026 im KfW-Merkblatt 458 gelesen. Ab 01.02.2027 12 %, ab 01.08.2027 8 %, ab 01.02.2028 4 %, ab 01.08.2028 kein Bonus."
     },
     {
       "id": "beg-klimabonus-mindestalter",
@@ -34,12 +34,12 @@
       "value": 20,
       "unit": "Jahre",
       "stand": "12/2026",
-      "verified": false,
+      "verified": true,
       "source": {
         "title": "KfW – Heizungsförderung für Privatpersonen (458)",
         "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
       },
-      "note": "Bedingung aus der Richtlinie vor der Reform (Öl-, Kohle-, Gasetagen- und Nachtspeicherheizungen unabhängig vom Alter; Gas- und Biomasseheizungen ab 20 Jahren). Gegen die geltende Richtlinie prüfen."
+      "note": "Am 16.12.2026 im KfW-Merkblatt 458 gelesen: Gas- und Biomasseheizungen mindestens 20 Jahre nach Inbetriebnahme; Öl-, Kohle-, Gasetagen- und Nachtstromspeicherheizungen unabhängig vom Alter."
     },
     {
       "id": "beg-einkommensbonus-1",
@@ -47,12 +47,12 @@
       "value": 40,
       "unit": "%",
       "stand": "12/2026",
-      "verified": false,
+      "verified": true,
       "source": {
         "title": "KfW – Heizungsförderung für Privatpersonen (458)",
         "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
       },
-      "note": "Spiegelt facts.json „beg-heizung-einkommensbonus“ (Staffel laut Fachportalen). Grenzen mit Kindern höher. Prüfen."
+      "note": "Am 16.12.2026 im KfW-Merkblatt 458 gelesen. Mit mindestens einem kindergeldberechtigten minderjährigen Kind steigt die Grenze einmalig um 10.000 €."
     },
     {
       "id": "beg-einkommensgrenze-1",
@@ -60,12 +60,12 @@
       "value": 30000,
       "unit": "€",
       "stand": "12/2026",
-      "verified": false,
+      "verified": true,
       "source": {
         "title": "KfW – Heizungsförderung für Privatpersonen (458)",
         "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
       },
-      "note": "Laut Fachportalen; Grenzen mit Kindern höher. Prüfen."
+      "note": "Am 16.12.2026 im KfW-Merkblatt 458 gelesen. Mit mindestens einem kindergeldberechtigten minderjährigen Kind steigt die Grenze einmalig um 10.000 €."
     },
     {
       "id": "beg-einkommensbonus-2",
@@ -73,12 +73,12 @@
       "value": 30,
       "unit": "%",
       "stand": "12/2026",
-      "verified": false,
+      "verified": true,
       "source": {
         "title": "KfW – Heizungsförderung für Privatpersonen (458)",
         "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
       },
-      "note": "Laut Fachportalen. Prüfen."
+      "note": "Am 16.12.2026 im KfW-Merkblatt 458 gelesen. Mit mindestens einem kindergeldberechtigten minderjährigen Kind steigt die Grenze einmalig um 10.000 €."
     },
     {
       "id": "beg-einkommensgrenze-2",
@@ -86,12 +86,12 @@
       "value": 40000,
       "unit": "€",
       "stand": "12/2026",
-      "verified": false,
+      "verified": true,
       "source": {
         "title": "KfW – Heizungsförderung für Privatpersonen (458)",
         "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
       },
-      "note": "Laut Fachportalen. Prüfen."
+      "note": "Am 16.12.2026 im KfW-Merkblatt 458 gelesen. Mit mindestens einem kindergeldberechtigten minderjährigen Kind steigt die Grenze einmalig um 10.000 €."
     },
     {
       "id": "beg-einkommensbonus-3",
@@ -99,12 +99,12 @@
       "value": 10,
       "unit": "%",
       "stand": "12/2026",
-      "verified": false,
+      "verified": true,
       "source": {
         "title": "KfW – Heizungsförderung für Privatpersonen (458)",
         "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
       },
-      "note": "Laut Fachportalen. Prüfen."
+      "note": "Am 16.12.2026 im KfW-Merkblatt 458 gelesen. Mit mindestens einem kindergeldberechtigten minderjährigen Kind steigt die Grenze einmalig um 10.000 €."
     },
     {
       "id": "beg-einkommensgrenze-3",
@@ -112,12 +112,12 @@
       "value": 50000,
       "unit": "€",
       "stand": "12/2026",
-      "verified": false,
+      "verified": true,
       "source": {
         "title": "KfW – Heizungsförderung für Privatpersonen (458)",
         "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
       },
-      "note": "Laut Fachportalen. Prüfen."
+      "note": "Am 16.12.2026 im KfW-Merkblatt 458 gelesen. Mit mindestens einem kindergeldberechtigten minderjährigen Kind steigt die Grenze einmalig um 10.000 €."
     },
     {
       "id": "beg-hoechstfoerdersatz",
@@ -125,12 +125,12 @@
       "value": 70,
       "unit": "%",
       "stand": "12/2026",
-      "verified": false,
+      "verified": true,
       "source": {
         "title": "KfW – Heizungsförderung für Privatpersonen (458)",
         "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
       },
-      "note": "Spiegelt facts.json „beg-heizung-max-quote“. Quellen widersprechen sich (70 % / 80 % bei sehr niedrigem Einkommen). Prüfen."
+      "note": "Spiegelt facts.json „beg-heizung-max-quote“, am 16.12.2026 im KfW-Merkblatt 458 gelesen. Ausnahme: 80 % bei höchstens 30.000 € zu versteuerndem Haushaltseinkommen (mit Kind 40.000 €); der Rechner kennt diese Ausnahme noch nicht."
     },
     {
       "id": "beg-kosten-max",
@@ -138,22 +138,25 @@
       "value": 28000,
       "unit": "€",
       "stand": "12/2026",
-      "verified": false,
+      "verified": true,
       "source": {
         "title": "KfW – Heizungsförderung für Privatpersonen (458)",
         "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/"
       },
-      "note": "Spiegelt facts.json „beg-heizung-kosten-max“. Vor der Reform 30.000 €. Prüfen."
+      "note": "Spiegelt facts.json „beg-heizung-kosten-max“, am 16.12.2026 im KfW-Merkblatt 458 gelesen. Ab 01.02.2027 27.250 €, danach alle sechs Monate 750 € weniger."
     },
     {
       "id": "beg-effizienzbonus",
       "label": "Effizienzbonus Wärmepumpe (natürliches Kältemittel oder Erdreich/Wasser/Abwasser als Wärmequelle)",
-      "value": null,
+      "value": 0,
       "unit": "%",
       "stand": "12/2026",
-      "verified": false,
-      "source": null,
-      "note": "Vor der Reform 5 %. Ob und in welcher Höhe er nach der Reform gilt, ist nicht belegt. Bis zur Prüfung rechnet der Rechner ohne Effizienzbonus."
+      "verified": true,
+      "source": {
+        "title": "Bundesanzeiger – Richtlinie BEG Einzelmaßnahmen vom 17.08.2026 (BAnz AT 27.08.2026 B1)",
+        "url": "https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline"
+      },
+      "note": "Vor der Reform 5 %. In der Fördersatz-Tabelle der geltenden Richtlinie (Nr. 8.4.1, gelesen am 16.12.2026) gibt es keinen Effizienzbonus mehr."
     },
     {
       "id": "angebotspreis",

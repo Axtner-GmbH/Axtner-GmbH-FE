@@ -20,7 +20,7 @@ export const badPages: ServicePage[] = [
       text: "Vom kompletten Umbau bis zum neuen Waschplatz: Wir planen, koordinieren und bauen Ihr Bad – mit einem Ansprechpartner für alle Gewerke.",
       image: img("leistungen-bad", "Helles, modernes Badezimmer mit bodengleicher Dusche und Holzwaschtisch"),
       ctas: [
-        { label: "Bad im 3D Planer gestalten", href: "/leistungen/planungshilfen/3d-planer" },
+        { label: "Bad im 3D-Planer gestalten", href: "/leistungen/planungshilfen/3d-planer" },
         { label: "Beratung anfragen", href: "#anfrage" },
       ],
       points: ["Fester Ablaufplan vor Baubeginn", "Entwurf vorab im 3D-Planer", "Ausstellungen in Kaufbeuren und Memmingen"],
@@ -284,7 +284,7 @@ export const badPages: ServicePage[] = [
     slug: "leistungen/bad/badmodernisierung",
     title: "Badmodernisierung im Allgäu: Ablauf & Kosten | Axtner",
     description:
-      "Vom ersten Aufmaß bis zur Übergabe: So modernisiert Axtner Ihr Bad im Unterallgäu – mit Richtwerten zu Kosten, Dauer und Förderung. Jetzt Termin vereinbaren.",
+      "Vom ersten Aufmaß bis zur Übergabe: So modernisiert Axtner Ihr Bad im Unterallgäu – mit Ablauf, Dauer, Kostenfaktoren und Förderung. Jetzt Termin vereinbaren.",
     navLabel: "Badmodernisierung",
     hero: {
       heading: "Badmodernisierung: Ihr altes Bad wird neu",
@@ -841,11 +841,11 @@ export const badPages: ServicePage[] = [
         heading: "Welche Farben und Materialien wünschen Sie sich in Ihrem Bad?",
         subheading: "Materialien im 3D-Planer und in der Ausstellung",
         paragraphs: [
-          "Warme Holztöne, ruhige Steinoptik oder ein kräftiger Akzent: Im 3D Planer und in der Ausstellung probieren Sie Materialien direkt aus.",
+          "Warme Holztöne, ruhige Steinoptik oder ein kräftiger Akzent: Im 3D-Planer und in der Ausstellung probieren Sie Materialien direkt aus.",
           "Fliesen, Möbel und Armaturen sollten aufeinander abgestimmt sein. Wählen Sie zuerst die größte Fläche – meist die Bodenfliese – und richten Sie Möbel und Wandflächen danach aus.",
         ],
         image: img("materialien", "Fliesen- und Holzmuster auf einem Tisch", "4:3"),
-        cta: { label: "Im 3D Planer ausprobieren", href: "/leistungen/planungshilfen/3d-planer" },
+        cta: { label: "Im 3D-Planer ausprobieren", href: "/leistungen/planungshilfen/3d-planer" },
       },
       {
         type: "photoCards",

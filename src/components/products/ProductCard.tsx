@@ -1,7 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/lib/data/types";
+import type { CardProduct } from "@/lib/produkte/katalog";
+import { farbeVon } from "@/lib/produkte/katalog";
+import { alsEintrag } from "@/lib/produkte/merkeintrag";
 import { formatPrice } from "@/lib/utils";
+import { MerkButton } from "./MerkButton";
 
 /**
  * Product photo (Axtner's own product photos, cut out on white) or, without one, a proportional front-view
@@ -10,7 +14,7 @@ import { formatPrice } from "@/lib/utils";
 /** Grout grid (10 × 10 tiles) as one path, so no SVG ids collide when many cards render. */
 const GRID = Array.from({ length: 9 }, (_, i) => `M${(i + 1) * 10} 0V100M0 ${(i + 1) * 10}H100`).join("");
 
-export function ProductThumb({ product, sizes = "160px" }: { product: Product; sizes?: string }) {
+export function ProductThumb({ product, sizes = "160px" }: { product: Pick<Product, "image" | "variants" | "width" | "height">; sizes?: string }) {
   if (product.image)
     return (
       <span className="relative block size-full bg-white">
@@ -30,27 +34,26 @@ export function ProductThumb({ product, sizes = "160px" }: { product: Product; s
   );
 }
 
-/** Product card (DESIGN-PLAN §5): keramik square, silhouette on the grout grid. Hover shows the dimensions – the one hover change. */
-export function ProductCard({ product }: { product: Product }) {
+/**
+ * Product card (DESIGN-PLAN §5): the cut-out photo, then what tells one model from the next: name, finish, dimensions.
+ * The price line appears only with a real price. The whole card is the link; the Merken button lies above it.
+ */
+export function ProductCard({ product, as: Titel = "h3" }: { product: CardProduct; as?: "h2" | "h3" }) {
+  const farbe = farbeVon(product);
   return (
-    <Link href={`/produkte/${product.slug}`} className="group block">
-      <div className="relative aspect-square overflow-hidden rounded-card border border-fuge bg-keramik">
-        <ProductThumb product={product} sizes="(min-width: 1024px) 25vw, 50vw" />
-        <span className="figure absolute left-3 top-3 rounded-chip bg-keramik/95 px-2 py-1 text-xs text-ink opacity-0 transition-opacity duration-[var(--duration-micro)] group-hover:opacity-100 group-focus-visible:opacity-100">
-          <span className="sr-only">Maße: </span>
-          {product.width} × {product.depth} × {product.height} mm
-        </span>
-        {product.variants.length > 1 && (
-          <span className="absolute bottom-3 right-3 flex -space-x-1.5" aria-label={`${product.variants.length} Ausführungen`}>
-            {product.variants.slice(0, 4).map((v) => (
-              <span key={v.id} className="size-4 rounded-full border-2 border-keramik" style={{ background: v.color }} />
-            ))}
-          </span>
-        )}
+    <article className="group relative">
+      <div className="relative aspect-square overflow-hidden rounded-card border border-fuge bg-white transition-colors duration-(--duration-micro) group-hover:border-ink">
+        <ProductThumb product={product} sizes="(min-width: 1024px) 22vw, (min-width: 768px) 33vw, 50vw" />
       </div>
-      <p className="label mt-4 text-schiefer">{product.categoryLabel}</p>
-      <h3 className="mt-1 font-bold">{product.name}</h3>
-      <p className="figure mt-1 text-sm font-semibold text-schiefer">{formatPrice(product.price, "ab ")}</p>
-    </Link>
+      <Titel className="mt-3 hyphens-auto text-sm font-bold leading-snug sm:text-base">
+        <Link href={`/produkte/${product.slug}`} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline">
+          {product.name}
+        </Link>
+      </Titel>
+      {farbe && <p className="mt-1 text-sm text-schiefer">{farbe}</p>}
+      {product.masse && <p className="mt-0.5 text-sm tabular-nums text-schiefer">{product.masse}</p>}
+      {product.price > 0 && <p className="figure mt-1 text-sm">{formatPrice(product.price, "ab ")}</p>}
+      <MerkButton produkt={alsEintrag(product)} kompakt />
+    </article>
   );
 }

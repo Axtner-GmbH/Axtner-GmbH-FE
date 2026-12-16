@@ -96,6 +96,7 @@ export async function getJob(slug: string) {
   return load("getJob", slug);
 }
 
+/** Products of the public catalogue: no placeholders, no hidden ones (the 3D planner has getPlannerCatalog). */
 export async function getProducts(filters: ProductFilters = {}) {
   "use cache";
   cacheTag("products");
@@ -108,12 +109,6 @@ export async function getProduct(slug: string) {
   cacheTag("products", `product:${slug}`);
   cacheLife("hours");
   return load("getProduct", slug);
-}
-
-export async function getProductFacets() {
-  "use cache";
-  cacheTag("products");
-  return load("getProductFacets");
 }
 
 /** Planner catalogue payload (products + materials + style packages). */

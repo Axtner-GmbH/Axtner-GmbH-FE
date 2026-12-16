@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getSettings } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 import { pageMeta } from "@/content/pages/misc";
+import { Pruefen } from "@/components/content/RichText";
 import { LegalPage } from "@/components/legal/LegalPage";
 import productPhotos from "@/content/product-photos.json";
 
@@ -75,8 +76,8 @@ export default async function ImpressumPage() {
         </a>
       </p>
       <p>
-        Eingetragen in der Handwerksrolle der {l.chamber.name}. Gesetzliche Berufsbezeichnung: Installateur und Heizungsbauer [PRÜFEN: genaue
-        Eintragung in der Handwerksrolle, ggf. weitere Gewerke], verliehen in der Bundesrepublik Deutschland.
+        Eingetragen in der Handwerksrolle der {l.chamber.name}. Gesetzliche Berufsbezeichnung: Installateur und Heizungsbauer,
+        verliehen in der Bundesrepublik Deutschland. <Pruefen note="genaue Eintragung in der Handwerksrolle, ggf. weitere Gewerke" />
       </p>
       <p>
         Berufsrechtliche Regelung: Gesetz zur Ordnung des Handwerks (Handwerksordnung), abrufbar unter{" "}
@@ -118,8 +119,8 @@ export default async function ImpressumPage() {
 
       <h2>Bildnachweis</h2>
       <p>
-        Produktfotos in unserem Produktkatalog: mit freundlicher Genehmigung der Hersteller {photoBrands.join(", ")}. [PRÜFEN: Nutzungsrechte
-        für alle Produktfotos schriftlich bestätigen lassen]
+        Produktfotos in unserem Produktkatalog: Die Rechte liegen bei den Herstellern {photoBrands.join(", ")}.{" "}
+        <Pruefen note="Nutzungsrechte für alle Produktfotos schriftlich bestätigen lassen" />
       </p>
       <p>
         Soweit nicht anders angegeben, sind Raum- und Stimmungsbilder auf dieser Website mit künstlicher Intelligenz erstellte

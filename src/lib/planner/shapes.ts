@@ -1,6 +1,7 @@
+import { fitDecal } from "./decals";
 import { inwardNormal, nearestWall, openingCenter, openingsOnWall, pointInPolygon, snap, walls, type Pt } from "./geometry";
 import { rotationFacing } from "./furnish";
-import type { Plan, Room } from "./schema";
+import type { Decal, Plan, Room } from "./schema";
 import type { Product } from "@/lib/data/types";
 
 /* ───────── Room shape presets ───────── */
@@ -69,17 +70,32 @@ export function roomBox(room: Room) {
   return { x, y, w: Math.max(...xs) - x, d: Math.max(...ys) - y };
 }
 
+/** Wall decoration after the outline changed: follows its wall (`to` = new number and position) or goes with it. */
+export function keepDecals(plan: Plan, roomId: string, to?: (d: Decal) => Pick<Decal, "wall" | "offset"> | null): Plan {
+  const room = plan.rooms.find((r) => r.id === roomId);
+  if (!room || !plan.decals.some((d) => d.roomId === roomId)) return plan;
+  return {
+    ...plan,
+    decals: plan.decals.flatMap((d) => {
+      if (d.roomId !== roomId) return [d];
+      const next = to ? to(d) : d;
+      return next && next.wall < room.points.length && walls(room)[next.wall].length >= 120 ? [fitDecal(plan, room, { ...d, ...next })] : [];
+    }),
+  };
+}
+
 /** Replace a room's outline; openings that no longer fit on their wall are dropped. */
 export function setRoomPoints(plan: Plan, roomId: string, points: Pt[]): Plan {
   const room = plan.rooms.find((r) => r.id === roomId);
   if (!room) return plan;
   const next = { ...room, points, wallMaterials: points.length === room.points.length ? room.wallMaterials : undefined };
   const ws = walls(next);
-  return {
+  const changed = {
     ...plan,
     rooms: plan.rooms.map((r) => (r.id === roomId ? next : r)),
     openings: plan.openings.filter((o) => o.roomId !== roomId || (ws[o.wall] && o.offset + o.width / 2 <= ws[o.wall].length - 50)),
   };
+  return keepDecals(changed, roomId);
 }
 
 /** Move per-wall coverings to their new wall numbers after a corner was added or removed. */
@@ -96,7 +112,7 @@ export function splitWall(plan: Plan, roomId: string, wallIndex: number, at?: Pt
   const p: Pt = at ?? [(w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2];
   const along = Math.max(0, Math.min(w.length, (p[0] - w.a[0]) * Math.cos(w.angle) + (p[1] - w.a[1]) * Math.sin(w.angle)));
   const q: Pt = [Math.round(w.a[0] + Math.cos(w.angle) * along), Math.round(w.a[1] + Math.sin(w.angle) * along)];
-  return {
+  const split = {
     ...plan,
     rooms: plan.rooms.map((r) =>
       r.id === roomId
@@ -115,6 +131,7 @@ export function splitWall(plan: Plan, roomId: string, wallIndex: number, at?: Pt
       return o;
     }),
   };
+  return keepDecals(split, roomId, (d) => (d.wall > wallIndex ? { wall: d.wall + 1, offset: d.offset } : d.wall === wallIndex && d.offset > along ? { wall: d.wall + 1, offset: d.offset - along } : d));
 }
 
 /** Remove corner `index` (rooms keep at least 3). Openings on the two touching walls are dropped. */
@@ -123,11 +140,12 @@ export function removeCorner(plan: Plan, roomId: string, index: number): Plan {
   if (!room || room.points.length <= 3) return plan;
   const n = room.points.length;
   const before = (index - 1 + n) % n;
-  return {
+  const next = {
     ...plan,
     rooms: plan.rooms.map((r) => (r.id === roomId ? { ...r, points: r.points.filter((_, j) => j !== index), wallMaterials: remapWalls(r.wallMaterials, (i) => (i === index ? [] : i > index ? [i - 1] : [i])) } : r)),
     openings: plan.openings.filter((o) => !(o.roomId === roomId && (o.wall === index || o.wall === before))).map((o) => (o.roomId === roomId && o.wall > index ? { ...o, wall: o.wall - 1 } : o)),
   };
+  return keepDecals(next, roomId, (d) => (d.wall === index || d.wall === before ? null : { wall: d.wall > index ? d.wall - 1 : d.wall, offset: d.offset }));
 }
 
 /** Index of the longest wall (where a new corner disturbs least). */

@@ -1,10 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
-import { usePlanner } from "@/lib/planner/store";
-import { centroid, cornerAngles, formatMm, inwardNormal, planBounds, pointInPolygon, snap, walls, WALL_THICKNESS, areaM2, type Pt } from "@/lib/planner/geometry";
+import { useMediaQuery } from "@/lib/motion/hooks";
+import { decalName, fitDecal } from "@/lib/planner/decals";
+import { floorView, isStairs, isWell } from "@/lib/planner/floors";
+import { currentFloorPlan, useFloorPlan, usePlanner } from "@/lib/planner/store";
+import { centroid, cornerAngles, formatMm, inwardNormal, nearestWall, planBounds, pointInPolygon, snap, walls, WALL_THICKNESS, areaM2, type Pt } from "@/lib/planner/geometry";
 import { convexCorner, dockOutline, fitOpening, segmentAt, settleOutline, wallSegments } from "@/lib/planner/rooms";
-import { placeItem, removeCorner, splitWall } from "@/lib/planner/shapes";
+import { interiorPoint, keepDecals, placeItem, removeCorner, splitWall } from "@/lib/planner/shapes";
 import type { PlanItem, Room } from "@/lib/planner/schema";
 import { roomLabels } from "@/content/catalog";
 
@@ -23,6 +26,8 @@ const ROOM_FILL: Record<Room["type"], string> = {
 type View = { x: number; y: number; w: number; h: number };
 type Drag =
   | { kind: "pan"; start: Pt; view: View }
+  | { kind: "pinch"; dist: number; mid: Pt; view: View }
+  | { kind: "decal"; id: string }
   | { kind: "vertex"; roomId: string; index: number }
   | { kind: "room"; roomId: string; start: Pt; orig: Room; items: PlanItem[] }
   | { kind: "item"; id: string; offset: Pt }
@@ -35,7 +40,10 @@ type Drag =
  * Every action is also available as form fields in the side panel (WCAG 2.5.7 dragging alternative).
  */
 export function Editor2D() {
-  const plan = usePlanner((s) => s.plan)!;
+  const plan = useFloorPlan();
+  const level = usePlanner((s) => s.level);
+  const below = usePlanner((s) => (s.plan && s.level > 0 ? floorView(s.plan, s.level - 1) : null));
+  const coarse = useMediaQuery("(any-pointer: coarse)");
   const step = usePlanner((s) => s.step);
   const selection = usePlanner((s) => s.selection);
   const productMap = usePlanner((s) => s.productMap);
@@ -50,6 +58,7 @@ export function Editor2D() {
     h: 4000,
   });
   const drag = useRef<Drag | null>(null);
+  const touches = useRef(new Map<number, Pt>());
   const [hint, setHint] = useState("");
   const [pxWidth, setPxWidth] = useState(1000);
 
@@ -65,8 +74,8 @@ export function Editor2D() {
   const fit = useCallback(() => {
     const el = wrapRef.current;
     if (!el) return;
-    const b = planBounds(plan);
-    const pad = 900;
+    const b = planBounds(plan.rooms.length || !below ? plan : below);
+    const pad = el.clientWidth < 500 ? 450 : 900;
     const w = b.maxX - b.minX + pad * 2;
     const h = b.maxY - b.minY + pad * 2;
     const aspect = el.clientWidth / Math.max(1, el.clientHeight);
@@ -79,7 +88,7 @@ export function Editor2D() {
       h: vh,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [plan.id, plan.rooms.length]);
+  }, [plan.id, plan.rooms.length, level]);
 
   useLayoutEffect(() => {
     fit();
@@ -132,6 +141,16 @@ export function Editor2D() {
   /* ───────── pointer handling ───────── */
   const onDown = (e: RPointerEvent, d: Drag, sel?: Parameters<typeof select>[0]) => {
     e.stopPropagation();
+    if (e.pointerType === "touch") {
+      touches.current.set(e.pointerId, [e.clientX, e.clientY]);
+      const [a, b] = [...touches.current.values()];
+      // a second finger zooms and moves the plan; what the first one was dragging stays where it is
+      if (b) {
+        drag.current = { kind: "pinch", dist: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])), mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], view };
+        svgRef.current?.setPointerCapture(e.pointerId);
+        return;
+      }
+    }
     if (sel !== undefined) select(sel);
     if (d.kind !== "pan") beginGesture();
     drag.current = d;
@@ -159,9 +178,29 @@ export function Editor2D() {
 
   const onMove = (e: RPointerEvent) => {
     const d = drag.current;
+    if (touches.current.has(e.pointerId)) touches.current.set(e.pointerId, [e.clientX, e.clientY]);
     if (!d) return;
     const p = toPlan(e);
-    if (d.kind === "pan") {
+    if (d.kind === "pinch") {
+      const [a, b] = [...touches.current.values()];
+      const box = svgRef.current!.getBoundingClientRect();
+      if (!a || !b) return;
+      const w = Math.min(60000, Math.max(800, (d.view.w * d.dist) / Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1]))));
+      const h = (d.view.h * w) / d.view.w;
+      // the plan point between the fingers stays between the fingers
+      const px = d.view.x + ((d.mid[0] - box.left) / box.width) * d.view.w;
+      const py = d.view.y + ((d.mid[1] - box.top) / box.height) * d.view.h;
+      setView({ x: px - (((a[0] + b[0]) / 2 - box.left) / box.width) * w, y: py - (((a[1] + b[1]) / 2 - box.top) / box.height) * h, w, h });
+    } else if (d.kind === "decal") {
+      const decal = plan.decals.find((x) => x.id === d.id);
+      const room = decal && plan.rooms.find((r) => r.id === decal.roomId);
+      const near = room && nearestWall(room, p);
+      if (!decal || !room || !near) return;
+      const next = fitDecal(plan, room, { ...decal, wall: near.wall.index, offset: Math.max(0, near.along) });
+      if (next.offset === decal.offset && next.wall === decal.wall) return;
+      live((pl) => ({ ...pl, decals: pl.decals.map((x) => (x.id === d.id ? next : x)) }));
+      setHint(`${decalName(decal)}: Wand ${next.wall + 1}, ${formatMm(next.offset)} von der Ecke`);
+    } else if (d.kind === "pan") {
       const svg = svgRef.current!;
       const scale = d.view.w / svg.clientWidth;
       // use client delta (plan coords move with the view)
@@ -245,14 +284,16 @@ export function Editor2D() {
     }
   };
 
-  const onUp = () => {
+  const onUp = (e: RPointerEvent) => {
+    touches.current.delete(e.pointerId);
     const d = drag.current;
+    if (d?.kind === "vertex") live((pl) => keepDecals(pl, d.roomId));
     if (d?.kind === "room") {
       // dropped on top of another room: move to the nearest free place beside it
-      const s = usePlanner.getState();
-      const room = s.plan?.rooms.find((r) => r.id === d.roomId);
-      if (s.plan && room) {
-        const pts = settleOutline(s.plan, room.id, room.points as Pt[]);
+      const now = currentFloorPlan();
+      const room = now?.rooms.find((r) => r.id === d.roomId);
+      if (now && room) {
+        const pts = settleOutline(now, room.id, room.points as Pt[]);
         const mx = pts[0][0] - room.points[0][0];
         const my = pts[0][1] - room.points[0][1];
         const ids = new Set(d.items.map((i) => i.id));
@@ -306,6 +347,10 @@ export function Editor2D() {
         e.preventDefault();
         s.duplicateItem(it.id);
       }
+    } else if (selection.kind === "decal" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      const d = plan.decals.find((x) => x.id === selection.id);
+      e.preventDefault();
+      if (d) s.updateDecal(d.id, { offset: Math.max(0, d.offset + (e.key === "ArrowLeft" ? -1 : 1) * (e.shiftKey ? 100 : 10)) });
     } else if (e.key === "Escape") {
       select(null);
     }
@@ -352,10 +397,14 @@ export function Editor2D() {
         </defs>
         <rect x={view.x} y={view.y} width={view.w} height={view.h} fill="url(#grid)" />
 
+        {/* the storey below, as a guide for walls above walls */}
+        {below?.rooms.map((r) => (
+          <polygon key={`unten-${r.id}`} points={r.points.map((p) => p.join(",")).join(" ")} fill="none" stroke="#6b6a6a" strokeOpacity={0.55} strokeWidth={1.5 * k} strokeDasharray={`${7 * k} ${5 * k}`} pointerEvents="none" />
+        ))}
+
         {/* Rooms */}
         {plan.rooms.map((room) => {
           const selected = selection?.kind === "room" && selection.id === room.id;
-          const c = centroid(room.points as Pt[]);
           return (
             <g key={room.id}>
               <polygon
@@ -385,26 +434,15 @@ export function Editor2D() {
                   }
                 }}
               />
-              <text x={c[0]} y={c[1] - fs * 0.3} textAnchor="middle" fontSize={fs * 1.1} fontWeight={700} fill="#070604" pointerEvents="none">
-                {room.name || roomLabels[room.type]}
-              </text>
-              <text x={c[0]} y={c[1] + fs * 1.1} textAnchor="middle" fontSize={fs} fill="#6b6a6a" pointerEvents="none">
-                {areaM2(room).toLocaleString("de-DE")} m²
-              </text>
             </g>
           );
         })}
 
-        {/* Walls + dimensions */}
+        {/* Walls */}
         {plan.rooms.map((room) =>
           walls(room).map((w) => {
             const n = inwardNormal(room, w);
-            const mid: Pt = [(w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2];
             const wallSelected = selection?.kind === "wall" && selection.id === room.id && selection.wall === w.index;
-            let angle = (w.angle * 180) / Math.PI;
-            if (angle > 90 || angle < -90) angle += 180;
-            // clear inner dimension, written inside the room along its wall
-            const label: Pt = [mid[0] + n[0] * fs * 1.1, mid[1] + n[1] * fs * 1.1];
             const dir: Pt = [Math.cos(w.angle), Math.sin(w.angle)];
             const at = (along: number, side: number) => `${w.a[0] + dir[0] * along + n[0] * side},${w.a[1] + dir[1] * along + n[1] * side}`;
             const segs = wallSegments(plan, room, w);
@@ -431,18 +469,6 @@ export function Editor2D() {
                   }}
                   onDoubleClick={(e) => editRooms && insertCorner(room, w.index, toPlan(e))}
                 />
-                <text
-                  x={label[0]}
-                  y={label[1]}
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                  fontSize={fs}
-                  fill="#070604"
-                  transform={`rotate(${angle} ${label[0]} ${label[1]})`}
-                  pointerEvents="none"
-                >
-                  {formatMm(w.length)}
-                </text>
               </g>
             );
           }),
@@ -497,6 +523,14 @@ export function Editor2D() {
           const selected = selection?.kind === "item" && selection.id === it.id;
           const color = p.variants.find((v) => v.id === it.variant)?.color ?? "#f4f2ee";
           const ceiling = p.mount === "ceiling";
+          if (isWell(it.productSlug))
+            return (
+              <g key={it.id} transform={`translate(${it.x} ${it.y}) rotate(${it.rotation})`} pointerEvents="none">
+                <rect x={-p.width / 2} y={-p.depth / 2} width={p.width} height={p.depth} fill="#f7f6f3" stroke="#070604" strokeWidth={1.5 * k} strokeDasharray={`${6 * k} ${4 * k}`} />
+                <path d={`M${-p.width / 2},${-p.depth / 2}L${p.width / 2},${p.depth / 2}M${p.width / 2},${-p.depth / 2}L${-p.width / 2},${p.depth / 2}`} stroke="#070604" strokeOpacity={0.25} strokeWidth={k} />
+              </g>
+            );
+          const stairs = isStairs(it.productSlug);
           return (
             <g key={it.id} transform={`translate(${it.x} ${it.y}) rotate(${it.rotation})`} opacity={editItems ? 1 : 0.55}>
               {ceiling ? (
@@ -515,7 +549,8 @@ export function Editor2D() {
                 />
               )}
               {/* front marker */}
-              {!ceiling && <line x1={-p.width / 4} y1={p.depth / 2 - 4 * k} x2={p.width / 4} y2={p.depth / 2 - 4 * k} stroke="#070604" strokeOpacity=".35" strokeWidth={2 * k} />}
+              {stairs && <StairMarks w={p.width} d={p.depth} turned={it.productSlug !== "treppe-gerade"} k={k} />}
+              {!ceiling && !stairs && <line x1={-p.width / 4} y1={p.depth / 2 - 4 * k} x2={p.width / 4} y2={p.depth / 2 - 4 * k} stroke="#070604" strokeOpacity=".35" strokeWidth={2 * k} />}
               <rect
                 x={-Math.max(p.width, 200) / 2}
                 y={-Math.max(p.depth, 200) / 2}
@@ -543,11 +578,67 @@ export function Editor2D() {
                 <g onPointerDown={(e) => onDown(e, { kind: "rotate", id: it.id })} className="cursor-alias">
                   <line x1={0} y1={-p.depth / 2} x2={0} y2={-p.depth / 2 - 28 * k} stroke="#cb241e" strokeWidth={2 * k} />
                   <circle cy={-p.depth / 2 - 34 * k} r={7 * k} fill="#cb241e" />
+                  <circle cy={-p.depth / 2 - 34 * k} r={(coarse ? 22 : 11) * k} fill="transparent" />
                 </g>
               )}
             </g>
           );
         })}
+
+        {/* Pictures and stickers: a coloured line on their wall */}
+        {plan.decals.map((d) => {
+          const room = plan.rooms.find((r) => r.id === d.roomId);
+          const w = room && walls(room)[d.wall];
+          if (!room || !w) return null;
+          const n = inwardNormal(room, w);
+          const at = (along: number): Pt => [w.a[0] + Math.cos(w.angle) * along + n[0] * 4 * k, w.a[1] + Math.sin(w.angle) * along + n[1] * 4 * k];
+          const a = at(d.offset - d.width / 2);
+          const b = at(d.offset + d.width / 2);
+          const selected = selection?.kind === "decal" && selection.id === d.id;
+          return (
+            <g key={d.id} className={editItems ? "cursor-ew-resize" : ""} pointerEvents={editItems ? undefined : "none"} onPointerDown={(e) => onDown(e, { kind: "decal", id: d.id }, { kind: "decal", id: d.id })}>
+              <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={selected ? "#cb241e" : "#b8734e"} strokeWidth={(selected ? 6 : 4) * k} />
+              <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="transparent" strokeWidth={(coarse ? 36 : 14) * k}>
+                <title>{decalName(d)}</title>
+              </line>
+            </g>
+          );
+        })}
+
+        {/* Clear inner dimensions along the walls and room names: above the furniture, readable on every colour */}
+        <g pointerEvents="none" stroke="#f7f6f3" strokeOpacity={0.9} strokeLinejoin="round" strokeWidth={3.5 * k} paintOrder="stroke" textAnchor="middle" style={{ fontVariantNumeric: "tabular-nums" }}>
+          {plan.rooms.map((room) => {
+            const pts = room.points as Pt[];
+            const mid = centroid(pts);
+            const c = pointInPolygon(mid, pts) ? mid : interiorPoint(room);
+            const busy = editRooms && selection?.kind === "room" && selection.id === room.id;
+            return (
+              <g key={room.id}>
+                {walls(room).map((w) => {
+                  // no room for the number beside the corner angles: the side panel has every length
+                  if (w.length / k < (busy ? 104 : 46)) return null;
+                  const n = inwardNormal(room, w);
+                  const gap = fs * (busy ? 1.6 : 1.1);
+                  const x = (w.a[0] + w.b[0]) / 2 + n[0] * gap;
+                  const y = (w.a[1] + w.b[1]) / 2 + n[1] * gap;
+                  let angle = (w.angle * 180) / Math.PI;
+                  if (angle > 90.01 || angle < -89.99) angle += 180;
+                  return (
+                    <text key={w.index} x={x} y={y} dominantBaseline="middle" fontSize={fs} fill="#070604" transform={`rotate(${angle} ${x} ${y})`}>
+                      {formatMm(w.length)}
+                    </text>
+                  );
+                })}
+                <text x={c[0]} y={c[1] - fs * 0.3} fontSize={fs * 1.1} fontWeight={700} fill="#070604">
+                  {room.name || roomLabels[room.type]}
+                </text>
+                <text x={c[0]} y={c[1] + fs * 1.1} fontSize={fs} fill="#4b4d49">
+                  {areaM2(room).toLocaleString("de-DE")} m²
+                </text>
+              </g>
+            );
+          })}
+        </g>
 
         {/* Corner angles of the selected room (2D only): right-angle mark for 90°, arc otherwise */}
         {editRooms &&
@@ -558,14 +649,14 @@ export function Editor2D() {
               cornerAngles(room).map(({ deg, along: [v, u], inward, sweep }, i) => {
                 const [cx, cy] = room.points[i];
                 const right = Math.abs(deg - 90) < 0.5;
-                const half = WALL_THICKNESS / 2;
-                // distance from the corner point to the inner corner of the wall faces, along the bisector
-                const face = half / Math.max(0.3, Math.sin((deg * Math.PI) / 360));
-                const r = half + fs * 1.6; // arc radius, clear of the wall
+                // the outline is the inner face of the walls: the mark starts beside the drag handle
+                const half = 6 * k;
+                const r = fs * 1.5;
                 const label = Math.abs(deg - Math.round(deg)) < 0.05 ? `${Math.round(deg)}°` : `${deg.toLocaleString("de-DE", { maximumFractionDigits: 1 })}°`;
-                const tx = cx + inward[0] * (Math.max(face, r) + fs * 1.4),
-                  ty = cy + inward[1] * (Math.max(face, r) + fs * 1.4);
-                // right-angle mark sits in the inner corner of the wall faces
+                // further out in sharp corners, where the walls leave less room for the number
+                const away = Math.min(fs * 4.6, Math.max(fs * 2.4, (fs * 1.25) / Math.max(0.2, Math.sin((Math.min(deg, 180) * Math.PI) / 360))));
+                const tx = cx + inward[0] * away,
+                  ty = cy + inward[1] * away;
                 const ox = cx + (v[0] + u[0]) * half,
                   oy = cy + (v[1] + u[1]) * half,
                   m = fs * 0.9;
@@ -613,20 +704,11 @@ export function Editor2D() {
             .filter((r) => r.id === selection.id)
             .flatMap((room) =>
               room.points.map((pt, i) => (
-                <circle
-                  key={`${room.id}-v${i}`}
-                  cx={pt[0]}
-                  cy={pt[1]}
-                  r={8 * k}
-                  fill="#fff"
-                  stroke="#cb241e"
-                  strokeWidth={3 * k}
-                  className="cursor-move"
-                  onPointerDown={(e) => onDown(e, { kind: "vertex", roomId: room.id, index: i })}
-                  onDoubleClick={() => commit((pl) => removeCorner(pl, room.id, i))}
-                >
+                <g key={`${room.id}-v${i}`} className="cursor-move" onPointerDown={(e) => onDown(e, { kind: "vertex", roomId: room.id, index: i })} onDoubleClick={() => commit((pl) => removeCorner(pl, room.id, i))}>
+                  <circle cx={pt[0]} cy={pt[1]} r={(coarse ? 22 : 11) * k} fill="transparent" />
+                  <circle cx={pt[0]} cy={pt[1]} r={8 * k} fill="#fff" stroke="#cb241e" strokeWidth={3 * k} />
                   <title>Ecke {i + 1}: ziehen verschiebt, Doppelklick entfernt</title>
-                </circle>
+                </g>
               )),
             )}
 
@@ -637,7 +719,7 @@ export function Editor2D() {
             .filter((r) => r.id === selection.id && r.points.length < 64)
             .flatMap((room) =>
               walls(room)
-                .filter((w) => w.length > 400)
+                .filter((w) => w.length > 400 && w.length / k > 56)
                 .map((w) => {
                   const m: Pt = [(w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2];
                   const r = 7 * k;
@@ -657,6 +739,7 @@ export function Editor2D() {
                         svgRef.current?.setPointerCapture(e.pointerId);
                       }}
                     >
+                      {coarse && <circle cx={m[0]} cy={m[1]} r={20 * k} fill="transparent" />}
                       <circle cx={m[0]} cy={m[1]} r={r} fill="#cb241e" fillOpacity={0.85} stroke="#fff" strokeWidth={2 * k} />
                       <path d={`M${m[0] - r * 0.5},${m[1]}H${m[0] + r * 0.5}M${m[0]},${m[1] - r * 0.5}V${m[1] + r * 0.5}`} stroke="#fff" strokeWidth={2 * k} pointerEvents="none" />
                       <title>Neue Ecke einfügen (klicken und ziehen)</title>
@@ -678,11 +761,29 @@ export function Editor2D() {
           ⤢
         </button>
       </div>
-      <p className="pointer-events-none absolute bottom-4 left-4 rounded-lg bg-ink/80 px-3 py-1.5 text-xs font-semibold text-paper empty:hidden" aria-live="polite">
+      <p className="pointer-events-none absolute left-4 top-4 rounded-lg bg-ink/80 px-3 py-1.5 text-xs font-semibold text-paper empty:hidden" aria-live="polite">
         {hint}
       </p>
       {plan.rooms.length === 0 && <EmptyHint />}
     </div>
+  );
+}
+
+/** Treads and the walking line, from the first step (dot) to the top (arrow head). */
+function StairMarks({ w, d, turned, k }: { w: number; d: number; turned: boolean; k: number }) {
+  const n = turned ? 7 : 15;
+  const run = turned ? w - d / 2 : w;
+  const treads = Array.from({ length: n - 1 }, (_, i) => -w / 2 + (run / n) * (i + 1));
+  const path = turned ? `M${-w / 2 + 120},${d / 4}H${w / 2 - d / 4}V${-d / 4}H${-w / 2 + 120}` : `M${-w / 2 + 120},0H${w / 2 - 120}`;
+  const tip: Pt = turned ? [-w / 2 + 120, -d / 4] : [w / 2 - 120, 0];
+  const s = turned ? -1 : 1;
+  return (
+    <g pointerEvents="none" stroke="#070604" fill="none" strokeWidth={1.25 * k}>
+      <path strokeOpacity={0.45} d={treads.map((x) => `M${x},${-d / 2}V${d / 2}`).join("") + (turned ? `M${-w / 2},0H${w / 2}M${-w / 2 + run},${-d / 2}V${d / 2}` : "")} />
+      <path d={path} />
+      <path d={`M${tip[0] - s * 110},${tip[1] - 80}L${tip[0]},${tip[1]}L${tip[0] - s * 110},${tip[1] + 80}`} />
+      <circle cx={-w / 2 + 120} cy={turned ? d / 4 : 0} r={35} fill="#070604" />
+    </g>
   );
 }
 

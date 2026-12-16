@@ -89,7 +89,7 @@ export function berechneFoerderung(input: FoerderInput, p: FoerderParams): Calc<
   if (klimaMoeglich && p.klima !== null && input.antragVorFrist) {
     posten.push({ id: "klima", label: "Klimageschwindigkeitsbonus", prozent: p.klima });
   } else if (klimaMoeglich && !input.antragVorFrist) {
-    hinweise.push("Klimageschwindigkeitsbonus nach Ablauf der Frist nicht eingerechnet: Der dann geltende Satz ist noch nicht hinterlegt.");
+    hinweise.push("Nach Ablauf der Frist sinkt der Klimageschwindigkeitsbonus; den späteren Satz rechnen wir hier nicht ein.");
   } else if (klimaMoeglich && p.klima === null) {
     hinweise.push("Klimageschwindigkeitsbonus nicht eingerechnet: Satz fehlt.");
   } else if (!input.selbstnutzer) {

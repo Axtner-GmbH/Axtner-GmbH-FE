@@ -35,9 +35,9 @@ export default function HeizungsfoerderungPage() {
       ]}
       annahmen={IDS.heizungsfoerderung}
       grenzen={[
-        "Die Fördersätze stammen aus der KfW-Produktseite und Fachportalen und sind noch nicht abschließend gegen die neu gefasste Förderrichtlinie geprüft (Stand 12/2026).",
+        "Die Fördersätze haben den Stand 12/2026 und ändern sich. Lesen Sie vor dem Antrag die aktuellen Bedingungen auf der Produktseite der KfW.",
         "Weitere Wohneinheiten, Mehrfamilienhäuser, Wohnungseigentümergemeinschaften und Unternehmen bildet der Rechner nicht ab.",
-        "Ein möglicher Effizienzbonus für Wärmepumpen und Zuschläge für Biomasseheizungen sind nicht eingerechnet, solange ihre Höhe nach der Reform nicht belegt ist.",
+        "Einen Effizienzbonus für Wärmepumpen enthält die geltende Richtlinie nicht mehr (Stand 12/2026). Einen möglichen Zuschlag für Biomasseheizungen rechnet der Rechner nicht ein.",
         "Ob Ihre Heizung und Ihre Kosten förderfähig sind, prüft die KfW im Antrag. Der Antrag muss vor Beginn der Arbeiten gestellt werden; einen Liefer- oder Leistungsvertrag mit aufschiebender Bedingung brauchen Sie dafür bereits.",
       ]}
       faq={[

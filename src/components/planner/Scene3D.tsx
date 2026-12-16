@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { RealMirrors } from "@/components/three/PlanarMirror";
 import { planBounds } from "@/lib/planner/geometry";
-import { usePlanner } from "@/lib/planner/store";
+import { useFloorPlan, usePlanner } from "@/lib/planner/store";
 import { ItemKeys, Items } from "./scene/Items";
 import { Light } from "./scene/Light";
 import { CameraRig } from "./scene/Rig";
@@ -36,7 +36,7 @@ const strongDevice = () =>
  * Frames are drawn on demand: nothing is computed while nothing moves.
  */
 export default function Scene3D() {
-  const plan = usePlanner((s) => s.plan)!;
+  const plan = useFloorPlan();
   const mode = usePlanner((s) => s.camera);
   const viewId = usePlanner((s) => s.viewRoom);
   const placing = usePlanner((s) => s.placing);

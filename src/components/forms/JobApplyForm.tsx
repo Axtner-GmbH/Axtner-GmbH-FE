@@ -16,7 +16,7 @@ const steps: (keyof JobValues)[][] = [
   ["vorname", "nachname", "email", "telefon", "plz", "datenschutz"],
 ];
 
-/** 4.4 Job application ("Dein neuer Job") – quick apply in 4 short steps. */
+/** 4.4 Job application ("Ihr neuer Job") – quick apply in 4 short steps. */
 export function JobApplyForm({ jobTitle }: { jobTitle?: string }) {
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState<1 | -1>(1);

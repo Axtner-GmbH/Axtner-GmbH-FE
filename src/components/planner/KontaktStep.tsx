@@ -8,11 +8,13 @@ import { turnstileErneuern, turnstileToken } from "@/components/forms/SpamSchutz
 import { meldeWerkzeug } from "@/lib/analytics/melden";
 import { roomLabels } from "@/content/catalog";
 import { areaM2 } from "@/lib/planner/geometry";
-import { estimatePlan, usePlanner } from "@/lib/planner/store";
+import { estimatePlan, estimateText, priceLabel } from "@/lib/planner/price";
+import { usePlanner } from "@/lib/planner/store";
 import { plannerContactSchema, type PlannerContactValues } from "@/lib/validation/forms";
-import { formatEuro } from "@/lib/utils";
+
 import { Button } from "@/components/ui/Button";
 import { IssueList, usePlanIssues } from "./PlanChecks";
+import { PriceNote } from "./PriceNote";
 import { Celebration } from "@/components/forms/Celebration";
 import { ConsentField, FormMessage, Honeypot, RequiredNote, TextArea, TextField } from "@/components/forms/fields";
 
@@ -24,6 +26,7 @@ export function KontaktStep() {
   const setShareCode = usePlanner((s) => s.setShareCode);
   const shareCode = usePlanner((s) => s.shareCode);
   const est = estimatePlan(plan, catalog, productMap);
+  const price = estimateText(est);
   const issues = usePlanIssues();
   const [accepted, setAccepted] = useState(false);
   const [pending, start] = useTransition();
@@ -33,8 +36,12 @@ export function KontaktStep() {
 
   const summary = [
     `${plan.name} (${plan.mode === "bad" ? "Bad" : "Wohnung"})`,
+    `${price.title}: ${price.amount}. ${price.note}`,
     ...plan.rooms.map((r) => `${r.name || roomLabels[r.type]}: ${areaM2(r)} m²`),
-    ...plan.items.map((it) => productMap.get(it.productSlug)?.name ?? it.productSlug),
+    ...plan.items.map((it) => {
+      const p = productMap.get(it.productSlug);
+      return `${p?.name ?? it.productSlug} (${priceLabel(p)})`;
+    }),
     ...(issues.length ? ["Noch offen:", ...issues.map((i) => i.text)] : []),
   ].join("\n");
 
@@ -42,7 +49,8 @@ export function KontaktStep() {
     if (issues.length && !accepted) return setErr("Ihre Planung hat noch offene Punkte. Bitte ergänzen Sie diese in der Liste oder bestätigen Sie, dass wir sie gemeinsam klären.");
     start(async () => {
       setErr(null);
-      const res = await submitPlan(plan, values, { summary, estimate: est.total, turnstile: turnstileToken(), code: shareCode ?? undefined });
+      // a sum with gaps would look like the real price in the enquiry: then only the summary explains it
+      const res = await submitPlan(plan, values, { summary, estimate: est.complete ? est.total : undefined, turnstile: turnstileToken(), code: shareCode ?? undefined });
       turnstileErneuern();
       if (!res.ok) {
         setErr(res.message);
@@ -91,11 +99,7 @@ export function KontaktStep() {
             </label>
           </div>
         )}
-        <div className="mt-8 rounded-card border-l-[3px] border-kupfer bg-kalk p-6 text-ink">
-          <p className="text-sm text-schiefer">Unverbindliche Schätzung (Produkte + Beläge, ohne Montage)</p>
-          <p className="mt-2 text-3xl font-bold">{formatEuro(est.total)}</p>
-          <p className="mt-3 text-sm text-schiefer">Beispielpreise. Ihr verbindliches Angebot erstellen wir nach einem Termin vor Ort.</p>
-        </div>
+        <PriceNote className="mt-8" />
       </div>
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-4 sm:grid-cols-2" aria-label="Planung anfragen">
         <h2 className="text-h3 font-bold sm:col-span-2">Planung anfragen</h2>

@@ -1,5 +1,6 @@
 "use client";
 
+import { PriceNote } from "./PriceNote";
 import { RealRender } from "./RealRender";
 import Link from "next/link";
 import { useId, useMemo, useState, type ReactNode } from "react";
@@ -9,8 +10,9 @@ import { areaM2, formatMm, perimeter, rectRoom, walls } from "@/lib/planner/geom
 import { fitOpening, OPENING_DEFAULT } from "@/lib/planner/rooms";
 import type { Room } from "@/lib/planner/schema";
 import { flattestCorner, longestWall, removeCorner, roomBox, setRoomPoints, shapePoints, SHAPES, splitWall, type ShapeId } from "@/lib/planner/shapes";
-import { sceneCapture, usePlanner } from "@/lib/planner/store";
-import { cn, formatEuro, formatPrice } from "@/lib/utils";
+import { sceneCapture, useFloorPlan, usePlanner } from "@/lib/planner/store";
+import { coveringLabel, priceLabel } from "@/lib/planner/price";
+import { cn } from "@/lib/utils";
 import { ProductThumb } from "@/components/products/ProductCard";
 
 /* ───────── small form helpers ───────── */
@@ -76,7 +78,7 @@ function SmallButton({ children, onClick, variant = "default", disabled }: { chi
 const isRect = (r: Room) => r.points.length === 4 && walls(r).every((w) => Math.abs(Math.sin(w.angle * 2)) < 1e-6);
 
 function RoomPicker() {
-  const plan = usePlanner((s) => s.plan)!;
+  const plan = useFloorPlan();
   const selection = usePlanner((s) => s.selection);
   const select = usePlanner((s) => s.select);
   if (plan.rooms.length < 2) return null;
@@ -98,7 +100,7 @@ function RoomPicker() {
 }
 
 function useCurrentRoom() {
-  const plan = usePlanner((s) => s.plan)!;
+  const plan = useFloorPlan();
   const selection = usePlanner((s) => s.selection);
   const viewRoom = usePlanner((s) => (s.view === "3d" ? s.viewRoom : null));
   const id = selection?.kind === "room" || selection?.kind === "wall" ? selection.id : viewRoom;
@@ -107,7 +109,7 @@ function useCurrentRoom() {
 
 /* ───────── Step 1: Grundriss ───────── */
 export function PanelGrundriss() {
-  const plan = usePlanner((s) => s.plan)!;
+  const plan = useFloorPlan();
   const selection = usePlanner((s) => s.selection);
   const { addRoom, updateRoom, resizeRoom, deleteRoom, select } = usePlanner.getState();
   const [type, setType] = useState<RoomType>(plan.mode === "bad" ? "bad" : "wohnen");
@@ -272,7 +274,7 @@ function RoomShape({ room }: { room: Room }) {
 
 /* ───────── Step 2: Ausbau (Türen, Fenster, Materialien) ───────── */
 export function PanelAusbau() {
-  const plan = usePlanner((s) => s.plan)!;
+  const plan = useFloorPlan();
   const selection = usePlanner((s) => s.selection);
   const materials = usePlanner((s) => s.catalog.materials);
   const { addOpening, updateOpening, deleteSelection, updateRoom, setWallMaterial } = usePlanner.getState();
@@ -380,7 +382,7 @@ function MaterialPicker({
             type="button"
             onClick={() => onChange(m.id)}
             aria-pressed={m.id === value}
-            title={m.pricePerM2 > 0 ? `${m.name}, ca. ${formatEuro(m.pricePerM2)}/m²` : `${m.name}, Preis auf Anfrage`}
+            title={`${m.name}, ${coveringLabel(m)}`}
             className="aspect-square rounded-lg border-2 border-transparent transition-transform hover:scale-110 aria-pressed:border-red"
             style={{
               background: m.image ? `center / cover url(${m.image}) ${m.color}` : m.accent ? `linear-gradient(135deg, ${m.color} 60%, ${m.accent})` : m.color,
@@ -396,7 +398,7 @@ function MaterialPicker({
 
 /* ───────── Step 3: Einrichten ───────── */
 export function PanelEinrichten() {
-  const plan = usePlanner((s) => s.plan)!;
+  const plan = useFloorPlan();
   const selection = usePlanner((s) => s.selection);
   const catalog = usePlanner((s) => s.catalog);
   const productMap = usePlanner((s) => s.productMap);
@@ -486,9 +488,14 @@ export function PanelEinrichten() {
               Löschen
             </SmallButton>
           </div>
-          <Link href={`/produkte/${product.slug}`} target="_blank" className="block text-xs font-semibold text-wasser underline">
-            Produktdetails ({formatPrice(product.price)})
-          </Link>
+          <p className="text-sm">
+            {priceLabel(product)}
+            {!product.placeholder && (
+              <Link href={`/produkte/${product.slug}`} target="_blank" className="ml-3 inline-block py-2 font-semibold text-wasser underline">
+                Produktdetails
+              </Link>
+            )}
+          </p>
         </Section>
       )}
 
@@ -539,7 +546,7 @@ export function PanelEinrichten() {
                   <ProductThumb product={p} />
                 </span>
                 <span className="mt-2 line-clamp-2 block text-xs font-bold">{p.name}</span>
-                <span className="block text-xs text-schiefer">{p.brand !== "Platzhalter" ? p.brand : formatPrice(p.price)}</span>
+                <span className="block text-xs text-schiefer">{p.placeholder ? priceLabel(p) : `${p.brand}, ${p.price > 0 ? priceLabel(p) : "auf Anfrage"}`}</span>
               </button>
             </li>
           ))}
@@ -553,7 +560,7 @@ export function PanelEinrichten() {
 
 /* ───────── Step 4: Ansehen ───────── */
 export function PanelAnsehen() {
-  const plan = usePlanner((s) => s.plan)!;
+  const plan = useFloorPlan();
   const camera = usePlanner((s) => s.camera);
   const view = usePlanner((s) => s.view);
   const { setCamera, commit, setSnapshot, setView } = usePlanner.getState();
@@ -620,6 +627,9 @@ export function PanelAnsehen() {
             </button>
           ))}
         </div>
+      </Section>
+      <Section title="Kosten bis jetzt">
+        <PriceNote />
       </Section>
       <Section title="Fotorealistisches Bild">
         <RealRender />

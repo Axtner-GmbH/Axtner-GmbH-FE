@@ -1,4 +1,5 @@
 import type { CatalogCategory, MountType, PlannerMaterial, PrimitiveShape, Product, RoomType } from "@/lib/data/types";
+import { genauerName } from "./catalog-namen";
 import models from "./product-models.json";
 import photos from "./product-photos.json";
 
@@ -60,7 +61,7 @@ export const GROUPS: Record<string, Group> = {
   Wannenrandarmaturen: { label: "Wannenrandarmatur", category: "armatur", shape: "tap", size: [300, 160, 160], mount: "wall", elevation: 580, rooms: BAD },
   "freistehende-Wannenarmaturen": { label: "Wannenarmatur freistehend", category: "armatur", shape: "tap-floor", size: [220, 300, 1050], mount: "floor", rooms: BAD },
   // Badewannen
-  "Einbau-Badewannen": { label: "Einbau-Badewanne", category: "badewanne", shape: "bathtub", size: [1700, 750, 580], mount: "floor", clearance: 700, rooms: BAD },
+  "Einbau-Badewannen": { label: "Einbau-Badewanne", plural: "Einbau-Badewannen", category: "badewanne", shape: "bathtub", size: [1700, 750, 580], mount: "floor", clearance: 700, rooms: BAD },
   "Vorwand-Badewannen": { label: "Vorwand-Badewanne", category: "badewanne", shape: "bathtub", size: [1800, 800, 580], mount: "floor", clearance: 700, rooms: BAD },
   "Eck-Badewannen": { label: "Eck-Badewanne", category: "badewanne", shape: "bathtub", size: [1750, 800, 500], mount: "corner", clearance: 700, rooms: BAD },
   "freistehende-Badewannen": { label: "Freistehende Badewanne", category: "badewanne", shape: "bathtub-freestanding", size: [1700, 800, 600], mount: "floor", clearance: 700, rooms: BAD },
@@ -172,7 +173,7 @@ export function photoProducts(categoryLabels: Record<CatalogCategory, string>): 
     const fitted = real ? null : fitDims(data?.dims, g.size, g.dims);
     const [width, depth, height] = real ?? fitted?.size ?? g.size;
     const text = splitDescription(data?.description);
-    const name = `${g.label} ${p.brand} ${p.model}`;
+    const name = genauerName(`${g.label} ${p.brand} ${p.model}`, data?.description ?? "");
     return [
       {
         slug: p.slug,

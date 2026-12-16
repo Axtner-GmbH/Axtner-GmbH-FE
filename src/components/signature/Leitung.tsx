@@ -191,7 +191,7 @@ export function Leitung({ items, targetId, flow, label = "Inhalt" }: { items: It
         <button
           type="button"
           onClick={() => sheetRef.current?.showModal()}
-          className="fixed bottom-20 left-[4.25rem] z-40 md:bottom-4 flex items-center gap-2 rounded-chip border border-ink bg-keramik px-4 py-2.5 text-sm font-semibold text-ink shadow-2 active:scale-[0.96]"
+          className="fixed bottom-20 left-4 z-40 md:bottom-4 flex min-h-11 items-center gap-2 rounded-card border border-ink bg-keramik px-4 text-sm font-semibold text-ink shadow-2 active:scale-[0.96]"
         >
           <span aria-hidden className={cn("h-4 w-[3px]", FLOW_FILL[flow])} />
           {label}
@@ -205,7 +205,7 @@ export function Leitung({ items, targetId, flow, label = "Inhalt" }: { items: It
           <div className="p-6">
             <div className="flex items-center justify-between">
               <p className="label text-schiefer">{label}</p>
-              <button type="button" onClick={closeSheet} className="rounded-chip px-3 py-1.5 text-sm font-semibold underline underline-offset-4">
+              <button type="button" onClick={closeSheet} className="-mr-3 min-h-11 rounded-card px-3 text-sm font-semibold underline underline-offset-4">
                 Schließen
               </button>
             </div>

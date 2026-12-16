@@ -8,6 +8,8 @@ import { Counter } from "@/components/motion/Counter";
 import { HorizontalGallery } from "@/components/motion/HorizontalGallery";
 import { PinnedStory } from "@/components/motion/PinnedStory";
 import { Ablauf } from "./Ablauf";
+import { KlappZeile } from "./KlappZeile";
+import { Schritte, type Ton } from "./Schritte";
 import { LeistungForm } from "@/components/forms/LeistungForm";
 import { DirektKontakt } from "./DirektKontakt";
 import { SectionTitle } from "./SectionTitle";
@@ -21,10 +23,9 @@ import { FormBlock } from "./FormBlock";
 import { faqLd } from "@/lib/seo";
 import { RichText, plainText } from "@/components/content/RichText";
 import { RichNodes } from "@/components/content/RichNodes";
-import { isPublishedPath } from "@/lib/routes";
+import { zielOk } from "@/components/content/ziele";
 import { cn, vtName } from "@/lib/utils";
 import { img } from "@/content/images";
-import { getSettings } from "@/lib/data";
 
 /*
  * Content blocks of the service pages, in the homepage style (docs/design/HOMEPAGE-STIL.md):
@@ -35,6 +36,8 @@ import { getSettings } from "@/lib/data";
 /** Section rhythm (HOMEPAGE-STIL §2): keramik and kalk alternate; `start` continues the count after something in between. */
 type Tone = "keramik" | "kalk";
 const TONE: Record<Tone, string> = { keramik: "bg-keramik", kalk: "bg-kalk" };
+/** Process line in the colour of the trade. */
+const TON: Record<"bad" | "heizung" | "haustechnik", Ton> = { bad: "wasser", heizung: "kupfer", haustechnik: "schiefer" };
 
 export type Trade = "bad" | "heizung" | "haustechnik";
 type Surface = Tone | "ink";
@@ -61,6 +64,10 @@ function fixedSurface(b: Block): Surface | null {
   }
 }
 
+/** Blocks that render no visible section (see Prose and Brands): they must not shift the alternating backgrounds. */
+const zeigtNichts = (b: Block) =>
+  (b.type === "brands" && b.brands.length < 4) || (b.type === "prose" && !b.heading && b.nodes.every((n) => n.type === "praxis" && !n.text));
+
 /**
  * Page order and section rhythm, computed over the whole page so two neighbouring sections never share a background:
  * fixed-surface blocks keep theirs, the others alternate against their neighbour. Link lists move above the closing CTA,
@@ -77,6 +84,7 @@ function plan(blocks: Block[], prev: Surface) {
   }
   let last = prev;
   return order.map((o) => {
+    if (zeigtNichts(o.b)) return { ...o, tone: "keramik" as Tone };
     const fixed = fixedSurface(o.b);
     const tone: Tone = last === "kalk" ? "keramik" : "kalk";
     last = fixed ?? tone;
@@ -127,7 +135,7 @@ function BlockSwitch({ block, index, tone, trade }: { block: Block; index: numbe
     case "features":
       return <Features block={block} tone={tone} />;
     case "steps":
-      return <Steps block={block} tone={tone} />;
+      return <Steps block={block} tone={tone} trade={trade} />;
     case "tiles":
       return <Tiles block={block} tone={tone} />;
     case "faq":
@@ -174,9 +182,6 @@ function BlockSwitch({ block, index, tone, trade }: { block: Block; index: numbe
 }
 
 type B<T extends Block["type"]> = Extract<Block, { type: T }>;
-
-/** Internal targets of a later content wave stay hidden until published (no links into a 404). */
-const linkOk = (href: string) => /^(#|tel:|mailto:|https?:)/.test(href) || isPublishedPath(href.split(/[?#]/)[0]);
 
 /** Moving arrow of the inline "more" links (HOMEPAGE-STIL §5, Links). */
 function Arrow() {
@@ -261,55 +266,55 @@ function TextImage({ block, tone }: { block: B<"textImage">; tone: Tone }) {
   );
 }
 
-/** Benefits as cards: icon, title, one sentence; a copper line runs across on hover. With photos: numbered photo cards. */
+/**
+ * Benefits. With photos: photo cards; on phones the same points as a compact list with the icon, so the page does not
+ * repeat one photo stack after another. Without photos: cards with an icon (phones: icon beside the text).
+ */
 function Features({ block, tone }: { block: B<"features">; tone: Tone }) {
   const id = useId();
-  if (block.items.every((it) => it.image))
-    return (
-      <section className={cn("section-y", TONE[tone])} aria-labelledby={id}>
-        <div className="container-x">
-          <SectionTitle id={id} eyebrow="Ihre Vorteile" title={block.heading} intro={block.intro} />
-          <ol className={cn("rise mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2", block.items.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
-            {block.items.map((it, i) => (
-              <li key={it.title} className="group/f">
-                <div className="relative overflow-hidden rounded-card">
-                  <Img
-                    image={it.image!}
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="aspect-[4/5] [&_img]:transition-transform [&_img]:duration-(--duration-scene) [&_img]:ease-(--ease-flow) group-hover/f:[&_img]:scale-[1.04]"
-                  />
-                  <span aria-hidden className="figure absolute left-4 top-4 rounded-chip bg-keramik/90 px-3 py-1 text-sm font-semibold text-ink backdrop-blur-sm">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <span aria-hidden className="mt-5 block h-[3px] w-10 bg-gradient-to-r from-kupfer to-signal transition-[width] duration-(--duration-long) ease-(--ease-flow) group-hover/f:w-full" />
-                <h3 className="mt-4 text-xl font-bold">{it.title}</h3>
-                <p className="mt-2 text-ink-700">
-                  <RichText text={it.text} />
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-    );
+  const cols = block.items.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
+  const fotos = block.items.every((it) => it.image);
   return (
     <section className={cn("section-y", TONE[tone])} aria-labelledby={id}>
       <div className="container-x">
         <SectionTitle id={id} eyebrow="Ihre Vorteile" title={block.heading} intro={block.intro} />
-        <ul className={cn("rise mt-14 grid gap-4 sm:grid-cols-2", block.items.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
+        <ul className={cn("rise mt-8 grid max-sm:border-t max-sm:border-fuge sm:mt-14 sm:grid-cols-2", cols, fotos ? "sm:gap-x-6 sm:gap-y-10" : "sm:gap-4")}>
           {block.items.map((it) => (
-            <li key={it.title} className="group/f relative overflow-hidden rounded-card bg-white p-6 shadow-1 ring-1 ring-fuge transition-[box-shadow] duration-(--duration-short) hover:shadow-2 md:p-7">
-              <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-[0.2] bg-gradient-to-r from-kupfer to-signal transition-transform duration-(--duration-long) ease-(--ease-flow) group-hover/f:scale-x-100" />
-              {it.icon && (
-                <span aria-hidden className="grid size-12 place-items-center rounded-chip bg-kalk text-ink transition-colors duration-(--duration-medium) group-hover/f:bg-ink group-hover/f:text-keramik">
-                  <Icon name={it.icon} className="size-6" />
-                </span>
+            <li
+              key={it.title}
+              className={cn(
+                "group/f relative max-sm:grid max-sm:grid-cols-[2.5rem_1fr] max-sm:gap-x-4 max-sm:border-b max-sm:border-fuge max-sm:py-4",
+                !fotos && "sm:overflow-hidden sm:rounded-card sm:bg-white sm:p-6 sm:shadow-1 sm:ring-1 sm:ring-fuge sm:transition-[box-shadow] sm:duration-(--duration-short) sm:hover:shadow-2 md:p-7",
               )}
-              <h3 className={cn("text-xl font-bold", it.icon && "mt-6")}>{it.title}</h3>
-              <p className="mt-2 text-ink-700">
-                <RichText text={it.text} />
-              </p>
+            >
+              {it.image && fotos && (
+                <Img
+                  image={it.image}
+                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  className="aspect-[4/5] rounded-card max-sm:hidden [&_img]:transition-transform [&_img]:duration-(--duration-scene) [&_img]:ease-(--ease-flow) group-hover/f:[&_img]:scale-[1.04]"
+                />
+              )}
+              {!fotos && (
+                <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-[0.2] bg-gradient-to-r from-kupfer to-signal transition-transform duration-(--duration-long) ease-(--ease-flow) group-hover/f:scale-x-100 max-sm:hidden" />
+              )}
+              <span
+                aria-hidden
+                className={cn(
+                  "grid size-10 place-items-center rounded-chip text-ink",
+                  tone === "kalk" ? "max-sm:bg-keramik" : "max-sm:bg-kalk",
+                  fotos ? "sm:hidden" : "sm:size-12 sm:bg-kalk",
+                )}
+              >
+                <Icon name={it.icon ?? "check"} className="size-5 sm:size-6" />
+              </span>
+              <div className={cn(fotos ? "sm:mt-5" : "sm:mt-6")}>
+                <h3 className="text-lg font-bold sm:text-xl">{it.title}</h3>
+                {it.text && (
+                  <p className="mt-1 text-ink-700 sm:mt-2">
+                    <RichText text={it.text} />
+                  </p>
+                )}
+              </div>
             </li>
           ))}
         </ul>
@@ -318,61 +323,49 @@ function Features({ block, tone }: { block: B<"features">; tone: Tone }) {
   );
 }
 
-/** A real sequence (HOMEPAGE-STIL §5, numbered steps): big numbers, a hairline between steps, the pipe joint on top. */
-function Steps({ block, tone }: { block: B<"steps">; tone: Tone }) {
+/** A real sequence: the pipe with a numbered joint per step (Schritte.tsx). */
+function Steps({ block, tone, trade }: { block: B<"steps">; tone: Tone; trade: Trade }) {
   const id = useId();
   return (
     <section className={cn("section-y", TONE[tone])} aria-labelledby={id}>
       <div className="container-x">
         <SectionTitle id={id} eyebrow="Ablauf" title={block.heading} intro={block.intro} />
-        <ol className="rise mt-14 grid gap-10 md:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-none lg:gap-8">
-          {block.items.map((s, i) => (
-            <li key={s.title} className="group/s relative border-t-[3px] border-fuge pt-7">
-              <span aria-hidden className="absolute -top-[3px] left-0 h-[3px] w-full origin-left scale-x-0 bg-gradient-to-r from-wasser via-kupfer to-signal transition-transform duration-(--duration-long) ease-(--ease-flow) group-hover/s:scale-x-100" />
-              <span aria-hidden className="absolute -top-[9px] left-0 size-3.5 rounded-chip border-2 border-kupfer bg-keramik transition-colors duration-(--duration-short) group-hover/s:bg-kupfer" />
-              <p aria-hidden className="figure text-5xl leading-none text-ink/15 transition-colors duration-(--duration-medium) group-hover/s:text-kupfer">
-                {String(i + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mt-4 text-xl font-bold">
-                <span className="sr-only">Schritt {i + 1}: </span>
-                {s.title}
-              </h3>
-              <p className="mt-2 text-ink-700">
-                <RichText text={s.text} />
-              </p>
-            </li>
-          ))}
-        </ol>
+        <Schritte className="mt-8 lg:mt-14" richtung="waagerecht" ton={TON[trade]} items={block.items.map((s) => ({ title: s.title, text: s.text ? <RichText text={s.text} /> : undefined }))} />
       </div>
     </section>
   );
 }
 
-/** Photo cards (HOMEPAGE-STIL §5): image 4:3, title, one line, a "more" link with the red underline. */
+/** Photo cards (HOMEPAGE-STIL §5): image 4:3, title, one line and the link by name. Phones: photo beside the text. */
 export function Tiles({ block, tone = "keramik" }: { block: B<"tiles">; tone?: Tone }) {
   const id = useId();
   return (
     <section className={cn("section-y", TONE[tone])} aria-labelledby={id}>
       <div className="container-x">
         <SectionTitle id={id} eyebrow="Leistungen" title={block.heading} intro={block.intro} />
-        <ul className={cn("rise mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2", block.items.length % 3 === 0 || block.items.length >= 5 ? "lg:grid-cols-3" : "lg:grid-cols-2")}>
+        <ul
+          className={cn(
+            "rise mt-8 grid max-sm:border-t max-sm:border-fuge sm:mt-14 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12",
+            block.items.length % 3 === 0 || block.items.length >= 5 ? "lg:grid-cols-3" : "lg:grid-cols-2",
+          )}
+        >
           {block.items.map((t) => (
-            <li key={t.href}>
-              <Link href={t.href} className="group flex h-full flex-col">
+            <li key={t.href} className="max-sm:border-b max-sm:border-fuge">
+              <Link href={t.href} className="group flex h-full flex-col max-sm:grid max-sm:grid-cols-[6.5rem_1fr] max-sm:gap-x-4 max-sm:py-4">
                 {t.image && (
                   <ViewTransition name={vtName(t.href)}>
                     <Img
                       image={t.image}
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="aspect-[4/3] rounded-card [&_img]:transition-transform [&_img]:duration-(--duration-scene) [&_img]:ease-(--ease-flow) group-hover:[&_img]:scale-[1.05]"
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 104px"
+                      className="aspect-[4/3] rounded-card max-sm:aspect-square max-sm:row-span-2 [&_img]:transition-transform [&_img]:duration-(--duration-scene) [&_img]:ease-(--ease-flow) group-hover:[&_img]:scale-[1.05]"
                     />
                   </ViewTransition>
                 )}
-                <h3 className="mt-5 text-h3 font-bold">{t.title}</h3>
-                <p className="mt-2 flex-1 text-ink-700">{t.text}</p>
-                <span className="mt-5 inline-flex items-center gap-2 font-semibold underline decoration-signal decoration-2 underline-offset-8">
-                  Mehr erfahren <Arrow />
-                </span>
+                <div className="flex flex-1 flex-col">
+                  <h3 className="text-lg font-bold sm:mt-5 sm:text-h3">{t.title}</h3>
+                  {t.text && <p className="mt-1 flex-1 text-ink-700 sm:mt-2">{t.text}</p>}
+                  <MehrZu name={t.title} className="mt-2 sm:mt-5" />
+                </div>
               </Link>
             </li>
           ))}
@@ -382,15 +375,24 @@ export function Tiles({ block, tone = "keramik" }: { block: B<"tiles">; tone?: T
   );
 }
 
+/** "Mehr zu <target>" inside a card link: the card title is the target, so the link text names where it leads. */
+function MehrZu({ name, className }: { name: string; className?: string }) {
+  return (
+    <span className={cn("inline-flex items-center gap-2 font-semibold underline decoration-signal decoration-2 underline-offset-8 max-sm:text-sm", className)}>
+      <span>Mehr zu „{name}“</span> <Arrow />
+    </span>
+  );
+}
+
 function Faq({ block, tone }: { block: B<"faq">; tone: Tone }) {
   const id = useId();
   return (
     <section className={cn("section-y", TONE[tone])} aria-labelledby={id}>
       <JsonLd data={faqLd(block.items.map((f) => ({ question: f.question, answer: plainText(f.answer) })))} />
-      <div className="container-x grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
+      <div className="container-x grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionTitle id={id} eyebrow="Häufige Fragen" title={block.heading} />
-          <p className="mt-5 text-ink-700">
+          <p className="mt-3 text-ink-700 lg:mt-5">
             Ihre Frage ist nicht dabei?{" "}
             <Link href="/kontakt" className="font-semibold underline decoration-signal decoration-2 underline-offset-4">
               Schreiben Sie uns
@@ -440,8 +442,8 @@ export function Cta({ block, line = "from-wasser via-kupfer to-signal" }: { bloc
     return (
       <section className="relative border-t border-fuge bg-kalk" aria-labelledby={id}>
         <span aria-hidden className={cn("leitung-draw absolute inset-x-0 top-0 block h-[3px] bg-gradient-to-r", line)} />
-        <div className="container-x grid items-center gap-10 py-16 md:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-          <div className="reveal overflow-hidden rounded-card">
+        <div className="container-x grid items-center gap-10 py-12 md:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <div className="reveal overflow-hidden rounded-card max-sm:hidden">
             <Img image={block.image} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/3]" />
           </div>
           <div>
@@ -454,13 +456,12 @@ export function Cta({ block, line = "from-wasser via-kupfer to-signal" }: { bloc
               <LinkButton href={block.primary.href} arrow>
                 {block.primary.label}
               </LinkButton>
-              {block.secondary && linkOk(block.secondary.href) && (
+              {block.secondary && zielOk(block.secondary.href) && (
                 <LinkButton href={block.secondary.href} variant="outline">
                   {block.secondary.label}
                 </LinkButton>
               )}
             </div>
-            <KontaktZeile />
           </div>
         </div>
       </section>
@@ -469,7 +470,7 @@ export function Cta({ block, line = "from-wasser via-kupfer to-signal" }: { bloc
   return (
     <section className="relative border-t border-fuge bg-kalk" aria-labelledby={id}>
       <span aria-hidden className={cn("leitung-draw absolute inset-x-0 top-0 block h-[3px] bg-gradient-to-r", line)} />
-      <div className="container-x grid gap-10 py-16 md:py-24 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+      <div className="container-x grid gap-8 py-12 md:py-24 lg:grid-cols-[1.3fr_1fr] lg:items-end">
         <div>
           <Eyebrow>Ihr nächster Schritt</Eyebrow>
           <h2 id={id} className="mt-3 text-h2 font-bold">
@@ -481,7 +482,7 @@ export function Cta({ block, line = "from-wasser via-kupfer to-signal" }: { bloc
           <LinkButton href={block.primary.href} arrow>
             {block.primary.label}
           </LinkButton>
-          {block.secondary && linkOk(block.secondary.href) && (
+          {block.secondary && zielOk(block.secondary.href) && (
             <LinkButton href={block.secondary.href} variant="outline">
               {block.secondary.label}
             </LinkButton>
@@ -489,33 +490,6 @@ export function Cta({ block, line = "from-wasser via-kupfer to-signal" }: { bloc
         </div>
       </div>
     </section>
-  );
-}
-
-/** Phone and opening hours under a closing call to action. */
-async function KontaktZeile() {
-  const s = await getSettings();
-  return (
-    <dl className="mt-10 grid gap-6 border-t border-fuge pt-6 sm:grid-cols-2">
-      <div>
-        <dt className="text-xs font-bold uppercase tracking-[0.14em] text-schiefer">Telefon</dt>
-        <dd className="mt-1">
-          <a href={s.phoneHref} className="figure inline-flex min-h-11 items-center gap-2 text-lg font-semibold underline decoration-transparent underline-offset-4 hover:decoration-current">
-            <Icon name="phone" className="size-5 text-signal" /> {s.phone}
-          </a>
-        </dd>
-      </div>
-      <div>
-        <dt className="text-xs font-bold uppercase tracking-[0.14em] text-schiefer">Öffnungszeiten</dt>
-        <dd className="mt-1 space-y-0.5 text-ink-700">
-          {s.openingHours.map((h) => (
-            <p key={h.days}>
-              {h.days}: {h.hours}
-            </p>
-          ))}
-        </dd>
-      </div>
-    </dl>
   );
 }
 
@@ -593,7 +567,7 @@ function Subsidy({ block, tone }: { block: B<"subsidy">; tone: Tone }) {
     <section className={cn("section-y", TONE[tone])} aria-labelledby={id}>
       <div className="container-x">
         <SectionTitle id={id} eyebrow="Förderung" title={block.heading} />
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 sm:mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {block.items.map((it) => (
             <li key={it.label} className="relative overflow-hidden rounded-card bg-white p-6 shadow-1 ring-1 ring-fuge">
               <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-kupfer to-signal" />
@@ -642,7 +616,7 @@ function FoerderBox({ block, tone }: { block: B<"foerderBox">; tone: Tone }) {
   return (
     <section className={cn("section-y", TONE[tone])} aria-labelledby={id}>
       <div className="container-x">
-        <div className="relative grid gap-10 overflow-hidden rounded-card bg-white p-8 shadow-2 ring-1 ring-fuge md:p-12 lg:grid-cols-[1fr_1.3fr]">
+        <div className="relative grid gap-8 overflow-hidden rounded-card bg-white p-5 shadow-2 ring-1 ring-fuge sm:p-8 md:p-12 lg:grid-cols-[1fr_1.3fr]">
           <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-kupfer to-signal" />
           <div>
             <Eyebrow>Förderung</Eyebrow>
@@ -656,7 +630,7 @@ function FoerderBox({ block, tone }: { block: B<"foerderBox">; tone: Tone }) {
               <LinkButton href={block.primary.href} arrow>
                 {block.primary.label}
               </LinkButton>
-              {block.secondary && linkOk(block.secondary.href) && (
+              {block.secondary && zielOk(block.secondary.href) && (
                 <LinkButton href={block.secondary.href} variant="outline">
                   {block.secondary.label}
                 </LinkButton>
@@ -685,16 +659,16 @@ function PhotoCards({ block, tone }: { block: B<"photoCards">; tone: Tone }) {
     <section className={cn("section-y", TONE[tone])} aria-labelledby={id}>
       <div className="container-x">
         <SectionTitle id={id} eyebrow={block.eyebrow ?? "Einblicke"} title={block.heading} intro={block.intro} />
-        <ul className={cn("rise mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2", n >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
+        <ul className={cn("rise mt-8 grid grid-cols-2 gap-x-4 gap-y-7 sm:mt-14 sm:gap-x-6 sm:gap-y-10", n >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
           {block.items.map((it, i) => {
             const big = i === 0 && n >= 4 && n % 2 === 1;
-            const href = it.href && isPublishedPath(it.href) ? it.href : undefined;
+            const href = it.href && zielOk(it.href) ? it.href : undefined;
             const inner = (
               <>
                 <div className={cn("relative overflow-hidden rounded-card", big && "lg:h-full")}>
                   <Img
                     image={it.image}
-                    sizes={big ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}
+                    sizes={big ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
                     className={cn(
                       "[&_img]:transition-transform [&_img]:duration-(--duration-scene) [&_img]:ease-(--ease-flow) group-hover:[&_img]:scale-[1.04]",
                       big ? "aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[28rem]" : "aspect-[4/3]",
@@ -703,20 +677,18 @@ function PhotoCards({ block, tone }: { block: B<"photoCards">; tone: Tone }) {
                   {big && <span aria-hidden className="absolute inset-0 hidden bg-gradient-to-t from-ink/80 via-ink/10 to-transparent lg:block" />}
                 </div>
                 <div className={cn(big && "lg:absolute lg:inset-x-0 lg:bottom-0 lg:p-8 lg:text-keramik")}>
-                  <h3 className={cn("mt-5 font-bold", big ? "text-h3 lg:mt-0" : "text-xl")}>{it.title}</h3>
-                  <p className={cn("mt-2 text-ink-700", big && "lg:max-w-md lg:text-keramik/90")}>
+                  <h3 className={cn("mt-3 font-bold sm:mt-5", big ? "text-h3 lg:mt-0" : "text-lg leading-snug sm:text-xl")}>{it.title}</h3>
+                  <p className={cn("mt-1 text-ink-700 max-sm:text-[0.95rem] max-sm:leading-snug sm:mt-2", big && "lg:max-w-md lg:text-keramik/90")}>
                     <RichText text={it.text} />
                   </p>
                   {href && (
-                    <span className="mt-4 inline-flex items-center gap-2 font-semibold underline decoration-signal decoration-2 underline-offset-8">
-                      Mehr erfahren <Arrow />
-                    </span>
+                    <span className="mt-3 inline-block font-semibold underline decoration-signal decoration-2 underline-offset-[6px] max-sm:text-sm sm:mt-4">{zielText(href, it.title)}</span>
                   )}
                 </div>
               </>
             );
             return (
-              <li key={it.title} className={cn("relative", big && "sm:col-span-2 lg:row-span-2")}>
+              <li key={it.title} className={cn("relative", (big || (n % 2 === 1 && i === 0)) && "max-sm:col-span-2", big && "sm:col-span-2 lg:row-span-2")}>
                 {href ? (
                   <Link href={href} className="group relative block h-full">
                     {inner}
@@ -733,23 +705,28 @@ function PhotoCards({ block, tone }: { block: B<"photoCards">; tone: Tone }) {
   );
 }
 
-/** "Ihr nächster Schritt" in the middle of a page: one line, one action, the phone (the action is repeated, as on long pages people decide at different points). */
-async function Band({ block, line }: { block: B<"band">; line: string }) {
-  const s = await getSettings();
+/** Link text of a photo card: what opens behind it, not "Mehr erfahren". */
+function zielText(href: string, titel: string) {
+  if (href.startsWith("/ratgeber/")) return `Ratgeber: ${titel}`;
+  if (href.startsWith("/leistungen/bad/badinspiration")) return `Musterbäder: ${titel}`;
+  if (href.startsWith("/leistungen/planungshilfen/3d-planer")) return "Im 3D-Planer öffnen";
+  if (href.startsWith("/rechner/")) return `Rechner: ${titel}`;
+  return `Mehr zu „${titel}“`;
+}
+
+/** "Ihr nächster Schritt" in the middle of a page: one line, one action (on long pages people decide at different points). */
+function Band({ block, line }: { block: B<"band">; line: string }) {
   return (
     <aside aria-label="Ihr nächster Schritt" className="relative bg-ink text-keramik">
       <span aria-hidden className={cn("absolute inset-x-0 top-0 block h-[3px] bg-gradient-to-r", line)} />
-      <div className="container-x flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between md:py-12">
+      <div className="container-x flex flex-col gap-5 py-8 md:flex-row md:items-center md:justify-between md:py-12">
         <p className="max-w-2xl text-xl font-semibold md:text-2xl">
           <RichText text={block.text} />
         </p>
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+        <div className="shrink-0">
           <LinkButton href={block.link.href} arrow>
             {block.link.label}
           </LinkButton>
-          <a href={s.phoneHref} className="figure inline-flex min-h-11 items-center gap-2 text-lg font-semibold underline decoration-transparent underline-offset-4 hover:decoration-current">
-            <Icon name="phone" className="size-5 text-signal" /> {s.phone}
-          </a>
         </div>
       </div>
     </aside>
@@ -774,7 +751,7 @@ function linkImage(href: string) {
 /** Further reading as link cards with the red underline; with the target's photo where there is one. */
 function RichNodesSection({ heading, items, tone }: { heading: string; items: { label: string; href: string; text?: string }[]; tone: Tone }) {
   const id = useId();
-  const published = items.filter((l) => /^https?:/.test(l.href) || isPublishedPath(l.href));
+  const published = items.filter((l) => zielOk(l.href));
   if (published.length === 0) return null;
   // photos only when every card has one, so the row never mixes photo and text cards
   const photos = published.map((l) => (/^https?:/.test(l.href) ? null : linkImage(l.href)));
@@ -785,7 +762,7 @@ function RichNodesSection({ heading, items, tone }: { heading: string; items: { 
     <section className={cn("section-y", TONE[tone])} aria-labelledby={id}>
       <div className="container-x">
         <SectionTitle id={id} eyebrow="Weiterlesen" title={heading} />
-        <ul className={cn("rise mt-12 grid gap-4", cols)}>
+        <ul className={cn("rise mt-8 grid gap-3 sm:mt-12 sm:gap-4", cols)}>
           {published.map((l, li) => {
             const external = /^https?:/.test(l.href);
             const photo = allPhotos ? photos[li] : null;
@@ -794,23 +771,20 @@ function RichNodesSection({ heading, items, tone }: { heading: string; items: { 
                 <Link
                   href={l.href}
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group flex h-full flex-col overflow-hidden rounded-card bg-white p-6 shadow-1 ring-1 ring-fuge transition-[box-shadow] duration-(--duration-short) hover:shadow-2 hover:ring-ink"
+                  className="group flex h-full flex-col overflow-hidden rounded-card bg-white p-4 shadow-1 sm:p-6 ring-1 ring-fuge transition-[box-shadow] duration-(--duration-short) hover:shadow-2 hover:ring-ink"
                 >
                   {photo && (
                     <Img
                       image={photo}
                       sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                      className="-mx-6 -mt-6 mb-6 aspect-[16/10] [&_img]:transition-transform [&_img]:duration-(--duration-scene) [&_img]:ease-(--ease-flow) group-hover:[&_img]:scale-[1.04]"
+                      className="-mx-6 -mt-6 mb-6 aspect-[16/10] max-sm:hidden [&_img]:transition-transform [&_img]:duration-(--duration-scene) [&_img]:ease-(--ease-flow) group-hover:[&_img]:scale-[1.04]"
                     />
                   )}
-                  <h3 className="text-xl font-bold">
+                  <h3 className="text-lg font-bold underline decoration-signal decoration-2 underline-offset-[6px] sm:text-xl">
                     {l.label}
                     {external && <span className="sr-only"> (externer Link)</span>}
                   </h3>
-                  {l.text && <p className="mt-2 flex-1 text-ink-700">{l.text}</p>}
-                  <span className="mt-6 inline-flex items-center gap-2 font-semibold underline decoration-signal decoration-2 underline-offset-8">
-                    Weiterlesen <Arrow />
-                  </span>
+                  {l.text && <p className="mt-2 text-ink-700">{l.text}</p>}
                 </Link>
               </li>
             );
@@ -824,36 +798,27 @@ function RichNodesSection({ heading, items, tone }: { heading: string; items: { 
 const ANFRAGE_ACCENT = { wasser: "bg-wasser", kupfer: "bg-kupfer", schiefer: "bg-[#8fa3b5]" } as const;
 
 /**
- * Service enquiry (oekovolt-style, our look): left the heading, what happens next and "Lieber direkt?" with phone,
- * e-mail and opening hours (sticky on desktop); right the form card with the page's own questions.
+ * Service enquiry (oekovolt-style, our look): left the heading, what happens next and the phone number as one line
+ * (sticky on desktop); right the form card with the page's own questions.
  */
 function Anfrage({ block }: { block: B<"anfrage"> }) {
   const accent = ANFRAGE_ACCENT[block.accent ?? "wasser"];
   const id = "anfrage-titel";
   return (
     <section id="anfrage" className="section-y scroll-mt-20 bg-kalk" aria-labelledby={id}>
-      <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] lg:gap-16">
+      <div className="container-x grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>Anfrage</Eyebrow>
           <h2 id={id} className="mt-4 text-h2 font-bold">
             {block.heading}
           </h2>
           {block.intro && <p className="mt-5 text-lead text-ink-700">{block.intro}</p>}
-          {block.danach && (
-            <ol className="mt-8 grid gap-4">
-              {block.danach.map((d, i) => (
-                <li key={d} className="flex gap-4">
-                  <span className={cn("figure grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold text-keramik", i === 0 ? "bg-ink" : "bg-ink/70")}>{i + 1}</span>
-                  <span className="pt-1 text-ink-700">{d}</span>
-                </li>
-              ))}
-            </ol>
-          )}
-          <DirektKontakt className="mt-10" />
+          {block.danach && <Schritte kompakt className="mt-8" ton={block.accent ?? "wasser"} items={block.danach.map((title) => ({ title }))} />}
+          <DirektKontakt className="mt-6" />
         </div>
         <div className="relative overflow-hidden rounded-float bg-white p-6 shadow-3 ring-1 ring-fuge sm:p-8 lg:p-10">
           <span aria-hidden className={cn("absolute inset-x-0 top-0 h-1", accent)} />
-          <LeistungForm thema={block.thema} fragen={block.fragen} submit={block.submit} accent={accent} />
+          <LeistungForm source={/^Wartung/.test(block.thema) ? "wartung" : "leistung"} thema={block.thema} fragen={block.fragen} submit={block.submit} accent={accent} />
         </div>
       </div>
     </section>
@@ -862,32 +827,36 @@ function Anfrage({ block }: { block: B<"anfrage"> }) {
 
 const QUOTE: Record<Trade, string> = { bad: "border-wasser", heizung: "border-kupfer", haustechnik: "border-[#8fa3b5]" };
 
-/** "Ehrlich gefragt": the objection as a quote on the left, the factual answer and the proof link on the right, rows divided by hairlines. */
+/** "Ehrlich gefragt": the objection as a quote on the left, the factual answer and the proof link on the right. Phones: the answers fold out. */
 function Einwaende({ block, tone, trade }: { block: B<"einwaende">; tone: Tone; trade: Trade }) {
   const id = useId();
   return (
     <section className={cn("section-y", TONE[tone])} aria-labelledby={id}>
       <div className="container-x">
         <SectionTitle id={id} eyebrow={block.eyebrow ?? "Ehrlich gefragt"} title={block.heading} intro={block.intro} />
-        <ul className="rise mt-12 border-t border-fuge">
+        <ul className="rise mt-8 border-t border-fuge lg:mt-12">
           {block.items.map((it) => (
-            <li key={it.einwand} className="grid gap-4 border-b border-fuge py-8 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:py-10">
-              <div className={cn("border-l-[3px] pl-5", QUOTE[trade])}>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-schiefer">Einwand</p>
-                <p className="mt-2 text-[clamp(1.2rem,1rem+0.7vw,1.6rem)] font-semibold leading-snug [text-wrap:balance]">„{it.einwand}“</p>
-              </div>
-              <div className="text-ink-700 lg:pt-6">
-                <p className="measure">
-                  <RichText text={it.antwort} />
-                </p>
-                {it.link && linkOk(it.link.href) && (
-                  <p className="mt-3">
-                    <Link href={it.link.href} className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink underline decoration-signal decoration-2 underline-offset-4 hover:text-signal">
-                      {it.link.label}
-                    </Link>
+            <li key={it.einwand} className="border-b border-fuge py-5 lg:py-10">
+              <KlappZeile
+                name={it.einwand}
+                className="lg:grid lg:grid-cols-[1fr_1.3fr] lg:gap-20"
+                titel={
+                  <h3 className={cn("border-l-[3px] pl-5 pr-10 text-lg font-semibold leading-snug [text-wrap:balance] lg:pr-0 lg:text-[1.6rem]", QUOTE[trade])}>„{it.einwand}“</h3>
+                }
+              >
+                <div className="pt-4 text-ink-700 lg:pt-1">
+                  <p className="measure">
+                    <RichText text={it.antwort} />
                   </p>
-                )}
-              </div>
+                  {it.link && zielOk(it.link.href) && (
+                    <p className="mt-3">
+                      <Link href={it.link.href} className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink underline decoration-signal decoration-2 underline-offset-4 hover:text-signal">
+                        {it.link.label}
+                      </Link>
+                    </p>
+                  )}
+                </div>
+              </KlappZeile>
             </li>
           ))}
         </ul>

@@ -6,6 +6,7 @@ import { img } from "@/content/images";
 import { SektionHero } from "@/components/ueber-uns/SektionHero";
 import { SectionTitle } from "@/components/blocks/SectionTitle";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Schritte } from "@/components/blocks/Schritte";
 import { JobApplyForm } from "@/components/forms/JobApplyForm";
 import { Accordion } from "@/components/ui/Accordion";
 import { Icon } from "@/components/ui/Icon";
@@ -126,21 +127,15 @@ export default async function JobsPage() {
               Kurze Wege, klare Absprachen und ein Team, das sich gegenseitig hilft. Neue Kolleginnen und Kollegen arbeiten sich mit
               erfahrenen Monteuren ein.
             </p>
-            <ol className="mt-10 grid gap-6">
-              {[
+            <Schritte
+              className="mt-10"
+              ton="kupfer"
+              items={[
                 { title: "Kurzformular ausfüllen", text: "Ein paar Angaben zu Ihnen und zur gewünschten Stelle – ein Anschreiben brauchen Sie nicht." },
                 { title: "Wir melden uns", text: "Wir lesen Ihre Bewerbung persönlich und behandeln sie vertraulich." },
-                { title: "Persönlich kennenlernen", text: "Alles Weitere besprechen wir in einem Gespräch bei uns in " + settings.city + "." },
-              ].map((step, i) => (
-                <li key={step.title} className="grid grid-cols-[3rem_1fr] gap-4">
-                  <span className="figure grid size-11 place-items-center rounded-full bg-ink font-bold text-keramik">{i + 1}</span>
-                  <div>
-                    <h3 className="font-bold">{step.title}</h3>
-                    <p className="mt-1 text-ink-700">{step.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+                { title: "Persönlich kennenlernen", text: `Alles Weitere besprechen wir in einem Gespräch bei uns in ${settings.city}.` },
+              ]}
+            />
           </div>
           <div>
             <h2 className="text-h3 font-bold">Sie möchten noch etwas wissen?</h2>
@@ -160,7 +155,7 @@ export default async function JobsPage() {
 
       <section id="bewerbung" className="section-y scroll-mt-24 bg-kalk">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.5fr]">
-          <SectionTitle title="Wir freuen uns auf Ihre Bewerbung" intro="Ihr neuer Job: in vier kurzen Schritten beworben." />
+          <SectionTitle title="Wir freuen uns auf Ihre Bewerbung" intro="Das Formular hat vier kurze Schritte. Ein Anschreiben brauchen Sie nicht." />
           <JobApplyForm />
         </div>
       </section>

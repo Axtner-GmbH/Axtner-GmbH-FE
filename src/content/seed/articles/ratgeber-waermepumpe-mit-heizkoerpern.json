@@ -70,7 +70,7 @@
     ] },
 
     { "type": "h2", "id": "foerderung", "text": "Förderung für neue Heizkörper" },
-    { "type": "p", "text": "Werden Heizkörper im Zuge des Heizungstauschs angepasst, können die Kosten als Umfeldmaßnahme in die Förderung der neuen Heizung einfließen [PRÜFEN: Heizkörpertausch als Umfeldmaßnahme in KfW 458 nach Reform 2026]. Als eigenständige Maßnahme kommt die Heizungsoptimierung beim BAFA infrage:" },
+    { "type": "p", "text": "Werden Heizkörper im Zuge des Heizungstauschs angepasst, können die Kosten als Umfeldmaßnahme in die Förderung der neuen Heizung einfließen. Als eigenständige Maßnahme kommt die Heizungsoptimierung beim BAFA infrage:" },
     { "type": "programs", "ids": ["kfw-458", "bafa-heizungsoptimierung"] },
     { "type": "p", "text": "Wichtig: Für geförderte Wärmepumpen gilt eine rechnerische Mindest-Jahresarbeitszahl von {{f:beg-wp-jaz-min}}. Niedrigere Vorlauftemperaturen durch passende Heizkörper helfen, diese Anforderung sicher zu erfüllen. Mehr zu den Kennzahlen im Artikel [JAZ, COP und SCOP erklärt](/ratgeber/waermepumpe/jaz-cop-erklaert), alle Kosten im Überblick unter [Wärmepumpe: Kosten im Detail](/ratgeber/waermepumpe/kosten)." },
     { "type": "praxis", "text": null },

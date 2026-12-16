@@ -20,6 +20,9 @@ import { getFacts } from "@/lib/data/adapters/mock";
 import { HausSchnitt } from "@/components/signature/HausSchnitt";
 import { WegDesWassers } from "@/components/signature/WegDesWassers";
 import { WaermepumpeSignatur } from "@/components/home/waermepumpe/WaermepumpeSignatur";
+import { bereinigeSeite } from "@/components/content/bereinigen";
+import { OffenePunkte } from "@/components/content/RichText";
+import { ladeZiele } from "@/components/content/ziele";
 import { Blocks } from "./Blocks";
 import { Kurzantwort } from "./Kurzantwort";
 import { Quellen } from "./Quellen";
@@ -69,8 +72,10 @@ export async function servicePageMetadata(slug: string): Promise<Metadata> {
 
 /** Renders a Service Page (hero + content blocks) – used by the catch-all and dedicated routes. */
 export async function ServicePageView({ slug }: { slug: string }) {
-  const page = await getPage(slug);
-  if (!page) notFound();
+  const [raw] = await Promise.all([getPage(slug), ladeZiele()]);
+  if (!raw) notFound();
+  // open values, the gaps they leave and links to pages that do not exist are sorted out once, before anything renders
+  const { page, offen } = bereinigeSeite(raw);
   const crumbs = await breadcrumbsFor(`/${slug}`, page.navLabel);
   // the hub has its own layout in the homepage style (docs/design/HOMEPAGE-STIL.md)
   if (slug === "leistungen")
@@ -78,6 +83,7 @@ export async function ServicePageView({ slug }: { slug: string }) {
       <>
         <JsonLd data={breadcrumbLd(crumbs)} />
         <LeistungenHub page={page} crumbs={crumbs} />
+        <OffenePunkte notes={offen} />
       </>
     );
   const wort = heroWoerter[slug];
@@ -129,6 +135,7 @@ export async function ServicePageView({ slug }: { slug: string }) {
         <Blocks blocks={blocks} end={1} prev={above} trade={t} />
         <ServiceSignature slug={slug} />
         <Schluss page={page} blocks={blocks} prev={above} trade={t} />
+        <OffenePunkte notes={offen} />
       </>
     );
   return (
@@ -169,6 +176,7 @@ export async function ServicePageView({ slug }: { slug: string }) {
       <Blocks blocks={page.blocks} end={1} prev={above} trade={t} />
       <ServiceSignature slug={slug} />
       <Schluss page={page} blocks={page.blocks} prev={above} trade={t} />
+      <OffenePunkte notes={offen} />
     </>
   );
 }

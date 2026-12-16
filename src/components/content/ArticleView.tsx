@@ -14,7 +14,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Accordion } from "@/components/ui/Accordion";
 import { img } from "@/content/images";
 import { absoluteUrl, formatDate, vtName } from "@/lib/utils";
-import { RichText, plainText } from "./RichText";
+import { OffenePunkte, RichText, plainText } from "./RichText";
+import { bereinigeArtikel } from "./bereinigen";
+import { ladeZiele } from "./ziele";
 import { RichNodes } from "./RichNodes";
 import { Leitung, type Flow } from "@/components/signature/Leitung";
 
@@ -151,7 +153,7 @@ async function ArticleSignature({ slug }: { slug: string }) {
       ["ta-laerm-mi", "Dorf-, Misch- oder Kerngebiet"],
     ] as const;
     const gebiete: Gebiet[] = defs.flatMap(([id, label]) => {
-      const m = facts[id]?.value?.match(/(d+) dB(A) nachts/);
+      const m = facts[id]?.value?.match(/(\d+) dB\(A\) nachts/);
       return m ? [{ id, label, nacht: Number(m[1]) }] : [];
     });
     const src = facts["schall-richtwirkung"]?.source;
@@ -163,8 +165,10 @@ async function ArticleSignature({ slug }: { slug: string }) {
 }
 
 export async function ArticleView({ slug }: { slug: string }) {
-  const [a, authors, settings, clusters] = await Promise.all([getArticle(slug), getAuthors(), getSettings(), getClusters()]);
-  if (!a) notFound();
+  const [raw, authors, settings, clusters] = await Promise.all([getArticle(slug), getAuthors(), getSettings(), getClusters(), ladeZiele()]);
+  if (!raw) notFound();
+  // without open values, empty rows and sections, or cards to missing pages (table of contents and FAQ data use the same version)
+  const { article: a, offen } = bereinigeArtikel(raw);
   const author = authors.find((x) => x.id === a.author);
   const reviewer = authors.find((x) => x.id === a.reviewer);
   // topic colour from clusters.json (Förderung: warm oak)
@@ -228,7 +232,7 @@ export async function ArticleView({ slug }: { slug: string }) {
               <h2 id="faq" className="scroll-mt-32">
                 Häufige Fragen
               </h2>
-              <div className="not-prose">
+              <div className="not-prose [&_h3]:mt-0">
                 <Accordion items={a.faq.map((f) => ({ title: f.question, content: <RichText text={f.answer} /> }))} defaultOpen={null} />
               </div>
             </>
@@ -292,6 +296,7 @@ export async function ArticleView({ slug }: { slug: string }) {
               </p>
             </div>
           </div>
+          <OffenePunkte notes={offen} />
         </article>
       </div>
 

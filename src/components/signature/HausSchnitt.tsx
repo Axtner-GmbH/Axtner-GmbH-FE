@@ -212,10 +212,9 @@ export function HausSchnitt({ vorlauf, ungeprueft }: { vorlauf: string; ungeprue
           </div>
           <div aria-live="polite">
             <p className="font-semibold text-schiefer">Darauf kommt es bei Ihrem Haus an</p>
-            <ol className="mt-4 space-y-4">
-              {list.map((h, i) => (
-                <li key={h.title} className="relative rounded-card border border-fuge bg-keramik py-5 pr-5 pl-12">
-                  <span className="figure absolute top-5 left-4 grid size-6 place-items-center rounded-chip border-2 border-kupfer text-xs">{i + 1}</span>
+            <ul className="mt-4 space-y-4">
+              {list.map((h) => (
+                <li key={h.title} className="rounded-card border border-l-[3px] border-fuge border-l-kupfer bg-keramik p-5">
                   <p className="font-bold text-ink">{h.title}</p>
                   <p className="mt-1 text-ink-700">{h.text}</p>
                   <Link href={h.href} className="mt-2 inline-block text-sm font-semibold text-wasser underline underline-offset-4 hover:decoration-2">
@@ -223,7 +222,7 @@ export function HausSchnitt({ vorlauf, ungeprueft }: { vorlauf: string; ungeprue
                   </Link>
                 </li>
               ))}
-            </ol>
+            </ul>
             {ungeprueft && (
               <p className="mt-4 text-sm text-schiefer">
                 <mark data-pruefen className="rounded bg-amber-100 px-1 text-[0.8em] font-bold text-amber-900 ring-1 ring-amber-300">

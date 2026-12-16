@@ -6,7 +6,11 @@ import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
 
-/** Thumb-reach quick actions on phones: call, plan, enquire. Slides in after the first screen; hidden where a form or tool owns the bottom edge. */
+/**
+ * Thumb-reach quick actions on phones: call, plan, enquire. Comes in once the hero's own buttons have left the screen and
+ * then stays, also while reading down; the spacer at the page end (SiteShell) keeps the last footer line clear of it.
+ * Steps aside while a field has the focus (keyboard open) and is left out where a form or tool owns the bottom edge.
+ */
 const HIDE = ["/kontakt", "/leistungen/planungshilfen/", "/rechner/"];
 
 /** The middle action fits the trade: the 3D planner for Bad, the heating enquiry assistant for Heizung, the calculators for Haustechnik. */
@@ -22,23 +26,22 @@ export function MobileDock({ phoneHref, phone }: { phoneHref: string; phone: str
   const pathname = usePathname();
   const [show, setShow] = useState(false);
   useEffect(() => {
-    // hides while reading down, returns on the way up (and stays near the page end)
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      const end = y + window.innerHeight > document.documentElement.scrollHeight - 200;
-      if (y < 480) setShow(false);
-      else if (y < last - 4 || end) setShow(true);
-      else if (y > last + 4) setShow(false);
-      last = y;
+    const FELD = "input:not([type=radio]):not([type=checkbox]):not([type=range]), textarea, select";
+    const update = () => setShow(window.scrollY > 480 && !document.activeElement?.matches(FELD));
+    const spaeter = () => window.setTimeout(update, 0); // focusout: the next field has the focus only afterwards
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    document.addEventListener("focusin", update);
+    document.addEventListener("focusout", spaeter);
+    return () => {
+      window.removeEventListener("scroll", update);
+      document.removeEventListener("focusin", update);
+      document.removeEventListener("focusout", spaeter);
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
   }, []);
   if (HIDE.some((p) => pathname === p || pathname.startsWith(p))) return null;
   const tool = TOOL.find((t) => pathname.startsWith(t.prefix)) ?? TOOL_DEFAULT;
-  const item = "flex flex-1 flex-col items-center justify-center gap-1 text-xs font-semibold active:scale-95 transition-transform duration-(--duration-micro) ease-(--ease-snap)";
+  const item = "flex flex-1 flex-col items-center justify-center gap-0.5 text-[0.8125rem] font-semibold active:scale-95 transition-transform duration-(--duration-micro) ease-(--ease-snap)";
   return (
     <nav
       aria-label="Schnellzugriff"
@@ -49,7 +52,7 @@ export function MobileDock({ phoneHref, phone }: { phoneHref: string; phone: str
         show ? "translate-y-0" : "translate-y-full",
       )}
     >
-      <div className="flex h-16 divide-x divide-fuge">
+      <div className="flex h-15 divide-x divide-fuge">
         <a href={phoneHref} aria-label={`Anrufen: ${phone}`} className={item}>
           <Icon name="phone" className="size-5" />
           Anrufen

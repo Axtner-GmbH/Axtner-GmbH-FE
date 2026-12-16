@@ -42,7 +42,7 @@ export function HeizungsfoerderungRechner({ params, stand }: { params: RechnerPa
           <Missing fehlend={ergebnis.fehlend} />
         )}
         <Disclaimer>
-          Unverbindliche Schätzung, Stand {stand}. Die Fördersätze sind noch nicht abschließend gegen die Förderrichtlinie geprüft. Maßgeblich ist allein
+          Unverbindliche Schätzung, Stand {stand}. Fördersätze ändern sich: Lesen Sie vor dem Antrag die aktuellen Bedingungen der KfW. Maßgeblich ist allein
           die Zusage der KfW. Keine Rechts- oder Steuerberatung.
         </Disclaimer>
       </ResultPanel>

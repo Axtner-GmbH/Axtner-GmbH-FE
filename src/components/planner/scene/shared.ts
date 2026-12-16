@@ -3,6 +3,9 @@ import { shadowOnly } from "@/lib/three/surfaces";
 
 export type CameraMode = "orbit" | "dollhouse" | "walk";
 
+/** Joystick of the walk mode, −1 to 1 (x = sideways, y = forwards). Read by the camera in every frame. */
+export const walkStick = { x: 0, y: 0 };
+
 /** Set to a point to glide the orbit camera's target there (double-click on an item or floor). */
 export const focusTarget: { current: THREE.Vector3 | null } = { current: null };
 export const FLOOR = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);

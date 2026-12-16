@@ -28,12 +28,13 @@ export function foerderParamsFrom(params: RechnerParams): FoerderParams {
 
 function einkommenOptions(p: FoerderParams) {
   const [g1, g2, g3] = p.einkommen.map((s) => s.grenze);
-  const euro = (n: number | null) => (n === null ? "[PRÜFEN]" : fmtEuro(n));
+  // an income limit without a value is left out of the choice
+  const bis = (value: Einkommen, n: number | null) => (n === null ? [] : [{ value, label: `Bis ${fmtEuro(n)}` }]);
   return [
-    { value: "darueber" as Einkommen, label: `Über ${euro(g3)} oder keine Angabe` },
-    { value: "stufe3" as Einkommen, label: `Bis ${euro(g3)}` },
-    { value: "stufe2" as Einkommen, label: `Bis ${euro(g2)}` },
-    { value: "stufe1" as Einkommen, label: `Bis ${euro(g1)}` },
+    { value: "darueber" as Einkommen, label: g3 === null ? "Höher oder keine Angabe" : `Über ${fmtEuro(g3)} oder keine Angabe` },
+    ...bis("stufe3", g3),
+    ...bis("stufe2", g2),
+    ...bis("stufe1", g1),
   ];
 }
 
@@ -80,7 +81,7 @@ export function FoerderErgebnisView({ ergebnis, params }: { ergebnis: FoerderErg
           ))}
           {effizienz?.value === null && (
             <li>
-              Effizienzbonus für Wärmepumpen nicht eingerechnet: Höhe nach der Reform nicht belegt. <PruefenMark note="Effizienzbonus" />
+              Ein Effizienzbonus für Wärmepumpen ist nicht eingerechnet: Seine Höhe nach der Reform steht für uns noch nicht fest. <PruefenMark note="Effizienzbonus" />
             </li>
           )}
         </ul>
@@ -138,7 +139,7 @@ export function useFoerderFields(params: RechnerParams) {
             label={frist ? `Antrag wird voraussichtlich bis zum ${frist} gestellt` : "Antrag wird vor Ablauf der Bonusfrist gestellt"}
             checked={antragVorFrist}
             onChange={setAntragVorFrist}
-            hint="Danach sinkt der Klimageschwindigkeitsbonus laut Fachportalen schrittweise; der spätere Satz ist noch nicht hinterlegt."
+            hint="Danach sinkt der Klimageschwindigkeitsbonus schrittweise. Mit dem späteren Satz rechnet dieser Rechner noch nicht."
           />
         </div>
       )}

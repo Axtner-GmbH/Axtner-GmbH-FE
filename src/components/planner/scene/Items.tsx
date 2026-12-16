@@ -9,7 +9,7 @@ import { ProductModel } from "@/components/three/ProductModel";
 import { nearestWall, planBounds, pointInPolygon, snap, type Pt } from "@/lib/planner/geometry";
 import type { Plan } from "@/lib/planner/schema";
 import { placeItem } from "@/lib/planner/shapes";
-import { usePlanner } from "@/lib/planner/store";
+import { currentFloorPlan, usePlanner } from "@/lib/planner/store";
 import { useReducedMotion } from "@/lib/motion/hooks";
 import { FLOOR, focusTarget, isHidden, type CameraMode } from "./shared";
 
@@ -151,11 +151,12 @@ export function Items({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMode; 
                 usePlanner.getState().beginGesture();
               }
               const s = usePlanner.getState();
-              const cur = s.plan!.items.find((x) => x.id === it.id);
+              const now = currentFloorPlan()!;
+              const cur = now.items.find((x) => x.id === it.id);
               if (!cur) return;
               const x = Math.max(b.minX, Math.min(b.maxX, snap(at[0] - d.offset[0], 10)));
               const z = Math.max(b.minY, Math.min(b.maxY, snap(at[1] - d.offset[1], 10)));
-              const next = placeItem(s.plan!, p, x, z, cur.rotation);
+              const next = placeItem(now, p, x, z, cur.rotation);
               s.live((pl) => ({
                 ...pl,
                 items: pl.items.map((i) => (i.id === it.id ? { ...i, ...next } : i)),
@@ -220,7 +221,7 @@ export function ItemKeys({ walk }: { walk: boolean }) {
         return s.deleteSelection();
       }
       if (sel?.kind !== "item") return;
-      const it = s.plan?.items.find((i) => i.id === sel.id);
+      const it = currentFloorPlan()?.items.find((i) => i.id === sel.id);
       if (!it) return;
       const mod = e.ctrlKey || e.metaKey;
       const step = e.shiftKey ? 100 : 10;

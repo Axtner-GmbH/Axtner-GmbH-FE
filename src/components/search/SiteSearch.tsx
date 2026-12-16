@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { SearchEntry } from "@/lib/search-index";
 import { meldeSuche } from "@/lib/analytics/melden";
 import { cn } from "@/lib/utils";
+import { indexieren, suche, type Indexed } from "./rank";
 
 /**
  * Command palette search (Strg/⌘ + K or "/"): first-party index from /api/search, loaded on first open.
@@ -16,49 +18,25 @@ export function openSearch() {
   window.dispatchEvent(new Event(SEARCH_EVENT));
 }
 
-const fold = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/ä/g, "ae")
-    .replace(/ö/g, "oe")
-    .replace(/ü/g, "ue")
-    .replace(/ß/g, "ss")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-
-type Indexed = SearchEntry & { ft: string; fd: string };
-
-function rank(index: Indexed[], query: string) {
-  const tokens = fold(query).split(/\s+/).filter(Boolean);
-  if (!tokens.length) return [];
-  const hits: { e: Indexed; score: number }[] = [];
-  for (const e of index) {
-    let score = 0;
-    for (const t of tokens) {
-      const i = e.ft.indexOf(t);
-      if (i === 0) score += 6;
-      else if (i > 0) score += /[\s\-/(]/.test(e.ft[i - 1]) ? 4 : 2.5;
-      else if (e.fd.includes(t)) score += 1;
-      else {
-        score = -1;
-        break;
-      }
-    }
-    if (score < 0) continue;
-    if (e.k === "Produkt" || e.k === "Aktuelles") score -= 0.5; // pages and guides first
-    hits.push({ e, score });
-  }
-  return hits.sort((a, b) => b.score - a.score || a.e.t.length - b.e.t.length).slice(0, 8).map((h) => h.e);
-}
-
 /** Start suggestions before anything is typed: the tools people look for most. */
 const SUGGEST = ["/leistungen/planungshilfen/3d-planer", "/rechner/waermepumpe-kosten", "/foerderung", "/leistungen/planungshilfen/bad-budgetkalkulator", "/ratgeber", "/kontakt"];
+
+/** Ways out when nothing (or only part of the question) fits. */
+const THEMEN = [
+  { label: "Bad", href: "/leistungen/bad" },
+  { label: "Heizung", href: "/leistungen/heizung" },
+  { label: "Wartung und Service", href: "/leistungen/heizung/wartung-und-service" },
+  { label: "Förderung", href: "/foerderung" },
+  { label: "Ratgeber", href: "/ratgeber" },
+  { label: "Kontakt", href: "/kontakt" },
+];
 
 export function SiteSearch() {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [index, setIndex] = useState<Indexed[] | null>(null);
+  const [tel, setTel] = useState<{ phone: string; phoneHref: string } | null>(null);
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -75,7 +53,11 @@ export function SiteSearch() {
         loading.current = true;
         fetch("/api/search")
           .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-          .then((list: SearchEntry[]) => setIndex(list.map((e) => ({ ...e, ft: fold(e.t), fd: fold(e.d) }))))
+          .then((r: { entries: SearchEntry[]; phone: string; phoneHref: string }) => {
+            setFailed(false);
+            setTel(r);
+            setIndex(indexieren(r.entries));
+          })
           .catch(() => {
             loading.current = false;
             setFailed(true);
@@ -101,11 +83,13 @@ export function SiteSearch() {
     };
   }, []);
 
-  const results = useMemo(() => {
-    if (!index) return [];
-    if (!query.trim()) return SUGGEST.map((h) => index.find((e) => e.h === h)).filter((e): e is Indexed => !!e);
-    return rank(index, query);
+  const { items: results, ohne } = useMemo(() => {
+    if (!index) return { items: [], ohne: [] };
+    if (!query.trim()) return { items: SUGGEST.map((h) => index.find((e) => e.h === h)).filter((e): e is Indexed => !!e), ohne: [] };
+    return suche(index, query);
   }, [index, query]);
+  // nothing found, or a word of the question is unknown to the site: offer the main topics and the phone
+  const hilfe = failed || (!!index && !!query.trim() && (results.length === 0 || ohne.length > 0));
   const current = Math.min(active, Math.max(0, results.length - 1));
 
   // heatmap (only with consent, see lib/analytics/melden): the settled search term and how many hits it found
@@ -178,7 +162,7 @@ export function SiteSearch() {
 
       <div className="max-h-[min(60vh,28rem)] overflow-y-auto overscroll-contain p-2">
         {!query.trim() && results.length > 0 && <p className="px-3 pt-2 pb-1 text-xs font-semibold text-schiefer">Häufig gesucht</p>}
-        <ul id={listId} role="listbox" aria-label="Suchergebnisse">
+        <ul id={listId} role="listbox" aria-label="Suchergebnisse" className={cn(results.length === 0 && "hidden")}>
           {results.map((r, i) => (
             <li
               key={r.h}
@@ -198,9 +182,38 @@ export function SiteSearch() {
             </li>
           ))}
         </ul>
-        <p role="status" className={cn("px-3 py-6 text-sm text-schiefer", (results.length > 0 || (!index && !failed && !query)) && "sr-only")}>
-          {failed ? "Die Suche ist gerade nicht erreichbar. Bitte nutzen Sie das Menü." : !index ? "Suche wird geladen …" : results.length ? `${results.length} Ergebnisse` : `Nichts gefunden für „${query}“. Versuchen Sie ein anderes Wort oder rufen Sie uns an.`}
+        <p role="status" className={cn("px-3 pt-4 pb-2 text-sm text-ink-700", !hilfe && (results.length > 0 || (!index && !query)) && "sr-only")}>
+          {failed
+            ? "Die Suche ist gerade nicht erreichbar. Diese Seiten helfen weiter:"
+            : !index
+              ? "Suche wird geladen …"
+              : results.length === 0
+                ? `Zu „${query.trim()}“ gibt es keine Seite. Versuchen Sie ein einzelnes Wort, zum Beispiel „Dusche“, oder wählen Sie ein Thema:`
+                : ohne.length > 0
+                  ? `Zu „${ohne.join(" ")}“ gibt es keine eigene Seite. Nichts Passendes dabei? Wählen Sie ein Thema:`
+                  : `${results.length} Ergebnisse`}
         </p>
+        {hilfe && (
+          <div className="px-3 pb-3">
+            <ul className="flex flex-wrap gap-2">
+              {THEMEN.map((t) => (
+                <li key={t.href}>
+                  <Link href={t.href} onClick={() => dialog.current?.close()} className="inline-flex min-h-11 items-center rounded-chip border border-schiefer/50 px-4 text-sm font-semibold hover:border-ink">
+                    {t.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {tel && (
+              <p className="mt-3 text-sm text-ink-700">
+                Oder fragen Sie uns direkt:{" "}
+                <a href={tel.phoneHref} className="inline-flex min-h-11 items-center font-bold text-ink underline decoration-signal decoration-2 underline-offset-4">
+                  {tel.phone}
+                </a>
+              </p>
+            )}
+          </div>
+        )}
       </div>
 
       <p aria-hidden className="hidden items-center gap-4 border-t border-fuge px-5 py-2.5 text-xs text-schiefer sm:flex">

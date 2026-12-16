@@ -154,7 +154,7 @@ const lever = (() => {
   return new THREE.TubeGeometry(c, 32, 0.009, 12);
 })();
 
-/** Door with casing on this side; the leaf swings open when you walk up to it. */
+/** Door with casing on this side; a leaf between two rooms swings open when you walk up to it. */
 function Door({ w, h, out, shared, leaf, mode }: { w: number; h: number; out: number; shared: boolean; leaf: boolean; mode: CameraMode }) {
   const hinge = useRef<THREE.Group>(null);
   const angle = useRef(0);
@@ -163,7 +163,8 @@ function Door({ w, h, out, shared, leaf, mode }: { w: number; h: number; out: nu
     const g = hinge.current;
     if (!g) return;
     g.parent!.getWorldPosition(at);
-    const near = mode === "walk" && Math.hypot(at.x - camera.position.x, at.z - camera.position.z) < 1.5;
+    // a front door stays shut: there is nothing planned behind it
+    const near = mode === "walk" && shared && Math.hypot(at.x - camera.position.x, at.z - camera.position.z) < 1.5;
     const goal = near ? 1.45 : 0;
     if (Math.abs(goal - angle.current) < 0.002) return;
     angle.current += (goal - angle.current) * Math.min(1, Math.min(dt, 0.05) * 5);

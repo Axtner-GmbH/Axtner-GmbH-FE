@@ -1,6 +1,6 @@
 import { ArticleView, articleMetadata } from "@/components/content/ArticleView";
 
-/** Förderung hub: federal programmes, Pflegekasse, tax bonus; Bundesländer and detail pages follow in wave 3. */
+/** Förderung hub: federal programmes, Pflegekasse, tax bonus. The detail pages are served by [...slug]. */
 export function generateMetadata() {
   return articleMetadata("foerderung");
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getSettings } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 import { pageMeta } from "@/content/pages/misc";
+import { Pruefen } from "@/components/content/RichText";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { Accordion } from "@/components/ui/Accordion";
 import { ConsentSettingsButton } from "@/components/consent/ConsentSettingsButton";
@@ -56,9 +57,8 @@ export default async function DatenschutzPage() {
             </p>
           ) : (
             <p>
-              Für Fragen zum Datenschutz erreichen Sie uns unter der oben genannten Anschrift oder per E-Mail. [PRÜFEN: Ist ein
-              Datenschutzbeauftragter benannt? Pflicht nach § 38 BDSG, wenn in der Regel mindestens 20 Personen ständig personenbezogene Daten
-              automatisiert verarbeiten. Falls ja, Name und Kontakt in den Website-Einstellungen eintragen.]
+              Für Fragen zum Datenschutz erreichen Sie uns unter der oben genannten Anschrift oder per E-Mail. {" "}
+              <Pruefen note="Ist ein Datenschutzbeauftragter benannt? Pflicht nach § 38 BDSG ab in der Regel 20 Personen, die ständig automatisiert personenbezogene Daten verarbeiten. Falls ja, in den Website-Einstellungen eintragen." />
             </p>
           )}
         </>
@@ -133,17 +133,11 @@ export default async function DatenschutzPage() {
       title: "4 Hosting und Server-Logfiles",
       content: (
         <>
-          <p>
-            {l.hostingProvider ? (
-              <>Diese Website wird betrieben bei: {l.hostingProvider}. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).</>
-            ) : (
-              <>
-                [PRÜFEN: Hosting-Anbieter der Website und des Anfrage-Servers (Frappe) mit Name, Anschrift und Serverstandort eintragen; Vertrag
-                zur Auftragsverarbeitung nach Art. 28 DSGVO abschließen. Bei Servern außerhalb der EU/des EWR zusätzlich die Garantie für die
-                Übermittlung nennen.]
-              </>
-            )}
-          </p>
+          {l.hostingProvider ? (
+            <p>Diese Website wird betrieben bei: {l.hostingProvider}. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).</p>
+          ) : (
+            <Pruefen note="Hosting-Anbieter der Website und des Anfrage-Servers (Frappe) mit Name, Anschrift und Serverstandort eintragen; Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO abschließen. Bei Servern außerhalb der EU/des EWR zusätzlich die Garantie für die Übermittlung nennen." />
+          )}
           <p>Bei jedem Aufruf einer Seite verarbeitet der Server automatisch:</p>
           <ul>
             <li>IP-Adresse des anfragenden Geräts,</li>
@@ -154,8 +148,8 @@ export default async function DatenschutzPage() {
           </ul>
           <p>
             Wir brauchen diese Daten, um die Website auszuliefern, Fehler zu finden und Angriffe abzuwehren (Art. 6 Abs. 1 lit. f DSGVO). Wir
-            führen sie nicht mit anderen Daten zusammen. Logfiles werden nach spätestens [PRÜFEN: z. B. 14] Tagen gelöscht, sofern sie nicht zur
-            Aufklärung eines Sicherheitsvorfalls länger gebraucht werden.
+            führen sie nicht mit anderen Daten zusammen. Logfiles löschen wir, sobald sie dafür nicht mehr gebraucht werden.{" "}
+            <Pruefen note="feste Löschfrist der Logfiles in Tagen, z. B. 14" />
           </p>
           <p>
             Die Verbindung ist per TLS verschlüsselt (erkennbar an „https://“). Schriften, Skripte, 3D-Modelle und Bilder liefern wir von unserem
@@ -248,8 +242,8 @@ export default async function DatenschutzPage() {
             </p>
           )}
           <p>
-            Speicherdauer: Führt Ihre Anfrage nicht zu einem Auftrag, löschen wir die Daten [PRÜFEN: z. B. 24 Monate] nach dem letzten Kontakt.
-            Bei einem Auftrag gelten die gesetzlichen Aufbewahrungsfristen.
+            Speicherdauer: Führt Ihre Anfrage nicht zu einem Auftrag, löschen wir die Daten, sobald wir sie für die Bearbeitung
+            nicht mehr brauchen. Bei einem Auftrag gelten die gesetzlichen Aufbewahrungsfristen. <Pruefen note="feste Löschfrist für Anfragen, z. B. 24 Monate" />
           </p>
         </>
       ),
@@ -298,7 +292,7 @@ export default async function DatenschutzPage() {
             „Speichern“ klicken, speichern wir die Planung (Grundriss, Einrichtung, Materialien und den von Ihnen vergebenen Namen) auf unserem
             Server und geben Ihnen einen sechsstelligen Code. Mit diesem Code kann jede Person, die ihn kennt, die Planung laden; geben Sie ihn
             deshalb nur weiter, wenn Sie das möchten. Die Planung enthält keine Kontaktdaten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.
-            Gespeicherte Planungen ohne Anfrage löschen wir [PRÜFEN: z. B. 12 Monate] nach der letzten Änderung.
+            Möchten Sie eine gespeicherte Planung löschen lassen, nennen Sie uns den Code. <Pruefen note="feste Löschfrist für Planungen ohne Anfrage, z. B. 12 Monate" />
           </p>
           <p>
             Senden Sie die Planung im Schritt „Kontakt“ an uns, verarbeiten wir Ihre Kontaktdaten und die Planung wie in Abschnitt 6 beschrieben,
@@ -308,11 +302,10 @@ export default async function DatenschutzPage() {
           <p>
             Auf Wunsch können Sie aus der 3D-Ansicht ein fotorealistisches Bild erzeugen lassen. Nur wenn Sie dafür auf den Knopf klicken,
             sendet unser Server das aktuelle 3D-Bild Ihres Raums und die Namen der gewählten Materialien an die Gemini API von Google. Ihre
-            IP-Adresse und Ihre Kontaktdaten werden dabei nicht übertragen. Anbieter ist Google [PRÜFEN: Vertragspartner laut
-            Gemini-API-Vertrag, für Nutzer im EWR in der Regel Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland]. Eine
+            IP-Adresse und Ihre Kontaktdaten werden dabei nicht übertragen. Anbieter ist Google.{" "}
+            <Pruefen note="Vertragspartner laut Gemini-API-Vertrag, für Nutzer im EWR in der Regel Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland" /> Eine
             Verarbeitung in den USA ist möglich; Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert, außerdem gelten die
-            Standardvertragsklauseln der EU-Kommission. Wir nutzen einen kostenpflichtigen Zugang, bei dem Google die Daten nicht zum Training
-            eigener Modelle verwendet [PRÜFEN: kostenpflichtigen Tarif und Auftragsverarbeitungsbedingungen von Google bestätigen].
+            Standardvertragsklauseln der EU-Kommission. <Pruefen note="kostenpflichtigen Tarif (keine Nutzung der Daten zum Training) und Auftragsverarbeitungsbedingungen von Google bestätigen, dann hier nennen" />
             Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (die von Ihnen angeforderte Funktion). Das Ergebnis ist als KI-Visualisierung
             gekennzeichnet.
           </p>

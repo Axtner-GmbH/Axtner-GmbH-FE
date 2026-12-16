@@ -169,7 +169,7 @@ export const heizungPages: ServicePage[] = [
       },
       {
         type: "band",
-        text: "Welche Heizung passt zu Ihrem Haus? In drei Schritten zur Anfrage – wir melden uns bei Ihnen.",
+        text: "Welche Heizung passt zu Ihrem Haus? Beantworten Sie drei Fragen – wir melden uns bei Ihnen.",
         link: { label: "Heizungsanfrage starten", href: "/leistungen/planungshilfen/heizungsanfrage-assistent" },
       },
       {
@@ -221,7 +221,7 @@ export const heizungPages: ServicePage[] = [
           { label: "Neue Heizung: der große Ratgeber", href: "/ratgeber/heizung", text: "Heizungsarten, Kosten, Gesetz" },
           { label: "Wärmepumpe: der große Ratgeber", href: "/ratgeber/waermepumpe", text: "Technik, Kosten und Eignung" },
           { label: "Heizungsförderung", href: "/foerderung/heizungsfoerderung", text: "Fördersätze, Boni und Antrag" },
-          { label: "Heizungsanfrage-Assistent", href: "/leistungen/planungshilfen/heizungsanfrage-assistent", text: "In drei Schritten zur Anfrage" },
+          { label: "Heizungsanfrage-Assistent", href: "/leistungen/planungshilfen/heizungsanfrage-assistent", text: "Drei Fragen, dann Ihre Kontaktdaten" },
         ],
       },
     ],

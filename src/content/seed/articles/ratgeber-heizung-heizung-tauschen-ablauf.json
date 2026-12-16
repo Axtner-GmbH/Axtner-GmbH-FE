@@ -1,0 +1,133 @@
+{
+  "slug": "ratgeber/heizung/heizung-tauschen-ablauf",
+  "kind": "cluster",
+  "cluster": "heizung",
+  "title": "Heizung tauschen: Ablauf, Dauer & Vorbereitung | Axtner",
+  "description": "Von der Heizlast bis zur Übergabe: So läuft ein Heizungstausch ab, wie lange Sie ohne Heizung sind und was Sie vor dem Einbau erledigen sollten.",
+  "h1": "Heizung tauschen: Ablauf Schritt für Schritt",
+  "navLabel": "Heizung tauschen: Ablauf",
+  "eyebrow": "Ratgeber · Heizung",
+  "lead": "Ein Heizungstausch läuft in sechs Schritten ab: Bestandsaufnahme, Heizlast und Systemwahl, Angebot, Vertrag und Förderantrag, Einbau, Einregulierung. Der Einbau selbst dauert im Einfamilienhaus meist zwei bis fünf Arbeitstage, ohne Heizung sind Sie davon in der Regel nur ein bis wenige Tage. Für Planung, Antrag und Lieferzeit sollten Sie zusätzlich einige Wochen bis wenige Monate einplanen.",
+  "primaryKeyword": "Heizung tauschen Ablauf",
+  "secondaryKeywords": ["Heizungstausch Dauer", "Heizungstausch Planung", "Heizung austauschen Schritte", "Heizungstausch Vorbereitung"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-16",
+  "updatedOn": "2026-12-16",
+  "image": { "name": "heizung-zeitpunkt", "alt": "Alter Heizkessel mit Manometer und Rohrleitungen in einem Kellerraum vor dem Austausch" },
+  "body": [
+    { "type": "h2", "id": "ueberblick", "text": "Der Ablauf im Überblick" },
+    { "type": "p", "text": "Die meiste Zeit vergeht nicht im Heizungskeller, sondern davor. Die Tabelle zeigt, womit Sie bei einem Einfamilienhaus rechnen können und was in jeder Phase von Ihnen gebraucht wird." },
+    { "type": "table", "caption": "Phasen eines geplanten Heizungstauschs", "head": ["Phase", "Richtwert", "Ihre Aufgabe"], "rows": [
+      ["1. Bestandsaufnahme", "1 Termin", "Verbrauchsdaten und Unterlagen bereitlegen"],
+      ["2. Heizlast und Systemwahl", "1–2 Wochen", "Pläne für das Haus nennen, System auswählen"],
+      ["3. Angebot, Vertrag, Förderantrag", "2–4 Wochen", "Angebot prüfen, unterschreiben, Antrag stellen"],
+      ["4. Zusage und Lieferung", "je nach Gerät und Auslastung", "Zusage abwarten, Termin festlegen, Keller räumen"],
+      ["5. Einbau", "meist 2–5 Arbeitstage", "Zugang, Strom und Wasser sicherstellen"],
+      ["6. Einregulierung und Übergabe", "1 Tag", "Einweisung mitmachen, Unterlagen prüfen"]
+    ], "note": "Erfahrungswerte, keine Zusage. Eine Erdbohrung, neue Heizflächen oder ein Umbau des Heizraums verlängern den Ablauf." },
+
+    { "type": "h2", "id": "bestandsaufnahme", "text": "Schritt 1: Was das Haus wirklich braucht" },
+    { "type": "p", "text": "Am Anfang steht ein Termin vor Ort. Der Fachbetrieb sieht sich Heizraum, Heizkörper, Schornstein, Stromanschluss und mögliche Aufstellorte an. Je besser die Unterlagen sind, desto genauer wird das Angebot." },
+    { "type": "checklist", "title": "Diese Unterlagen helfen beim ersten Termin", "items": [
+      "Energieverbrauch der letzten drei Jahre (Abrechnungen oder Tankbelege)",
+      "Baujahr des Hauses und Liste der bisherigen Sanierungen",
+      "Grundrisse mit Raumgrößen",
+      "Typenschild oder Foto der alten Heizung mit Baujahr",
+      "letztes Protokoll des Schornsteinfegers",
+      "Fotos vom Zählerschrank und von den Heizkörpern"
+    ] },
+    { "type": "p", "text": "Anschließend wird die Heizlast bestimmt, also die Wärmeleistung, die das Haus am kältesten Tag benötigt. Die Leistung des alten Kessels ist dafür kein Maßstab, denn viele Altanlagen sind zu groß. Eine erste Einschätzung liefert der Rechner zur [Heizlast-Schätzung](/rechner/heizlast-schaetzung). Für die Auslegung braucht es eine Berechnung Raum für Raum." },
+
+    { "type": "h2", "id": "systemwahl", "text": "Schritt 2: Das passende System auswählen" },
+    { "type": "p", "text": "Jetzt entscheidet sich, welche Technik zum Haus passt. Drei Fragen führen meist schnell zum Ziel:" },
+    { "type": "ul", "items": [
+      "**Welche Vorlauftemperatur brauchen die Heizkörper?** Je niedriger sie ist, desto effizienter arbeitet eine Wärmepumpe. Wie Sie das selbst testen, steht unter [Wärmepumpe mit Heizkörpern](/ratgeber/waermepumpe/mit-heizkoerpern).",
+      "**Wie viel Platz gibt es?** Eine Luft-Wasser-Wärmepumpe braucht eine Stelle im Freien, eine Pelletheizung einen trockenen Lagerraum.",
+      "**Was planen Sie in den nächsten Jahren?** Neue Fenster oder eine Dämmung senken die Heizlast und gehören schon jetzt in die Planung."
+    ] },
+    { "type": "p", "text": "Einen Vergleich aller Heizsysteme bietet der [Ratgeber Heizung](/ratgeber/heizung). Wie sich die Kosten über die Jahre entwickeln, zeigt der [Heizkostenvergleich](/rechner/heizkostenvergleich)." },
+    { "type": "callout", "variant": "info", "title": "Wieder eine Gas- oder Ölheizung?", "text": "Das ist erlaubt, bringt aber eine Pflicht mit sich. Wurde die Heizung nach dem 29. Juli 2026 in ein bestehendes Gebäude eingebaut, muss der Eigentümer für klimafreundliche Brennstoffe oder eine gleichwertige Lösung sorgen. Ihr Anteil an der Wärme steigt stufenweise: {{f:gesetz-biotreppe}}." },
+
+    { "type": "h2", "id": "angebot-foerderung", "text": "Schritt 3: Angebot, Vertrag und Förderantrag" },
+    { "type": "p", "text": "Ein gutes Angebot nennt nicht nur das Gerät. Prüfen Sie, ob alle Nebenarbeiten enthalten sind, sonst wird es am Ende teurer als geplant." },
+    { "type": "checklist", "title": "Das sollte im Angebot stehen", "items": [
+      "Hersteller, Modell und Leistung des Wärmeerzeugers",
+      "Speicher, Regelung, Pumpen und Dämmung der Leitungen",
+      "Ausbau und Entsorgung der Altanlage, bei Öl auch des Tanks",
+      "Elektroarbeiten, Fundament und Wanddurchbrüche",
+      "hydraulischer Abgleich und Einstellung der Heizkurve",
+      "Heizkörper, die getauscht werden müssen",
+      "Zeitplan und Ansprechpartner während der Bauzeit"
+    ] },
+    { "type": "callout", "variant": "warn", "title": "Vor der Unterschrift an die Förderung denken", "text": "Für den KfW-Zuschuss muss der Vertrag eine aufschiebende oder auflösende Bedingung enthalten, die ihn an die Förderzusage knüpft. Ohne sie gilt die Unterschrift als Beginn des Vorhabens, und die Förderung ist ausgeschlossen. Nachträglich ergänzen lässt sich die Klausel nicht." },
+    { "type": "p", "text": "Danach stellen Sie den Antrag bei der KfW. Wie hoch der Zuschuss ausfällt und welche Angaben Sie brauchen, erklärt die Seite [Heizungsförderung](/foerderung/heizungsfoerderung). Nach der Zusage haben Sie {{f:beg-heizung-frist}} Zeit für den Einbau. Sie können den Termin also in Ruhe in die warme Jahreszeit legen." },
+
+    { "type": "h2", "id": "vorbereiten", "text": "Schritt 4: Das Haus vorbereiten" },
+    { "type": "p", "text": "Während das Gerät bestellt ist, lässt sich einiges vorab erledigen. Das verkürzt die Zeit, in der Ihr Haus eine Baustelle ist." },
+    { "type": "ul", "items": [
+      "**Heizraum freiräumen:** Halten Sie auch Treppe und Laufwege frei, denn Kessel und Speicher sind schwer und sperrig.",
+      "**Elektrik anpassen:** Für eine Wärmepumpe kann ein Umbau am Zählerschrank nötig sein. Der Elektrobetrieb meldet das Gerät beim Netzbetreiber an.",
+      "**Fundament setzen:** Es muss fertig und ausgehärtet sein, bevor das Außengerät geliefert wird.",
+      "**Schornsteinfeger einbeziehen:** Bei einem neuen Kessel, aber auch bei der Stilllegung des alten Schornsteins.",
+      "**Öltank leer fahren:** Bestellen Sie kein Heizöl mehr nach, wenn der Termin feststeht.",
+      "**Gasvertrag prüfen:** Kündigen Sie ihn erst, wenn der Umbautermin sicher ist. Denken Sie an einen Gasherd."
+    ] },
+
+    { "type": "h2", "id": "einbau", "text": "Schritt 5: So laufen die Einbautage ab" },
+    { "type": "p", "text": "Wie die Arbeiten verteilt werden, hängt von Haus und System ab. Bei einer Luft-Wasser-Wärmepumpe, die einen Öl- oder Gaskessel ersetzt, ist diese Reihenfolge üblich:" },
+    { "type": "steps", "items": [
+      { "title": "Altanlage außer Betrieb nehmen", "text": "Das Heizungswasser wird abgelassen, der Kessel vom Netz getrennt, zerlegt und abtransportiert. Ab jetzt ist die Heizung aus." },
+      { "title": "Neue Geräte aufstellen", "text": "Inneneinheit, Speicher und Außengerät kommen an ihren Platz. Leitungen werden durch die Wand geführt und abgedichtet." },
+      { "title": "Rohre und Strom anschließen", "text": "Die neue Technik wird mit Heizkreis, Warmwasser und Elektrik verbunden. Leitungen im unbeheizten Bereich bekommen eine Dämmung." },
+      { "title": "Spülen, füllen, entlüften", "text": "Der Heizkreis wird gereinigt, mit aufbereitetem Wasser gefüllt und auf Dichtheit geprüft. Schlamm aus alten Rohren kann sonst die neue Anlage beschädigen." },
+      { "title": "In Betrieb nehmen", "text": "Der Fachbetrieb startet die Anlage, prüft alle Funktionen und stellt die Regelung ein. Das Haus wird wieder warm." }
+    ] },
+    { "type": "h3", "text": "Wie lange bleibt es kalt?" },
+    { "type": "p", "text": "Meist ein bis wenige Tage. Im Sommer merken Sie davon vor allem das fehlende Warmwasser. Im Winter helfen elektrische Heizgeräte für einzelne Räume, oder der Betrieb stellt eine provisorische Heizung auf. Klären Sie das, bevor die alte Anlage abgeschaltet wird." },
+
+    { "type": "h2", "id": "uebergabe", "text": "Schritt 6: Einregulieren und übergeben" },
+    { "type": "p", "text": "Eine neue Heizung spart nur dann Energie, wenn sie richtig eingestellt ist. Beim hydraulischen Abgleich bekommt jeder Heizkörper die Wassermenge, die er braucht. Für die Förderung ist der Abgleich bei wassergeführten Heizungen vorgeschrieben. Danach wird die Heizkurve so niedrig gewählt, dass alle Räume gerade noch warm werden." },
+    { "type": "checklist", "title": "Das gehört zur Übergabe", "items": [
+      "Einweisung in Bedienung, Heizkurve und Zeitprogramme",
+      "Protokolle von Inbetriebnahme und hydraulischem Abgleich",
+      "Bedienungsanleitungen und Garantieunterlagen",
+      "Rechnung mit allen förderfähigen Positionen",
+      "Bestätigung nach Durchführung für die KfW",
+      "Termin für die erste Wartung"
+    ] },
+    { "type": "p", "text": "Planen Sie in der ersten Heizperiode einen zweiten Einstelltermin ein. Erst bei Frost zeigt sich, ob einzelne Räume zu kühl bleiben oder die Vorlauftemperatur noch sinken kann. Was später regelmäßig zu prüfen ist, lesen Sie am Beispiel der Wärmepumpe im Artikel [Wärmepumpe: Wartung](/ratgeber/waermepumpe/wartung)." },
+
+    { "type": "h2", "id": "zeitpunkt", "text": "Wann ist der beste Zeitpunkt?" },
+    { "type": "p", "text": "Günstig sind Frühjahr und Sommer, weil ein paar Tage ohne Heizung dann kaum stören. Beginnen Sie mit der Planung im Herbst oder Winter davor. So bleibt genug Zeit für Angebote und Förderantrag. Warten Sie bei einer Anlage, die älter als 20 Jahre ist, nicht auf den Ausfall." },
+    { "type": "h3", "text": "Wenn die Heizung plötzlich ausfällt" },
+    { "type": "p", "text": "Auch im Notfall sollten Sie nicht das erstbeste Gerät kaufen. Fragen Sie zuerst, ob sich die alte Heizung noch einmal reparieren lässt. Gelingt das nicht, überbrückt eine Miet- oder Elektroheizung die Zeit, bis Planung und Förderantrag stehen. Die Miete einer provisorischen Heizung kann die KfW nach einem Defekt für höchstens ein Jahr mitfördern." },
+    { "type": "p", "text": "Wie ein solcher Tausch mit einem Fachbetrieb vor Ort organisiert wird, zeigt unsere Seite [Heizungsmodernisierung](/leistungen/heizung/heizungsmodernisierung)." },
+    { "type": "praxis", "text": null }
+  ],
+  "faq": [
+    { "question": "Wie lange dauert es, eine Heizung zu tauschen?", "answer": "Der Einbau dauert im Einfamilienhaus meist zwei bis fünf Arbeitstage. Mit Planung, Förderantrag und Lieferzeit vergehen einige Wochen bis wenige Monate. Eine Erdwärmepumpe braucht wegen der Bohrung und ihrer Genehmigung länger." },
+    { "question": "Wie lange ist man beim Heizungstausch ohne Heizung?", "answer": "In der Regel ein bis wenige Tage. Die Heizung ist erst aus, wenn der alte Kessel ausgebaut wird, und läuft wieder ab der Inbetriebnahme. Im Winter kann eine provisorische Heizung die Zeit überbrücken." },
+    { "question": "Kann man die Heizung im Winter tauschen?", "answer": "Ja, das geht, braucht aber mehr Vorbereitung. Alle Geräte sollten vor Ort sein, bevor der alte Kessel abgeschaltet wird. Vereinbaren Sie außerdem, wie einzelne Räume warm bleiben." },
+    { "question": "Muss ich vor dem Heizungstausch das Haus dämmen?", "answer": "Nein. Oft reicht es, einzelne Heizkörper zu tauschen und die Anlage gut einzustellen. Steht eine Dämmung ohnehin bald an, sollte sie in die Berechnung der Heizlast einfließen, damit die neue Heizung nicht zu groß wird." },
+    { "question": "Wer kümmert sich um die Entsorgung der alten Heizung?", "answer": "Normalerweise der Heizungsbetrieb. Achten Sie darauf, dass Ausbau und Entsorgung im Angebot stehen, bei einer Ölheizung auch Reinigung und Stilllegung des Tanks. Für den Klimageschwindigkeitsbonus der KfW muss die Altanlage fachgerecht entsorgt sein." },
+    { "question": "Wann darf ich mit dem Einbau beginnen?", "answer": "Mit Förderung frühestens nach dem Antrag bei der KfW. Sicherer ist es, die Zusage abzuwarten, weil Sie bei einem früheren Start das Risiko einer Ablehnung tragen. Ohne Förderung können Sie beginnen, sobald der Betrieb Zeit und Material hat." }
+  ],
+  "sources": [
+    { "title": "KfW: Merkblatt Heizungsförderung für Privatpersonen (458), Stand 09/2026", "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000005131_M_458.pdf", "accessedOn": "2026-12-16" },
+    { "title": "KfW: Technische FAQ zur BEG Einzelmaßnahmen (hydraulischer Abgleich)", "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000004864_BEG_TFAQ_EM.pdf", "accessedOn": "2026-12-16" },
+    { "title": "§ 43 GModG – Einbau einer Heizungsanlage, die mit Gas, Heizöl oder Flüssiggas beschickt wird", "url": "https://www.gesetze-im-internet.de/geg/__43.html", "accessedOn": "2026-12-16" },
+    { "title": "GModG-Infoportal des Bundes", "url": "https://www.gmodg.bund.de/GModG/DE/Home/startseite/GModG_News/GModG_News-node.html", "accessedOn": "2026-12-16" }
+  ],
+  "related": [
+    { "label": "Heizungsförderung", "href": "/foerderung/heizungsfoerderung", "text": "Zuschüsse, Boni und Antrag bei der KfW" },
+    { "label": "Neue Heizung: der große Ratgeber", "href": "/ratgeber/heizung", "text": "Alle Heizsysteme im Vergleich" },
+    { "label": "Wärmepumpe im Altbau", "href": "/ratgeber/waermepumpe/altbau", "text": "Wann sie passt und was zu tun ist" },
+    { "label": "Heizkostenvergleich", "href": "/rechner/heizkostenvergleich", "text": "Systeme über die Nutzungsdauer vergleichen" },
+    { "label": "Heizungsmodernisierung vom Fachbetrieb", "href": "/leistungen/heizung/heizungsmodernisierung", "text": "Beratung, Planung und Einbau" }
+  ],
+  "cta": "heizung-assistent",
+  "disclaimer": true,
+  "noindex": false
+}

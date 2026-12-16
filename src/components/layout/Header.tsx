@@ -12,7 +12,7 @@ import {
 } from "react";
 import type { NavItem, SiteSettings } from "@/lib/data/types";
 import { Icon } from "@/components/ui/Icon";
-import { buttonClass } from "@/components/ui/Button";
+import { buttonClass, iconButton } from "@/components/ui/Button";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { useReducedMotion } from "@/lib/motion/hooks";
 import { ease } from "@/lib/motion/tokens";
@@ -285,8 +285,8 @@ export function Header({
           </nav>
           <button
             type="button"
-            className="justify-self-start rounded-chip p-2 lg:hidden"
-            aria-label="Mobilmenü öffnen und schließen"
+            className={cn(iconButton, "-ml-2.5 justify-self-start lg:hidden")}
+            aria-label="Menü öffnen"
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(true)}
           >
@@ -319,7 +319,8 @@ export function Header({
                 href="/kontakt"
                 className={buttonClass(
                   "primary",
-                  "whitespace-nowrap px-4 py-3 xl:px-5",
+                  "whitespace-nowrap xl:px-5",
+                  "sm",
                 )}
               >
                 Anfrage senden
@@ -327,7 +328,7 @@ export function Header({
             </Magnetic>
             <a
               href={settings.phoneHref}
-              className="rounded-chip p-2 sm:hidden"
+              className={cn(iconButton, "-mr-2.5 sm:hidden")}
               aria-label={`Anrufen: ${settings.phone}`}
             >
               <Icon name="phone" />
@@ -519,7 +520,7 @@ function MegaPanel({ item, reduced }: { item: NavItem; reduced: boolean }) {
           </p>
           <Link
             href="/leistungen/planungshilfen/3d-planer"
-            className={buttonClass("primary", "mt-5 px-5 py-3")}
+            className={buttonClass("primary", "mt-5", "sm")}
           >
             Zum 3D Planer
           </Link>

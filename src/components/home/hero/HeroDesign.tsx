@@ -90,7 +90,7 @@ export function HeroDesign({
       <div className="relative isolate flex flex-col-reverse overflow-hidden bg-ink text-keramik lg:block lg:h-[calc(100svh-17.25rem)] lg:min-h-[35rem] lg:max-h-[46rem]">
         {/* the bathroom photo: framed so the lit stone niche & wooden stool sit right next to the curve,
             tub centered in the right half, courtyard window right, basin edge at far right */}
-        <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
+        <div className="relative aspect-[16/10] overflow-hidden sm:aspect-[16/8] lg:absolute lg:inset-0 lg:aspect-auto">
           <div className={`${s.photo} absolute inset-y-0 right-0 w-[172%] sm:w-[126%] lg:right-[-5%] lg:w-[97%]`}>
             <Img
               image={image}
@@ -105,7 +105,7 @@ export function HeroDesign({
         <HeroPanel id="hero" />
 
         {/* left-side content */}
-        <div className="container-x relative flex h-full items-center py-12 sm:py-16 lg:py-8">
+        <div className="container-x relative flex h-full items-center py-8 sm:py-12 lg:py-8">
           <div className="max-w-[38rem] lg:max-w-[47%]">
             <p {...line(0)} className={`${s.line} flex items-center gap-3.5 text-sm font-medium text-keramik/90 md:text-[0.95rem]`}>
               <span aria-hidden className={`${s.eyebrowBar} h-[3.5px] w-10 bg-signal`} />
@@ -123,15 +123,15 @@ export function HeroDesign({
             <p {...line(1)} className={`${s.line} mt-5 max-w-[29rem] text-base leading-[1.6] text-keramik/85 [hyphens:none] md:text-[1.0625rem]`}>
               {text}
             </p>
-            <div {...line(2)} className={`${s.line} mt-7 flex flex-wrap items-center gap-4`}>
-              <LinkButton href={primary.href} arrow className="rounded-card px-6 py-3.5">
+            <div {...line(2)} className={`${s.line} mt-6 flex flex-wrap items-center gap-3 sm:gap-4`}>
+              <LinkButton href={primary.href} arrow>
                 {primary.label}
               </LinkButton>
-              <LinkButton href={secondary.href} variant="outline-light" arrow className="rounded-card px-6 py-3.5">
+              <LinkButton href={secondary.href} variant="outline-light" arrow>
                 {secondary.label}
               </LinkButton>
             </div>
-            <ul className="mt-9 grid grid-cols-3 sm:flex sm:flex-wrap sm:items-stretch">
+            <ul className="mt-7 grid lg:mt-9 grid-cols-3 sm:flex sm:flex-wrap sm:items-stretch">
               {services.map((sv, i) => (
                 <li key={sv.id} className={`${s.icon} ${i > 0 ? "border-l border-keramik/20" : ""}`} style={{ "--i": i } as CSSProperties}>
                   <Link
@@ -163,8 +163,8 @@ export function HeroDesign({
 
       {/* the numbers band directly underneath */}
       <section aria-label="Axtner in Zahlen" className="bg-white">
-        <div className="container-x py-9 lg:py-10">
-          <dl className="grid grid-cols-2 gap-y-8 lg:grid-cols-4">
+        <div className="container-x py-7 lg:py-9">
+          <dl className="grid grid-cols-2 gap-y-6 lg:grid-cols-4">
             {numbers.map((n, i) => (
               <div
                 key={n.label}

@@ -16,7 +16,7 @@ export function KarriereLaufband({ heading }: { heading: string }) {
 
   return (
     <div>
-      <div className="overflow-hidden py-2">
+      <div className="overflow-hidden">
         <div className={cn(styles.track, paused && styles.paused)}>
           <div className={styles.group}>
             <h2 id="karriere-titel" className={styles.item}>
@@ -45,7 +45,7 @@ export function KarriereLaufband({ heading }: { heading: string }) {
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
-            className="inline-flex min-h-11 items-center gap-2 rounded-chip border border-white/70 px-3 text-sm font-semibold text-white transition-colors duration-(--duration-short) hover:bg-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="inline-flex min-h-11 items-center gap-2 rounded-card border border-white/70 px-3 text-sm font-semibold text-white transition-colors duration-(--duration-short) hover:bg-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             <svg viewBox="0 0 16 16" aria-hidden className="size-3.5 fill-current">
               {paused ? <path d="M4 2.5v11l9-5.5z" /> : <path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z" />}

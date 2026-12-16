@@ -25,7 +25,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
       </main>
       <Footer settings={settings} legal={legalNav} nav={nav} />
       {/* room for the mobile dock, so it never covers the last footer line */}
-      <div aria-hidden className="h-16 bg-kalk md:hidden" />
+      <div aria-hidden className="h-[calc(3.75rem+env(safe-area-inset-bottom))] bg-kalk md:hidden" />
       <SideContactBar settings={settings} />
       <MobileDock phoneHref={settings.phoneHref} phone={settings.phone} />
       <SiteSearch />

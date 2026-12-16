@@ -1,24 +1,8 @@
+import { categoryLabels } from "./catalog-labels";
 import { photoMaterials, photoProducts } from "./catalog-photos";
-import type { BudgetRule, CatalogCategory, PlannerMaterial, Product, RoomType, Style, StylePackage } from "@/lib/data/types";
+import type { BudgetRule, CatalogCategory, PlannerMaterial, Product, StylePackage } from "@/lib/data/types";
 
-export const roomLabels: Record<RoomType, string> = {
-  bad: "Bad",
-  wc: "Gäste-WC",
-  kueche: "Küche",
-  wohnen: "Wohnzimmer",
-  schlafen: "Schlafzimmer",
-  flur: "Flur",
-  kinder: "Kinderzimmer",
-  abstell: "Abstellraum",
-  balkon: "Balkon",
-};
-
-export const styleLabels: Record<Style, string> = {
-  modern: "Modern",
-  natuerlich: "Natürlich",
-  abwechslungsreich: "Abwechslungsreich",
-  klassisch: "Klassisch",
-};
+export { categoryLabels, roomLabels, styleLabels } from "./catalog-labels";
 
 /*
  * Bathroom products come from Axtner's product photos (./catalog-photos.ts, npm run produkte).
@@ -30,23 +14,6 @@ export const styleLabels: Record<Style, string> = {
  * Until the importer runs, these neutral items keep the catalogue and planner usable.
  * Prices are example values (VERIFY / replaced by the import).
  */
-
-export const categoryLabels: Record<CatalogCategory, string> = {
-  badewanne: "Badewannen",
-  dusche: "Duschen & Duschwände",
-  waschtisch: "Waschtische & Unterschränke",
-  armatur: "Armaturen",
-  badmoebel: "Badmöbel",
-  spiegel: "Spiegel & Spiegelschränke",
-  wc: "WCs",
-  bidet: "Bidets & Urinale",
-  heizkoerper: "Heizkörper",
-  accessoire: "Accessoires",
-  moebel: "Möbel",
-  kueche: "Küche",
-  licht: "Licht",
-  deko: "Deko & Bilder",
-};
 
 const white = { id: "weiss", label: "Weiß", color: "#f6f4f0" };
 const oak = { id: "eiche", label: "Eiche", color: "#b88a5a" };

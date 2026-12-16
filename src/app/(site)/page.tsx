@@ -93,7 +93,6 @@ const LEITUNG: Ziel[] = [
   { sel: "#axtner [data-wort]", seite: "l" },
   { sel: "[aria-labelledby=\"story-titel\"] ol", seite: "r" },
   { sel: "#axtner [data-cta]", seite: "l" },
-  { sel: "#karriere-titel", seite: "l" },
   { sel: "#marken-titel", seite: "l" },
   { sel: "#news-titel", seite: "l" },
   { sel: "#faq-titel", seite: "l" },
@@ -207,7 +206,7 @@ export default async function HomePage() {
       )}
 
       <section className="section-y bg-ink text-keramik" aria-labelledby="planer-titel">
-        <div className="container-x grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+        <div className="container-x grid items-center gap-7 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
           <div data-anim="scale">
             <PlanerVorschau />
           </div>
@@ -215,10 +214,10 @@ export default async function HomePage() {
             <h2 id="planer-titel" className="text-h2 font-bold">
               {home.planner.heading}
             </h2>
-            <p className="mt-5 max-w-xl text-lg text-keramik/85">{home.planner.text}</p>
-            <ol data-stagger="up" className="mt-10 border-t border-keramik/20">
+            <p className="mt-3 max-w-xl text-lg text-keramik/85">{home.planner.text}</p>
+            <ol data-stagger="up" className="mt-5 border-t border-keramik/20 lg:mt-7">
               {home.planner.steps.map((st, i) => (
-                <li key={st.title} className="grid grid-cols-[3rem_1fr] gap-x-4 border-b border-keramik/20 py-5">
+                <li key={st.title} className="grid grid-cols-[1.5rem_1fr] gap-x-4 border-b border-keramik/20 py-3.5 lg:grid-cols-[3rem_1fr] lg:py-4">
                   <span aria-hidden className="figure text-2xl text-signal">
                     {i + 1}
                   </span>
@@ -229,7 +228,7 @@ export default async function HomePage() {
                 </li>
               ))}
             </ol>
-            <div className="mt-9">
+            <div className="mt-6">
               <LinkButton href={home.planner.cta.href}>{home.planner.cta.label}</LinkButton>
             </div>
           </div>
@@ -275,8 +274,8 @@ export default async function HomePage() {
 
       {/* ───────── Kapitel 06 Axtner: family business, showrooms, jobs ───────── */}
       <Kapitel id="axtner" nr="06" wort="Axtner" bg="bg-keramik" cta={{ label: "Mehr über uns", href: "/ueber-uns" }}>
-        <section className="bg-keramik pb-12 pt-10 lg:pt-14" aria-labelledby="story-titel">
-          <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+        <section className="bg-keramik pb-8 pt-10 lg:pb-10 lg:pt-14" aria-labelledby="story-titel">
+          <div className="container-x grid gap-6 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
             <div data-anim="up">
               <h2 id="story-titel" className="text-h2 font-bold">
                 {home.story.heading}
@@ -296,7 +295,7 @@ export default async function HomePage() {
                 )}
               </p>
             </div>
-            <ol data-stagger="up" className="grid gap-5 sm:grid-cols-2">
+            <ol data-stagger="up" className="grid gap-3 sm:grid-cols-2 sm:gap-5">
               {milestones.map((m) => (
                 <li key={m.title} className="grid grid-cols-[6.5rem_1fr] items-center gap-5 rounded-card bg-white p-4 ring-1 ring-fuge">
                   {m.image && <Img image={m.image} sizes="6.5rem" className="aspect-square rounded-chip" />}
@@ -317,13 +316,13 @@ export default async function HomePage() {
       {/* ───────── Brands ───────── */}
       <section className="section-y" aria-labelledby="marken-titel">
         <div className="container-x">
-          <div data-stagger="up" className="grid gap-6 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+          <div data-stagger="up" className="grid gap-3 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
             <h2 id="marken-titel" className="text-h2 font-bold">
               {home.partner.heading}
             </h2>
             <p className="measure text-lg text-ink-700 lg:pt-2">{home.partner.text}</p>
           </div>
-          <div data-anim="up" className="mt-12">
+          <div data-anim="up" className="mt-6 lg:mt-8">
             <MarkenListe brands={brands} />
           </div>
         </div>

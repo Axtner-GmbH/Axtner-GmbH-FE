@@ -1,0 +1,117 @@
+{
+  "slug": "foerderung/zuschuss-barrierefreies-bad",
+  "kind": "funding",
+  "cluster": "foerderung",
+  "title": "Zuschuss barrierefreies Bad: Pflegekasse & KfW | Axtner",
+  "description": "So beantragen Sie den Zuschuss der Pflegekasse für den Badumbau: Voraussetzungen, Höhe, Fristen, Musterschreiben und was ohne Pflegegrad möglich ist.",
+  "h1": "Zuschuss für das barrierefreie Bad",
+  "navLabel": "Zuschuss barrierefreies Bad",
+  "eyebrow": "Förderung · Bad",
+  "lead": "Wer einen Pflegegrad hat, kann für den Umbau des Badezimmers einen Zuschuss der Pflegekasse bekommen: {{f:pflege-40}}. Leben mehrere Pflegebedürftige in der Wohnung, sind es {{f:pflege-40-mehrere}}. Stellen Sie den Antrag mit einem Kostenvoranschlag, bevor die Arbeiten beginnen.",
+  "primaryKeyword": "Zuschuss barrierefreies Bad",
+  "secondaryKeywords": ["Pflegekasse Badumbau", "Badumbau Pflegegrad", "wohnumfeldverbessernde Maßnahmen Bad", "KfW 455-B"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-16",
+  "updatedOn": "2026-12-16",
+  "image": { "name": "barrierefrei-beratung", "alt": "Hände messen mit einem Zollstock eine Wand im Badezimmer neben dem Waschtisch aus" },
+  "body": [
+    { "type": "h2", "id": "voraussetzungen", "text": "Wer bekommt den Zuschuss?" },
+    { "type": "p", "text": "Das Pflegeversicherungsgesetz nennt den Badumbau eine „Maßnahme zur Verbesserung des individuellen Wohnumfeldes“. Drei Dinge müssen zusammenkommen:" },
+    { "type": "ul", "items": [
+      "**Ein anerkannter Pflegegrad.** Die Grade 1 bis 5 berechtigen gleichermaßen, schon der niedrigste genügt.",
+      "**Pflege zu Hause.** Der Umbau betrifft die Wohnung, in der die pflegebedürftige Person lebt.",
+      "**Ein klarer Nutzen.** Der Umbau macht die häusliche Pflege erst möglich, erleichtert sie erheblich oder stellt eine möglichst selbstständige Lebensführung wieder her."
+    ] },
+    { "type": "p", "text": "Ob Sie Eigentümer oder Mieter sind, spielt für den Zuschuss keine Rolle, ebenso wenig Ihr Alter. Privat Versicherte wenden sich an ihre private Pflege-Pflichtversicherung. Einen automatischen Anspruch auf den vollen Betrag gibt es nicht: Die Pflegekasse prüft den Einzelfall und hat einen Entscheidungsspielraum." },
+    { "type": "callout", "variant": "info", "title": "Noch kein Pflegegrad?", "text": "Beantragen Sie zuerst bei der Pflegekasse die Feststellung des Pflegegrades. Ohne anerkannten Pflegegrad gibt es diesen Zuschuss nicht. Welche anderen Wege dann bleiben, lesen Sie weiter unten." },
+
+    { "type": "h2", "id": "hoehe", "text": "Wie viel zahlt die Pflegekasse?" },
+    { "type": "p", "text": "Der Zuschuss richtet sich nach den tatsächlichen Kosten und ist je Maßnahme begrenzt. Wohnen mehrere Menschen mit Pflegegrad zusammen, etwa ein Ehepaar, kann jede Person ihren Betrag einbringen." },
+    { "type": "table", "caption": "Höchstbetrag der Pflegekasse je Maßnahme", "head": ["Pflegebedürftige in der Wohnung", "Höchstbetrag zusammen"], "rows": [
+      ["1 Person", "4.180 €"],
+      ["2 Personen", "8.360 €"],
+      ["3 Personen", "12.540 €"],
+      ["4 und mehr Personen", "16.720 €"]
+    ], "note": "Rechtsgrundlage: § 40 Abs. 4 SGB XI, Stand 12/2026. Gezahlt wird höchstens, was der pflegegerechte Umbau kostet." },
+    { "type": "p", "text": "Kostet der Umbau mehr, tragen Sie die Differenz selbst. Ein zweiter Zuschuss ist später möglich, wenn sich die Pflegesituation so verändert hat, dass ein weiterer Umbau nötig wird. Ein Beispiel: Zuerst genügt eine bodengleiche Dusche. Jahre später braucht dieselbe Person einen Rollstuhl, und die Tür muss verbreitert werden." },
+
+    { "type": "h2", "id": "massnahmen", "text": "Welche Arbeiten im Bad kommen infrage?" },
+    { "type": "p", "text": "Das Bundesgesundheitsministerium nennt den pflegegerechten Umbau des Badezimmers und breitere Türen ausdrücklich als Beispiele. Entscheidend ist immer die Begründung für die einzelne Person. Die Tabelle hilft Ihnen, den Bedarf zu beschreiben." },
+    { "type": "table", "caption": "Typische Umbauten und wie sie im Alltag helfen", "head": ["Umbau", "Problem im Alltag", "Nutzen für die Begründung"], "rows": [
+      ["Wanne durch bodengleiche Dusche ersetzen", "Der Wannenrand ist nicht mehr zu überwinden", "Duschen ohne Einstieg, Hilfe von der Seite möglich"],
+      ["Tür verbreitern oder nach außen öffnen lassen", "Rollator oder Rollstuhl passt nicht hindurch", "Das Bad bleibt erreichbar, im Notfall kommt Hilfe hinein"],
+      ["WC höher setzen", "Aufstehen gelingt nur mit fremder Hilfe", "Toilettengang ohne Unterstützung"],
+      ["Waschtisch mit Platz für die Knie", "Waschen im Stehen ist zu anstrengend", "Körperpflege im Sitzen"],
+      ["Feste Haltegriffe und rutschhemmender Boden", "Unsicherer Stand auf nassem Boden", "Geringere Sturzgefahr"]
+    ], "note": "Die Pflegekasse entscheidet im Einzelfall. Eine Zusage lässt sich aus der Tabelle nicht ableiten." },
+    { "type": "p", "text": "Reine Verschönerung zahlt die Pflegekasse nicht. Erneuern Sie im selben Zug das ganze Bad, sollte das Angebot den pflegegerechten Teil gesondert ausweisen. Für die Planung selbst hilft der Artikel [Barrierefreies Bad planen](/ratgeber/bad/barrierefreies-bad-planen) mit allen Maßen. Wie eine ebenerdige Dusche aufgebaut ist, lesen Sie unter [Bodengleiche Dusche](/ratgeber/bad/bodengleiche-dusche)." },
+
+    { "type": "h2", "id": "antrag", "text": "Antrag bei der Pflegekasse in sechs Schritten" },
+    { "type": "steps", "items": [
+      { "title": "Bedarf festhalten", "text": "Notieren Sie, was im Bad nicht mehr allein gelingt und wobei Angehörige oder der Pflegedienst helfen. Fotos vom heutigen Zustand machen die Lage anschaulich." },
+      { "title": "Beraten lassen", "text": "Pflegeberatung und Wohnberatungsstellen kennen die Anforderungen und helfen oft beim Antrag. Ein Fachbetrieb prüft, was baulich möglich ist." },
+      { "title": "Kostenvoranschlag einholen", "text": "Der Betrieb, der die Arbeiten ausführen soll, erstellt ihn. Pflegegerechte Arbeiten stehen darin als eigene Positionen." },
+      { "title": "Antrag stellen", "text": "Schicken Sie Antrag, Begründung und Kostenvoranschlag an die Pflegekasse. Sie ist bei Ihrer Krankenkasse angesiedelt." },
+      { "title": "Entscheidung abwarten", "text": "Die Kasse muss innerhalb von {{f:pflege-40-frist}} entscheiden. Wird eine Pflegefachperson oder der Medizinische Dienst beteiligt, sind es {{f:pflege-40-frist-md}}." },
+      { "title": "Umbauen und abrechnen", "text": "Nach der Bewilligung beginnen die Arbeiten. Danach reichen Sie die Rechnung ein, so wie es im Bescheid beschrieben ist." }
+    ] },
+    { "type": "callout", "variant": "warn", "title": "Erst beantragen, dann bauen", "text": "Das Bundesgesundheitsministerium rät, den Umbau vor Baubeginn zu beantragen und einen Kostenvoranschlag des ausführenden Betriebs beizulegen. Warten Sie auch die Bewilligung ab. Sonst riskieren Sie, auf den Kosten sitzen zu bleiben." },
+    { "type": "p", "text": "Meldet sich die Kasse innerhalb der Frist nicht und nennt auch keinen hinreichenden Grund für die Verzögerung, gilt der Zuschuss nach dem Gesetz als genehmigt. Bewahren Sie deshalb einen Nachweis auf, wann der Antrag eingegangen ist." },
+
+    { "type": "h3", "text": "Musterschreiben für den Antrag" },
+    { "type": "p", "text": "Viele Pflegekassen haben ein eigenes Formular. Gibt es keines, genügt ein kurzer Brief. Passen Sie diesen Text an Ihre Situation an:" },
+    { "type": "callout", "variant": "info", "title": "Antrag auf Zuschuss nach § 40 Abs. 4 SGB XI", "text": "„Ich habe Pflegegrad (Zahl) und lebe in meiner eigenen Wohnung. Das Badezimmer kann ich nicht mehr sicher nutzen, weil (Grund, zum Beispiel: ich den Wannenrand nicht mehr überwinden kann). Ich beantrage deshalb einen Zuschuss für folgenden Umbau: (Maßnahme). Dadurch kann ich mich wieder weitgehend selbstständig waschen, und meine Pflegeperson wird entlastet. Den Kostenvoranschlag des ausführenden Betriebs und Fotos füge ich bei. Bitte bestätigen Sie mir den Eingang dieses Antrags schriftlich.“" },
+
+    { "type": "checklist", "title": "Diese Unterlagen gehören in den Umschlag", "items": [
+      "Antrag mit Name, Versichertennummer und Pflegegrad",
+      "Begründung, was der Umbau im Alltag verändert",
+      "Kostenvoranschlag mit getrennten Positionen",
+      "Fotos oder eine einfache Skizze des Bades",
+      "bei Mietwohnungen die schriftliche Zustimmung des Vermieters"
+    ] },
+
+    { "type": "h2", "id": "abgelehnt", "text": "Was tun, wenn die Pflegekasse ablehnt?" },
+    { "type": "p", "text": "Lesen Sie zuerst die Begründung. Oft fehlt der Zusammenhang zwischen dem Umbau und der Pflegesituation, oder der Kostenvoranschlag enthält Arbeiten, die mit der Pflege nichts zu tun haben. Sie können gegen den Bescheid Widerspruch einlegen. Die Frist dafür steht im Bescheid. Eine Stellungnahme des Pflegedienstes oder der Hausarztpraxis kann die Begründung stützen." },
+
+    { "type": "h2", "id": "ohne-pflegegrad", "text": "Welche Förderung gibt es ohne Pflegegrad?" },
+    { "type": "p", "text": "Wer vorsorglich umbaut, bekommt kein Geld von der Pflegekasse. Infrage kommt die KfW, dort ist zurzeit aber nur der Kredit verfügbar." },
+    { "type": "programs", "ids": ["kfw-159", "kfw-455b"] },
+    { "type": "p", "text": "Den Kredit können Sie auch neben dem Zuschuss der Pflegekasse nutzen, allerdings nicht für dieselbe Maßnahme. Bezuschusst die Pflegekasse das Bad, kann der Kredit zum Beispiel einen Treppenlift finanzieren. Beim Umbau müssen Sie die technischen Mindestanforderungen der KfW einhalten. Geben Sie diese dem Fachbetrieb deshalb schon für das Angebot mit." },
+    { "type": "p", "text": "Welche Wege es für ein Bad ohne Bezug zu Pflege oder Barrieren gibt, erklärt die Seite [Förderung für die Badsanierung](/foerderung/foerderung-badsanierung). Alle Programme im Vergleich zeigt der Überblick [Förderung für Heizung und Bad](/foerderung)." },
+
+    { "type": "h2", "id": "mietwohnung", "text": "Umbau in der Mietwohnung" },
+    { "type": "p", "text": "Als Mieter brauchen Sie für den Umbau die Erlaubnis des Vermieters. Das Gesetz stärkt Ihnen dabei den Rücken: Nach § 554 BGB können Mieter verlangen, dass der Vermieter bauliche Veränderungen erlaubt, die dem Gebrauch durch Menschen mit Behinderungen dienen. Ablehnen darf er nur, wenn ihm die Veränderung auch unter Würdigung Ihrer Interessen nicht zuzumuten ist." },
+    { "type": "p", "text": "Halten Sie schriftlich fest, was umgebaut wird und ob Sie das Bad beim Auszug zurückbauen müssen. So vermeiden Sie Streit über die Kaution. Wie ein Umbau vom ersten Aufmaß bis zur fertigen Dusche abläuft, beschreibt unsere Seite [Barrierefreies Bad](/leistungen/bad/barrierefreies-bad)." },
+    { "type": "praxis", "text": null }
+  ],
+  "faq": [
+    { "question": "Welcher Pflegegrad ist für den Badumbau nötig?", "answer": "Pflegegrad 1 reicht aus. Der Höchstbetrag ist bei allen Pflegegraden gleich: {{f:pflege-40}}. Entscheidend ist, dass der Umbau die Pflege zu Hause erleichtert oder mehr Selbstständigkeit ermöglicht." },
+    { "question": "Wie lange dauert die Entscheidung der Pflegekasse?", "answer": "Das Gesetz gibt der Pflegekasse {{f:pflege-40-frist}} ab Eingang des Antrags. Wird eine Pflegefachperson oder der Medizinische Dienst beteiligt, verlängert sich die Frist auf {{f:pflege-40-frist-md}}. Kann sie die Frist nicht einhalten, muss sie das rechtzeitig schriftlich begründen." },
+    { "question": "Bekommen Ehepaare den Zuschuss doppelt?", "answer": "Ja, wenn beide einen Pflegegrad haben und zusammen wohnen. Dann sind für eine gemeinsame Maßnahme bis zu 8.360 € möglich. Ab vier Pflegebedürftigen ist der Betrag auf 16.720 € begrenzt." },
+    { "question": "Kann ich den Zuschuss ein zweites Mal bekommen?", "answer": "Ja, wenn sich die Pflegesituation so verändert hat, dass ein weiterer Umbau nötig wird. Beschreiben Sie im neuen Antrag, was sich seit dem ersten Umbau geändert hat." },
+    { "question": "Kann ich den Antrag noch nach dem Umbau stellen?", "answer": "Verlassen Sie sich nicht darauf. Das Bundesgesundheitsministerium rät, die Finanzierung vor Baubeginn zu beantragen. Ist der Umbau dringend, sprechen Sie die Pflegekasse an, bevor der Betrieb beginnt." },
+    { "question": "Gibt es den KfW-Zuschuss 455-B noch?", "answer": "Derzeit nicht, die Mittel für 2026 sind ausgeschöpft. Stellt der Bund 2027 neues Geld bereit, sind laut KfW wieder Anträge möglich. Voraussetzung ist dann, dass Sie mit dem Umbau noch nicht begonnen haben." },
+    { "question": "Kann ich den Rest der Kosten von der Steuer absetzen?", "answer": "Für Maßnahmen, die ein steuerfreier Zuschuss fördert, schließt das Gesetz den Steuerbonus nach § 35a EStG aus. Andere Arbeiten im selben Bad können Sie geltend machen, wenn sie getrennt abgerechnet sind. Im Zweifel hilft Ihre Steuerberatung." }
+  ],
+  "sources": [
+    { "title": "§ 40 SGB XI – Pflegehilfsmittel und wohnumfeldverbessernde Maßnahmen", "url": "https://www.gesetze-im-internet.de/sgb_11/__40.html", "accessedOn": "2026-12-16" },
+    { "title": "Bundesgesundheitsministerium: Zuschüsse zur Wohnungsanpassung", "url": "https://www.bundesgesundheitsministerium.de/pflege-zu-hause/zuschuesse-zur-wohnungsanpassung", "accessedOn": "2026-12-16" },
+    { "title": "Bundesgesundheitsministerium: Ratgeber Demenz (Abschnitt zum Umbau der Wohnung)", "url": "https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/5_Publikationen/Pflege/Broschueren/BMG_Ratgeber_Demenz_bf.pdf", "accessedOn": "2026-12-16" },
+    { "title": "KfW: Altersgerecht Umbauen – Kredit (159)", "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Altersgerecht-Umbauen-(159)/", "accessedOn": "2026-12-16" },
+    { "title": "KfW: Barrierereduzierung – Investitionszuschuss (455-B)", "url": "https://www.kfw.de/455-b", "accessedOn": "2026-12-16" },
+    { "title": "§ 554 BGB – Barrierereduzierung, E-Mobilität, Einbruchsschutz", "url": "https://www.gesetze-im-internet.de/bgb/__554.html", "accessedOn": "2026-12-16" },
+    { "title": "§ 35a EStG – Steuerermäßigung für Handwerkerleistungen", "url": "https://www.gesetze-im-internet.de/estg/__35a.html", "accessedOn": "2026-12-16" }
+  ],
+  "related": [
+    { "label": "Barrierefreies Bad planen", "href": "/ratgeber/bad/barrierefreies-bad-planen", "text": "Maße und Bewegungsflächen nach DIN 18040-2" },
+    { "label": "Bodengleiche Dusche", "href": "/ratgeber/bad/bodengleiche-dusche", "text": "Aufbau, Gefälle und Abdichtung" },
+    { "label": "Badewanne oder Dusche?", "href": "/ratgeber/bad/badewanne-oder-dusche", "text": "Entscheidungshilfe für Ihr Bad" },
+    { "label": "Bad-Budgetkalkulator", "href": "/leistungen/planungshilfen/bad-budgetkalkulator", "text": "Eigenanteil realistisch einschätzen" },
+    { "label": "Barrierefreies Bad vom Fachbetrieb", "href": "/leistungen/bad/barrierefreies-bad", "text": "Beratung, Aufmaß und Umbau" }
+  ],
+  "cta": "3d-planer",
+  "disclaimer": true,
+  "noindex": false
+}

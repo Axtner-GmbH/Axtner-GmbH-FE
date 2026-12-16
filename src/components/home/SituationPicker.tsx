@@ -5,6 +5,7 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import type { HomeContent } from "@/content/home";
 import type { OpeningHours } from "@/lib/data/types";
 import { OpenStatus } from "@/components/layout/OpenStatus";
+import { buttonClass } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Img } from "@/components/ui/Img";
 import { cn } from "@/lib/utils";
@@ -16,7 +17,7 @@ import { cn } from "@/lib/utils";
  * Right (desktop): a large photo stage. Switching fills the new photo in from the bottom, like water rising, and
  * the caption says what happens next and carries the button. The urgent case turns the stage dark with the phone
  * number and the live opening status.
- * Every row is a real link, so the section works without JS; phones get rows with a small photo and the next step.
+ * Every row is a real link, so the section works without JS; phones get compact rows with a small photo and the action.
  */
 const LINE = { wasser: "var(--color-wasser)", waerme: "var(--color-kupfer)", beide: "var(--color-eiche)", signal: "var(--color-signal)" } as const;
 
@@ -52,7 +53,7 @@ export function SituationPicker({
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
       <div>
         {children}
-        <ul className="relative mt-8 md:mt-10">
+        <ul className="relative mt-5 md:mt-8">
           {/* the pipe: one quiet line through all rows; the active row lights its own segment */}
           <span aria-hidden className="absolute inset-y-0 left-0 hidden w-[3px] rounded-full bg-fuge lg:block" />
           {items.map((it, i) => {
@@ -70,20 +71,20 @@ export function SituationPicker({
                   href={href(it)}
                   onMouseEnter={() => pick(i)}
                   onFocus={() => pick(i)}
-                  className="group grid grid-cols-[1fr_5.5rem] items-center gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:grid-cols-[1fr_auto] lg:pl-8"
+                  className="group grid grid-cols-[1fr_4.5rem] items-center gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:grid-cols-[1fr_auto] lg:py-4 lg:pl-8"
                 >
                   <span>
                     <span
                       className={cn(
-                        "block text-xl font-bold leading-tight transition-colors duration-(--duration-short) md:text-2xl lg:text-[1.75rem]",
+                        "block text-lg font-bold leading-tight transition-colors duration-(--duration-short) md:text-2xl lg:text-[1.75rem]",
                         it.phone ? (on ? "text-signal-700" : "text-signal-700 lg:text-signal-700/80") : on ? "text-ink" : "text-ink lg:text-ink/60",
                       )}
                     >
                       {it.text}
                     </span>
-                    {/* phones: the next step and the action under the title */}
-                    <span className="mt-1.5 block text-sm text-ink-700 lg:hidden">{it.next}</span>
-                    <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold lg:hidden">
+                    {/* below lg: the action under the title (tablets also say what happens next) */}
+                    <span className="mt-1.5 hidden text-sm text-ink-700 md:block lg:hidden">{it.next}</span>
+                    <span className="mt-1.5 inline-flex items-center gap-2 text-sm font-semibold lg:hidden">
                       {it.phone ? (
                         <>
                           <Icon name="phone" className="size-4 text-signal" /> {phone}
@@ -119,7 +120,7 @@ export function SituationPicker({
       </div>
 
       {/* the stage (desktop only; the rows above carry the same links and texts) */}
-      <div className="relative hidden min-h-[36rem] overflow-hidden rounded-card bg-kalk lg:block">
+      <div className="relative hidden min-h-[31rem] overflow-hidden rounded-card bg-kalk lg:block">
         {items.map((it, i) => {
           const on = i === active;
           const was = i === prev;
@@ -169,14 +170,11 @@ export function SituationPicker({
           <Link
             href={href(current)}
             tabIndex={-1}
-            className={cn(
-              "group mt-5 inline-flex items-center gap-3 rounded-full px-5 py-3 text-sm font-semibold text-white transition-colors duration-(--duration-short)",
-              current.phone ? "bg-signal hover:bg-signal-700" : "bg-ink hover:bg-ink-800",
-            )}
+            className={buttonClass(current.phone ? "primary" : "dark", "mt-4", "sm")}
           >
             {current.phone && <Icon name="phone" className="size-4" />}
             {current.action}
-            {!current.phone && <Arrow className="size-4 transition-transform duration-(--duration-short) group-hover:translate-x-1" />}
+            {!current.phone && <Arrow className="size-4 transition-transform duration-(--duration-short) group-hover/btn:translate-x-1" />}
           </Link>
         </div>
       </div>

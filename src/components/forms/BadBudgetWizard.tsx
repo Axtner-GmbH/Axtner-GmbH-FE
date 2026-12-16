@@ -8,7 +8,6 @@ import { estimate } from "@/lib/bad-budget";
 import type { BudgetRule } from "@/lib/data/types";
 import { badSchema, badSteps, type BadValues, type HeizungValues } from "@/lib/validation/forms";
 import { Counter } from "@/components/motion/Counter";
-import { formatEuro } from "@/lib/utils";
 import { spring } from "@/lib/motion/tokens";
 import { Celebration } from "./Celebration";
 import { ContactStep, preventEarlySubmit } from "./ContactStep";
@@ -63,7 +62,8 @@ export function BadBudgetWizard({ rules }: { rules: BudgetRule[] }) {
         onNext={next}
         isLast={isLast}
         pending={pending}
-        labels={{ next: step === resultStep ? "Unverbindlich anfragen" : undefined }}
+        danach={["Ihr Preisrahmen", "Ihre Kontaktdaten"]}
+        labels={{ next: step === resultStep ? "Unverbindlich anfragen" : undefined, submit: "Bad anfragen" }}
       >
         {step < questionKeys.length && (
           <Controller
@@ -91,7 +91,7 @@ export function BadBudgetWizard({ rules }: { rules: BudgetRule[] }) {
         )}
         {step === resultStep && (
           <div aria-live="polite">
-            <h3 className="text-h3 font-bold">Ihr geschätzter Preisrahmen</h3>
+            <h3 className="text-h3 font-bold">Ihr Preisrahmen zur Orientierung</h3>
             {range ? (
               <>
                 <motion.p
@@ -107,12 +107,12 @@ export function BadBudgetWizard({ rules }: { rules: BudgetRule[] }) {
                   {values.anzahl === "mehrere" ? "für ca. zwei Bäder" : "für ein Bad"}. Inklusive Montage, unverbindliche Schätzung (brutto).
                 </p>
                 <p className="mt-6 rounded-card border-l-4 border-eiche bg-kalk p-4 text-sm text-ink-700">
-                  Den genauen Preis ermitteln wir nach einem Termin vor Ort. Senden Sie uns Ihre Anfrage – wir melden uns mit einem
-                  konkreten Angebot zwischen {formatEuro(range.min)} und {formatEuro(range.max)}.
+                  Der Rahmen hilft Ihnen bei der Planung, er ist kein Angebot. Was Ihr Bad wirklich kostet, hängt von Leitungen, Anschlüssen und
+                  Untergrund ab. Das sehen wir uns bei Ihnen vor Ort an; danach erhalten Sie ein verbindliches Angebot.
                 </p>
               </>
             ) : (
-              <p className="mt-6 text-schiefer">Für diese Kombination erstellen wir Ihnen gerne ein individuelles Angebot.</p>
+              <p className="mt-6 text-schiefer">Für diese Kombination haben wir keinen Orientierungswert hinterlegt. Schicken Sie uns Ihre Angaben, dann sehen wir uns Ihr Bad an und nennen Ihnen den Preis im Angebot.</p>
             )}
           </div>
         )}

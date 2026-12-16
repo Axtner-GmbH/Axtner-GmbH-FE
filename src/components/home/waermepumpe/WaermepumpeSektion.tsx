@@ -34,25 +34,25 @@ export async function WaermepumpeSektion() {
   return (
     <section aria-labelledby="wp-titel" className="section-y bg-ink text-keramik">
       <div className="container-x">
-        <div data-stagger="up" className="grid gap-6 lg:grid-cols-12 lg:gap-12">
+        <div data-stagger="up" className="grid gap-3 lg:grid-cols-12 lg:gap-12">
           <h2 id="wp-titel" className="text-h2 font-bold lg:col-span-6">
             Aus kalter Außenluft wird warmes Heizwasser
           </h2>
-          <p className="measure text-lead text-keramik/80 lg:col-span-6 lg:pt-2">
+          <p className="measure text-lg text-keramik/80 lg:col-span-6 lg:pt-2">
             Eine Wärmepumpe holt Wärme aus Luft, Erde oder Wasser und hebt sie auf die Temperatur Ihrer Heizung. Stellen Sie Ihren Wintertag ein und sehen
             Sie, wie viel sie dafür leisten muss.
           </p>
         </div>
 
-        <div data-anim="scale" className="mt-12 lg:mt-16">{stationen.length === 4 && <WaermepumpeBuehne stationen={stationen} schluss={schluss} />}</div>
+        <div data-anim="scale" className="mt-6 lg:mt-10">{stationen.length === 4 && <WaermepumpeBuehne stationen={stationen} schluss={schluss} />}</div>
 
         {/* what comes next: fit, process, action */}
-        <div data-stagger="up" className="mt-16 grid gap-12 border-t border-keramik/20 pt-12 lg:mt-20 lg:grid-cols-12 lg:gap-12">
+        <div data-stagger="up" className="mt-8 grid gap-8 border-t border-keramik/20 pt-8 lg:mt-10 lg:grid-cols-12 lg:gap-12 lg:pt-10">
           {punkte.length > 0 && (
             <div className="lg:col-span-4">
               <h3 className="text-h3 font-bold">Passt sie zu Ihrem Haus?</h3>
               <p className="mt-2 text-keramik/75">Das prüfen wir mit Ihnen vor Ort:</p>
-              <ul className="mt-4 grid gap-3">
+              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 lg:grid-cols-1 lg:gap-3">
                 {punkte.map((p) => (
                   <li key={p} className="flex items-center gap-3">
                     <svg viewBox="0 0 16 16" aria-hidden className="size-4 shrink-0 text-signal" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
@@ -74,10 +74,10 @@ export async function WaermepumpeSektion() {
           {ablauf.length > 0 && (
             <div className="lg:col-span-5">
               <h3 className="text-h3 font-bold">So bauen wir sie ein</h3>
-              <ol className="mt-4 border-l-2 border-signal/60">
+              <ol className="mt-3 border-l-2 border-signal/60">
                 {ablauf.map((s, i) => (
-                  <li key={s.title} className="relative grid grid-cols-[1fr_auto] gap-4 py-2.5 pl-6">
-                    <span aria-hidden className="absolute -left-[7px] top-[1.05rem] size-3 rounded-full bg-signal" />
+                  <li key={s.title} className="relative grid grid-cols-[1fr_auto] gap-4 py-2 pl-6">
+                    <span aria-hidden className="absolute -left-[7px] top-[0.85rem] size-3 rounded-full bg-signal" />
                     <span>
                       <span className="mr-2 tabular-nums text-keramik/60">{i + 1}.</span>
                       {s.title}
@@ -91,17 +91,17 @@ export async function WaermepumpeSektion() {
 
           <div className="lg:col-span-3">
             <h3 className="text-h3 font-bold">Ihr nächster Schritt</h3>
-            <div className="mt-5 grid gap-3">
-              <LinkButton href="/leistungen/planungshilfen/heizungsanfrage-assistent" arrow className="justify-center rounded-card px-6 py-3.5">
+            <div className="mt-4 grid gap-3">
+              <LinkButton href="/leistungen/planungshilfen/heizungsanfrage-assistent" arrow className="w-full">
                 Wärmepumpe anfragen
               </LinkButton>
-              <LinkButton href="/rechner/waermepumpe-kosten" variant="outline-light" className="justify-center rounded-card px-6 py-3.5">
+              <LinkButton href="/rechner/waermepumpe-kosten" variant="outline-light" className="w-full">
                 Kosten berechnen
               </LinkButton>
-              <Link href="/leistungen/heizung/waermepumpe" className="mt-2 font-semibold underline decoration-signal decoration-2 underline-offset-[6px]">
+              <Link href="/leistungen/heizung/waermepumpe" className="inline-flex min-h-11 items-center font-semibold underline decoration-signal decoration-2 underline-offset-[6px]">
                 Wärmepumpe vom Fachbetrieb
               </Link>
-              <Link href="/leistungen/heizung/foerderung-heizung" className="font-semibold underline decoration-signal decoration-2 underline-offset-[6px]">
+              <Link href="/leistungen/heizung/foerderung-heizung" className="-mt-2 inline-flex min-h-11 items-center font-semibold underline decoration-signal decoration-2 underline-offset-[6px]">
                 Förderung für die Wärmepumpe
               </Link>
             </div>
@@ -109,14 +109,14 @@ export async function WaermepumpeSektion() {
         </div>
 
         {guides.length > 0 && (
-          <div className="mt-16 lg:mt-20">
-            <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="mt-8 lg:mt-12">
+            <div className="flex flex-wrap items-center justify-between gap-x-4">
               <h3 className="text-h3 font-bold">Weiterlesen im Wärmepumpen-Ratgeber</h3>
-              <Link href="/ratgeber/waermepumpe" className="font-semibold underline decoration-signal decoration-2 underline-offset-[6px]">
+              <Link href="/ratgeber/waermepumpe" className="inline-flex min-h-11 items-center font-semibold underline decoration-signal decoration-2 underline-offset-[6px]">
                 Alle Artikel zur Wärmepumpe
               </Link>
             </div>
-            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="wisch mt-3 [--wisch:68%] md:mt-5 md:grid md:grid-cols-4 md:gap-5">
               {guides.map((g) => (
                 <li key={g.href}>
                   <Link href={g.href} className="lift group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-keramik">
@@ -126,7 +126,7 @@ export async function WaermepumpeSektion() {
                       className="aspect-[4/3] rounded-card"
                       imgClassName="transition-transform duration-(--duration-scene) ease-(--ease-settle) group-hover:scale-105 motion-reduce:transition-none"
                     />
-                    <p className="mt-3 text-sm text-keramik/60">{g.label}</p>
+                    <p className="mt-3 text-sm text-keramik/70">{g.label}</p>
                     <p className="mt-1 font-bold leading-snug underline decoration-transparent underline-offset-4 group-hover:decoration-current">{g.title}</p>
                   </Link>
                 </li>

@@ -2,22 +2,31 @@
 
 import { useMemo, useState } from "react";
 import { planIssues, suggestOpening, type PlanIssue } from "@/lib/planner/rooms";
-import { usePlanner } from "@/lib/planner/store";
+import { usedFloors } from "@/lib/planner/floors";
+import { currentFloorPlan, usePlanner } from "@/lib/planner/store";
 import { cn } from "@/lib/utils";
 
-/** Open points of the plan (missing doors/windows, furniture in front of them) with their fixes. */
-export function usePlanIssues() {
+export type FloorIssue = PlanIssue & { level: number };
+
+/** Open points of the plan on all storeys (missing doors/windows, furniture in front of them) with their fixes. */
+export function usePlanIssues(): FloorIssue[] {
   const plan = usePlanner((s) => s.plan);
   const productMap = usePlanner((s) => s.productMap);
-  return useMemo(() => (plan ? planIssues(plan, productMap) : []), [plan, productMap]);
+  return useMemo(() => {
+    if (!plan) return [];
+    const floors = usedFloors(plan);
+    return floors.flatMap(({ name, level, view }) => planIssues(view, productMap).map((i) => ({ ...i, level, text: floors.length > 1 ? `${name}, ${i.text}` : i.text })));
+  }, [plan, productMap]);
 }
 
 /** Sets a door or window where it makes sense; the visitor can drag it afterwards. */
-function autoPlace(issue: PlanIssue) {
+function autoPlace(issue: FloorIssue) {
   const s = usePlanner.getState();
-  const room = s.plan?.rooms.find((r) => r.id === issue.roomId);
-  if (!s.plan || !room || issue.kind === "blocked") return false;
-  const o = suggestOpening(s.plan, room, issue.kind, s.productMap);
+  s.setLevel(issue.level);
+  const plan = currentFloorPlan();
+  const room = plan?.rooms.find((r) => r.id === issue.roomId);
+  if (!plan || !room || issue.kind === "blocked") return false;
+  const o = suggestOpening(plan, room, issue.kind, s.productMap);
   if (!o) return false;
   s.addOpening(o);
   s.setViewRoom(room.id);
@@ -25,8 +34,9 @@ function autoPlace(issue: PlanIssue) {
 }
 
 /** Opens the 3D view with the door/window "in hand": the next click on a wall places it. */
-function placeByHand(issue: PlanIssue) {
+function placeByHand(issue: FloorIssue) {
   const s = usePlanner.getState();
+  s.setLevel(issue.level);
   if (s.step === "kontakt" || s.step === "grundriss") s.setStep("ausbau");
   s.setView("3d");
   s.setCamera("orbit");
@@ -35,9 +45,9 @@ function placeByHand(issue: PlanIssue) {
   else s.setPlacing({ kind: issue.kind });
 }
 
-export function IssueList({ issues }: { issues: PlanIssue[] }) {
+export function IssueList({ issues }: { issues: FloorIssue[] }) {
   const [failed, setFailed] = useState<string | null>(null);
-  const btn = "rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors";
+  const btn = "min-h-11 rounded-lg px-3 py-1.5 lg:min-h-9 text-xs font-bold transition-colors";
   return (
     <ul className="space-y-3">
       {issues.map((i) => (
@@ -57,7 +67,10 @@ export function IssueList({ issues }: { issues: PlanIssue[] }) {
                   Selbst setzen
                 </button>
                 {i.kind === "window" && (
-                  <button type="button" className={cn(btn, "hover:bg-stone-100")} onClick={() => usePlanner.getState().updateRoom(i.roomId, { noWindow: true })}>
+                  <button type="button" className={cn(btn, "hover:bg-stone-100")} onClick={() => {
+                      usePlanner.getState().setLevel(i.level);
+                      usePlanner.getState().updateRoom(i.roomId, { noWindow: true });
+                    }}>
                     Raum ohne Fenster
                   </button>
                 )}
@@ -84,7 +97,7 @@ export function PlanChecks() {
   if (!issues.length || placing || presenting) return null;
   return (
     <div className="absolute right-3 top-3 z-20 w-72 max-w-[calc(100%-1.5rem)]">
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="ml-auto flex h-10 items-center gap-2 rounded-card bg-paper px-3.5 text-sm font-bold shadow-lg">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="ml-auto flex h-11 items-center gap-2 rounded-card bg-paper px-3.5 text-sm font-bold shadow-lg">
         <span className="grid size-5 place-items-center rounded-full bg-red text-[11px] text-paper">{issues.length}</span>
         {issues.length === 1 ? "Offener Punkt" : "Offene Punkte"}
       </button>

@@ -8,11 +8,17 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { useReducedMotion } from "@/lib/motion/hooks";
 import { planBounds, pointInPolygon, type Pt } from "@/lib/planner/geometry";
 import type { Plan } from "@/lib/planner/schema";
-import { bestShots, interiorPoint } from "@/lib/planner/shapes";
+import { bestShots } from "@/lib/planner/shapes";
 import { usePlanner } from "@/lib/planner/store";
-import { focusTarget, type CameraMode } from "./shared";
+import { barriers, EYE, eyeShot, walkStep } from "@/lib/planner/view";
+import { focusTarget, walkStick, type CameraMode } from "./shared";
 
-const EYE = 1.6;
+/** Vertical field of view: wider on upright phone screens, so a small room still fits. */
+const fovFor = (aspect: number) => (aspect < 1 ? 76 : aspect < 1.3 ? 68 : 62);
+const move = new THREE.Vector3();
+const fwd = new THREE.Vector3();
+const side = new THREE.Vector3();
+const UP = new THREE.Vector3(0, 1, 0);
 
 /* ───────── camera rigs ───────── */
 /** Mouse-look in walk mode: radians per pixel dragged (smaller = the view turns less per mouse movement). */
@@ -34,14 +40,17 @@ export function CameraRig({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMo
     t: number;
   } | null>(null);
   const keys = useRef(new Set<string>());
-  const look = useRef({ yaw: 0, pitch: 0, dragging: false, x: 0, y: 0 });
+  const look = useRef({ yaw: 0, pitch: 0, pointer: -1, x: 0, y: 0 });
+  const productMap = usePlanner((s) => s.productMap);
+  const solid = useMemo(() => (mode === "walk" ? barriers(plan, productMap) : null), [mode, plan, productMap]);
 
   const skipFly = useRef(false);
   const lastKey = useRef("");
+  const started = useRef(false);
 
   // Target positions per mode
   useEffect(() => {
-    const key = `${mode}|${plan.id}|${presenting}|${reframe}`;
+    const key = `${mode}|${plan.id}|${usePlanner.getState().level}|${presenting}|${reframe}`;
     const roomOnly = lastKey.current === key;
     lastKey.current = key;
     // the visitor moved into another room on their own: do not pull the camera back
@@ -51,21 +60,23 @@ export function CameraRig({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMo
     }
     const camera = get().camera;
     const firstRoom = plan.rooms.find((r) => r.id === usePlanner.getState().viewRoom) ?? plan.rooms[0];
-    (camera as THREE.PerspectiveCamera).fov = mode === "dollhouse" ? 38 : 58;
+    const aspect = get().size.width / Math.max(1, get().size.height);
+    const fov = mode === "dollhouse" ? 38 : presenting ? 58 : fovFor(aspect);
+    (camera as THREE.PerspectiveCamera).fov = fov;
     camera.updateProjectionMatrix();
     invalidate();
-    const c = firstRoom ? interiorPoint(firstRoom) : [center.x * 1000, center.z * 1000];
     if (presenting && mode === "orbit") {
       fly.current = null;
       return;
     }
+    // eye level: a person standing in the room, facing the side with the most to see
+    const wide = 2 * Math.atan(Math.tan((fov * Math.PI) / 360) * aspect);
+    const shot = firstRoom && mode !== "dollhouse" ? eyeShot(plan, firstRoom, usePlanner.getState().productMap, wide) : null;
     if (mode === "walk") {
-      camera.position.set(c[0] / 1000, EYE, c[1] / 1000);
-      const shot = firstRoom && bestShots(plan, firstRoom, usePlanner.getState().productMap)[0];
+      if (shot) camera.position.set(shot.from[0] / 1000, EYE, shot.from[1] / 1000);
+      else camera.position.set(center.x, EYE, center.z);
       look.current.yaw = shot ? Math.atan2(-(shot.to[0] - shot.from[0]), -(shot.to[1] - shot.from[1])) : 0;
-      look.current.pitch = -0.14;
-      (camera as THREE.PerspectiveCamera).fov = 68;
-      camera.updateProjectionMatrix();
+      look.current.pitch = -0.12;
       return;
     }
     let to: THREE.Vector3;
@@ -74,21 +85,21 @@ export function CameraRig({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMo
       target.y = 0.6;
       to = new THREE.Vector3(center.x + span * 0.85, span * 1.5 + 2.2, center.z + span * 1.15);
     } else {
-      const shot = firstRoom && bestShots(plan, firstRoom, usePlanner.getState().productMap)[0];
-      to = shot ? new THREE.Vector3(shot.from[0] / 1000, 1.5, shot.from[1] / 1000) : new THREE.Vector3(b.minX / 1000, EYE, b.minY / 1000);
-      target = new THREE.Vector3((shot?.to[0] ?? c[0]) / 1000, 1.05, (shot?.to[1] ?? c[1]) / 1000);
+      to = new THREE.Vector3(shot ? shot.from[0] / 1000 : center.x, EYE, shot ? shot.from[1] / 1000 : center.z);
+      // the point the view turns around lies close in front of the eyes, so turning the view stays in the room
+      const ahead = shot ? Math.hypot(shot.to[0] - shot.from[0], shot.to[1] - shot.from[1]) / 1000 : 1;
+      const reach = Math.min(1.1, ahead * 0.5) / Math.max(0.001, ahead);
+      target = shot ? new THREE.Vector3(to.x + (shot.to[0] / 1000 - to.x) * reach, EYE - 0.16 * Math.min(1.1, ahead * 0.5), to.z + (shot.to[1] / 1000 - to.z) * reach) : new THREE.Vector3(to.x, EYE - 0.1, to.z - 1);
     }
     controls.current?.target.copy(target);
-    if (reduced) {
+    const first = !started.current;
+    started.current = true;
+    // the first picture is there at once; later changes travel
+    if (reduced || (first && mode === "orbit")) {
+      fly.current = null;
       camera.position.copy(to);
       controls.current?.update();
-    } else {
-      fly.current = {
-        from: mode === "orbit" && !usePlanner.getState().viewRoom ? to.clone().sub(target).multiplyScalar(1.5).add(target).setY(2.3) : camera.position.clone(),
-        to,
-        t: 0,
-      };
-    }
+    } else fly.current = { from: camera.position.clone(), to, t: 0 };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, plan.id, viewRoom, presenting, reframe]);
 
@@ -128,28 +139,40 @@ export function CameraRig({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMo
       invalidate();
     };
     const ku = (e: KeyboardEvent) => keys.current.delete(e.key.toLowerCase());
-    const pd = (e: PointerEvent) =>
-      Object.assign(look.current, {
-        dragging: true,
-        x: e.clientX,
-        y: e.clientY,
-      });
+    // one finger looks around while another one uses the joystick
+    const pd = (e: PointerEvent) => {
+      if (look.current.pointer < 0) Object.assign(look.current, { pointer: e.pointerId, x: e.clientX, y: e.clientY });
+    };
     const pm = (e: PointerEvent) => {
       const l = look.current;
-      if (!l.dragging) return;
+      if (l.pointer !== e.pointerId) return;
       l.yaw -= (e.clientX - l.x) * LOOK_SPEED;
       l.pitch = Math.max(-1.2, Math.min(1.2, l.pitch - (e.clientY - l.y) * LOOK_SPEED));
       l.x = e.clientX;
       l.y = e.clientY;
       invalidate();
     };
-    const pu = () => (look.current.dragging = false);
+    const pu = (e: PointerEvent) => {
+      if (look.current.pointer === e.pointerId) look.current.pointer = -1;
+    };
+    const held = keys.current;
+    const blur = () => held.clear();
+    const touch = el.style.touchAction;
+    el.style.touchAction = "none";
     window.addEventListener("keydown", kd);
     window.addEventListener("keyup", ku);
+    window.addEventListener("blur", blur);
     el.addEventListener("pointerdown", pd);
     window.addEventListener("pointermove", pm);
     window.addEventListener("pointerup", pu);
+    window.addEventListener("pointercancel", pu);
     return () => {
+      el.style.touchAction = touch;
+      held.clear();
+      look.current.pointer = -1;
+      walkStick.x = walkStick.y = 0;
+      window.removeEventListener("blur", blur);
+      window.removeEventListener("pointercancel", pu);
       window.removeEventListener("keydown", kd);
       window.removeEventListener("keyup", ku);
       el.removeEventListener("pointerdown", pd);
@@ -167,7 +190,8 @@ export function CameraRig({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMo
   }, [presenting, invalidate]);
   useFrame(({ camera }, delta) => {
     const dt = Math.min(delta, 0.05); // frames are drawn on demand: the first one after a pause must not jump
-    if (focusTarget.current || fly.current || keys.current.size || presenting) invalidate();
+    const stick = mode === "walk" && (walkStick.x !== 0 || walkStick.y !== 0);
+    if (focusTarget.current || fly.current || keys.current.size || stick || presenting) invalidate();
     // Presentation: slow travelling shots through every room, one after another
     if (presenting && mode === "orbit") {
       const SHOT = 7;
@@ -185,7 +209,7 @@ export function CameraRig({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMo
       const s = shots[n];
       const t = reduced ? 0.5 : ease2((tour.current % SHOT) / SHOT);
       const dir = new THREE.Vector3(s.to[0] - s.from[0], 0, s.to[1] - s.from[1]).normalize();
-      const side = new THREE.Vector3(-dir.z, 0, dir.x);
+      side.set(-dir.z, 0, dir.x);
       camera.position.set(s.from[0] / 1000, 1.45 + t * 0.12, s.from[1] / 1000).addScaledVector(side, (t - 0.5) * 0.7).addScaledVector(dir, t * 0.25);
       controls.current?.target.set(s.to[0] / 1000, 1.05, s.to[1] / 1000);
       camera.lookAt(s.to[0] / 1000, 1.05, s.to[1] / 1000);
@@ -205,7 +229,7 @@ export function CameraRig({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMo
     // Fly-in
     if (fly.current && mode !== "walk") {
       const f = fly.current;
-      f.t = Math.min(1, f.t + dt / 1.8);
+      f.t = Math.min(1, f.t + dt / 1.1);
       camera.position.lerpVectors(f.from, f.to, ease(f.t));
       controls.current?.update();
       if (f.t >= 1) fly.current = null;
@@ -214,16 +238,16 @@ export function CameraRig({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMo
     if (mode !== "walk" && controls.current && keys.current.size) {
       const k = keys.current;
       const ctl = controls.current;
-      const fwd = new THREE.Vector3().subVectors(ctl.target, camera.position).setY(0);
+      fwd.subVectors(ctl.target, camera.position).setY(0);
       if (fwd.lengthSq() < 1e-6) fwd.set(0, 0, -1);
       fwd.normalize();
-      const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
+      side.set(-fwd.z, 0, fwd.x);
       const speed = (k.has("shift") ? 6 : 2.5) * dt;
-      const move = new THREE.Vector3();
+      move.set(0, 0, 0);
       if (k.has("w") || k.has("arrowup")) move.addScaledVector(fwd, speed);
       if (k.has("s") || k.has("arrowdown")) move.addScaledVector(fwd, -speed);
-      if (k.has("a") || k.has("arrowleft")) move.addScaledVector(right, -speed);
-      if (k.has("d") || k.has("arrowright")) move.addScaledVector(right, speed);
+      if (k.has("a") || k.has("arrowleft")) move.addScaledVector(side, -speed);
+      if (k.has("d") || k.has("arrowright")) move.addScaledVector(side, speed);
       if (move.lengthSq()) {
         fly.current = null;
         ctl.target.add(move);
@@ -231,8 +255,7 @@ export function CameraRig({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMo
       }
       if (k.has("q") || k.has("e")) {
         const ang = (k.has("q") ? 1 : -1) * 1.2 * dt;
-        const off = camera.position.clone().sub(ctl.target).applyAxisAngle(new THREE.Vector3(0, 1, 0), ang);
-        camera.position.copy(ctl.target).add(off);
+        camera.position.sub(ctl.target).applyAxisAngle(UP, ang).add(ctl.target);
       }
       ctl.update();
     }
@@ -241,15 +264,15 @@ export function CameraRig({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMo
       const l = look.current;
       camera.rotation.set(l.pitch, l.yaw, 0, "YXZ");
       const k = keys.current;
+      if (!solid || (!k.size && !stick)) return;
       const speed = (k.has("shift") ? 3 : 1.4) * dt;
-      const fwd = new THREE.Vector3(-Math.sin(l.yaw), 0, -Math.cos(l.yaw));
-      const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
-      if (k.has("w") || k.has("arrowup")) camera.position.addScaledVector(fwd, speed);
-      if (k.has("s") || k.has("arrowdown")) camera.position.addScaledVector(fwd, -speed);
-      if (k.has("a") || k.has("arrowleft")) camera.position.addScaledVector(right, -speed);
-      if (k.has("d") || k.has("arrowright")) camera.position.addScaledVector(right, speed);
-      camera.position.x = Math.max(b.minX / 1000, Math.min(b.maxX / 1000, camera.position.x));
-      camera.position.z = Math.max(b.minY / 1000, Math.min(b.maxY / 1000, camera.position.z));
+      fwd.set(-Math.sin(l.yaw), 0, -Math.cos(l.yaw));
+      side.set(-fwd.z, 0, fwd.x);
+      const ahead = (k.has("w") || k.has("arrowup") ? 1 : 0) - (k.has("s") || k.has("arrowdown") ? 1 : 0) + walkStick.y;
+      const across = (k.has("d") || k.has("arrowright") ? 1 : 0) - (k.has("a") || k.has("arrowleft") ? 1 : 0) + walkStick.x;
+      if (!ahead && !across) return;
+      const len = Math.max(1, Math.hypot(ahead, across));
+      walkStep(solid, camera.position, ((fwd.x * ahead + side.x * across) * speed) / len, ((fwd.z * ahead + side.z * across) * speed) / len);
       camera.position.y = EYE;
       const here = plan.rooms.find((r) => pointInPolygon([camera.position.x * 1000, camera.position.z * 1000], r.points as Pt[]));
       if (here) usePlanner.getState().setViewRoom(here.id);

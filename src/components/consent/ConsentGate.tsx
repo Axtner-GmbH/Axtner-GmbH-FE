@@ -32,7 +32,7 @@ export function ConsentGate({
           Beim Laden werden Daten an den Anbieter übertragen. Mit einem Klick stimmen Sie der Kategorie „
           {category === "functional" ? "Funktional" : category === "analytics" ? "Statistik" : "Marketing"}“ zu.
         </p>
-        <button type="button" onClick={() => setConsent({ [category]: true })} className={buttonClass(dark ? "light" : "dark", "mt-4 px-5 py-3")}>
+        <button type="button" onClick={() => setConsent({ [category]: true })} className={buttonClass(dark ? "light" : "dark", "mt-4")}>
           {service} aktivieren
         </button>
       </div>

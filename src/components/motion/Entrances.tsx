@@ -162,8 +162,9 @@ export function Entrances() {
       main.querySelectorAll("[data-anim]").forEach((el) => {
         if (seen.has(el)) return;
         seen.add(el);
-        // above the fold or already scrolled past (back/forward, anchor links): no entrance, just there
-        if (el.getBoundingClientRect().top < window.innerHeight * 0.88) show(el);
+        // in view or already scrolled past (back/forward, anchor links): no entrance, just there. The whole screen counts,
+        // not the arrival line above: what waits in the lowest strip would leave it blank until the visitor scrolls
+        if (el.getBoundingClientRect().top < window.innerHeight) show(el);
         else {
           el.setAttribute("data-wait", "");
           io.observe(el);

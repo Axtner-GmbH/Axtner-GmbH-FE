@@ -40,10 +40,10 @@ export function Kapitel({
 
   return (
     // the first section after the chapter word starts close under it, so word and heading read as one block
-    <div id={id} className="relative isolate scroll-mt-24 [&>header+*]:!pt-8 lg:[&>header+*]:!pt-10">
+    <div id={id} className="relative isolate scroll-mt-24 [&>header+*]:!pt-6 lg:[&>header+*]:!pt-8">
       {wort && (
         <header className={cn("relative", bg, dark && "text-keramik")}>
-          <div className="container-x pt-16 lg:pt-24">
+          <div className="container-x pt-10 lg:pt-16">
             <div className="relative grid items-end gap-8 lg:grid-cols-12">
               <div aria-hidden className="relative lg:col-span-8">
                 <p data-anim="up" className={cn("font-kapitel text-2xl leading-none tabular-nums", dark ? "text-keramik/70" : "text-ink-700")}>{nr}</p>
@@ -68,7 +68,7 @@ export function Kapitel({
               </div>
               {zeigeBild && (
                 <div data-anim="scale" style={{ "--i": 2 } as CSSProperties} className="hidden lg:col-span-4 lg:block">
-                  <Img image={bild} raw sizes="30vw" className="aspect-[4/3] rounded-card" imgClassName="parallax-img" />
+                  <Img image={bild} raw sizes="30vw" className="aspect-[16/9] rounded-card" imgClassName="parallax-img" />
                 </div>
               )}
             </div>
@@ -82,7 +82,7 @@ export function Kapitel({
         <div className={cn("relative pb-16 lg:pb-24", bg, dark && "text-keramik")}>
           <div className="container-x">
             <div data-cta data-anim="up" className="inline-flex">
-              <LinkButton href={cta.href} arrow className="rounded-card px-6 py-3.5">
+              <LinkButton href={cta.href} arrow>
                 {cta.label}
               </LinkButton>
             </div>

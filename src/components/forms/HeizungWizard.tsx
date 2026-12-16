@@ -45,7 +45,7 @@ export function HeizungWizard() {
 
   return (
     <form onSubmit={handleSubmit(submit)} onKeyDown={preventEarlySubmit(isLast, next)} noValidate aria-label="Heizungsanfrage-Assistent">
-      <WizardShell step={step} total={total} direction={dir} onBack={() => go(-1)} onNext={next} isLast={isLast} pending={pending}>
+      <WizardShell step={step} total={total} direction={dir} onBack={() => go(-1)} onNext={next} isLast={isLast} pending={pending} danach={["Ihre Kontaktdaten"]} labels={{ submit: "Heizung anfragen" }}>
         {step < questionKeys.length ? (
           <Controller
             key={questionKeys[step]}

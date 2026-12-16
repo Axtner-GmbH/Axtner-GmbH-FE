@@ -12,7 +12,7 @@ export async function BudgetMini() {
           <h2 id="budget-titel" className="text-h2 font-bold">
             {budgetContent.title}
           </h2>
-          <p className="measure mt-5 text-lead text-ink-700">{budgetContent.intro}</p>
+          <p className="measure mt-3 text-lg text-ink-700">{budgetContent.intro}</p>
         </div>
         <div data-anim="scale">
           <BudgetMiniPanel rules={rules} />

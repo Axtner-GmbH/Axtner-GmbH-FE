@@ -39,7 +39,7 @@ export function WaermepumpeBuehne({ stationen, schluss }: { stationen: Station[]
   const st = stationen[aktiv];
 
   return (
-    <div className="grid gap-10 lg:grid-cols-12 lg:gap-12" style={{ ["--wp-tempo" as string]: tempo }}>
+    <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-8" style={{ ["--wp-tempo" as string]: tempo }}>
       {/* the scene */}
       <figure className="lg:col-span-8 lg:col-start-1 lg:row-start-1">
         <svg viewBox="0 0 1200 520" className="wp-szene -mx-(--pad-x) block h-auto w-[calc(100%+2*var(--pad-x))] sm:mx-0 sm:w-full" role="img" aria-labelledby={`${id}-szene`}>
@@ -123,7 +123,7 @@ export function WaermepumpeBuehne({ stationen, schluss }: { stationen: Station[]
           )}
           <path d="M930 260 H960 V340" stroke="var(--color-signal)" strokeWidth="4" fill="none" />
         </svg>
-        <figcaption className="mt-4 max-w-2xl text-keramik/80">{schluss}</figcaption>
+        <figcaption className="mt-3 max-w-2xl text-keramik/80">{schluss}</figcaption>
       </figure>
 
       {/* controls and the lift: right of the scene on desktop, right under it on phones */}
@@ -152,14 +152,14 @@ export function WaermepumpeBuehne({ stationen, schluss }: { stationen: Station[]
           </div>
         </div>
 
-        <fieldset className="mt-7">
+        <fieldset className="mt-5 lg:mt-7">
           <legend className="font-semibold">Ihre Heizflächen</legend>
           <div className="mt-3 grid gap-2">
             {HEIZFLAECHEN.map((h) => (
               <label
                 key={h.vorlauf}
                 className={cn(
-                  "flex cursor-pointer items-center justify-between rounded-chip border px-4 py-2.5 transition-colors duration-(--duration-micro) has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-keramik",
+                  "flex cursor-pointer items-center justify-between rounded-card border px-4 py-2.5 transition-colors duration-(--duration-micro) has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-keramik",
                   vorlauf === h.vorlauf ? "border-keramik bg-keramik text-ink" : "border-keramik/30 hover:border-keramik/70",
                 )}
               >
@@ -171,7 +171,7 @@ export function WaermepumpeBuehne({ stationen, schluss }: { stationen: Station[]
           </div>
         </fieldset>
 
-        <div className="mt-7 flex items-end gap-5 border-t border-keramik/20 pt-6" aria-live="polite">
+        <div className="mt-5 flex items-end gap-5 border-t border-keramik/20 pt-5" aria-live="polite">
           <div aria-hidden className="relative h-24 w-2.5 overflow-hidden rounded-chip bg-keramik/15">
             <div
               className="absolute inset-x-0 bottom-0 origin-bottom bg-gradient-to-t from-wasser to-signal transition-transform duration-(--duration-medium) ease-(--ease-flow)"
@@ -188,7 +188,7 @@ export function WaermepumpeBuehne({ stationen, schluss }: { stationen: Station[]
       </div>
 
         {/* the cycle, step by step (a real sequence, so numbered) */}
-        <div className="border-t border-keramik/20 pt-6 lg:col-span-8 lg:col-start-1 lg:row-start-2">
+        <div className="border-t border-keramik/20 pt-5 lg:col-span-8 lg:col-start-1 lg:row-start-2">
           <p className="font-semibold">Der Kreislauf in vier Schritten</p>
           <ol className="mt-3 flex gap-2">
             {stationen.map((s, i) => (
@@ -209,7 +209,7 @@ export function WaermepumpeBuehne({ stationen, schluss }: { stationen: Station[]
             ))}
           </ol>
           {st && (
-            <div className="mt-4 min-h-[7.5rem]" aria-live="polite">
+            <div className="mt-3 min-h-[7.5rem] lg:min-h-[5rem]" aria-live="polite">
               <p className="text-lg font-bold">{st.name}</p>
               <p className="mt-1 text-keramik/80">{st.text}</p>
             </div>

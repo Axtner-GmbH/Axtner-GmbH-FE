@@ -65,7 +65,7 @@ export default function HeizlastSchaetzungPage() {
         { label: "Heizlast berechnen: Methode und Richtwerte", href: "/ratgeber/heizung/heizlast-berechnen" },
         { label: "Wärmepumpe im Altbau", href: "/ratgeber/waermepumpe/altbau" },
         { label: "Ratgeber Wärmepumpe", href: "/ratgeber/waermepumpe", text: "Kosten, Technik und Eignung im Bestand." },
-        { label: "Heizungsanfrage-Assistent", href: "/leistungen/planungshilfen/heizungsanfrage-assistent", text: "In drei Schritten zur passenden Heizungsanfrage." },
+        { label: "Heizungsanfrage-Assistent", href: "/leistungen/planungshilfen/heizungsanfrage-assistent", text: "Drei Fragen zu Ihrem Haus, dann Ihre Anfrage." },
         { label: "Wärmepumpen-Kostenrechner", href: "/rechner/waermepumpe-kosten", text: "Stromkosten pro Jahr und Anschaffung nach Förderung." },
         { label: "Heizungsmodernisierung", href: "/leistungen/heizung/heizungsmodernisierung", text: "Mit Heizlastberechnung, Förderantrag und festem Zeitplan." },
       ]}

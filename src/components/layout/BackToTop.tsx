@@ -14,7 +14,19 @@ export function BackToTop() {
   const [pouring, setPouring] = useState(false);
   const reduced = useReducedMotion();
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 900);
+    // in the page margin (from xl on) it can stay; on narrower screens it would lie on the text, so it only comes
+    // when the visitor scrolls back up, and goes again as soon as they read on
+    const margin = window.matchMedia("(min-width: 1280px)");
+    let last = window.scrollY;
+    let up = false;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) > 8) {
+        up = y < last;
+        last = y;
+      }
+      setShow(y > 900 && (margin.matches || up));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -32,7 +44,7 @@ export function BackToTop() {
         document.getElementById("inhalt")?.focus({ preventScroll: true });
       }}
       className={cn(
-        "fixed bottom-20 right-4 z-40 md:bottom-4 grid size-12 place-items-center rounded-chip border border-ink bg-keramik text-ink shadow-2 transition-[transform,opacity] duration-(--duration-medium) ease-(--ease-snap) hover:bg-ink hover:text-keramik",
+        "fixed bottom-20 right-4 z-40 grid size-11 place-items-center rounded-card border md:bottom-4 xl:right-1.5 min-[100rem]:right-4 border-ink bg-keramik text-ink shadow-2 transition-[transform,opacity] duration-(--duration-medium) ease-(--ease-snap) hover:bg-ink hover:text-keramik",
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0",
       )}
     >
