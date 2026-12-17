@@ -3,7 +3,8 @@ import { products, stylePackages } from "@/content/catalog";
 import { DOOR_SWINGS, doorLeaf, opensInto, swingOf, swingPatch } from "@/lib/planner/doors";
 import { autoFurnish } from "@/lib/planner/furnish";
 import { openingsOnWall, pointInPolygon, rectRoom, walls, type Pt } from "@/lib/planner/geometry";
-import { estimatePlan, estimateText } from "@/lib/planner/price";
+import { offered, offeredPackages } from "@/lib/planner/offer";
+import { estimatePlan, estimateText, priceLabel, priceOf } from "@/lib/planner/price";
 import { itemsInFront, planIssues } from "@/lib/planner/rooms";
 import { parsePlan, SCHEMA_VERSION, type Plan } from "@/lib/planner/schema";
 import { layoutProblems } from "@/lib/planner/space";
@@ -111,8 +112,25 @@ test.describe("Regeln", () => {
     expect(est.complete).toBe(false);
     const text = estimateText(est);
     expect(text.title + text.note).toMatch(/nur \d+ von \d+ Positionen|noch keine Preise|keinen Preis/);
-    const single = { ...plan, rooms: [], openings: [], items: plan.items.filter((i) => map.get(i.productSlug)!.price > 0).slice(0, 1) };
+    const single = { ...plan, rooms: [], openings: [], items: plan.items.filter((i) => priceOf(map.get(i.productSlug)) > 0).slice(0, 1) };
     expect(estimatePlan(single, catalog, map).complete).toBe(true);
+  });
+
+  test("Angebot: keine Möbel und keine Küchen, alte Planungen kennen sie noch", () => {
+    const list = products.filter(offered).map((p) => p.slug);
+    const gone = ["bett-180", "bett-90", "kleiderschrank-200", "sofa-3", "esstisch-160", "stuhl", "teppich", "pendelleuchte", "kueche-unterschrank-60", "kueche-oberschrank-60"];
+    for (const slug of gone) {
+      expect(list, slug).not.toContain(slug);
+      expect(map.has(slug), slug).toBe(true);
+    }
+    for (const slug of ["regal", "pflanze", "deckenleuchte", "flachheizkoerper", "waschtisch-doppel-120"]) expect(list).toContain(slug);
+    // every real product stays
+    expect(products.filter((p) => !p.placeholder && !p.hidden && !offered(p))).toEqual([]);
+    for (const slug of ["regal", "pflanze", "deckenleuchte"]) expect(priceLabel(map.get(slug))).toBe("Preis auf Anfrage");
+    expect(priceLabel(map.get("flachheizkoerper"))).toContain("Beispielpreis");
+    for (const type of ["wohnen", "schlafen", "kinder", "kueche", "flur"] as const) expect(offeredPackages(stylePackages, type)).toEqual([]);
+    expect(offeredPackages(stylePackages, "bad").length).toBeGreaterThan(2);
+    for (const t of templates) for (const i of t.build("x").items) expect(offered(map.get(i.productSlug)!), i.productSlug).toBe(true);
   });
 
   test("Augenhöhe steht in jedem Raum im Raum, Begehen endet an Wänden und führt durch Türen", () => {
@@ -159,7 +177,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("Startbildschirm ist nie leer", async ({ page }) => {
-  await expect(page.locator("h1")).toHaveText("3D-Planer für Bad und Wohnung");
+  await expect(page.locator("h1")).toHaveText("3D-Badplaner");
   await expect(page.getByRole("button", { name: /Bad planen/ })).toBeVisible();
 });
 
@@ -230,7 +248,7 @@ test("Tür und Fenster: fehlende werden gemeldet, gesetzt und in 3D per Klick pl
 });
 
 test("Neue Räume docken an und teilen sich eine Wand", async ({ page }) => {
-  await page.getByRole("button", { name: /Wohnung planen/ }).click();
+  await page.getByRole("button", { name: /Ganze Wohnung planen/ }).click();
   const tools = page.getByRole("complementary", { name: "Werkzeuge" });
   const add = tools.getByRole("button", { name: "+ Raum hinzufügen" });
   for (const type of ["Flur", "Bad", "Schlafzimmer"]) {

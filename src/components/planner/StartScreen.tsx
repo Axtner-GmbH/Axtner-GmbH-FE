@@ -62,8 +62,8 @@ export function StartScreen({ last, before, notice, products }: { last: Plan | n
       </div>
     </header>
     <main className="mx-auto max-w-6xl px-5 py-10 lg:py-14">
-      <h1 data-hero-settle className="text-display font-bold">3D-Planer für Bad und Wohnung</h1>
-      <p className="mt-4 max-w-2xl text-lg text-ink-700">Grundriss zeichnen, Türen und Fenster setzen, einrichten und in 3D ansehen: kostenlos und ohne Anmeldung. Ihre Planung wird in diesem Browser gespeichert. Sie können sie uns am Ende direkt senden.</p>
+      <h1 data-hero-settle className="text-display font-bold">3D-Badplaner</h1>
+      <p className="mt-4 max-w-2xl text-lg text-ink-700">Bad zeichnen, Türen und Fenster setzen, einrichten und in 3D ansehen: kostenlos und ohne Anmeldung. Ihre Planung wird in diesem Browser gespeichert. Sie können sie uns am Ende direkt senden.</p>
 
       {notice && (
         <p role="alert" className="mt-6 rounded-card border-l-[3px] border-signal bg-kalk p-5 text-sm font-semibold">
@@ -89,20 +89,22 @@ export function StartScreen({ last, before, notice, products }: { last: Plan | n
         </div>
       )}
 
-      <div className="mt-10 grid gap-5 md:grid-cols-2">
+      <div className="mt-10 grid gap-4">
         <button type="button" className={cn(card, "min-h-48")} onClick={() => load(emptyPlan(newId(), "bad"), { step: "grundriss" })}>
           <span className="grid size-14 place-items-center rounded-chip border border-wasser text-wasser">
             <Icon name="bath" />
           </span>
           <span className="mt-6 text-h3 font-bold">Bad planen</span>
-          <span className="mt-1 text-schiefer">Einen Raum frei zeichnen und einrichten.</span>
+          <span className="mt-1 text-schiefer">Raum frei zeichnen und mit Wanne, Dusche, Waschtisch und WC einrichten.</span>
         </button>
-        <button type="button" className={cn(card, "min-h-48")} onClick={() => load(emptyPlan(newId(), "wohnung"), { step: "grundriss" })}>
-          <span className="grid size-14 place-items-center rounded-chip border border-ink text-ink">
+        <button type="button" className={cn(card, "flex-row items-center gap-4 p-4")} onClick={() => load(emptyPlan(newId(), "wohnung"), { step: "grundriss" })}>
+          <span className="grid size-11 shrink-0 place-items-center text-ink">
             <Icon name="home" />
           </span>
-          <span className="mt-6 text-h3 font-bold">Wohnung planen</span>
-          <span className="mt-1 text-schiefer">Mehrere Räume, Küche, Wohnen, Schlafen.</span>
+          <span>
+            <span className="block font-bold">Ganze Wohnung planen</span>
+            <span className="block text-sm text-schiefer">Für Heizung und Renovierung: mehrere Räume mit Heizkörpern und Belägen.</span>
+          </span>
         </button>
       </div>
 

@@ -323,7 +323,7 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
   for (const it of plan.items) counts.set(it.productSlug, (counts.get(it.productSlug) ?? 0) + 1);
   for (const [slug, n] of counts) {
     const p = productMap.get(slug);
-    if (p) row(`${n} × ${p.name}${p.sku && !p.placeholder ? `  (${p.sku})` : ""}`, priceLabel({ price: p.price * n, placeholder: p.placeholder }));
+    if (p) row(`${n} × ${p.name}${p.sku && !p.placeholder ? `  (${p.sku})` : ""}`, priceLabel(p, n));
   }
   if (!counts.size) row("Noch keine Produkte ausgewählt.");
   y += 6;

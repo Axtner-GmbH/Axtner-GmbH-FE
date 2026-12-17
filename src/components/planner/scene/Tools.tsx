@@ -7,6 +7,7 @@ import { walls } from "@/lib/planner/geometry";
 import { fitOpening, wallMaterialOf } from "@/lib/planner/rooms";
 import { useFloorPlan, usePlanner } from "@/lib/planner/store";
 import { materialOf } from "@/lib/planner/covering";
+import { offered } from "@/lib/planner/offer";
 import { DoorSwingPicker } from "../DoorSwingPicker";
 import { coveringsFor, LayingOptions, Swatches } from "../CoveringPicker";
 import { decalName, motifOf } from "@/lib/planner/decals";
@@ -332,7 +333,7 @@ function ItemBar({ id }: { id: string }) {
   const product = item && productMap.get(item.productSlug);
   if (!item || !product) return <StartBar />;
   const rot = (d: number) => updateItem(id, { rotation: (((item.rotation + d) % 360) + 360) % 360 });
-  const similar = isBuilding(item.productSlug) ? [] : products.filter((p) => !p.hidden && p.category === product.category);
+  const similar = isBuilding(item.productSlug) ? [] : products.filter((p) => offered(p) && p.category === product.category);
   return (
     <div className="w-[44rem] max-w-full" role="toolbar" aria-label={`${product.name} bearbeiten`}>
       <Head title={product.name} detail={`${Math.round(product.width / 10)} × ${Math.round(product.depth / 10)} cm`} />

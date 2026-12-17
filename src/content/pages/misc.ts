@@ -376,7 +376,7 @@ export const pageMeta = {
   planer: {
     title: "3D-Badplaner kostenlos & ohne Anmeldung | Axtner",
     description:
-      "Planen Sie Ihr Bad oder Ihre Wohnung in 3D: Grundriss zeichnen, einrichten, in 3D begehen, als PDF speichern und direkt Angebot anfragen – kostenlos.",
+      "Planen Sie Ihr Bad in 3D: Grundriss zeichnen, Dusche, Wanne und Waschtisch setzen, begehen, als PDF speichern und Angebot anfragen – kostenlos.",
   },
   heizungsanfrage: {
     title: "Heizung anfragen in 3 Minuten: Assistent | Axtner",

@@ -11,10 +11,19 @@ import type { Catalog } from "./store";
  * open position, and a sum that leaves something out is never shown or sent as if it were the total.
  */
 
-/** Price of one product as text; prices of placeholder products are examples and say so. */
-export function priceLabel(p: Pick<Product, "price" | "placeholder"> | undefined) {
-  if (!p || !(p.price > 0)) return "Preis auf Anfrage";
-  return p.placeholder ? `Beispielpreis ${formatEuro(p.price)}` : formatEuro(p.price);
+type Priced = Pick<Product, "price" | "placeholder" | "category">;
+
+/** Lamps, plants and furniture only show the room: Axtner does not sell them, so their example prices are not used. */
+const SCENERY = new Set<Product["category"]>(["moebel", "kueche", "deko", "licht"]);
+
+/** The price the planner may use; 0 = no price. */
+export const priceOf = (p: Priced | undefined) => (!p || (p.placeholder && SCENERY.has(p.category)) ? 0 : p.price);
+
+/** Price of one product (or n of them) as text; prices of placeholder products are examples and say so. */
+export function priceLabel(p: Priced | undefined, n = 1) {
+  const price = priceOf(p) * n;
+  if (!p || !(price > 0)) return "Preis auf Anfrage";
+  return p.placeholder ? `Beispielpreis ${formatEuro(price)}` : formatEuro(price);
 }
 
 /** Price of a floor or wall covering as text (the planner's neutral coverings only have example prices). */
@@ -42,7 +51,7 @@ export function estimatePlan(plan: Plan, catalog: Catalog, productMap: Map<strin
   let products = 0;
   let openProducts = 0;
   for (const it of plan.items) {
-    const price = productMap.get(it.productSlug)?.price ?? 0;
+    const price = priceOf(productMap.get(it.productSlug));
     if (price > 0) products += price;
     else openProducts++;
   }

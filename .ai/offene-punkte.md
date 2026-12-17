@@ -57,6 +57,8 @@ Round 1 (sections A to E) was coded by five agents and reviewed together on a pr
 - [x] **E. Content:** three funding pages, one Heizung guide, funding calculator corrected (80 % cap, children, several dwellings, 2027 values)
 - [x] **Found in the review:** build failed with Frappe content because no funding sub-page exists there (`src/lib/static-params.ts`); cut-off text on the phone homepage; long headline on a news page
 
+- [x] **Planner for bathrooms first (2026-12-17):** no furniture, kitchen units or automatic furnishing for other rooms; empty rooms with radiators and coverings stay; rule in `src/lib/planner/offer.ts`, older plans keep their furniture
+
 ## How to test
 - Build and tests with local content: `FRAPPE_URL= NEXT_DIST_DIR=.next-check npx next build`, then `FRAPPE_URL= NEXT_DIST_DIR=.next-check E2E_PORT=3200 npx playwright test --workers=1`
 - Always build once with Frappe content too: `NEXT_DIST_DIR=.next-check npx next build`

@@ -14,6 +14,7 @@ import type { Room } from "@/lib/planner/schema";
 import { flattestCorner, longestWall, removeCorner, roomBox, setRoomPoints, shapePoints, SHAPES, splitWall, type ShapeId } from "@/lib/planner/shapes";
 import { sceneCapture, useFloorPlan, usePlanner } from "@/lib/planner/store";
 import { isBuilding, isStairs } from "@/lib/planner/floors";
+import { offered, offeredPackages } from "@/lib/planner/offer";
 import { priceLabel } from "@/lib/planner/price";
 import { materialOf, tileNeeds, WASTE_NOTE } from "@/lib/planner/covering";
 import { DoorSwingPicker } from "./DoorSwingPicker";
@@ -452,7 +453,7 @@ export function PanelEinrichten() {
   const list = useMemo(() => {
     const s = q.trim().toLowerCase();
     return catalog.products.filter(
-      (p) => listed(p) && (!onlyRoom || !room || p.roomTypes.includes(room.type)) && (!cat || p.category === cat) && (!s || `${p.name} ${p.categoryLabel} ${p.brand} ${p.variants[0]?.label ?? ""}`.toLowerCase().includes(s)),
+      (p) => offered(p) && (!onlyRoom || !room || p.roomTypes.includes(room.type)) && (!cat || p.category === cat) && (!s || `${p.name} ${p.categoryLabel} ${p.brand} ${p.variants[0]?.label ?? ""}`.toLowerCase().includes(s)),
     );
   }, [catalog.products, q, cat, onlyRoom, room]);
   /** Categories with at least one product for the current filters, with counts, for the chips. */
@@ -460,13 +461,13 @@ export function PanelEinrichten() {
     const s = q.trim().toLowerCase();
     const m = new Map<CatalogCategory, number>();
     for (const p of catalog.products) {
-      if (!listed(p) || (onlyRoom && room && !p.roomTypes.includes(room.type))) continue;
+      if (!offered(p) || (onlyRoom && room && !p.roomTypes.includes(room.type))) continue;
       if (s && !`${p.name} ${p.categoryLabel} ${p.brand}`.toLowerCase().includes(s)) continue;
       m.set(p.category, (m.get(p.category) ?? 0) + 1);
     }
     return m;
   }, [catalog.products, q, onlyRoom, room]);
-  const packages = catalog.stylePackages.filter((p) => room && p.roomType === room.type);
+  const packages = room ? offeredPackages(catalog.stylePackages, room.type) : [];
 
   return (
     <>
@@ -607,9 +608,6 @@ export function PanelEinrichten() {
     </>
   );
 }
-
-/** Placeholders replaced by real products are not listed; the double washbasin has no real counterpart yet. */
-const listed = (p: { slug: string; hidden?: boolean }) => !p.hidden || p.slug === "waschtisch-doppel-120";
 
 function FittingPicker() {
   const value = usePlanner((s) => s.plan!.fittings);
