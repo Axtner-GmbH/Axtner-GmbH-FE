@@ -6,8 +6,7 @@ import { useEffect, useRef } from "react";
  * Drives the Leistungen hero dive: writes the scroll progress through the pinned section as `--p` (0…1) on the section.
  * Once the visitor has scrolled a quarter of the way (the word looks half-dived by then), the dive finishes on its own (~700 ms) without further scrolling;
  * back at the top it resets. Only switches the tall, pinned layout on (`data-zoom="on"`) when motion is allowed,
- * so without JavaScript, with reduced motion or with "Reduziert" the still first view stays. Also still below 1024 px:
- * on phones and tablets the dive cost a whole extra screen of scrolling before the page said anything new.
+ * so without JavaScript, with reduced motion or with "Reduziert" the still first view stays.
  */
 export function WortZoom() {
   const ref = useRef<HTMLSpanElement>(null);
@@ -16,10 +15,10 @@ export function WortZoom() {
     const section = ref.current?.closest<HTMLElement>("[data-zoom]");
     if (!section) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || !window.matchMedia("(min-width: 1024px)").matches || document.documentElement.dataset.quality === "reduziert") return;
+    if (reduced || document.documentElement.dataset.quality === "reduziert") return;
     section.dataset.zoom = "on";
 
-    const DURATION = 1500; // long enough for the final scene to build up piece by piece
+    const DURATION = 1800; // long enough for the final scene to build up piece by piece
     const FINISH_FROM = 0.25;
     let frame = 0;
     let done = false; // past half: finishing on its own
@@ -29,8 +28,7 @@ export function WortZoom() {
 
     const scrollProgress = () => {
       const r = section.getBoundingClientRect();
-      // the pinned frame is lower than the screen: the dive runs over what is left of the section
-      const range = r.height - (section.firstElementChild?.nextElementSibling as HTMLElement).offsetHeight;
+      const range = r.height - window.innerHeight;
       return range > 0 ? Math.min(1, Math.max(0, -r.top / range)) : 0;
     };
     const ease = (t: number) => 1 - Math.pow(1 - t, 3);

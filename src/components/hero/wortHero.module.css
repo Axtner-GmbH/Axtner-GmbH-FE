@@ -3,26 +3,12 @@
    WortZoom.tsx writes the progress as --p (0…1) and sets data-zoom="on"; from a quarter on the dive finishes on its own.
    Without JavaScript, with reduced motion or "Reduziert": the still first view (word filled with the photo, text below). */
 
-/* Phones and tablets, and every still version: text, then the word right below it, as high as the two need. */
-.frame { position: relative; overflow: hidden; display: flex; flex-direction: column; }
-.mask { position: relative; display: block; width: 100%; height: auto; margin-top: 1.5rem; margin-bottom: 1.5rem; }
+.frame { position: relative; overflow: hidden; min-height: min(92svh, 60rem); }
 .after { display: none; }
-/* The photo inside the letters is toned towards the opposite of the ground (light on dark stone, dark on light stone):
-   half the tone guarantees at least 3:1 for the letters, whatever the photo shows there. Gone once the dive begins. */
-.ton { position: absolute; inset: 0; background: rgb(7 6 4 / 0.52); }
-.dunkel .ton { background: rgb(248 247 244 / 0.56); }
 
-@media (min-width: 1024px) {
-  /* one fixed stage: H1, action and the word share the first screen, and the next section already looks in */
-  .frame { height: clamp(34rem, calc(100svh - 10rem), 44rem); }
-  .mask { position: absolute; inset-inline: 0; bottom: 4%; margin: 0; }
-}
-
-.zoom[data-zoom="on"] { --p: 0; }
-.zoom[data-zoom="on"]::after { content: ""; display: block; height: 38svh; }
-/* pinned below the sticky header (4 rem when scrolled) while the word opens */
-.zoom[data-zoom="on"] .frame { position: sticky; top: 4rem; }
-.zoom[data-zoom="on"] .ton { opacity: clamp(0, 1 - var(--p) / 0.4, 1); }
+.zoom[data-zoom="on"] { --p: 0; height: 170svh; }
+/* pinned below the sticky header (4 rem when scrolled), so the bottom of the frame is never cut off */
+.zoom[data-zoom="on"] .frame { position: sticky; top: 4rem; height: calc(100svh - 4rem); min-height: 0; }
 
 /* the stone fades from the first scroll on while the word grows; gone at 70 % */
 .zoom[data-zoom="on"] .mask {

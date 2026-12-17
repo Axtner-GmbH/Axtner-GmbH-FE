@@ -7,6 +7,9 @@ Round 1 (sections A to E) was coded by five agents and reviewed together on a pr
 - [ ] Homepage is still 24 phone screens (was 33). Proposal: merge "Badstile" with the 3D-planner preview, shorten Wärmepumpe, merge Wartung into Heizung, reduce Karriere to one strip. No section is removed without an OK.
 - [ ] Upload of a CV in the job form: needs an upload endpoint, size/type limits, virus check, privacy text and a retention period. Frappe already has the field `lebenslauf`.
 
+## Fixed by the owner
+- The photo-word banner on /leistungen and all service pages (`src/components/hero/WortHero.tsx`, `WortZoom.tsx`, `wortHero.module.css`) stays in its original version. The round-1 redesign (toned photo, outline, lower height, no zoom on phones) was rejected on 2026-12-17.
+
 ## Open: needs server access (Frappe import, without `--force`)
 Until then these are not live with FRAPPE_URL set; links to missing articles fall back to the overview page.
 - [ ] New articles: foerderung-heizungsfoerderung, foerderung-foerderung-badsanierung, foerderung-zuschuss-barrierefreies-bad, ratgeber-heizung-heizung-tauschen-ablauf
@@ -45,7 +48,7 @@ Until then these are not live with FRAPPE_URL set; links to missing articles fal
 - [A] Promises on the pages: Samsung "24 Stunden" reply and "7 Tage" installation, job benefits
 
 ## Done in round 1 (2026-12-16/17)
-- [x] **A. Layout and mobile:** pipe line, sideways overflow, mobile menu, cookie button, quick-action bar, footer targets, photo words, one button system, hash links, Merkliste in the header
+- [x] **A. Layout and mobile:** pipe line, sideways overflow, mobile menu, cookie button, quick-action bar, footer targets, one button system, hash links, Merkliste in the header
 - [x] **B. Products and contact:** 201 real products, 9 category pages, Merkliste with hand-over to the form, similar products, address and map box
 - [x] **C. 3D planner:** honest totals, templates, auto-furnish, eye level, start screen, phone steps, homepage choices, corner angles, walk mode with joystick, stickers and own pictures, several floors
 - [x] **D. Services, forms, tools:** empty price values, internal notes, link fallback, step counts, wording, calculators on phones, search ranking, Wartung form, privacy text for plans and Merkliste
