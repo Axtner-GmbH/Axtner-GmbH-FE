@@ -174,10 +174,14 @@ export function Header({
   const items = nav.filter((n) => n.href !== "/");
   const left = items.slice(0, 3);
   const right = items.slice(3);
+  // exactly one entry is marked: the closest one. /leistungen/planungshilfen/… lies below /leistungen too, but belongs to "Planungshilfen"
+  const activeHref = items
+    .map((i) => i.href)
+    .filter((href) => pathname === href || pathname.startsWith(href + "/"))
+    .sort((a, b) => b.length - a.length)[0];
 
   const renderItem = (item: NavItem) => {
-    const active =
-      pathname === item.href || pathname.startsWith(item.href + "/");
+    const active = item.href === activeHref;
     if (!item.children)
       return (
         <li key={item.href}>

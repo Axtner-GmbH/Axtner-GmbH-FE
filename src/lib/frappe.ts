@@ -79,8 +79,11 @@ async function unwrap<T>(res: Response, method: string): Promise<T> {
   return body.message as T;
 }
 
-/** How long one request may take before the server counts as unreachable (FRAPPE_TIMEOUT_MS, default 5 s). */
-const timeoutMs = () => Number(process.env.FRAPPE_TIMEOUT_MS) || 5000;
+/**
+ * How long one request may take before the server counts as unreachable (FRAPPE_TIMEOUT_MS, default 5 s).
+ * `next build` asks for all pages at once and nobody is waiting for it: 30 s, so the pages are built with the real content.
+ */
+const timeoutMs = () => Number(process.env.FRAPPE_TIMEOUT_MS) || (process.env.NEXT_PHASE === "phase-production-build" ? 30_000 : 5000);
 /** After a network error, timeout or 5xx, skip Frappe for this long so a page does not wait on every call. */
 const PAUSE_MS = 30_000;
 let pausedUntil = 0;

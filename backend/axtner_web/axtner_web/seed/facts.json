@@ -7,175 +7,180 @@
    "label": "Inkrafttreten der neu gefassten Heizungsförderung (BEG EM, KfW 458)",
    "value": "21.07.2026",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "KfW – Heizungsförderung für Privatpersonen (458)",
-   "source_url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/",
-   "note": "Datum nur aus Fachportalen bekannt; gegen die BEG-Richtlinie im Bundesanzeiger prüfen."
+   "verified": 1,
+   "source_title": "Bundesanzeiger – Richtlinie BEG Einzelmaßnahmen vom 17.08.2026 (BAnz AT 27.08.2026 B1)",
+   "source_url": "https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline",
+   "note": "Am 16.12.2026 an der Quelle gelesen: Richtlinie vom 17.08.2026 „tritt mit Wirkung vom 21. Juli 2026 in Kraft und endet mit Ablauf des 31. Dezember 2030“."
   },
   {
    "fact_id": "beg-heizung-grund",
    "label": "Grundförderung Heizungstausch (KfW 458)",
    "value": "30 %",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "KfW – Heizungsförderung für Privatpersonen (458)",
-   "source_url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/",
-   "note": "Mehrere Quellen nennen ab 2027 abweichende Sätze für Wärmepumpen (15 % + 15 % EU-Bonus). Prüfen."
+   "verified": 1,
+   "source_title": "KfW – Merkblatt Heizungsförderung für Privatpersonen (458), Stand 09/2026",
+   "source_url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000005131_M_458.pdf",
+   "note": "Am 16.12.2026 an der Quelle gelesen: „ein Zuschuss in Höhe von 30 Prozent bezogen auf die förderfähigen Gesamtkosten“. Ab dem 1. Quartal 2027 sinkt der Grundsatz für Wärmepumpen auf 15 %, plus 15 Prozentpunkte bei Ursprung in der EU (Richtlinie Nr. 8.4.1 und 8.4.6): dann alle Seiten mit diesem Fakt prüfen."
   },
   {
    "fact_id": "beg-heizung-klimabonus",
    "label": "Klimageschwindigkeitsbonus (nur selbst nutzende Eigentümer)",
    "value": "16 %",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "KfW – Heizungsförderung für Privatpersonen (458)",
-   "source_url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/",
-   "note": "Vor der Reform 20 %. Laut Fachportalen bis 31.01.2027, danach schrittweise sinkend. Prüfen."
+   "verified": 1,
+   "source_title": "KfW – Merkblatt Heizungsförderung für Privatpersonen (458), Stand 09/2026",
+   "source_url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000005131_M_458.pdf",
+   "note": "Am 16.12.2026 an der Quelle gelesen: 16 % für Anträge bis 31.01.2027; er „sinkt erstmalig zum 01.02.2027 und danach halbjährlich … um 4 Prozentpunkte“, ab 01.08.2028 entfällt er. Zum 01.02.2027 auf 12 % ändern (auch rechner.json)."
   },
   {
    "fact_id": "beg-heizung-einkommensbonus",
    "label": "Einkommensbonus, gestaffelt nach zu versteuerndem Haushaltseinkommen bis 50.000 €",
    "value": "10 bis 40 %",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "KfW – Heizungsförderung für Privatpersonen (458)",
-   "source_url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/",
-   "note": "Fachportale: 40 % bis 30.000 €, 30 % bis 40.000 €, 10 % bis 50.000 €; Grenzen höher mit Kind. Prüfen."
+   "verified": 1,
+   "source_title": "KfW – Merkblatt Heizungsförderung für Privatpersonen (458), Stand 09/2026",
+   "source_url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000005131_M_458.pdf",
+   "note": "Am 16.12.2026 an der Quelle gelesen: 40 % bis 30.000 €, 30 % bis 40.000 €, 10 % bis 50.000 € zu versteuerndes Haushaltsjahreseinkommen; mit mindestens einem kindergeldberechtigten minderjährigen Kind steigen die Grenzen einmalig um 10.000 €."
   },
   {
    "fact_id": "beg-heizung-max-quote",
-   "label": "Höchstfördersatz Heizungstausch (bei sehr niedrigem Einkommen laut Fachportalen bis 80 %)",
+   "label": "Regel-Obergrenze der Heizungsförderung (bis 30.000 € Haushaltseinkommen: siehe beg-heizung-max-quote-niedrig)",
    "value": "70 %",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "KfW – Heizungsförderung für Privatpersonen (458)",
-   "source_url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/",
-   "note": "Quellen widersprechen sich (70 % / 80 %). Prüfen."
+   "verified": 1,
+   "source_title": "KfW – Merkblatt Heizungsförderung für Privatpersonen (458), Stand 09/2026",
+   "source_url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000005131_M_458.pdf",
+   "note": "Am 16.12.2026 an der Quelle gelesen: „grundsätzlich eine Obergrenze von maximal 70 Prozent“. Ausnahme 80 % bei einem zu versteuernden Haushaltsjahreseinkommen bis 30.000 € (mit Kind bis 40.000 €)."
   },
   {
    "fact_id": "beg-heizung-kosten-max",
    "label": "Förderfähige Kosten Heizungstausch für die erste Wohneinheit",
    "value": "28.000 €",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "KfW – Heizungsförderung für Privatpersonen (458)",
-   "source_url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/",
-   "note": "Vor der Reform 30.000 €. Prüfen."
+   "verified": 1,
+   "source_title": "KfW – Merkblatt Heizungsförderung für Privatpersonen (458), Stand 09/2026",
+   "source_url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000005131_M_458.pdf",
+   "note": "Am 16.12.2026 an der Quelle gelesen: 28.000 € für die erste Wohneinheit; der Betrag „sinkt erstmalig am 01.02.2027 und danach halbjährlich zum 01.02. und 01.08. … um 750 Euro“. Zum 01.02.2027 auf 27.250 € ändern (auch rechner.json)."
   },
   {
    "fact_id": "beg-em-huelle",
-   "label": "BAFA-Zuschuss Einzelmaßnahmen an der Gebäudehülle und Anlagentechnik",
-   "value": "15 % (+ 5 % mit iSFP)",
+   "label": "BAFA-Grundfördersatz für Einzelmaßnahmen an Gebäudehülle und Anlagentechnik (ohne iSFP-Bonus)",
+   "value": "15 %",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "BAFA – Bundesförderung für effiziente Gebäude, Einzelmaßnahmen",
-   "source_url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/effiziente_gebaeude_node.html"
+   "verified": 1,
+   "source_title": "Bundesanzeiger – Richtlinie BEG Einzelmaßnahmen vom 17.08.2026 (BAnz AT 27.08.2026 B1)",
+   "source_url": "https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline",
+   "note": "Am 16.12.2026 an der Quelle gelesen: Nr. 8.4.1 „Für Maßnahmen nach Nummer 5.1 beträgt der Fördersatz 15 %“, ebenso für Nr. 5.2 (Anlagentechnik außer Heizung). Bisher stand hier „15 % (+ 5 % mit iSFP)“: Der iSFP-Bonus gilt nur noch für den Betrag über dem Mindestinvestitionsvolumen (siehe isfp-bonus)."
   },
   {
    "fact_id": "beg-heizungsoptimierung",
    "label": "BAFA-Zuschuss Heizungsoptimierung (z. B. hydraulischer Abgleich)",
-   "value": "15 % (+ 5 % mit iSFP)",
+   "value": "15 %",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "BAFA – Bundesförderung für effiziente Gebäude, Einzelmaßnahmen",
-   "source_url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/effiziente_gebaeude_node.html"
+   "verified": 1,
+   "source_title": "BAFA – Heizungsoptimierung",
+   "source_url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Heizungsoptimierung/heizungsoptimierung_node.html",
+   "note": "Am 16.12.2026 an der Quelle gelesen: „Der Grundfördersatz beträgt 15 % der förderfähigen Ausgaben.“ Voraussetzung: höchstens fünf Wohneinheiten, Heizung älter als zwei Jahre, fossil befeuert nicht älter als zwanzig Jahre. Bisher stand hier „15 % (+ 5 % mit iSFP)“, siehe isfp-bonus."
   },
   {
    "fact_id": "beg-em-kosten-max",
-   "label": "Förderfähige Kosten BAFA-Einzelmaßnahmen pro Jahr",
-   "value": "30.000 € je Wohneinheit (60.000 € mit iSFP)",
+   "label": "Höchstgrenze der förderfähigen Ausgaben bei BAFA-Einzelmaßnahmen",
+   "value": "bis 30.000 € für die erste Wohneinheit (bis 60.000 € mit iSFP-Bonus)",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "BAFA – Bundesförderung für effiziente Gebäude, Einzelmaßnahmen",
-   "source_url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/effiziente_gebaeude_node.html"
+   "verified": 1,
+   "source_title": "BAFA – Heizungsoptimierung",
+   "source_url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Heizungsoptimierung/heizungsoptimierung_node.html",
+   "note": "Am 16.12.2026 an der Quelle gelesen: „30.000 Euro für die erste Wohneinheit, jeweils 15.000 Euro für die zweite bis sechste Wohneinheit und jeweils 8.000 Euro ab der siebten Wohneinheit“; mit iSFP-Bonus 60.000 / 30.000 / 15.000 €. Bisher „30.000 € je Wohneinheit (60.000 € mit iSFP)“ – das galt so nicht mehr."
   },
   {
    "fact_id": "isfp-zuschuss",
    "label": "Zuschuss Energieberatung für Wohngebäude (iSFP), mit Höchstbetrag je Gebäudetyp",
-   "value": "50 % des Beraterhonorars",
+   "value": "50 % des Beratungshonorars, höchstens 650 € bei Ein- und Zweifamilienhäusern",
    "stand": "12/2026",
-   "verified": 0,
+   "verified": 1,
    "source_title": "BAFA – Energieberatung für Wohngebäude",
    "source_url": "https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_Wohngebaeude/energieberatung_wohngebaeude_node.html",
-   "note": "Höchstbeträge (Ein-/Zweifamilienhaus, Mehrfamilienhaus) ergänzen."
+   "note": "Am 16.12.2026 an der Quelle gelesen: „50 % des förderfähigen Beratungshonorars, maximal 650 Euro bei Ein- oder Zweifamilienhäusern“; ab drei Wohneinheiten maximal 850 €."
   },
   {
    "fact_id": "steuer-35c",
    "label": "Steuerermäßigung für energetische Maßnahmen (§ 35c EStG)",
    "value": "20 % der Kosten, verteilt auf drei Jahre, höchstens 40.000 € je Objekt",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "§ 35c EStG (gesetze-im-internet.de)",
+   "verified": 1,
+   "source_title": "§ 35c EStG (Gesetze im Internet)",
    "source_url": "https://www.gesetze-im-internet.de/estg/__35c.html",
-   "note": "Gilt für Maßnahmen, die vor dem 01.01.2030 abgeschlossen werden. Keine Kombination mit BEG für dieselbe Maßnahme."
+   "note": "Am 16.12.2026 an der Quelle gelesen: 7 % (höchstens 14.000 €) im Jahr des Abschlusses, 7 % (höchstens 14.000 €) im folgenden und 6 % (höchstens 12.000 €) im übernächsten Jahr, höchstens 40.000 € je Objekt. Gebäude älter als zehn Jahre, eigene Wohnzwecke, Fachunternehmen und amtliche Bescheinigung. § 52 Abs. 35a EStG: Maßnahmen, die vor dem 01.01.2030 abgeschlossen sind."
   },
   {
    "fact_id": "steuer-35a",
    "label": "Steuerermäßigung für Handwerkerleistungen (§ 35a Abs. 3 EStG)",
    "value": "20 % der Arbeitskosten, höchstens 1.200 € pro Jahr",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "§ 35a EStG (gesetze-im-internet.de)",
-   "source_url": "https://www.gesetze-im-internet.de/estg/__35a.html"
+   "verified": 1,
+   "source_title": "§ 35a EStG (Gesetze im Internet)",
+   "source_url": "https://www.gesetze-im-internet.de/estg/__35a.html",
+   "note": "Am 16.12.2026 an der Quelle gelesen: „um 20 Prozent der Aufwendungen …, höchstens jedoch um 1 200 Euro“, „gilt nur für Arbeitskosten“, nicht für öffentlich geförderte Maßnahmen mit zinsverbilligten Darlehen oder steuerfreien Zuschüssen."
   },
   {
    "fact_id": "pflege-40",
    "label": "Zuschuss der Pflegekasse für wohnumfeldverbessernde Maßnahmen (§ 40 Abs. 4 SGB XI)",
    "value": "bis zu 4.180 € je Maßnahme",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "Bundesgesundheitsministerium – Zuschüsse zur Wohnungsanpassung",
-   "source_url": "https://www.bundesgesundheitsministerium.de/pflege-zu-hause/zuschuesse-zur-wohnungsanpassung.html",
-   "note": "Ab Pflegegrad 1. Vor 2025 waren es 4.000 €."
+   "verified": 1,
+   "source_title": "§ 40 SGB XI (Gesetze im Internet)",
+   "source_url": "https://www.gesetze-im-internet.de/sgb_11/__40.html",
+   "note": "Am 16.12.2026 an der Quelle gelesen: § 40 Abs. 4: „dürfen einen Betrag in Höhe von 4 180 Euro je Maßnahme nicht übersteigen“. Pflegegrade 1 bis 5 laut Bundesgesundheitsministerium."
   },
   {
    "fact_id": "kfw-455b",
    "label": "KfW-Zuschuss Barrierereduzierung (455-B)",
-   "value": "Mittel für 2026 ausgeschöpft, Antragstopp seit 31.07.2026",
+   "value": "Mittel für 2026 ausgeschöpft, derzeit keine Anträge möglich",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "KfW – Altersgerecht Umbauen, Investitionszuschuss (455-B)",
+   "verified": 1,
+   "source_title": "KfW – Barrierereduzierung, Investitionszuschuss (455-B)",
    "source_url": "https://www.kfw.de/455-b",
-   "note": "Status vor jeder Veröffentlichung neu prüfen; die KfW meldet eine Wiederaufnahme auf der Produktseite."
+   "note": "Am 16.12.2026 an der Quelle gelesen: „Diesen Zuschuss können Sie nicht mehr beantragen“; neue Anträge sind möglich, sollten 2027 erneut Bundesmittel bereitstehen. Das bisher genannte Datum „Antragstopp seit 31.07.2026“ steht nicht auf der KfW-Seite. Status vor jeder Veröffentlichung neu prüfen."
   },
   {
    "fact_id": "kfw-159",
    "label": "KfW-Kredit Altersgerecht Umbauen (159)",
    "value": "Kredit bis 50.000 € je Wohneinheit",
    "stand": "12/2026",
-   "verified": 0,
+   "verified": 1,
    "source_title": "KfW – Altersgerecht Umbauen, Kredit (159)",
-   "source_url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Altersgerecht-Umbauen-(159)/"
+   "source_url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Altersgerecht-Umbauen-(159)/",
+   "note": "Am 16.12.2026 an der Quelle gelesen: „Kreditbetrag: bis zu 50.000 Euro je Wohneinheit“. Ein Zinssatz war auf der Seite nicht ausgewiesen: keinen nennen."
   },
   {
    "fact_id": "gesetz-gmodg",
    "label": "Nachfolger des Gebäudeenergiegesetzes (GEG)",
-   "value": "Gebäudemodernisierungsgesetz (GModG), vom Bundestag am 10.07.2026 beschlossen",
+   "value": "Gebäudemodernisierungsgesetz (GModG), beschlossen am 10.07.2026",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "Deutscher Bundestag – Bundestag beschließt Heizungsgesetz-Novelle",
-   "source_url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw28-de-heizungsgesetz-1194534",
-   "note": "Datum der Verkündung und des Inkrafttretens (Ende Juli 2026) im Bundesgesetzblatt prüfen."
+   "verified": 1,
+   "source_title": "GModG-Infoportal des Bundes",
+   "source_url": "https://www.gmodg.bund.de/GModG/DE/Home/startseite/GModG_News/GModG_News-node.html",
+   "note": "Am 16.12.2026 an der Quelle gelesen: „Am 10. Juli 2026 verabschiedeten Bundestag und Bundesrat das neue Gebäudemodernisierungsgesetz … Die ersten Regelungen sind am 29. Juli 2026 in Kraft getreten.“"
   },
   {
    "fact_id": "gesetz-65-regel",
    "label": "65-Prozent-Vorgabe für erneuerbare Energien beim Heizungseinbau (§ 71 GEG alt)",
    "value": "für neu eingebaute Heizungen gestrichen",
    "stand": "12/2026",
-   "verified": 0,
+   "verified": 1,
    "source_title": "GModG-Infoportal des Bundes",
    "source_url": "https://www.gmodg.bund.de/GModG/DE/Home/startseite/GModG_News/GModG_News-node.html",
-   "note": "Laut Fachportalen ersetzt durch eine ab 2029 steigende Beimischungspflicht für Gas und Heizöl. Gesetzestext prüfen."
+   "note": "Am 16.12.2026 an der Quelle gelesen: Die §§ 71 und 72 sind im geltenden Gesetzestext „(weggefallen)“; das Infoportal nennt die „Streichung der §§ 71 sowie 71b bis 72“. Damit sind auch das Betriebsverbot und die 30-Jahre-Regel für alte Kessel entfallen."
   },
   {
    "fact_id": "gesetz-biotreppe",
-   "label": "Beimischungspflicht für Brennstofflieferanten (sog. Bio-Treppe)",
-   "value": "ab 2029 steigender Bio-Anteil in Gas und Heizöl",
+   "label": "Mindestanteil erneuerbarer Wärme bei Gas- und Ölheizungen, die nach dem 29.07.2026 neu eingebaut wurden (Bio-Treppe, Pflicht des Eigentümers)",
+   "value": "ab 2029 mindestens 10 %, ab 2030 mindestens 15 %, ab 2035 mindestens 30 % und ab 2040 mindestens 60 %",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "GModG-Infoportal des Bundes",
-   "source_url": "https://www.gmodg.bund.de/GModG/DE/Home/startseite/GModG_News/GModG_News-node.html",
-   "note": "Stufen und Prozentsätze aus dem Gesetzestext ergänzen."
+   "verified": 1,
+   "source_title": "§ 43 GModG (Gesetze im Internet)",
+   "source_url": "https://www.gesetze-im-internet.de/geg/__43.html",
+   "note": "Am 16.12.2026 an der Quelle gelesen: § 43 Abs. 1 GModG: Der Eigentümer des Gebäudes „hat … sicherzustellen“, dass diese Anteile der Wärme aus Biomethan, Bioöl, biogenem Flüssiggas oder Wasserstoff stammen. Bisher fälschlich als „Beimischungspflicht für Brennstofflieferanten“ bezeichnet. Erfüllung auch über Solarthermie, Lüftung mit Wärmerückgewinnung oder Hybrid-Wärmepumpe (Abs. 3 bis 5)."
   },
   {
    "fact_id": "wp-vorlauf",
@@ -457,12 +462,12 @@
   {
    "fact_id": "pflege-40-mehrere",
    "label": "Zuschuss der Pflegekasse, wenn mehrere Pflegebedürftige in einer Wohnung leben (§ 40 Abs. 4 SGB XI)",
-   "value": "bis zum Vierfachen des Einzelbetrags je Maßnahme",
+   "value": "zusammen bis zu 16.720 € je Maßnahme",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "Bundesgesundheitsministerium – Zuschüsse zur Wohnungsanpassung",
-   "source_url": "https://www.bundesgesundheitsministerium.de/pflege-zu-hause/zuschuesse-zur-wohnungsanpassung.html",
-   "note": "Beim Stand 4.180 € je Person entspricht das bis zu 16.720 €. Gegen § 40 SGB XI prüfen."
+   "verified": 1,
+   "source_title": "§ 40 SGB XI (Gesetze im Internet)",
+   "source_url": "https://www.gesetze-im-internet.de/sgb_11/__40.html",
+   "note": "Am 16.12.2026 an der Quelle gelesen: § 40 Abs. 4: 4.180 € je Pflegebedürftigem in einer gemeinsamen Wohnung, „Der Gesamtbetrag je Maßnahme … ist auf 16 720 Euro begrenzt“. Bisher „bis zum Vierfachen des Einzelbetrags je Maßnahme“."
   },
   {
    "fact_id": "din18040-ueberlagerung",
@@ -1061,10 +1066,10 @@
    "label": "Schallanforderung der BEG-Heizungsförderung an Luft-Wasser-Wärmepumpen",
    "value": "Schallleistungspegel des Außengeräts mindestens 10 dB unter dem Grenzwert der Ökodesign-Verordnung (EU) 813/2013",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "KfW – Technische FAQ BEG Einzelmaßnahmen",
-   "source_url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-%28Inlandsf%C3%B6rderung%29/PDF-Dokumente/6000004864_BEG_TFAQ_EM.pdf",
-   "note": "Seit 01.01.2026 (vorher 5 dB). Prüfen, ob die Anforderung mit der Neufassung zum 21.07.2026 unverändert gilt und ob Antrags- oder Einbaudatum maßgeblich ist."
+   "verified": 1,
+   "source_title": "Bundesanzeiger – Richtlinie BEG Einzelmaßnahmen vom 17.08.2026 (BAnz AT 27.08.2026 B1)",
+   "source_url": "https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline",
+   "note": "Am 16.12.2026 an der Quelle gelesen: Technische Mindestanforderungen: „zumindest 10 dB niedriger“ als die Grenzwerte der Verordnung (EU) Nr. 813/2013."
   },
   {
    "fact_id": "ta-laerm-wr",
@@ -1315,10 +1320,10 @@
    "label": "Mindest-Jahresarbeitszahl für geförderte Wärmepumpen (BEG, rechnerisch nach VDI 4650)",
    "value": "3,0",
    "stand": "12/2026",
-   "verified": 0,
-   "source_title": "KfW – Heizungsförderung für Privatpersonen (458)",
-   "source_url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/",
-   "note": "Technische Mindestanforderungen (TMA) der BEG nach der Reform 2026 prüfen."
+   "verified": 1,
+   "source_title": "Bundesanzeiger – Richtlinie BEG Einzelmaßnahmen vom 17.08.2026 (BAnz AT 27.08.2026 B1)",
+   "source_url": "https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline",
+   "note": "Am 16.12.2026 an der Quelle gelesen: Technische Mindestanforderungen: „mindestens eine Jahresarbeitszahl von 3,0“."
   },
   {
    "fact_id": "wp-cop-pruefpunkt",
@@ -1371,6 +1376,116 @@
    "stand": "12/2026",
    "verified": 0,
    "note": "Wert aus Anhang I der Verordnung (EU) 2024/573 prüfen und Quelle ergänzen."
+  },
+  {
+   "fact_id": "isfp-bonus",
+   "label": "iSFP-Bonus bei BAFA-Einzelmaßnahmen (nur auf den Betrag über dem Mindestinvestitionsvolumen)",
+   "value": "5 Prozentpunkte",
+   "stand": "12/2026",
+   "verified": 1,
+   "source_title": "BAFA – Heizungsoptimierung",
+   "source_url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Heizungsoptimierung/heizungsoptimierung_node.html",
+   "note": "Am 16.12.2026 an der Quelle gelesen: „wird erst ab einem förderfähigen Mindestinvestitionsvolumen von 30.000 € bei Gebäuden mit einer Wohneinheit gewährt“ und „entfällt dabei nur auf den Betrag, der das Mindestinvestitionsvolumen übersteigt“."
+  },
+  {
+   "fact_id": "beg-heizung-max-quote-niedrig",
+   "label": "Obergrenze der Heizungsförderung für selbst nutzende Eigentümer mit höchstens 30.000 € zu versteuerndem Haushaltseinkommen",
+   "value": "80 %",
+   "stand": "12/2026",
+   "verified": 1,
+   "source_title": "KfW – Merkblatt Heizungsförderung für Privatpersonen (458), Stand 09/2026",
+   "source_url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000005131_M_458.pdf",
+   "note": "Am 16.12.2026 an der Quelle gelesen: „beträgt die Obergrenze bis zu 80 Prozent“; mit Familienzuschlag gilt die Grenze bis 40.000 €."
+  },
+  {
+   "fact_id": "beg-heizung-kosten-we2",
+   "label": "Förderfähige Kosten Heizungstausch je zweite bis sechste Wohneinheit",
+   "value": "15.000 €",
+   "stand": "12/2026",
+   "verified": 1,
+   "source_title": "KfW – Merkblatt Heizungsförderung für Privatpersonen (458), Stand 09/2026",
+   "source_url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000005131_M_458.pdf",
+   "note": "Am 16.12.2026 an der Quelle gelesen: jeweils 15.000 € für die zweite bis sechste Wohneinheit."
+  },
+  {
+   "fact_id": "beg-heizung-kosten-we7",
+   "label": "Förderfähige Kosten Heizungstausch je Wohneinheit ab der siebten",
+   "value": "8.000 €",
+   "stand": "12/2026",
+   "verified": 1,
+   "source_title": "KfW – Merkblatt Heizungsförderung für Privatpersonen (458), Stand 09/2026",
+   "source_url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000005131_M_458.pdf",
+   "note": "Am 16.12.2026 an der Quelle gelesen: jeweils 8.000 € ab der siebten Wohneinheit."
+  },
+  {
+   "fact_id": "beg-heizung-kosten-2027",
+   "label": "Förderfähige Kosten Heizungstausch, erste Wohneinheit, Antrag ab 01.02.2027",
+   "value": "27.250 €",
+   "stand": "12/2026",
+   "verified": 1,
+   "source_title": "Bundesanzeiger – Richtlinie BEG Einzelmaßnahmen vom 17.08.2026 (BAnz AT 27.08.2026 B1)",
+   "source_url": "https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline",
+   "note": "Am 16.12.2026 an der Quelle gelesen: Staffel der Richtlinie „1. Februar 2027 bis 31. Juli 2027: 27 250 Euro“; danach halbjährlich 750 € weniger."
+  },
+  {
+   "fact_id": "beg-heizung-klimabonus-2027",
+   "label": "Klimageschwindigkeitsbonus bei Antrag vom 01.02.2027 bis 31.07.2027",
+   "value": "12 %",
+   "stand": "12/2026",
+   "verified": 1,
+   "source_title": "Bundesanzeiger – Richtlinie BEG Einzelmaßnahmen vom 17.08.2026 (BAnz AT 27.08.2026 B1)",
+   "source_url": "https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline",
+   "note": "Am 16.12.2026 an der Quelle gelesen: Staffel der Richtlinie: 16 % bis 31.01.2027, 12 % bis 31.07.2027, 8 % bis 31.01.2028, 4 % bis 31.07.2028, danach entfallen."
+  },
+  {
+   "fact_id": "beg-wp-grund-2027",
+   "label": "Grundförderung für Wärmepumpen ab dem 1. Quartal 2027 (ohne Wertschöpfungsbonus)",
+   "value": "15 %",
+   "stand": "12/2026",
+   "verified": 1,
+   "source_title": "Bundesanzeiger – Richtlinie BEG Einzelmaßnahmen vom 17.08.2026 (BAnz AT 27.08.2026 B1)",
+   "source_url": "https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline",
+   "note": "Am 16.12.2026 an der Quelle gelesen: Nr. 8.4.1: „Ab dem ersten Quartal 2027: Abweichend davon beträgt der Fördersatz für Maßnahmen nach Nummer 5.3 Buchstabe c 15 %“. Genauer Starttag steht noch nicht fest."
+  },
+  {
+   "fact_id": "beg-wp-eu-bonus-2027",
+   "label": "Wertschöpfungsbonus für Wärmepumpen mit Ursprung in der EU ab dem 1. Quartal 2027",
+   "value": "15 Prozentpunkte",
+   "stand": "12/2026",
+   "verified": 1,
+   "source_title": "Bundesanzeiger – Richtlinie BEG Einzelmaßnahmen vom 17.08.2026 (BAnz AT 27.08.2026 B1)",
+   "source_url": "https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline",
+   "note": "Am 16.12.2026 an der Quelle gelesen: Nr. 8.4.6: „ab dem ersten Quartal 2027 zusätzlich ein Bonus von 15 Prozentpunkten gewährt, wenn die geförderte Wärmepumpe ihren Ursprung in der Union hat“."
+  },
+  {
+   "fact_id": "beg-heizung-frist",
+   "label": "Frist für den Einbau nach der KfW-Zusage (Heizungsförderung)",
+   "value": "36 Monate",
+   "stand": "12/2026",
+   "verified": 1,
+   "source_title": "KfW – Merkblatt Heizungsförderung für Privatpersonen (458), Stand 09/2026",
+   "source_url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000005131_M_458.pdf",
+   "note": "Am 16.12.2026 an der Quelle gelesen: Umsetzung innerhalb von 36 Monaten nach Zusage."
+  },
+  {
+   "fact_id": "pflege-40-frist",
+   "label": "Frist der Pflegekasse für die Entscheidung über Zuschüsse zum Wohnumfeld",
+   "value": "drei Wochen",
+   "stand": "12/2026",
+   "verified": 1,
+   "source_title": "§ 40 SGB XI (Gesetze im Internet)",
+   "source_url": "https://www.gesetze-im-internet.de/sgb_11/__40.html",
+   "note": "Am 16.12.2026 an der Quelle gelesen: § 40 Abs. 7: „spätestens bis zum Ablauf von drei Wochen nach Antragseingang“; mit Pflegefachperson oder Medizinischem Dienst fünf Wochen."
+  },
+  {
+   "fact_id": "pflege-40-frist-md",
+   "label": "Frist der Pflegekasse, wenn eine Pflegefachperson oder der Medizinische Dienst beteiligt ist",
+   "value": "fünf Wochen",
+   "stand": "12/2026",
+   "verified": 1,
+   "source_title": "§ 40 SGB XI (Gesetze im Internet)",
+   "source_url": "https://www.gesetze-im-internet.de/sgb_11/__40.html",
+   "note": "Am 16.12.2026 an der Quelle gelesen: § 40 Abs. 7: „innerhalb von fünf Wochen nach Antragseingang“."
   }
  ]
 }

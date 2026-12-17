@@ -10,18 +10,17 @@ Round 1 (sections A to E) was coded by five agents and reviewed together on a pr
 ## Fixed by the owner
 - The photo-word banner on /leistungen and all service pages (`src/components/hero/WortHero.tsx`, `WortZoom.tsx`, `wortHero.module.css`) stays in its original version. The round-1 redesign (toned photo, outline, lower height, no zoom on phones) was rejected on 2026-12-17.
 
-## Open: needs server access (Frappe import, without `--force`)
-Until then these are not live with FRAPPE_URL set; links to missing articles fall back to the overview page.
-- [ ] New articles: foerderung-heizungsfoerderung, foerderung-foerderung-badsanierung, foerderung-zuschuss-barrierefreies-bad, ratgeber-heizung-heizung-tauschen-ablauf
-- [ ] Changed articles: foerderung, ratgeber-heizung, ratgeber-waermepumpe, ratgeber-waermepumpe-kosten, ratgeber-waermepumpe-altbau, ratgeber-waermepumpe-mit-heizkoerpern, ratgeber-bad-badsanierung-kosten
-- [ ] funding-programs.json, facts.json, rechner.json
-- [ ] Pages: heizung.ts, heizung-erneuerbar.ts, bad.ts, haustechnik.ts, misc.ts (Samsung); settings.ts (navigation: "3D-Planer", "Mit 3 Fragen zur Heizungsanfrage")
-- [ ] jobs.ts (8 jobs, Sie form), news.ts (VIGOUR SMART article, "3D-Planer")
+## Frappe: state on 2026-12-17
+- [x] New and changed content of round 1 imported (three-way: only fields nobody had edited in Desk; database backup made first). Seed files on the server match the repo; the previous ones are in `~/axtner_seed.before-1217`.
+- [x] All website forms, the planner (save, reopen, enquiry) and the honeypot tested against the real Frappe, every field compared, test records deleted.
+- [ ] Deploy `axtner_news_article.py`: until then saving the news post `vigour_smart` in Desk turns its address into `vigour-smart` (old link breaks).
+- [ ] `lead_notification_email` is empty in Axtner Website Settings: nobody is notified of new enquiries. Needs the address, and a check that the server can send mail.
+- [ ] Axtner Service Area is empty: enquiries from outside are not flagged.
 
 ## Open: before launch
-- [ ] Hidden `[PRÜFEN]` markers are still in the page source (58 pages in the Frappe build). Visitors do not see them, search engines can read them.
+- [ ] Hidden `[PRÜFEN]` markers are still in the page source (more than 50 pages). Visitors do not see them, search engines can read them.
 - [ ] 130 of 162 facts are not verified yet
-- [ ] Real phones, Safari, screen reader, Lighthouse; sending every form and saving a plan against the real Frappe (creates test records, ask first)
+- [ ] Real phones, Safari, screen reader, Lighthouse; the Gemini picture in the planner
 - [ ] Style names: "Badstile" on the homepage are really room types (Familienbad, Duschbad …)
 - [ ] 44 product pages with a title or description outside the usual length (`npm run qa:content`)
 - [ ] Four images requested in `.ai/image-requests.md`; then set `image.name` and alt text in the four new articles

@@ -659,33 +659,33 @@
    "body": [
     {
      "block_type": "h2",
-     "heading": "Zwischen diesen Paketen kannst Du wählen:",
-     "data": "{\"type\":\"h2\",\"text\":\"Zwischen diesen Paketen kannst Du wählen:\"}"
+     "heading": "Zwischen diesen Paketen können Sie wählen:",
+     "data": "{\"type\":\"h2\",\"text\":\"Zwischen diesen Paketen können Sie wählen:\"}"
     },
     {
      "block_type": "p",
-     "heading": "Verschiedene Pakete kombinieren Bedienpaneel, Unterputz-Box und Brausen – passend zu Deiner Dusche.",
-     "data": "{\"type\":\"p\",\"text\":\"Verschiedene Pakete kombinieren Bedienpaneel, Unterputz-Box und Brausen – passend zu Deiner Dusche.\"}"
+     "heading": "Verschiedene Pakete kombinieren Bedienpaneel, Unterputz-Box und Brausen – passend zu Ihrer Dusche.",
+     "data": "{\"type\":\"p\",\"text\":\"Verschiedene Pakete kombinieren Bedienpaneel, Unterputz-Box und Brausen – passend zu Ihrer Dusche.\"}"
     },
     {
      "block_type": "h2",
-     "heading": "Du bist der Boss!",
-     "data": "{\"type\":\"h2\",\"text\":\"Du bist der Boss!\"}"
+     "heading": "Sie bestimmen Temperatur und Wassermenge",
+     "data": "{\"type\":\"h2\",\"text\":\"Sie bestimmen Temperatur und Wassermenge\"}"
     },
     {
      "block_type": "p",
-     "heading": "Temperatur und Wassermenge stellst Du per Fingertipp ein – präzise und intuitiv.",
-     "data": "{\"type\":\"p\",\"text\":\"Temperatur und Wassermenge stellst Du per Fingertipp ein – präzise und intuitiv.\"}"
+     "heading": "Beides stellen Sie per Fingertipp ein – präzise und intuitiv.",
+     "data": "{\"type\":\"p\",\"text\":\"Beides stellen Sie per Fingertipp ein – präzise und intuitiv.\"}"
     },
     {
      "block_type": "h2",
-     "heading": "Upgrade für Deine Dusche",
-     "data": "{\"type\":\"h2\",\"text\":\"Upgrade für Deine Dusche\"}"
+     "heading": "Upgrade für Ihre Dusche",
+     "data": "{\"type\":\"h2\",\"text\":\"Upgrade für Ihre Dusche\"}"
     },
     {
      "block_type": "h3",
-     "heading": "Deine cleveren VIGOUR SMART Vorteile",
-     "data": "{\"type\":\"h3\",\"text\":\"Deine cleveren VIGOUR SMART Vorteile\"}"
+     "heading": "Die Vorteile von VIGOUR SMART",
+     "data": "{\"type\":\"h3\",\"text\":\"Die Vorteile von VIGOUR SMART\"}"
     },
     {
      "block_type": "ul",
@@ -765,8 +765,8 @@
     },
     {
      "block_type": "p",
-     "heading": "Probieren Sie Ihr neues Bad direkt in unserem 3D Planer aus.",
-     "data": "{\"type\":\"p\",\"text\":\"Probieren Sie Ihr neues Bad direkt in unserem 3D Planer aus.\"}"
+     "heading": "Probieren Sie Ihr neues Bad direkt in unserem 3D-Planer aus.",
+     "data": "{\"type\":\"p\",\"text\":\"Probieren Sie Ihr neues Bad direkt in unserem 3D-Planer aus.\"}"
     }
    ],
    "manufacturer_links": [

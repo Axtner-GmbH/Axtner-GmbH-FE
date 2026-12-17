@@ -160,7 +160,7 @@ test("Bad-Budgetkalkulator → Axtner Bad Budget Anfrage", async ({ page }) => {
   await choose(form, "10.000–20.000 €");
   await choose(form, "8–15 m²");
   await choose(form, "1–3 Monate");
-  await expect(form.getByRole("heading", { name: "Ihr geschätzter Preisrahmen" })).toBeVisible();
+  await expect(form.getByRole("heading", { name: "Ihr Preisrahmen zur Orientierung" })).toBeVisible();
   const range = (await form.getByText(/\d{1,3}(\.\d{3})* €/).first().textContent()) ?? "";
   test.info().annotations.push({ type: "preisrahmen", description: range });
   await form.getByRole("button", { name: "Unverbindlich anfragen" }).click();

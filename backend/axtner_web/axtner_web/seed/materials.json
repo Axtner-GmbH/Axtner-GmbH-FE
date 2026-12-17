@@ -138,6 +138,56 @@
    "accent": "#d6cab8",
    "roughness": 0.95,
    "price_per_m2": 28
+  },
+  {
+   "material_id": "fliesen-the-mosaic-factory-osiris-hertman",
+   "material_name": "The Mosaic Factory Osiris Hertman café latte",
+   "material_type": "tile",
+   "color": "#c6c3bf",
+   "roughness": 0.45,
+   "tile_width": 0.3,
+   "tile_height": 0.3,
+   "price_per_m2": 0
+  },
+  {
+   "material_id": "fliesen-the-mosaic-factory-paris",
+   "material_name": "The Mosaic Factory Paris green grey glossy",
+   "material_type": "tile",
+   "color": "#899a8f",
+   "roughness": 0.15,
+   "tile_width": 0.3,
+   "tile_height": 0.3,
+   "price_per_m2": 0
+  },
+  {
+   "material_id": "fliesen-the-mosaic-factory-kitkat-fingers-mini",
+   "material_name": "The Mosaic Factory Kitkat Fingers Mini white glossy",
+   "material_type": "tile",
+   "color": "#d2d3d4",
+   "roughness": 0.15,
+   "tile_width": 0.3,
+   "tile_height": 0.3,
+   "price_per_m2": 0
+  },
+  {
+   "material_id": "fliesen-the-mosaic-factory-sevilla-kitkat-fingers-mini",
+   "material_name": "The Mosaic Factory Sevilla KitKat Fingers Mini desert beige",
+   "material_type": "tile",
+   "color": "#a6998b",
+   "roughness": 0.45,
+   "tile_width": 0.3,
+   "tile_height": 0.3,
+   "price_per_m2": 0
+  },
+  {
+   "material_id": "fliesen-the-mosaic-factory-sevilla-kitkat-fingers",
+   "material_name": "The Mosaic Factory Sevilla Kitkat Fingers glossy white blue speckle",
+   "material_type": "tile",
+   "color": "#bdc0c0",
+   "roughness": 0.15,
+   "tile_width": 0.3,
+   "tile_height": 0.3,
+   "price_per_m2": 0
   }
  ]
 }

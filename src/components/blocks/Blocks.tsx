@@ -23,7 +23,7 @@ import { FormBlock } from "./FormBlock";
 import { faqLd } from "@/lib/seo";
 import { RichText, plainText } from "@/components/content/RichText";
 import { RichNodes } from "@/components/content/RichNodes";
-import { zielOk } from "@/components/content/ziele";
+import { zielOderKontakt, zielOk } from "@/components/content/ziele";
 import { cn, vtName } from "@/lib/utils";
 import { img } from "@/content/images";
 
@@ -453,8 +453,8 @@ export function Cta({ block, line = "from-wasser via-kupfer to-signal" }: { bloc
             </h2>
             <p className="measure mt-5 text-lead text-ink-700">{block.text}</p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <LinkButton href={block.primary.href} arrow>
-                {block.primary.label}
+              <LinkButton href={zielOderKontakt(block.primary).href} arrow>
+                {zielOderKontakt(block.primary).label}
               </LinkButton>
               {block.secondary && zielOk(block.secondary.href) && (
                 <LinkButton href={block.secondary.href} variant="outline">
@@ -479,8 +479,8 @@ export function Cta({ block, line = "from-wasser via-kupfer to-signal" }: { bloc
           <p className="measure mt-5 text-lead text-ink-700">{block.text}</p>
         </div>
         <div className="flex flex-wrap gap-4 lg:justify-end">
-          <LinkButton href={block.primary.href} arrow>
-            {block.primary.label}
+          <LinkButton href={zielOderKontakt(block.primary).href} arrow>
+            {zielOderKontakt(block.primary).label}
           </LinkButton>
           {block.secondary && zielOk(block.secondary.href) && (
             <LinkButton href={block.secondary.href} variant="outline">
@@ -627,8 +627,8 @@ function FoerderBox({ block, tone }: { block: B<"foerderBox">; tone: Tone }) {
               <RichText text={block.text} />
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <LinkButton href={block.primary.href} arrow>
-                {block.primary.label}
+              <LinkButton href={zielOderKontakt(block.primary).href} arrow>
+                {zielOderKontakt(block.primary).label}
               </LinkButton>
               {block.secondary && zielOk(block.secondary.href) && (
                 <LinkButton href={block.secondary.href} variant="outline">

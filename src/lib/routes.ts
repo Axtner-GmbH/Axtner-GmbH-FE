@@ -81,8 +81,11 @@ async function remotePaths(): Promise<Set<string> | null> {
 
 /** Like isKnownPath, but also knows what was published in Frappe (used by proxy.ts). */
 export async function isKnownPathLive(pathname: string) {
-  if (isKnownPath(pathname)) return true;
   const set = await remotePaths();
+  // an article that only exists in the local content is not served while Frappe answers: a real 404 from the first visit on
+  const path = pathname.replace(/\/+$/, "");
+  if (set && set.size > 0 && /^\/(ratgeber|foerderung)\/./.test(path)) return set.has(path);
+  if (isKnownPath(pathname)) return true;
   return set ? isKnownPath(pathname, set) : false;
 }
 
