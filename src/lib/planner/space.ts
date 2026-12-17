@@ -1,5 +1,6 @@
 import type { Product } from "@/lib/data/types";
 import { inwardNormal, openingsOnWall, pointInPolygon, walls, type Pt, type Wall } from "./geometry";
+import { opensInto } from "./doors";
 import type { Opening, Plan, PlanItem, Room } from "./schema";
 
 /**
@@ -96,8 +97,7 @@ export function doorZones(plan: Plan, room: Room): { opening: Opening; wall: Wal
     return openingsOnWall(plan, room, w)
       .filter((o) => o.kind === "door")
       .map((o) => {
-        const own = o.roomId === room.id;
-        const depth = own ? o.width : 600;
+        const depth = opensInto(o, room) ? o.width : 600;
         const at = (along: number, side: number): Pt => [w.a[0] + d[0] * along + n[0] * side, w.a[1] + d[1] * along + n[1] * side];
         const s = o.offset - o.width / 2;
         const e = o.offset + o.width / 2;

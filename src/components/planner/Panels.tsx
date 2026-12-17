@@ -16,6 +16,7 @@ import { sceneCapture, useFloorPlan, usePlanner } from "@/lib/planner/store";
 import { isBuilding, isStairs } from "@/lib/planner/floors";
 import { priceLabel } from "@/lib/planner/price";
 import { materialOf, tileNeeds, WASTE_NOTE } from "@/lib/planner/covering";
+import { DoorSwingPicker } from "./DoorSwingPicker";
 import { coveringsFor, LayingOptions, Swatches } from "./CoveringPicker";
 import { FITTING_COLORS, FITTING_LABELS, LAMP_LABELS } from "@/lib/planner/start";
 import { cn } from "@/lib/utils";
@@ -315,6 +316,8 @@ export function PanelAusbau() {
   const { addOpening, updateOpening, deleteSelection, updateRoom, setWallMaterial } = usePlanner.getState();
   const room = useCurrentRoom();
   const opening = selection?.kind === "opening" ? plan.openings.find((o) => o.id === selection.id) : undefined;
+  const openingRoom = opening && plan.rooms.find((r) => r.id === opening.roomId);
+  const openingWall = openingRoom && walls(openingRoom)[opening.wall];
   const wall = selection?.kind === "wall" ? walls(plan.rooms.find((r) => r.id === selection.id)!)[selection.wall] : undefined;
   const add = (kind: "door" | "window") => {
     const host = selection?.kind === "wall" && plan.rooms.find((r) => r.id === selection.id);
@@ -363,6 +366,7 @@ export function PanelAusbau() {
               {opening.kind === "window" && <MmField label="Brüstung" unit="cm" value={opening.sill} min={0} max={2500} onChange={(v) => updateOpening(opening.id, { sill: v })} />}
               <MmField label="Abstand Ecke" unit="cm" value={opening.offset - opening.width / 2} min={0} onChange={(v) => updateOpening(opening.id, { offset: v + opening.width / 2 })} />
             </div>
+            {opening.kind === "door" && openingRoom && openingWall && <DoorSwingPicker room={openingRoom} wall={openingWall} door={opening} />}
             <SmallButton variant="danger" onClick={deleteSelection}>
               Entfernen
             </SmallButton>

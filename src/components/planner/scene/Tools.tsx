@@ -7,6 +7,7 @@ import { walls } from "@/lib/planner/geometry";
 import { fitOpening, wallMaterialOf } from "@/lib/planner/rooms";
 import { useFloorPlan, usePlanner } from "@/lib/planner/store";
 import { materialOf } from "@/lib/planner/covering";
+import { DoorSwingPicker } from "../DoorSwingPicker";
 import { coveringsFor, LayingOptions, Swatches } from "../CoveringPicker";
 import { decalName, motifOf } from "@/lib/planner/decals";
 import { isBuilding } from "@/lib/planner/floors";
@@ -272,6 +273,7 @@ function OpeningBar({ id }: { id: string }) {
         <Stepper label="Breite" value={o.width} step={isDoor ? 125 : 100} min={isDoor ? 635 : 400} max={Math.min(3000, w.length - 100)} onChange={resize} />
         <Stepper label="Höhe" value={o.height} step={100} min={isDoor ? 1900 : 300} max={room.height - o.sill - 50} onChange={(height) => updateOpening(id, { height })} />
         {!isDoor && <Stepper label="Brüstung" value={o.sill} step={100} min={0} max={room.height - o.height - 50} onChange={(sill) => updateOpening(id, { sill })} />}
+        {isDoor && <DoorSwingPicker room={room} wall={w} door={o} compact />}
         <button type="button" className={btn} onClick={() => setPlacing({ kind: o.kind, moveId: o.id })}>
           Andere Wand
         </button>

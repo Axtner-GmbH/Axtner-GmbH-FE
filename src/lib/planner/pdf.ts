@@ -4,6 +4,7 @@ import type { Product } from "@/lib/data/types";
 import { roomLabels } from "@/content/catalog";
 import { formatEuro } from "@/lib/utils";
 import { areaM2, centroid, formatMm, inwardNormal, planBounds, walls, type Pt } from "./geometry";
+import { doorLeaf } from "./doors";
 import { coveringName, tileNeeds, WASTE_NOTE } from "./covering";
 import { wallMaterialOf } from "./rooms";
 import type { Plan } from "./schema";
@@ -248,6 +249,19 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
     const a = P([w.a[0] + dx * (o.offset - o.width / 2), w.a[1] + dy * (o.offset - o.width / 2)]);
     const c = P([w.a[0] + dx * (o.offset + o.width / 2), w.a[1] + dy * (o.offset + o.width / 2)]);
     doc.line(a[0], a[1], c[0], c[1]);
+    if (o.kind !== "door") continue;
+    // which way the leaf opens
+    const leaf = doorLeaf(r, w, o);
+    const open = Math.atan2(leaf.tip[1] - leaf.hinge[1], leaf.tip[0] - leaf.hinge[0]);
+    doc.setLineWidth(0.25);
+    let from = P(leaf.hinge);
+    for (let i = 0; i <= 12; i++) {
+      const t = open + ((leaf.sweep ? 1 : -1) * (Math.PI / 2) * i) / 12;
+      const to = P([leaf.hinge[0] + Math.cos(t) * o.width, leaf.hinge[1] + Math.sin(t) * o.width]);
+      doc.line(from[0], from[1], to[0], to[1]);
+      from = to;
+    }
+    doc.setLineWidth(1.3);
   }
   y += boxH + 4;
   font("normal", 7);

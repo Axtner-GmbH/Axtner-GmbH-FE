@@ -1,10 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 import { products, stylePackages } from "@/content/catalog";
+import { DOOR_SWINGS, doorLeaf, opensInto, swingOf, swingPatch } from "@/lib/planner/doors";
 import { autoFurnish } from "@/lib/planner/furnish";
-import { pointInPolygon, rectRoom, type Pt } from "@/lib/planner/geometry";
+import { openingsOnWall, pointInPolygon, rectRoom, walls, type Pt } from "@/lib/planner/geometry";
 import { estimatePlan, estimateText } from "@/lib/planner/price";
-import { planIssues } from "@/lib/planner/rooms";
-import { parsePlan, type Plan } from "@/lib/planner/schema";
+import { itemsInFront, planIssues } from "@/lib/planner/rooms";
+import { parsePlan, SCHEMA_VERSION, type Plan } from "@/lib/planner/schema";
 import { layoutProblems } from "@/lib/planner/space";
 import { templates } from "@/lib/planner/templates";
 import { barriers, eyeShot, insideSomething, walkStep } from "@/lib/planner/view";
@@ -38,7 +39,7 @@ test.describe("Regeln", () => {
     const { floors, stairs, decals, images, fittings, lampTone, ...old } = templates[0].build("alt");
     expect([floors, stairs, decals, images, fittings, lampTone]).toBeTruthy();
     const plan = parsePlan({ ...old, schemaVersion: 3 });
-    expect(plan?.schemaVersion).toBe(4);
+    expect(plan?.schemaVersion).toBe(SCHEMA_VERSION);
     expect(plan?.floors).toEqual(["Erdgeschoss"]);
     expect(plan?.items).toHaveLength(old.items.length);
   });
@@ -65,6 +66,41 @@ test.describe("Regeln", () => {
         }
       }
     }
+  });
+
+  test("Türen öffnen in alle vier Richtungen, in jedem Raum und an jeder Wand", () => {
+    const base = templates[0].build("x");
+    for (const points of [rectRoom(0, 0, 3000, 3000), [...rectRoom(0, 0, 3000, 3000)].reverse()]) {
+      const room = { ...base.rooms[0], points };
+      for (const w of walls(room))
+        for (const s of DOOR_SWINGS) {
+          const door = { id: "d", roomId: room.id, wall: w.index, kind: "door" as const, offset: 1500, width: 900, height: 2010, sill: 0, ...swingPatch(room, w, s) };
+          expect(swingOf(room, w, door)).toEqual(s);
+          const { hinge, tip } = doorLeaf(room, w, door);
+          const mid: Pt = [(hinge[0] + tip[0]) / 2, (hinge[1] + tip[1]) / 2];
+          expect(pointInPolygon(mid, points as Pt[])).toBe(s.into === "innen");
+          // left as seen from the middle of the room looking at the door (y points down in the plan)
+          const look: Pt = [(w.a[0] + w.b[0]) / 2 - 1500, (w.a[1] + w.b[1]) / 2 - 1500];
+          const cross = look[0] * (hinge[1] - 1500) - look[1] * (hinge[0] - 1500);
+          expect(cross < 0 ? "links" : "rechts").toBe(s.side);
+        }
+    }
+  });
+
+  test("Öffnungsrichtung: Platzbedarf liegt dort, wohin die Tür aufgeht", () => {
+    const home = templates.find((t) => t.mode === "wohnung")!.build("w");
+    const door = home.openings.find((o) => o.id === "o6")!; // bathroom door to the hallway
+    const bath = home.rooms.find((r) => r.id === "r5")!;
+    const hall = home.rooms.find((r) => walls(r).some((w) => r.id !== "r5" && openingsOnWall(home, r, w).some((o) => o.id === "o6")))!;
+    expect([opensInto(door, bath), opensInto(door, hall)]).toEqual([true, false]);
+    expect([opensInto({ ...door, swing: "out" }, bath), opensInto({ ...door, swing: "out" }, hall)]).toEqual([false, true]);
+    // a toilet 70 cm behind a door of 88 cm is in the way only when the door opens inwards
+    const one = templates[0].build("x");
+    const plan = { ...one, rooms: [{ ...one.rooms[0], points: rectRoom(0, 0, 3000, 3000) }], openings: [], items: [{ id: "i", productSlug: "regalwand", x: 1500, y: 1000, rotation: 0 }] };
+    const block = new Map([["regalwand", { ...products[0], width: 600, depth: 600, height: 400, elevation: 0, mount: "floor" as const, shape: "toilet" as const }]]);
+    const d = { id: "d", roomId: "r1", wall: 0, kind: "door" as const, offset: 1500, width: 885, height: 2010, sill: 0 };
+    expect(itemsInFront(plan, d, block)).toHaveLength(1);
+    expect(itemsInFront(plan, { ...d, swing: "out" }, block)).toHaveLength(0);
   });
 
   test("Preise: fehlende werden gezählt, keine Summe sieht vollständig aus", () => {
@@ -313,4 +349,29 @@ test("Zwei Stockwerke mit Treppe", async ({ page }) => {
   await page.getByRole("group", { name: "Stockwerk", exact: true }).getByRole("button", { name: "Erdgeschoss" }).click();
   await expect(page.locator(`svg[role="application"] text`, { hasText: "Wohnzimmer" })).toBeVisible();
 });
+});
+
+test("Öffnungsrichtung einer Tür ändern, rückgängig, gespeichert", async ({ page }) => {
+  await page.goto(URL);
+  await page.getByRole("button", { name: /Familienbad/ }).click();
+  await page.getByRole("button", { name: /Ausbau/ }).first().click();
+  const box = (await page.locator("g:has(> [data-door]) > line").last().boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  const pick = page.getByRole("complementary", { name: "Werkzeuge" }).getByRole("group", { name: "Öffnungsrichtung" });
+  const door = page.locator("[data-door]");
+  const before = await door.getAttribute("d");
+  await expect(pick.locator('[aria-pressed="true"]')).toHaveCount(1);
+  const seen = new Set<string | null>();
+  for (const side of ["links", "rechts"])
+    for (const into of ["innen", "außen"]) {
+      const b = pick.getByRole("button", { name: `Scharnier ${side}, nach ${into}` });
+      await b.click();
+      await expect(b).toHaveAttribute("aria-pressed", "true");
+      seen.add(await door.getAttribute("d"));
+    }
+  expect(seen.size).toBe(4);
+  expect(seen.has(before)).toBe(true);
+  await expect.poll(async () => (await lastPlan(page))?.openings.find((o) => o.kind === "door")?.swing).toBe("out");
+  await page.getByRole("button", { name: "Rückgängig" }).click();
+  await expect(door).toHaveAttribute("data-door", /-in$/);
 });

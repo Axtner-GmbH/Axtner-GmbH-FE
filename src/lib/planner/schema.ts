@@ -5,7 +5,7 @@ import { z } from "zod";
  * Units: millimetres, degrees. Y axis of the 2D plan = Z axis in 3D.
  * Every change to the shape bumps SCHEMA_VERSION and adds a migration below.
  */
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 const roomType = z.enum(["bad", "wc", "kueche", "wohnen", "schlafen", "flur", "kinder", "abstell", "balkon"]);
 const point = z.tuple([z.number().finite(), z.number().finite()]);
@@ -39,6 +39,10 @@ export const openingSchema = z.object({
   width: z.number().min(300).max(5000),
   height: z.number().min(300).max(3000),
   sill: z.number().min(0).max(2500),
+  /** Doors: hinges at the opening's end nearer to the wall's start (default) or its end */
+  hinge: z.enum(["start", "end"]).optional(),
+  /** Doors: opens into its room (default) or out of it */
+  swing: z.enum(["in", "out"]).optional(),
 });
 
 export const itemSchema = z.object({
@@ -125,6 +129,8 @@ const migrations: Record<number, (p: Raw) => Raw> = {
   2: (p) => ({ ...p, schemaVersion: 3 }),
   // v4 added storeys, stairs, wall decoration, tap finish and lamp colour; their defaults describe every older plan
   3: (p) => ({ ...p, schemaVersion: 4 }),
+  // v5 added the opening direction of doors; without it a door opens as before
+  4: (p) => ({ ...p, schemaVersion: 5 }),
 };
 
 /** Parses unknown JSON (storage, share code, Frappe) into a current plan, or returns null. */

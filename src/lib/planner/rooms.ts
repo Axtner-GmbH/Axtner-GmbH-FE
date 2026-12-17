@@ -306,7 +306,9 @@ export function itemsInFront(plan: Plan, o: Opening, productMap: Map<string, Pro
   const w = room && walls(room)[o.wall];
   if (!room || !w) return [];
   const n = inwardNormal(room, w);
-  const depth = o.kind === "door" ? 600 : 150;
+  // a door needs its whole width where the leaf swings, and a step's depth on the other side
+  const depth = o.kind === "window" ? 150 : o.swing === "out" ? 600 : Math.max(600, o.width);
+  const behind = o.swing === "out" ? Math.max(600, o.width + WALL_THICKNESS) : 600;
   const d: Pt = [Math.cos(w.angle), Math.sin(w.angle)];
   return plan.items.filter((it) => {
     const p = productMap.get(it.productSlug);
@@ -323,7 +325,7 @@ export function itemsInFront(plan: Plan, o: Opening, productMap: Map<string, Pro
     const ha = (p.width * c + p.depth * s) / 2;
     const hp = (p.width * s + p.depth * c) / 2;
     // both sides of a door must stay clear
-    const near = o.kind === "door" ? perp + hp > -depth && perp - hp < depth : perp + hp > 0 && perp - hp < depth;
+    const near = o.kind === "door" ? perp + hp > -behind && perp - hp < depth : perp + hp > 0 && perp - hp < depth;
     return near && along + ha > o.offset - o.width / 2 + 30 && along - ha < o.offset + o.width / 2 - 30;
   });
 }

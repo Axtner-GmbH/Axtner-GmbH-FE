@@ -5,6 +5,7 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import * as THREE from "three";
 import { inwardNormal, openingsOnWall, walls, type Wall } from "@/lib/planner/geometry";
+import { opensInto } from "@/lib/planner/doors";
 import { materialOf, parseCovering } from "@/lib/planner/covering";
 import { convexCorner, fitOpening, OPENING_DEFAULT, wallMaterialOf, wallSegments } from "@/lib/planner/rooms";
 import type { Opening, Plan, Room } from "@/lib/planner/schema";
@@ -169,8 +170,13 @@ const lever = (() => {
   return new THREE.TubeGeometry(c, 32, 0.009, 12);
 })();
 
-/** Door with casing on this side; a leaf between two rooms swings open when you walk up to it. */
-function Door({ w, h, out, shared, leaf, mode }: { w: number; h: number; out: number; shared: boolean; leaf: boolean; mode: CameraMode }) {
+/**
+ * Door with casing on this side; a leaf between two rooms swings open when you walk up to it, and the selected door
+ * stands open to show its direction. `left`: hinges on the left seen from this room; `toward`: opens into this room.
+ */
+function Door({ w, h, out, shared, leaf, mode, left, toward, open }: { w: number; h: number; out: number; shared: boolean; leaf: boolean; mode: CameraMode; left: boolean; toward: boolean; open: boolean }) {
+  const k = left ? 1 : -1;
+  const turn = -k * (toward ? 1 : -1);
   const hinge = useRef<THREE.Group>(null);
   const angle = useRef(0);
   const at = useMemo(() => new THREE.Vector3(), []);
@@ -179,11 +185,14 @@ function Door({ w, h, out, shared, leaf, mode }: { w: number; h: number; out: nu
     if (!g) return;
     g.parent!.getWorldPosition(at);
     // a front door stays shut: there is nothing planned behind it
-    const near = mode === "walk" && shared && Math.hypot(at.x - camera.position.x, at.z - camera.position.z) < 1.5;
-    const goal = near ? 1.45 : 0;
+    const dist = Math.hypot(at.x - camera.position.x, at.z - camera.position.z);
+    const near = mode === "walk" && shared && dist < 1.5;
+    // the selected door never swings into the face of someone standing right in front of it
+    const show = open && mode !== "walk" && !(toward && mode === "orbit" && dist < w + 0.8);
+    const goal = turn * (near ? 1.45 : show ? 1.15 : 0);
     if (Math.abs(goal - angle.current) < 0.002) return;
     angle.current += (goal - angle.current) * Math.min(1, Math.min(dt, 0.05) * 5);
-    g.rotation.y = -angle.current;
+    g.rotation.y = angle.current;
     invalidate();
   });
   const z = shared ? -out : -out / 2;
@@ -202,10 +211,10 @@ function Door({ w, h, out, shared, leaf, mode }: { w: number; h: number; out: nu
       <Bar size={[w, 0.006, out + 0.002]} pos={[0, 0, -out / 2]} mat={CUT} shadow={false} />
       {leaf && (
         <group position={[0, 0, z]}>
-          <group ref={hinge} position={[-lw / 2, 0, 0]}>
-            <Bar size={[lw, h - 0.025, 0.04]} pos={[lw / 2, (h - 0.025) / 2 + 0.008, 0]} />
+          <group ref={hinge} position={[(-k * lw) / 2, 0, 0]}>
+            <Bar size={[lw, h - 0.025, 0.04]} pos={[(k * lw) / 2, (h - 0.025) / 2 + 0.008, 0]} />
             {[1, -1].map((s) => (
-              <group key={s} position={[lw - 0.07, 1.04, 0.02 * s]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[s > 0 ? -1 : 1, 1, 1]}>
+              <group key={s} position={[k * (lw - 0.07), 1.04, 0.02 * s]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[-s * k, 1, 1]}>
                 <mesh geometry={lever} material={HANDLE} castShadow />
                 <mesh rotation={[Math.PI / 2, 0, 0]} material={HANDLE}>
                   <cylinderGeometry args={[0.026, 0.026, 0.01, 28]} />
@@ -416,9 +425,12 @@ function WallView({ plan, room, w, mode, evening, ghost, setGhost }: { plan: Pla
           const ow = o.width / 1000;
           const oh = o.height / 1000;
           const isSel = selection?.kind === "opening" && selection.id === o.id;
+          const owner = plan.rooms.find((r) => r.id === o.roomId);
+          const along = !owner || Math.cos(walls(owner)[o.wall].angle - w.angle) > 0;
+          const left = ((o.hinge !== "end") === along) === flip > 0;
           return (
             <group key={o.id} position={[o.offset / 1000, o.sill / 1000, 0]} rotation={[0, flip > 0 ? 0 : Math.PI, 0]}>
-              {o.kind === "window" ? <Window w={ow} h={oh} out={out} mode={mode} evening={evening} /> : <Door w={ow} h={oh} out={out} shared={sh} leaf={mode === "orbit" || o.roomId === room.id} mode={mode} />}
+              {o.kind === "window" ? <Window w={ow} h={oh} out={out} mode={mode} evening={evening} /> : <Door w={ow} h={oh} out={out} shared={sh} leaf={mode === "orbit" || o.roomId === room.id} mode={mode} left={left} toward={opensInto(o, room)} open={isSel} />}
               <mesh position={[0, oh / 2, -out / 2 + 0.03]} material={PICK} {...openingEvents(o)}>
                 <boxGeometry args={[ow, oh, out + 0.08]} />
               </mesh>

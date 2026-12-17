@@ -5,6 +5,7 @@ import { useMediaQuery } from "@/lib/motion/hooks";
 import { decalName, fitDecal } from "@/lib/planner/decals";
 import { floorView, isStairs, isWell } from "@/lib/planner/floors";
 import { currentFloorPlan, useFloorPlan, usePlanner } from "@/lib/planner/store";
+import { doorLeaf } from "@/lib/planner/doors";
 import { centroid, cornerAngles, formatMm, inwardNormal, nearestWall, planBounds, pointInPolygon, snap, walls, WALL_THICKNESS, areaM2, type Pt } from "@/lib/planner/geometry";
 import { convexCorner, dockOutline, fitOpening, segmentAt, settleOutline, wallSegments } from "@/lib/planner/rooms";
 import { interiorPoint, keepDecals, placeItem, removeCorner, splitWall } from "@/lib/planner/shapes";
@@ -494,6 +495,7 @@ export function Editor2D() {
           const b: Pt = [w.a[0] + dx * (o.offset + o.width / 2) + n[0] * c, w.a[1] + dy * (o.offset + o.width / 2) + n[1] * c];
           const selected = selection?.kind === "opening" && selection.id === o.id;
           const stroke = selected ? "#cb241e" : "#070604";
+          const leaf = doorLeaf(room, w, o, c);
           return (
             <g
               key={o.id}
@@ -509,7 +511,8 @@ export function Editor2D() {
                 </>
               ) : (
                 <path
-                  d={`M${a[0]},${a[1]} L${a[0] + n[0] * o.width},${a[1] + n[1] * o.width} A${o.width},${o.width} 0 0 ${n[0] * dy - n[1] * dx > 0 ? 1 : 0} ${b[0]},${b[1]}`}
+                  data-door={`${o.hinge ?? "start"}-${o.swing ?? "in"}`}
+                  d={`M${leaf.hinge} L${leaf.tip} A${o.width},${o.width} 0 0 ${leaf.sweep} ${leaf.end}`}
                   fill="none"
                   stroke={stroke}
                   strokeWidth={2 * k}
