@@ -3,11 +3,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ProductThumb } from "@/components/products/ProductCard";
 import { roomLabels } from "@/content/catalog";
-import type { PlannerMaterial } from "@/lib/data/types";
 import { walls } from "@/lib/planner/geometry";
 import { fitOpening, wallMaterialOf } from "@/lib/planner/rooms";
 import { useFloorPlan, usePlanner } from "@/lib/planner/store";
-import { coveringLabel } from "@/lib/planner/price";
+import { materialOf } from "@/lib/planner/covering";
+import { coveringsFor, LayingOptions, Swatches } from "../CoveringPicker";
 import { decalName, motifOf } from "@/lib/planner/decals";
 import { isBuilding } from "@/lib/planner/floors";
 import { useMediaQuery } from "@/lib/motion/hooks";
@@ -177,25 +177,6 @@ function PlacingBar() {
 }
 
 /* ───────── wall and floor ───────── */
-function Swatches({ options, value, onPick }: { options: PlannerMaterial[]; value: string; onPick: (id: string) => void }) {
-  return (
-    <div className="flex max-w-full gap-1.5 overflow-x-auto p-1.5">
-      {options.map((m) => (
-        <button
-          key={m.id}
-          type="button"
-          onClick={() => onPick(m.id)}
-          aria-pressed={m.id === value}
-          aria-label={m.name}
-          title={`${m.name}, ${coveringLabel(m)}`}
-          className="size-12 shrink-0 rounded-lg border border-stone-300 outline-2 outline-offset-2 outline-transparent aria-pressed:outline-red"
-          style={{ background: m.image ? `center / cover url(${m.image}) ${m.color}` : m.accent ? `linear-gradient(135deg, ${m.color} 60%, ${m.accent})` : m.color }}
-        />
-      ))}
-    </div>
-  );
-}
-
 function Head({ title, detail, children }: { title: string; detail?: string; children?: ReactNode }) {
   return (
     <div className="flex flex-wrap items-center gap-1">
@@ -219,10 +200,11 @@ function SurfaceBar({ roomId, wall }: { roomId: string; wall?: number }) {
   const [all, setAll] = useState(() => !room.wallMaterials);
   const isWall = wall !== undefined;
   const value = isWall ? wallMaterialOf(room, wall) : room.floorMaterial;
-  const options = materials.filter((m) => (isWall ? m.type !== "wood" : m.type !== "paint" && m.type !== "wallpaper"));
+  const options = coveringsFor(materials, isWall ? "wall" : "floor", value);
+  const set = (ref: string) => (isWall ? setWallMaterial(roomId, ref, all ? undefined : wall) : updateRoom(roomId, { floorMaterial: ref }));
   return (
     <div className="w-[44rem] max-w-full">
-      <Head title={isWall ? `Wand ${wall + 1}` : "Boden"} detail={materials.find((m) => m.id === value)?.name}>
+      <Head title={isWall ? `Wand ${wall + 1}` : "Boden"} detail={materialOf(materials, value)?.name}>
         {isWall && (
           <>
             <div className="flex rounded-lg border border-stone-300" role="group" aria-label="Belag gilt für">
@@ -242,7 +224,14 @@ function SurfaceBar({ roomId, wall }: { roomId: string; wall?: number }) {
           </>
         )}
       </Head>
-      <Swatches options={options} value={value} onPick={(id) => (isWall ? setWallMaterial(roomId, id, all ? undefined : wall) : updateRoom(roomId, { floorMaterial: id }))} />
+      <Swatches
+        options={options}
+        value={value}
+        onPick={set}
+        className="flex max-w-full gap-1.5 overflow-x-auto p-1.5"
+        itemClassName="size-12 shrink-0 rounded-lg border border-stone-300 outline-2 outline-offset-2 outline-transparent aria-pressed:outline-red"
+      />
+      <LayingOptions materials={materials} value={value} onChange={set} row className="border-t border-stone-200 px-2 pt-2 pb-1.5" />
     </div>
   );
 }

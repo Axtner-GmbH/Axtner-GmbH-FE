@@ -1,3 +1,5 @@
+import type { TileLook } from "@/lib/tiles/layout";
+
 ﻿import type { RichNode } from "./content-schema";
 
 /**
@@ -322,12 +324,12 @@ export type PlannerMaterial = {
   metalness?: number;
   /** One tile (or plank) in metres: width × height on a wall, width × depth on the floor */
   tileSize?: [number, number];
-  /** Real size in metres of one repeat of `texture` (it can hold several tiles); defaults to tileSize */
-  textureSize?: [number, number];
+  /** Shape, photo, joint and laying patterns; missing = plain rectangular tiles */
+  look?: TileLook;
   /** 0 = price on request */
   pricePerM2: number;
-  /** Photo texture (repeats every tileSize) instead of the procedural pattern */
-  texture?: string;
+  /** Not offered any more; older plans still show it */
+  hidden?: boolean;
   /** Product photo for the swatch */
   image?: string;
   brand?: string;

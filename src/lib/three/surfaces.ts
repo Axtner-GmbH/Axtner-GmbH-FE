@@ -2,6 +2,9 @@
 
 import * as THREE from "three";
 import type { PlannerMaterial } from "@/lib/data/types";
+import { jointOf, type LayPattern, type Layout } from "@/lib/tiles/layout";
+import { clipPiece, eachPiece, fillPiece, layoutOf, loadFaces, photoPiece, type Face, type Px } from "@/lib/tiles/paint";
+import { onPhoto, tilePhoto } from "@/lib/tiles/photo";
 import { rng } from "./materials";
 
 /**
@@ -74,34 +77,6 @@ const projectReflections: THREE.Material["onBeforeCompile"] = (shader) => {
   );
 };
 
-/* ───────── laying patterns ───────── */
-type Piece = { x: number; y: number; w: number; h: number; upright?: boolean };
-
-/** Joint width in m (mosaic and metro are set with fine joints, floorboards only have a shadow gap). */
-const jointFor = (m: PlannerMaterial, w: number, h: number) => (m.type === "wood" ? 0.0012 : Math.min(w, h) < 0.1 ? 0.002 : 0.003);
-
-function layout(m: PlannerMaterial): { size: [number, number]; pieces: Piece[]; rotation: number } {
-  if (!m.tileSize || m.type === "paint" || m.type === "wallpaper") return { size: [1, 1], pieces: [], rotation: 0 };
-  const [tw, th] = m.tileSize;
-  const pieces: Piece[] = [];
-  if (m.type === "wood" && /fischgr/i.test(`${m.id} ${m.name}`)) {
-    // real herringbone: blocks of one lying and one upright stave, shifted by one stave width per step
-    const k = Math.max(2, Math.round(tw / th));
-    const S = 2 * k * th;
-    for (let r = 0; r < 2 * k; r++) {
-      pieces.push({ x: r * th, y: r * th, w: k * th, h: th });
-      pieces.push({ x: (r + k) * th, y: (r - k + 1) * th, w: th, h: k * th, upright: true });
-    }
-    return { size: [S, S], pieces, rotation: Math.PI / 4 };
-  }
-  const offset = m.type === "wood" || /metro/i.test(m.id);
-  const nx = Math.max(m.type === "wood" ? 2 : 1, Math.min(4, Math.round(1.2 / tw)));
-  const ny = m.type === "wood" ? 8 : offset ? 4 : Math.max(1, Math.min(4, Math.round(1.2 / th)));
-  const shifts = m.type === "wood" ? [0, 0.43, 0.81, 0.27, 0.62, 0.12, 0.71, 0.36] : [0, 0.5];
-  for (let r = 0; r < ny; r++) for (let i = 0; i < nx; i++) pieces.push({ x: (i + (offset ? shifts[r % shifts.length] : 0)) * tw, y: r * th, w: tw, h: th });
-  return { size: [nx * tw, ny * th], pieces, rotation: 0 };
-}
-
 const canvas = (w: number, h: number) => {
   const c = document.createElement("canvas");
   c.width = w;
@@ -111,7 +86,7 @@ const canvas = (w: number, h: number) => {
 
 type Maps = { map: THREE.CanvasTexture; normalMap: THREE.CanvasTexture; roughnessMap: THREE.CanvasTexture };
 
-function draw(m: PlannerMaterial, l: ReturnType<typeof layout>, maps: Maps, redraw: () => void) {
+function draw(m: PlannerMaterial, l: Layout, maps: Maps, redraw: () => void) {
   const color = maps.map.image as HTMLCanvasElement;
   const W = color.width;
   const H = color.height;
@@ -144,59 +119,56 @@ function draw(m: PlannerMaterial, l: ReturnType<typeof layout>, maps: Maps, redr
   rg.fillStyle = flat ? grey(r8) : grey(235);
   rg.fillRect(0, 0, W, H);
 
-  const stamp = (target: CanvasRenderingContext2D, alpha: number, p: { x: number; y: number; w: number; h: number; upright?: boolean }, crop: [number, number], flip: [number, number]) => {
-    if (!img) return;
+  const stamp = (target: CanvasRenderingContext2D, alpha: number, q: Px, crop: [number, number], flip: [number, number], face?: Face) => {
+    if (!img || face?.cut) return;
     const span = (DETAIL_SPAN[detail] * ppm) / img.width; // canvas px per photo px
-    const lw = p.upright ? p.h : p.w;
-    const lh = p.upright ? p.w : p.h;
-    const sw = Math.min(img.width, lw / span);
-    const sh = Math.min(img.height, lh / span);
+    const sw = Math.min(img.width, q.w / span);
+    const sh = Math.min(img.height, q.h / span);
     target.save();
-    target.translate(p.x + p.w / 2, p.y + p.h / 2);
-    if (p.upright) target.rotate(Math.PI / 2);
+    target.translate(q.x, q.y);
+    if (q.rot) target.rotate(q.rot);
+    if (face && face.shape !== "rechteck") {
+      clipPiece(target, q, face);
+      target.clip();
+    }
     target.scale(flip[0], flip[1]);
     target.globalCompositeOperation = "overlay";
     target.globalAlpha = alpha;
-    target.drawImage(img, crop[0] * (img.width - sw), crop[1] * (img.height - sh), sw, sh, -lw / 2, -lh / 2, lw, lh);
+    target.drawImage(img, crop[0] * (img.width - sw), crop[1] * (img.height - sh), sw, sh, -q.w / 2, -q.h / 2, q.w, q.h);
     target.restore();
   };
 
   if (flat) {
-    stamp(g, strength, { x: 0, y: 0, w: W, h: H }, [0, 0], [1, 1]);
+    stamp(g, strength, { x: W / 2, y: H / 2, w: W, h: H, rot: 0 }, [0, 0], [1, 1]);
   } else {
-    const joint = Math.max(m.type === "wood" ? 1 : 1.6, jointFor(m, ...m.tileSize!) * ppm);
+    const faces = loadFaces(m);
+    const joint = Math.max(m.type === "wood" ? 1 : 1.6, jointOf(m) * ppm);
     const bevel = Math.max(1, (m.type === "wood" ? 0.0012 : 0.0016) * ppm);
-    for (const piece of l.pieces) {
-      const shade = (rnd() - 0.5) * (m.type === "wood" ? 0.13 : m.type === "stone" ? 0.07 : small ? 0.07 : 0.022);
-      const crop: [number, number] = [rnd(), rnd()];
-      const flip: [number, number] = [rnd() > 0.5 ? 1 : -1, rnd() > 0.5 ? 1 : -1];
+    const looks = l.pieces.map(() => {
       // tiles are never laid perfectly level: each one mirrors the light a little differently
       const k = m.type === "wood" ? 5 : small ? 12 : 3;
-      const tx = Math.round(128 + (rnd() - 0.5) * 2 * k);
-      const ty = Math.round(128 + (rnd() - 0.5) * 2 * k);
-      const px = { x: piece.x * ppm + joint / 2, y: piece.y * ppm + joint / 2, w: piece.w * ppm - joint, h: piece.h * ppm - joint, upright: piece.upright };
-      // a piece that leaves the texture re-enters on the other side
-      for (const ox of [-W, 0, W])
-        for (const oy of [-H, 0, H]) {
-          const q = { ...px, x: px.x + ox, y: px.y + oy };
-          if (q.x >= W || q.y >= H || q.x + q.w <= 0 || q.y + q.h <= 0) continue;
-          g.fillStyle = m.color;
-          g.fillRect(q.x, q.y, q.w, q.h);
-          g.fillStyle = shade > 0 ? `rgba(255,255,255,${shade})` : `rgba(0,0,0,${-shade})`;
-          g.fillRect(q.x, q.y, q.w, q.h);
-          stamp(g, strength, q, crop, flip);
-          for (let b = 0; b <= bevel; b++) {
-            hg.fillStyle = grey(Math.round(90 + (70 * b) / bevel));
-            hg.fillRect(q.x + b, q.y + b, q.w - 2 * b, q.h - 2 * b);
-          }
-          stamp(hg, m.type === "wood" ? 0.16 : m.type === "stone" ? 0.14 : 0.03, q, crop, flip);
-          tg.fillStyle = `rgb(${tx},${ty},0)`;
-          tg.fillRect(q.x, q.y, q.w, q.h);
-          rg.fillStyle = grey(r8);
-          rg.fillRect(q.x, q.y, q.w, q.h);
-          stamp(rg, m.type === "wood" ? 0.3 : 0.12, q, crop, flip);
-        }
-    }
+      return {
+        shade: (rnd() - 0.5) * (m.type === "wood" ? 0.13 : m.type === "stone" ? 0.07 : small ? 0.07 : 0.022),
+        crop: [rnd(), rnd()] as [number, number],
+        flip: [rnd() > 0.5 ? 1 : -1, rnd() > 0.5 ? 1 : -1] as [number, number],
+        tilt: `rgb(${Math.round(128 + (rnd() - 0.5) * 2 * k)},${Math.round(128 + (rnd() - 0.5) * 2 * k)},0)`,
+      };
+    });
+    eachPiece(l, ppm, joint, W, H, (q, f, i) => {
+      const { shade, crop, flip, tilt: lean } = looks[i];
+      const face = faces[f];
+      fillPiece(g, q, face, face.color);
+      if (face.photo) photoPiece(g, q, face);
+      else {
+        fillPiece(g, q, face, shade > 0 ? `rgba(255,255,255,${shade})` : `rgba(0,0,0,${-shade})`);
+        stamp(g, strength, q, crop, flip, face);
+      }
+      for (let b = 0; b <= bevel; b++) fillPiece(hg, q, face, grey(Math.round(90 + (70 * b) / bevel)), b);
+      if (!face.photo) stamp(hg, m.type === "wood" ? 0.16 : m.type === "stone" ? 0.14 : 0.03, q, crop, flip, face);
+      fillPiece(tg, q, face, lean);
+      fillPiece(rg, q, face, grey(r8));
+      if (!face.photo) stamp(rg, m.type === "wood" ? 0.3 : 0.12, q, crop, flip, face);
+    });
   }
 
   // relief → normal map
@@ -229,28 +201,42 @@ function draw(m: PlannerMaterial, l: ReturnType<typeof layout>, maps: Maps, redr
 }
 
 const cache = new Map<string, Surface>();
+/** Coverings whose photos are still loading: drawn again when one arrives. */
+const pending = new Set<() => boolean>();
+onPhoto(() => {
+  for (const redraw of pending) if (redraw()) pending.delete(redraw);
+  ready();
+});
+const WAITING = new THREE.MeshStandardMaterial({ color: "#eeeeee", roughness: 0.8 });
 
-export function surfaceOf(m: PlannerMaterial | undefined): Surface {
-  const key = m ? `${m.id}|${m.color}|${m.texture ?? ""}|${m.tileSize ?? ""}|${m.roughness}` : "none";
+/** Covering with the chosen laying pattern and joint colour. */
+export function surfaceOf(base: PlannerMaterial | undefined, pattern?: LayPattern, grout?: string): Surface {
+  const key = base ? `${base.id}|${base.color}|${base.tileSize ?? ""}|${base.roughness}|${JSON.stringify(base.look ?? "")}|${pattern ?? ""}|${grout ?? ""}` : "none";
   const hit = cache.get(key);
   if (hit) return hit;
+  const m = base && grout ? { ...base, accent: grout } : base;
+  const l = m && layoutOf(m, pattern);
+  const photos = m ? [...(m.look?.photo ? [m.look.photo] : []), ...(m.look?.parts ?? []).flatMap((p) => p.photo ?? [])] : [];
+  const loaded = () => photos.every((src) => tilePhoto(src).image || tilePhoto(src).failed);
+  // the photo decides the size of the repeat: nothing to draw before it is here
+  if (m?.look?.shape === "umriss" && m.look.photo && !l!.pieces.length && !loaded()) return { material: WAITING, size: [1, 1], rotation: 0 };
+
   const material = new THREE.MeshStandardMaterial({ roughness: m?.roughness ?? 0.9, metalness: m?.metalness ?? 0 });
   material.onBeforeCompile = projectReflections;
   let out: Surface;
-  if (!m) {
+  if (!m || !l) {
     material.color.set("#eeeeee");
     out = { material, size: [1, 1], rotation: 0 };
-  } else if (m.texture) {
-    // photo of a real tile sheet: one exact repeat, `textureSize` metres large
-    const tex = new THREE.TextureLoader().load(m.texture, ready);
+  } else if (m.look?.shape === "flaeche" && m.look.photo) {
+    // photo of a real laid sheet: one exact repeat
+    const tex = new THREE.TextureLoader().load(m.look.photo, ready);
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 8;
     material.map = tex;
     material.roughness = Math.min(0.35, m.roughness);
-    out = { material, size: m.textureSize ?? m.tileSize ?? [0.3, 0.3], rotation: 0 };
+    out = { material, size: l.size, rotation: 0 };
   } else {
-    const l = layout(m);
     const ppm = Math.min(1024 / Math.max(...l.size), 2400);
     const W = Math.round(l.size[0] * ppm);
     const H = Math.round(l.size[1] * ppm);
@@ -264,6 +250,11 @@ export function surfaceOf(m: PlannerMaterial | undefined): Surface {
     const maps: Maps = { map: tex(true), normalMap: tex(false), roughnessMap: tex(false) };
     const paint = () => draw(m, l, maps, paint);
     paint();
+    if (!loaded())
+      pending.add(() => {
+        paint();
+        return loaded();
+      });
     Object.assign(material, maps, { roughness: 1 });
     material.normalScale.set(0.7, 0.7);
     out = { material, size: l.size, rotation: l.rotation };

@@ -34,6 +34,8 @@ _TAGS = {
 	"Axtner Fact": ["facts", "articles", "pages"],
 	"Axtner Job Opening": ["jobs", "job:{slug}"],
 	"Axtner Product": ["products", "product:{slug}"],
+	"Axtner Planner Material": ["planner"],
+	"Axtner Style Package": ["planner"],
 	"Axtner Website Settings": ["settings"],
 }
 

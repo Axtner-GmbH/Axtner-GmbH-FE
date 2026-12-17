@@ -236,10 +236,9 @@ export const photoMaterials: PlannerMaterial[] = (photos as Photo[])
     type: "tile" as const,
     color: p.color ?? "#e8e4dc",
     roughness: /glossy|glänzend/i.test(p.finish) ? 0.15 : 0.45,
-    tileSize: [0.3, 0.3] as [number, number],
+    // the photo is one exact repeat of the sheet's pattern; without a measured size assume a 30 × 30 cm sheet
+    tileSize: p.textureSize ?? ([0.3, 0.3] as [number, number]),
+    look: { shape: "flaeche" as const, photo: p.texture },
     pricePerM2: 0,
-    texture: p.texture,
-    // the texture is one exact repeat of the sheet's pattern; without a measured size assume a 30 × 30 cm sheet
-    textureSize: p.textureSize ?? ([0.3, 0.3] as [number, number]),
     image: p.image,
   }));

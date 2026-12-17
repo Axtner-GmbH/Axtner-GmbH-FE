@@ -1,4 +1,5 @@
 import { categoryLabels } from "./catalog-labels";
+import { START_MATERIALS } from "./start-materials";
 import { photoMaterials, photoProducts } from "./catalog-photos";
 import type { BudgetRule, CatalogCategory, PlannerMaterial, Product, StylePackage } from "@/lib/data/types";
 
@@ -82,14 +83,14 @@ export const products: Product[] = [
 ];
 
 export const materials: PlannerMaterial[] = [
-  { id: "fliese-weiss-60", name: "Fliese Weiß matt 60 × 60", type: "tile", color: "#efece6", accent: "#d8d2c8", roughness: 0.6, tileSize: [0.6, 0.6], pricePerM2: 55 },
-  { id: "fliese-sand-30", name: "Fliese Sand 30 × 60", type: "tile", color: "#d9c8ae", accent: "#bfae94", roughness: 0.5, tileSize: [0.6, 0.3], pricePerM2: 62 },
-  { id: "fliese-anthrazit-60", name: "Fliese Anthrazit 60 × 120", type: "tile", color: "#45423e", accent: "#2e2c29", roughness: 0.45, tileSize: [1.2, 0.6], pricePerM2: 79 },
-  { id: "mosaik-salbei", name: "Mosaik Salbei 5 × 5", type: "tile", color: "#9aa594", accent: "#7f8a79", roughness: 0.35, tileSize: [0.05, 0.05], pricePerM2: 110 },
-  { id: "metro-weiss", name: "Metro-Fliese Weiß 7,5 × 15", type: "tile", color: "#f6f4f0", accent: "#cfc9bf", roughness: 0.2, tileSize: [0.15, 0.075], pricePerM2: 68 },
-  { id: "eiche-natur", name: "Eiche Natur Dielen", type: "wood", color: "#b88a5a", accent: "#9c7146", roughness: 0.55, tileSize: [1.2, 0.2], pricePerM2: 85 },
-  { id: "eiche-hell", name: "Eiche Hell Fischgrät", type: "wood", color: "#d4b48c", accent: "#bd9a6f", roughness: 0.55, tileSize: [0.6, 0.12], pricePerM2: 98 },
-  { id: "travertin", name: "Travertin", type: "stone", color: "#d8cbb5", accent: "#c4b498", roughness: 0.4, tileSize: [0.6, 0.6], pricePerM2: 140 },
+  { id: "fliese-weiss-60", name: "Fliese Weiß matt 60 × 60", type: "tile", color: "#efece6", accent: "#d8d2c8", roughness: 0.6, tileSize: [0.6, 0.6], look: { shape: "rechteck", patterns: ["gerade", "halb", "diagonal"] }, pricePerM2: 55 },
+  { id: "fliese-sand-30", name: "Fliese Sand 30 × 60", type: "tile", color: "#d9c8ae", accent: "#bfae94", roughness: 0.5, tileSize: [0.6, 0.3], look: { shape: "rechteck", patterns: ["gerade", "halb", "drittel", "hochkant", "fischgraet"] }, pricePerM2: 62 },
+  { id: "fliese-anthrazit-60", name: "Fliese Anthrazit 60 × 120", type: "tile", color: "#45423e", accent: "#2e2c29", roughness: 0.45, tileSize: [1.2, 0.6], look: { shape: "rechteck", patterns: ["gerade", "halb", "drittel", "fischgraet"] }, pricePerM2: 79 },
+  { id: "mosaik-salbei", name: "Mosaik Salbei 5 × 5", type: "tile", color: "#9aa594", accent: "#7f8a79", roughness: 0.35, tileSize: [0.05, 0.05], look: { shape: "rechteck", patterns: ["gerade", "halb", "diagonal"] }, pricePerM2: 110 },
+  { id: "metro-weiss", name: "Metro-Fliese Weiß 7,5 × 15", type: "tile", color: "#f6f4f0", accent: "#cfc9bf", roughness: 0.2, tileSize: [0.15, 0.075], look: { shape: "rechteck", patterns: ["halb", "gerade", "drittel", "hochkant", "fischgraet"] }, pricePerM2: 68 },
+  { id: "eiche-natur", name: "Eiche Natur Dielen", type: "wood", color: "#b88a5a", accent: "#9c7146", roughness: 0.55, tileSize: [1.2, 0.2], look: { shape: "rechteck", patterns: ["wild", "halb", "drittel", "fischgraet"] }, pricePerM2: 85 },
+  { id: "eiche-hell", name: "Eiche Hell Fischgrät", type: "wood", color: "#d4b48c", accent: "#bd9a6f", roughness: 0.55, tileSize: [0.6, 0.12], look: { shape: "rechteck", patterns: ["fischgraet", "wild"] }, pricePerM2: 98 },
+  { id: "travertin", name: "Travertin", type: "stone", color: "#d8cbb5", accent: "#c4b498", roughness: 0.4, tileSize: [0.6, 0.6], look: { shape: "rechteck", patterns: ["gerade", "halb", "diagonal"] }, pricePerM2: 140 },
   { id: "beton", name: "Beton-Optik fugenlos", type: "stone", color: "#a7a39d", roughness: 0.7, pricePerM2: 120 },
   { id: "farbe-weiss", name: "Wandfarbe Weiß", type: "paint", color: "#f7f6f3", roughness: 0.9, pricePerM2: 12 },
   { id: "farbe-greige", name: "Wandfarbe Greige", type: "paint", color: "#cfc6ba", roughness: 0.9, pricePerM2: 14 },
@@ -97,6 +98,7 @@ export const materials: PlannerMaterial[] = [
   { id: "farbe-terracotta", name: "Wandfarbe Terracotta", type: "paint", color: "#c27a5a", roughness: 0.9, pricePerM2: 14 },
   { id: "tapete-leinen", name: "Tapete Leinen", type: "wallpaper", color: "#e6ddcf", accent: "#d6cab8", roughness: 0.95, pricePerM2: 28 },
   ...photoMaterials,
+  ...START_MATERIALS,
 ];
 
 export const stylePackages: StylePackage[] = [

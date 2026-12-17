@@ -7,7 +7,8 @@ import { frappeGet } from "@/lib/frappe";
 import { articleSchema, authorSchema, clusterSchema, fundingProgramSchema } from "../content-schema";
 import type { BudgetRule, CatalogCategory, JobOpening, NavItem, NewsArticle, PlannerMaterial, Product, ProductFilters, ServicePage, SiteSettings, StylePackage } from "../types";
 import { matchesFilters } from "./mock";
-import type { z } from "zod";
+import { z } from "zod";
+import { LAY_PATTERNS, PATTERN_LABELS, type TileLook, type TileShape } from "@/lib/tiles/layout";
 
 /**
  * Frappe adapter (app axtner_web). Same functions as ./mock, but async: the reverse of scripts/export-frappe-seed.ts.
@@ -283,6 +284,43 @@ export async function getProduct(slug: string) {
   return p ? toProduct(p) : null;
 }
 
+/* labels of the Select fields in Frappe (backend/tools/doctypes.mjs) → keys of src/lib/tiles/layout.ts */
+const SHAPE_OF: Record<string, TileShape> = { Rechteck: "rechteck", Sechseck: "sechseck", Achteck: "achteck", Raute: "raute", Fischschuppe: "schuppe", "Umriss aus dem Foto": "umriss" };
+
+function toLook(m: Doc): TileLook | undefined {
+  const label = str(m.tile_shape);
+  if (!label) return undefined;
+  const photo = fileUrl(m.tile_photo);
+  const joint = num(m.joint_mm) ? num(m.joint_mm)! / 1000 : undefined;
+  if (label === "Ganze Musterfläche") return photo ? { shape: "flaeche", photo } : undefined;
+  if (label === "Mehrere Teile") {
+    const parts = rows(m.parts)
+      .map((p) => ({
+        shape: SHAPE_OF[String(p.shape)] ?? "rechteck",
+        width: num(p.part_width) ?? 0,
+        height: num(p.part_height) ?? 0,
+        x: num(p.pos_x) ?? 0,
+        y: num(p.pos_y) ?? 0,
+        rotation: num(p.rotation) || undefined,
+        photo: fileUrl(p.photo),
+        color: str(p.color),
+      }))
+      .filter((p) => p.width > 0 && p.height > 0);
+    const repeat: [number, number] = [num(m.tile_width) ?? 0, num(m.tile_height) ?? 0];
+    return parts.length && repeat[0] > 0 && repeat[1] > 0 ? { shape: "teile", parts, repeat, joint } : undefined;
+  }
+  const shape = SHAPE_OF[label] ?? "rechteck";
+  // an outline without its photo would be a guess: show plain tiles instead
+  if (shape === "umriss" && !photo) return undefined;
+  const ticked = LAY_PATTERNS.filter((p) => bool(m[`pattern_${p}`]));
+  const first = LAY_PATTERNS.find((p) => PATTERN_LABELS[p] === m.default_pattern);
+  const patterns = first ? [first, ...ticked.filter((p) => p !== first)] : ticked;
+  return { shape, photo, joint, fit: shape === "umriss" ? toFit(m.outline_fit) : undefined, patterns: patterns.length ? patterns : undefined };
+}
+
+const fitSchema = z.object({ a: z.number().positive(), c: z.number().positive(), p: z.number().int().min(0), q: z.number().int().min(1).max(8), second: z.tuple([z.number(), z.number()]).optional(), coverage: z.number() });
+const toFit = (v: unknown) => fitSchema.safeParse(parse<unknown>(v, null)).data;
+
 export async function getPlannerCatalog() {
   const c = await frappeGet<{ products: Doc[]; materials: Doc[]; stylePackages: Doc[] }>("get_planner_catalog");
   if (!c || !Array.isArray(c.products)) throw new Error("get_planner_catalog: kein Katalog erhalten");
@@ -294,12 +332,14 @@ export async function getPlannerCatalog() {
         type: m.material_type as PlannerMaterial["type"],
         color: String(m.color),
         accent: str(m.accent),
-        roughness: num(m.roughness) ?? 0.5,
+        roughness: num(m.roughness) || 0.5,
         metalness: num(m.metalness) || undefined,
         tileSize: m.tile_width && m.tile_height ? ([num(m.tile_width), num(m.tile_height)] as [number, number]) : undefined,
         pricePerM2: num(m.price_per_m2) ?? 0,
-        texture: str(m.texture),
-        image: str(m.image),
+        image: fileUrl(m.image),
+        look: toLook(m),
+        // the field is missing until the server has the new version
+        hidden: m.show_in_planner === 0 || undefined,
       }) as PlannerMaterial,
   );
   const stylePackages: StylePackage[] = (c?.stylePackages ?? []).map(

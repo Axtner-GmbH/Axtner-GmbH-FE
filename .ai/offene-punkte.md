@@ -14,6 +14,9 @@ Round 1 (sections A to E) was coded by five agents and reviewed together on a pr
 - [x] New and changed content of round 1 imported (three-way: only fields nobody had edited in Desk; database backup made first). Seed files on the server match the repo; the previous ones are in `~/axtner_seed.before-1217`.
 - [x] All website forms, the planner (save, reopen, enquiry) and the honeypot tested against the real Frappe, every field compared, test records deleted.
 - [ ] Deploy `axtner_news_article.py`: until then saving the news post `vigour_smart` in Desk turns its address into `vigour-smart` (old link breaks).
+- [ ] Deploy the new material fields (2026-12-17, needs SSH access from the owner). Order: database backup, keep a copy of the app, upload `backend/axtner_web`, `bench migrate`, `bench build --app axtner_web`, restart, then `bench --site axtner.local execute axtner_web.setup.import_materials.run`. Until then the planner offers only the standard pattern of each material and shows the 5 photographed tiles as plain colours.
+  - After it: create one irregular test tile in Desk (photo upload, preview, save), check it in the planner, delete it.
+  - `Axtner Planner Material`: shape, photo, joint, patterns, parts (`Axtner Material Part`), live preview. Code shared with the planner: `src/lib/tiles`; after a change there run `node backend/tools/build-material.mjs`.
 - [ ] `lead_notification_email` is empty in Axtner Website Settings: nobody is notified of new enquiries. Needs the address, and a check that the server can send mail.
 - [ ] Axtner Service Area is empty: enquiries from outside are not flagged.
 
@@ -42,6 +45,7 @@ Round 1 (sections A to E) was coded by five agents and reviewed together on a pr
 - [A] Homepage says 20 brands, /produkte says 26: which is right?
 - [A] Service area postcodes and the text for enquiries from outside
 - [A] Product data: prices (none of 201), article numbers (41 missing, many shared), exact dimensions (119 approximate), photos/3D models; 5 Hansa sets listed twice; wrong descriptions (Sigma30/Sigma20, Hansa Aurelia, V&B Antao "500x750 mm")
+- [A] Tiles and other coverings: real ranges with photo, size, joint and price (today: 13 neutral examples, 4 homepage tones, 1 wallpaper, 5 tiles of The Mosaic Factory without a price)
 - [A] Photo usage rights, team photos, reference projects, reviews, reviewer name, Handwerksrolle entry
 - [A] Datenschutz: hosting provider, data protection officer, storage periods (enquiries, plans, logs), who deletes a saved plan; Google contract (party, paid tier without training, data processing terms); AGB text
 - [A] Promises on the pages: Samsung "24 Stunden" reply and "7 Tage" installation, job benefits

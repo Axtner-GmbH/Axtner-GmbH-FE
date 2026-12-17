@@ -10,7 +10,7 @@ import { pointInPolygon, roomAt, snap, type Pt } from "./geometry";
 import { placeNewRoom, resizeRoom } from "./rooms";
 import { findFreeSpot, keepDecals, placeItem } from "./shapes";
 import { MAX_IMAGES, type Decal, type Opening, type Plan, type PlanItem, type Room } from "./schema";
-import { START_MATERIALS } from "./start";
+import { START_MATERIALS } from "@/content/start-materials";
 
 export type Step = "grundriss" | "ausbau" | "einrichten" | "ansehen" | "kontakt";
 export type Selection = { kind: "room" | "item" | "opening" | "decal"; id: string } | { kind: "wall"; id: string; wall: number } | null;
@@ -123,7 +123,8 @@ export const usePlanner = create<State & Actions>()((set, get) => ({
   reframe: 0,
 
   setCatalog: (c) => {
-    const materials = [...c.materials, ...START_MATERIALS.filter((m) => !c.materials.some((x) => x.id === m.id))];
+    // tiles of the homepage's small bathroom that the catalogue does not offer: only for links from there
+    const materials = [...c.materials, ...START_MATERIALS.filter((m) => !c.materials.some((x) => x.id === m.id)).map((m) => ({ ...m, hidden: true }))];
     set({ catalog: { ...c, materials }, productMap: new Map([...c.products, ...STAIRS, ...WELLS].map((p) => [p.slug, p])) });
   },
   load: (plan, opts) => set({ plan, level: 0, camera: "orbit", past: [], future: [], selection: null, step: opts?.step ?? (plan.rooms.length ? "einrichten" : "grundriss"), view: "2d", shareCode: null, snapshot: null, render: null, placing: null, viewRoom: null, presenting: false }),

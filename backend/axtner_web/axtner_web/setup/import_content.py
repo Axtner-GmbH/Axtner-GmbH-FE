@@ -44,6 +44,12 @@ def run(force: bool = False):
 			c = import_products(force)
 			report[n] = (c["neu"] + c["aktualisiert"] + c["ergänzt"], c["unverändert"], c["Fehler"])
 			continue
+		if n == "materials":  # with photos: own importer
+			from axtner_web.setup.import_materials import run as import_materials
+
+			c = import_materials(force)
+			report[n] = (c["neu"] + c["ergänzt"], c["unverändert"], c["Fehler"])
+			continue
 		data = json.loads(files[n].read_text(encoding="utf-8"))
 		report[n] = _import(data, force)
 		frappe.db.commit()

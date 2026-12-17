@@ -4,8 +4,8 @@
  * Output: backend/axtner_web/axtner_web/seed/*.json, loaded by axtner_web.setup.import_content.run
  * Field names match the DocTypes in backend/tools/doctypes.mjs.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { basename, join } from "node:path";
 import { budgetRules, materials, stylePackages } from "../src/content/catalog";
 import { home } from "../src/content/home";
 import * as ablauf from "../src/content/home/ablauf";
@@ -25,6 +25,7 @@ import rechner from "../src/content/seed/rechner.json";
 import { getAllPageSlugs, getArticles, getAuthors, getClusters, getFacts, getFundingPrograms, getPage } from "../src/lib/data/adapters/mock";
 import type { Block } from "../src/lib/data/types";
 import { templates } from "../src/lib/planner/templates";
+import { PATTERN_LABELS } from "../src/lib/tiles/layout";
 
 const OUT = join(process.cwd(), "backend", "axtner_web", "axtner_web", "seed");
 mkdirSync(OUT, { recursive: true });
@@ -240,10 +241,21 @@ write("redirects", {
 });
 
 /* ───── catalogue + planner ───── */
+const SHAPES = { rechteck: "Rechteck", sechseck: "Sechseck", achteck: "Achteck", raute: "Raute", schuppe: "Fischschuppe", umriss: "Umriss aus dem Foto", teile: "Mehrere Teile", flaeche: "Ganze Musterfläche" };
+const MATERIAL_FILES = join(OUT, "files", "materialien");
+rmSync(MATERIAL_FILES, { recursive: true, force: true });
+mkdirSync(MATERIAL_FILES, { recursive: true });
+/** Photos share their file name with the product photos, so each gets its purpose in front. */
+const takePhoto = (purpose: string, publicPath?: string) => {
+  if (!publicPath) return undefined;
+  const name = `${purpose}-${basename(publicPath)}`;
+  copyFileSync(join(process.cwd(), "public", publicPath), join(MATERIAL_FILES, name));
+  return name;
+};
 write("materials", {
   doctype: "Axtner Planner Material",
   key: "material_id",
-  docs: materials.map((m) => ({
+  docs: materials.map((m, i) => ({
     material_id: m.id,
     material_name: m.name,
     material_type: m.type,
@@ -254,6 +266,14 @@ write("materials", {
     tile_width: m.tileSize?.[0],
     tile_height: m.tileSize?.[1],
     price_per_m2: m.pricePerM2,
+    show_in_planner: m.hidden ? 0 : 1,
+    sort_order: (i + 1) * 10,
+    tile_shape: SHAPES[m.look?.shape ?? "rechteck"],
+    joint_mm: m.look?.joint && m.look.joint * 1000,
+    default_pattern: m.look?.patterns && PATTERN_LABELS[m.look.patterns[0]],
+    ...Object.fromEntries((m.look?.patterns ?? []).map((p) => [`pattern_${p}`, 1])),
+    // photos are uploaded by setup/import_materials.py, like the product photos
+    _files: { tile_photo: takePhoto("flaeche", m.look?.photo), image: takePhoto("auswahl", m.image) },
   })),
 });
 // products (with photos and 3D models): scripts/export-frappe-products.ts

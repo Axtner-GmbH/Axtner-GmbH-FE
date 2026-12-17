@@ -1,5 +1,6 @@
 import type { Product } from "@/lib/data/types";
 import { formatEuro } from "@/lib/utils";
+import { materialOf } from "./covering";
 import { polygonArea, walls, type Pt } from "./geometry";
 import { wallMaterialOf } from "./rooms";
 import type { Plan } from "./schema";
@@ -56,7 +57,7 @@ export function estimatePlan(plan: Plan, catalog: Catalog, productMap: Map<strin
       m2.set(key, (m2.get(key) ?? 0) + (w.length * r.height) / 1e6);
     }
     for (const [key, area] of m2) {
-      const price = catalog.materials.find((m) => m.id === key.slice(key.indexOf("|") + 1))?.pricePerM2 ?? 0;
+      const price = materialOf(catalog.materials, key.slice(key.indexOf("|") + 1))?.pricePerM2 ?? 0;
       coverings++;
       if (price > 0) materials += area * price;
       else openMaterials++;

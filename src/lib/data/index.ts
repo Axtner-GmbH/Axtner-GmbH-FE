@@ -115,7 +115,7 @@ export async function getProduct(slug: string) {
 export async function getPlannerCatalog() {
   "use cache";
   cacheTag("products", "planner");
-  cacheLife("hours");
+  cacheLife("minutes"); // a tile added in Frappe shows up within minutes, also without the webhook
   return load("getPlannerCatalog");
 }
 

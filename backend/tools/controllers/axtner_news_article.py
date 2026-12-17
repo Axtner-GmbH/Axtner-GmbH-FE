@@ -2,6 +2,7 @@
 # For license information, please see license.txt
 
 import json
+import re
 
 import frappe
 from frappe import _
@@ -20,7 +21,9 @@ class AxtnerNewsArticle(Document):
 			self.set("body", [])
 
 		self.title = (self.title or "").strip()
-		self.slug = slugify(self.slug or self.title, 90)
+		# a valid address stays as it is: old posts have "_" in it (news/vigour_smart) and must keep their URL
+		if not re.fullmatch(r"[a-z0-9_-]{1,90}", self.slug or ""):
+			self.slug = slugify(self.slug or self.title, 90)
 		if not self.slug:
 			frappe.throw(_("Bitte geben Sie einen Titel ein."))
 		if frappe.db.exists(self.doctype, {"slug": self.slug, "name": ("!=", self.name)}):

@@ -49,6 +49,10 @@ const ROOM_TYPES = ["bad", "wc", "kueche", "wohnen", "schlafen", "flur", "kinder
 /* keep in step with CatalogCategory and PrimitiveShape in src/lib/data/types.ts */
 const CATEGORIES = ["badewanne", "dusche", "waschtisch", "armatur", "badmoebel", "spiegel", "wc", "bidet", "heizkoerper", "accessoire", "moebel", "kueche", "licht", "deko"];
 const SHAPES = ["bathtub", "bathtub-freestanding", "shower", "shower-tray", "shower-column", "basin", "vanity", "mirror", "toilet", "bidet", "tap", "tap-wall", "tap-floor", "accessory", "flush-plate", "radiator", "cabinet", "box", "bed", "sofa", "table", "chair", "plant", "rug", "lamp-ceiling", "lamp-pendant", "lamp-wall", "spot", "picture", "shelf", "kitchen-base", "kitchen-wall"];
+/* keep in step with src/lib/tiles/layout.ts and toMaterial in src/lib/data/adapters/frappe.ts */
+const PART_SHAPES = ["Rechteck", "Sechseck", "Achteck", "Raute", "Fischschuppe", "Umriss aus dem Foto"];
+const MATERIAL_SHAPES = [...PART_SHAPES, "Mehrere Teile", "Ganze Musterfläche"];
+const PATTERNS = { gerade: "Gerade", halb: "Halbverband", drittel: "Drittelverband", wild: "Wilder Verband", hochkant: "Hochkant", diagonal: "Diagonal", fischgraet: "Fischgrät" };
 const STYLES = ["modern", "natuerlich", "klassisch", "abwechslungsreich"];
 const BLOCK_TYPES = [
   // service page blocks
@@ -61,6 +65,21 @@ const BLOCK_TYPES = [
 /* ───────────────────────── child tables ───────────────────────── */
 export const childTables = [
   statusLogTable,
+  {
+    name: "Axtner Material Part",
+    module: "Axtner Planner",
+    fields: [
+      sel("shape", "Form", PART_SHAPES, { reqd: 1, default: "Rechteck", in_list_view: 1, columns: 2 }),
+      f("photo", "Attach Image", "Foto", { in_list_view: 1, columns: 2, description: "Ohne Foto zeigt der Planer die Farbe." }),
+      f("color", "Color", "Farbe", { description: "Leer = Farbe des Materials" }),
+      col("part_col"),
+      f("part_width", "Float", "Breite (m)", { reqd: 1, precision: "4", in_list_view: 1, columns: 1 }),
+      f("part_height", "Float", "Höhe (m)", { reqd: 1, precision: "4", in_list_view: 1, columns: 1 }),
+      f("pos_x", "Float", "Von links (m)", { precision: "4", in_list_view: 1, columns: 1 }),
+      f("pos_y", "Float", "Von oben (m)", { precision: "4", in_list_view: 1, columns: 1 }),
+      f("rotation", "Float", "Drehung (°)", { precision: "1", in_list_view: 1, columns: 1 }),
+    ],
+  },
   {
     name: "Axtner Content Block",
     module: "Axtner Content",
@@ -619,22 +638,47 @@ export const doctypes = [
   },
   {
     name: "Axtner Planner Material",
+    make_attachments_public: 1,
+    image_field: "image",
     module: "Axtner Planner",
     autoname: "field:material_id",
     title_field: "material_name",
     permissions: P.content,
     fields: [
-      f("material_id", "Data", "ID", { reqd: 1, unique: 1 }),
-      f("material_name", "Data", "Name", { reqd: 1, in_list_view: 1 }),
-      sel("material_type", "Art", ["tile", "wood", "stone", "paint", "wallpaper"], { reqd: 1, in_list_view: 1 }),
-      f("price_per_m2", "Currency", "Preis je m²", { options: "EUR", in_list_view: 1 }),
+      f("preview_html", "HTML", "Vorschau"),
+      sec("mat_main", "Material"),
+      f("material_id", "Data", "ID", { reqd: 1, unique: 1, description: "Kurzname ohne Leerzeichen, z. B. metro-weiss. Danach nicht mehr ändern: gespeicherte Planungen verweisen darauf." }),
+      f("material_name", "Data", "Name", { reqd: 1, in_list_view: 1, description: "So heißt das Material im 3D-Planer." }),
+      f("material_type", "Select", "Art", { options: "tile\nwood\nstone\npaint\nwallpaper", reqd: 1, in_list_view: 1, description: "tile = Fliese, wood = Holz, stone = Naturstein oder Beton, paint = Wandfarbe, wallpaper = Tapete" }),
+      f("price_per_m2", "Currency", "Preis je m²", { options: "EUR", in_list_view: 1, description: "0 = Preis auf Anfrage" }),
       col("mat_col"),
+      f("show_in_planner", "Check", "Im 3D-Planer anbieten", { default: "1", in_list_view: 1, description: "Ausgeschaltet bleibt das Material in gespeicherten Planungen sichtbar." }),
+      f("sort_order", "Int", "Reihenfolge", { description: "Kleine Zahl = weiter vorn" }),
+      f("image", "Attach Image", "Bild für die Auswahl", { description: "Optional. Ohne Bild zeigt der Planer das Fliesenfoto oder die Farbe." }),
+      sec("mat_surface", "Farbe und Oberfläche"),
       f("color", "Color", "Farbe", { reqd: 1 }),
-      f("accent", "Color", "Zweitfarbe (Fuge, Maserung)"),
-      f("roughness", "Float", "Rauheit (0–1)", { precision: "2" }),
+      f("accent", "Color", "Zweitfarbe (Fuge, Maserung)", { description: "Bei Fliesen die Farbe der Fuge." }),
+      col("mat_surface_col"),
+      f("roughness", "Float", "Rauheit (0–1)", { precision: "2", description: "0,15 = glänzend, 0,5 = seidenmatt, 0,9 = matt" }),
       f("metalness", "Float", "Metallisch (0–1)", { precision: "2" }),
-      f("tile_width", "Float", "Fliesenbreite (m)", { precision: "3", depends_on: "eval:doc.material_type=='tile'" }),
-      f("tile_height", "Float", "Fliesenhöhe (m)", { precision: "3", depends_on: "eval:doc.material_type=='tile'" }),
+      sec("mat_shape", "Form und Foto der Fliese", { depends_on: "eval:doc.material_type!='paint'" }),
+      sel("tile_shape", "Form", MATERIAL_SHAPES, {
+        default: "Rechteck",
+        description: "„Umriss aus dem Foto“: für unregelmäßige Fliesen. Das Foto zeigt eine einzelne Fliese von vorn auf einfarbigem oder transparentem Hintergrund; wie die Fliesen ineinanderpassen, wird daraus berechnet. „Mehrere Teile“: verschiedene Teile mit fester Lage. „Ganze Musterfläche“: Das Foto zeigt eine verlegte Fläche, die sich nahtlos wiederholt.",
+      }),
+      f("tile_photo", "Attach Image", "Foto", { depends_on: "eval:doc.tile_shape!='Mehrere Teile'", mandatory_depends_on: "eval:['Umriss aus dem Foto','Ganze Musterfläche'].includes(doc.tile_shape)", description: "Nur Fotos verwenden, die Axtner nutzen darf." }),
+      col("mat_shape_col"),
+      f("tile_width", "Float", "Breite (m)", { precision: "4", description: "Gesamte Breite einer Fliese; bei „Ganze Musterfläche“ die Breite der fotografierten Fläche, bei „Mehrere Teile“ die Breite, nach der sich das Muster wiederholt." }),
+      f("tile_height", "Float", "Höhe (m)", { precision: "4" }),
+      f("joint_mm", "Float", "Fugenbreite (mm)", { precision: "1", depends_on: "eval:doc.tile_shape!='Ganze Musterfläche'", description: "Leer = übliche Breite (3 mm, Mosaik 2 mm)" }),
+      f("outline_fit", "Small Text", "Berechnete Passform", { hidden: 1, read_only: 1 }),
+      sec("mat_pattern", "Mögliche Verlegemuster", { depends_on: "eval:(doc.tile_shape||'Rechteck')=='Rechteck' && !['paint','wallpaper'].includes(doc.material_type)", description: "Was Kunden im 3D-Planer wählen können. Ohne Haken wird das übliche Muster gezeigt." }),
+      ...Object.entries(PATTERNS).slice(0, 4).map(([k, label]) => f(`pattern_${k}`, "Check", label)),
+      col("mat_pattern_col"),
+      ...Object.entries(PATTERNS).slice(4).map(([k, label]) => f(`pattern_${k}`, "Check", label, k === "fischgraet" ? { description: "Nur wenn die lange Seite ein Vielfaches der kurzen ist, z. B. 30 × 60 oder 7,5 × 15 cm." } : {})),
+      sel("default_pattern", "Muster am Anfang", ["", ...Object.values(PATTERNS)]),
+      sec("mat_parts", "Teile", { depends_on: "eval:doc.tile_shape=='Mehrere Teile'", description: "Jedes Teil eines Musters mit Größe und Lage. Alle Teile zusammen wiederholen sich nach „Breite“ und „Höhe“ von oben." }),
+      f("parts", "Table", "Teile", { options: "Axtner Material Part" }),
     ],
   },
   {

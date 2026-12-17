@@ -225,7 +225,7 @@ def get_product(slug: str):
 def get_planner_catalog():
 	return {
 		"products": get_products(),
-		"materials": frappe.get_all("Axtner Planner Material", fields=["*"]),
+		"materials": [_clean(frappe.get_doc("Axtner Planner Material", n)) for n in frappe.get_all("Axtner Planner Material", order_by="sort_order asc, creation asc", pluck="name")],
 		"stylePackages": [_clean(frappe.get_doc("Axtner Style Package", n)) for n in frappe.get_all("Axtner Style Package", pluck="name")],
 		"templates": frappe.get_all("Axtner Planner Template", fields=["template_id", "template_name", "mode", "area", "description", "plan_json"]),
 	}

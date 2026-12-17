@@ -40,7 +40,7 @@ app_include_css = [
 	f"/assets/axtner_web/css/axtner_form.css?v={_v('css/axtner_form.css')}",
 ]
 viewer3d_version = _v("js/axtner_viewer3d.js")
-doctype_js = {"Axtner Product": "public/js/axtner_product.js"}
+doctype_js = {"Axtner Product": "public/js/axtner_product.js", "Axtner Planner Material": "public/js/axtner_material.js"}
 boot_session = "axtner_web.leads.boot_session"
 
 # Tell the Next.js site to refresh a page when its content changes (URL + secret in Axtner Website Settings)
@@ -57,6 +57,8 @@ _content = [
 	"Axtner Job Opening",
 	"Axtner Content Snippet",
 	"Axtner Product",
+	"Axtner Planner Material",
+	"Axtner Style Package",
 	"Axtner Website Settings",
 ]
 doc_events = {dt: {"on_update": "axtner_web.utils.revalidate", "on_trash": "axtner_web.utils.revalidate"} for dt in _content}

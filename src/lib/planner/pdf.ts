@@ -4,6 +4,7 @@ import type { Product } from "@/lib/data/types";
 import { roomLabels } from "@/content/catalog";
 import { formatEuro } from "@/lib/utils";
 import { areaM2, centroid, formatMm, inwardNormal, planBounds, walls, type Pt } from "./geometry";
+import { coveringName, tileNeeds, WASTE_NOTE } from "./covering";
 import { wallMaterialOf } from "./rooms";
 import type { Plan } from "./schema";
 import { isBuilding, isWell, usedFloors } from "./floors";
@@ -290,10 +291,13 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
 
   heading("Räume und Oberflächen");
   for (const r of [...plan.rooms].sort((a, b) => (a.level ?? 0) - (b.level ?? 0))) {
-    const floor = catalog.materials.find((m) => m.id === r.floorMaterial)?.name ?? "–";
-    const wall = [...new Set(walls(r).map((w) => wallMaterialOf(r, w.index)))].map((id) => catalog.materials.find((m) => m.id === id)?.name ?? "–").join(", ");
+    const floor = coveringName(catalog.materials, r.floorMaterial);
+    const wall = [...new Set(walls(r).map((w) => wallMaterialOf(r, w.index)))].map((ref) => coveringName(catalog.materials, ref)).join("; ");
     row(`${floors.length > 1 ? `${plan.floors[r.level ?? 0]}, ` : ""}${r.name || roomLabels[r.type]}. Boden: ${floor}. Wand: ${wall}`, `${areaM2(r).toLocaleString("de-DE")} m²`);
   }
+  const tiles = tileNeeds(plan, catalog.materials);
+  for (const t of tiles) row(`Fliesenbedarf ${t.name}`, `${t.pieces ? `ca. ${t.pieces.toLocaleString("de-DE")} Stück, ` : ""}${t.m2.toLocaleString("de-DE", { maximumFractionDigits: 1 })} m²`);
+  if (tiles.length) row(WASTE_NOTE);
   if (plan.rooms.some((r) => r.type === "bad" || r.type === "wc")) row("Oberfläche der Armaturen", FITTING_LABELS[plan.fittings]);
   if (plan.stairs.length) row("Treppen", String(plan.stairs.length));
   const decoration = decorationText(plan);

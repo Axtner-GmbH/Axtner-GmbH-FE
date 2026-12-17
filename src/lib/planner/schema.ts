@@ -19,10 +19,11 @@ export const roomSchema = z.object({
   /** Polygon, clockwise or counter-clockwise; each edge is a wall */
   points: z.array(point).min(3).max(64),
   height: z.number().min(2000).max(4500),
-  floorMaterial: z.string().max(60),
-  wallMaterial: z.string().max(60),
+  /** Coverings: material id, optionally with laying pattern and joint colour (see covering.ts) */
+  floorMaterial: z.string().max(180),
+  wallMaterial: z.string().max(180),
   /** Walls with their own covering: wall index → material id (all others use wallMaterial) */
-  wallMaterials: z.record(z.string(), z.string().max(60)).optional(),
+  wallMaterials: z.record(z.string(), z.string().max(180)).optional(),
   /** Interior room, deliberately without a window (no reminder) */
   noWindow: z.boolean().optional(),
 });

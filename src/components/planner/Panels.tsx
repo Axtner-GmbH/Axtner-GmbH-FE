@@ -6,7 +6,7 @@ import { PriceNote } from "./PriceNote";
 import { RealRender } from "./RealRender";
 import Link from "next/link";
 import { useId, useMemo, useState, type ReactNode } from "react";
-import type { CatalogCategory, RoomType } from "@/lib/data/types";
+import type { CatalogCategory, PlannerMaterial, RoomType } from "@/lib/data/types";
 import { categoryLabels, roomLabels } from "@/content/catalog";
 import { areaM2, formatMm, perimeter, rectRoom, walls } from "@/lib/planner/geometry";
 import { fitOpening, OPENING_DEFAULT } from "@/lib/planner/rooms";
@@ -14,7 +14,9 @@ import type { Room } from "@/lib/planner/schema";
 import { flattestCorner, longestWall, removeCorner, roomBox, setRoomPoints, shapePoints, SHAPES, splitWall, type ShapeId } from "@/lib/planner/shapes";
 import { sceneCapture, useFloorPlan, usePlanner } from "@/lib/planner/store";
 import { isBuilding, isStairs } from "@/lib/planner/floors";
-import { coveringLabel, priceLabel } from "@/lib/planner/price";
+import { priceLabel } from "@/lib/planner/price";
+import { materialOf, tileNeeds, WASTE_NOTE } from "@/lib/planner/covering";
+import { coveringsFor, LayingOptions, Swatches } from "./CoveringPicker";
 import { FITTING_COLORS, FITTING_LABELS, LAMP_LABELS } from "@/lib/planner/start";
 import { cn } from "@/lib/utils";
 import { ProductThumb } from "@/components/products/ProductCard";
@@ -374,58 +376,56 @@ export function PanelAusbau() {
           <MaterialPicker
             label="Boden"
             value={room.floorMaterial}
-            options={materials.filter((m) => m.type !== "paint" && m.type !== "wallpaper")}
+            options={coveringsFor(materials, "floor", room.floorMaterial)}
             onChange={(id) => updateRoom(room.id, { floorMaterial: id })}
           />
-          <MaterialPicker label="Wände" value={room.wallMaterial} options={materials.filter((m) => m.type !== "wood")} onChange={(id) => setWallMaterial(room.id, id)} />
+          <MaterialPicker label="Wände" value={room.wallMaterial} options={coveringsFor(materials, "wall", room.wallMaterial)} onChange={(id) => setWallMaterial(room.id, id)} />
+          <TileNeeds roomId={room.id} />
         </Section>
       )}
     </>
   );
 }
 
-function MaterialPicker({
-  label,
-  value,
-  options,
-  onChange,
-}: {
-  label: string;
-  value: string;
-  options: {
-    id: string;
-    name: string;
-    color: string;
-    accent?: string;
-    pricePerM2: number;
-    image?: string;
-  }[];
-  onChange: (id: string) => void;
-}) {
-  const current = options.find((o) => o.id === value);
+function MaterialPicker({ label, value, options, onChange }: { label: string; value: string; options: PlannerMaterial[]; onChange: (ref: string) => void }) {
   return (
     <fieldset>
       <legend className="text-xs font-bold">
-        {label}: <span className="font-normal">{current?.name ?? "–"}</span>
+        {label}: <span className="font-normal">{materialOf(options, value)?.name ?? "–"}</span>
       </legend>
-      <div className="mt-2 grid grid-cols-6 gap-2">
-        {options.map((m) => (
-          <button
-            key={m.id}
-            type="button"
-            onClick={() => onChange(m.id)}
-            aria-pressed={m.id === value}
-            title={`${m.name}, ${coveringLabel(m)}`}
-            className="aspect-square rounded-lg border-2 border-transparent transition-transform hover:scale-110 aria-pressed:border-red"
-            style={{
-              background: m.image ? `center / cover url(${m.image}) ${m.color}` : m.accent ? `linear-gradient(135deg, ${m.color} 60%, ${m.accent})` : m.color,
-            }}
-          >
-            <span className="sr-only">{m.name}</span>
-          </button>
-        ))}
-      </div>
+      <Swatches
+        options={options}
+        value={value}
+        onPick={onChange}
+        className="mt-2 grid grid-cols-6 gap-2"
+        itemClassName="aspect-square rounded-lg border-2 border-transparent transition-transform hover:scale-110 aria-pressed:border-red"
+      />
+      <LayingOptions materials={options} value={value} onChange={onChange} className="mt-3" />
     </fieldset>
+  );
+}
+
+/** How many tiles the room needs. */
+function TileNeeds({ roomId }: { roomId: string }) {
+  const plan = useFloorPlan();
+  const materials = usePlanner((s) => s.catalog.materials);
+  const needs = tileNeeds(plan, materials, roomId);
+  if (!needs.length) return null;
+  return (
+    <div className="border-t border-stone-200 pt-3" data-tile-needs>
+      <p className="text-xs font-bold">Fliesenbedarf in diesem Raum</p>
+      <ul className="mt-1.5 space-y-1 text-xs">
+        {needs.map((n) => (
+          <li key={n.key} className="flex justify-between gap-3">
+            <span>{n.name}</span>
+            <span className="shrink-0 text-right tabular-nums">
+              {n.m2.toLocaleString("de-DE", { maximumFractionDigits: 1 })} m²{n.pieces ? `, ca. ${n.pieces.toLocaleString("de-DE")} Stück` : ""}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-1.5 text-xs text-schiefer">{WASTE_NOTE}</p>
+    </div>
   );
 }
 

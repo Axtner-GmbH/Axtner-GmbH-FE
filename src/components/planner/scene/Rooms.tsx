@@ -2,14 +2,16 @@
 
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import * as THREE from "three";
 import { inwardNormal, openingsOnWall, walls, type Wall } from "@/lib/planner/geometry";
+import { materialOf, parseCovering } from "@/lib/planner/covering";
 import { convexCorner, fitOpening, OPENING_DEFAULT, wallMaterialOf, wallSegments } from "@/lib/planner/rooms";
 import type { Opening, Plan, Room } from "@/lib/planner/schema";
 import { roomBox } from "@/lib/planner/shapes";
 import { usePlanner } from "@/lib/planner/store";
 import { plainMaterial, shadowOnly, surfaceOf } from "@/lib/three/surfaces";
+import { onPhoto, photoCount } from "@/lib/tiles/photo";
 import { Decal3D } from "./Decal3D";
 import { exteriorMaterial } from "./exterior";
 import { stairHoles } from "./Stairs";
@@ -29,8 +31,11 @@ const MARK = new THREE.LineBasicMaterial({ color: "#cb241e", depthTest: false, t
 
 function useSurface(id: string) {
   const materials = usePlanner((s) => s.catalog.materials);
-  const m = materials.find((x) => x.id === id) ?? materials[0];
-  return { ...surfaceOf(m), painted: !m || m.type === "paint" || m.type === "wallpaper" };
+  // a tile's outline can come from its photo: its repeat is known only once that has loaded
+  useSyncExternalStore(onPhoto, photoCount, photoCount);
+  const { pattern, grout } = parseCovering(id);
+  const m = materialOf(materials, id) ?? materials.find((x) => !x.hidden);
+  return { ...surfaceOf(m, pattern, grout), painted: !m || m.type === "paint" || m.type === "wallpaper" };
 }
 
 /** True for a click, false for the end of a camera drag. */
@@ -222,10 +227,16 @@ function Door({ w, h, out, shared, leaf, mode }: { w: number; h: number; out: nu
  * Box with UVs in texture repeats measured from the wall's origin (x along the wall, y up from the floor),
  * so every piece of a wall continues the same joint grid.
  */
-function wallBox(w: number, h: number, d: number, cx: number, cy: number, size: [number, number]) {
+function wallBox(w: number, h: number, d: number, cx: number, cy: number, size: [number, number], rotation: number) {
   const g = new THREE.BoxGeometry(w, h, d);
   const { position: pos, uv } = g.attributes;
-  for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + cx) / size[0], (pos.getY(i) + cy) / size[1]);
+  const c = Math.cos(rotation);
+  const s = Math.sin(rotation);
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i) + cx;
+    const y = pos.getY(i) + cy;
+    uv.setXY(i, (x * c - y * s) / size[0], (x * s + y * c) / size[1]);
+  }
   return g;
 }
 
@@ -235,7 +246,7 @@ function WallView({ plan, room, w, mode, evening, ghost, setGhost }: { plan: Pla
   const key = `${room.id}-${w.index}`;
   const solid = useRef<THREE.Group>(null);
   const extra = useRef<THREE.Group>(null);
-  const { material, size, painted } = useSurface(wallMaterialOf(room, w.index));
+  const { material, size, rotation, painted } = useSurface(wallMaterialOf(room, w.index));
   const selection = usePlanner((s) => s.selection);
   const placing = usePlanner((s) => s.placing);
   const getThree = useThree((s) => s.get);
@@ -278,7 +289,7 @@ function WallView({ plan, room, w, mode, evening, ghost, setGhost }: { plan: Pla
     };
   }, [plan.rooms, plan.openings, room, w]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const geos = useMemo(() => pieces.map((p) => wallBox(p.e - p.s, p.t - p.b, p.out + p.inn, (p.s + p.e) / 2, (p.b + p.t) / 2, size)), [pieces, size]);
+  const geos = useMemo(() => pieces.map((p) => wallBox(p.e - p.s, p.t - p.b, p.out + p.inn, (p.s + p.e) / 2, (p.b + p.t) / 2, size, rotation)), [pieces, size, rotation]);
   useEffect(() => () => geos.forEach((g) => g.dispose()), [geos]);
   // box faces: +x −x +y −y +z −z
   const mats = useMemo(() => (flip > 0 ? [REVEAL, REVEAL, CUT, REVEAL, material, OUTSIDE] : [REVEAL, REVEAL, CUT, REVEAL, OUTSIDE, material]), [material, flip]);

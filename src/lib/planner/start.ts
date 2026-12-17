@@ -1,18 +1,11 @@
-import type { PlannerMaterial } from "@/lib/data/types";
+import { START_MATERIALS } from "@/content/start-materials";
 import type { Plan } from "./schema";
 import { templates } from "./templates";
 
 /**
  * Choices made in the small bathroom on the homepage (MiniBad.tsx): /3d-planer?fliese=…&armatur=…&licht=…
- * The wall tiles there are neutral colour tones, so they exist here as coverings of their own, without a price.
+ * The wall tiles there are coverings of their own (src/content/start-materials.ts).
  */
-const tile = (id: string, name: string, color: string, accent: string): PlannerMaterial => ({ id, name, type: "tile", color, accent, roughness: 0.45, tileSize: [0.6, 0.3], pricePerM2: 0 });
-export const START_MATERIALS: PlannerMaterial[] = [
-  tile("fliese-kalkstein", "Fliese Kalkstein", "#e4ddd0", "#cfc7b8"),
-  tile("fliese-schiefer", "Fliese Schiefer", "#6b6f69", "#555952"),
-  tile("fliese-salbei", "Fliese Salbei", "#a9b5a0", "#93a08a"),
-  tile("fliese-terrakotta", "Fliese Terrakotta", "#c68f6f", "#ac7758"),
-];
 
 const FLIESE: Record<string, string> = { kalk: "fliese-kalkstein", schiefer: "fliese-schiefer", salbei: "fliese-salbei", terrakotta: "fliese-terrakotta" };
 const FITTINGS = ["chrom", "schwarz", "messing"] as const;

@@ -1,5 +1,6 @@
 "use client";
 
+import { coveringName } from "@/lib/planner/covering";
 import { useRef, useState } from "react";
 import { sceneCapture, usePlanner } from "@/lib/planner/store";
 
@@ -27,7 +28,7 @@ export function RealRender() {
     setError(null);
     setBefore(shot);
     usePlanner.getState().setSnapshot(sceneCapture.current?.() ?? shot);
-    const names = (key: "floorMaterial" | "wallMaterial") => [...new Set(plan.rooms.map((r) => catalog.materials.find((m) => m.id === r[key])?.name).filter((n): n is string => !!n))];
+    const names = (key: "floorMaterial" | "wallMaterial") => [...new Set(plan.rooms.map((r) => coveringName(catalog.materials, r[key])).filter((n) => n !== "–").map((n) => n.replace(/[^\p{L}\p{N} .,&()×\-/]/gu, " ").slice(0, 160)))];
     try {
       const res = await fetch("/api/planner/render", {
         method: "POST",

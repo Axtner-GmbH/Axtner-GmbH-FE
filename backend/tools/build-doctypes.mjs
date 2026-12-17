@@ -55,6 +55,7 @@ function docJson(dt, istable) {
     states: [],
     title_field: dt.title_field,
     ...(dt.image_field ? { image_field: dt.image_field } : {}),
+    ...(dt.make_attachments_public ? { make_attachments_public: 1 } : {}),
     track_changes: dt.track_changes ?? 0,
     quick_entry: 0,
   };
