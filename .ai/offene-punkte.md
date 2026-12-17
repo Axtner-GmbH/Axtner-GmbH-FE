@@ -59,7 +59,7 @@ Round 1 (sections A to E) was coded by five agents and reviewed together on a pr
 
 - [x] **Planner for bathrooms first (2026-12-17):** no furniture, kitchen units or automatic furnishing for other rooms; empty rooms with radiators and coverings stay; rule in `src/lib/planner/offer.ts`, older plans keep their furniture
 
-- [x] **Fixed pages are static (2026-12-17):** service pages, homepage, settings, menu, Förderung and budget prices come only from `src/content`; news, jobs, Ratgeber, products and planner materials still come from Frappe. The unused entries are still visible in Frappe.
+- [x] **Fixed pages are static (2026-12-17):** service pages, homepage, settings, menu, Förderung and budget prices come only from `src/content`; news, jobs, Ratgeber, products and planner materials still come from Frappe. The eight unused DocTypes were deleted from Frappe the same day (backup `20261217_160635` with files, old app in `~/axtner_web.before-1217c`); `Axtner Glossary Term` and `Axtner Reference Project` stay for planned content.
 
 ## How to test
 - Build and tests with local content: `FRAPPE_URL= NEXT_DIST_DIR=.next-check npx next build`, then `FRAPPE_URL= NEXT_DIST_DIR=.next-check E2E_PORT=3200 npx playwright test --workers=1`
