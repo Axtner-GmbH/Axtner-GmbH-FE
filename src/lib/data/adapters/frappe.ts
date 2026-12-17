@@ -1,17 +1,17 @@
 import "server-only";
 import { categoryLabels } from "@/content/catalog";
 import { genauerName } from "@/content/catalog-namen";
-import { settings as seedSettings } from "@/content/settings";
-import type { HomeContent } from "@/content/home";
 import { frappeGet } from "@/lib/frappe";
-import { articleSchema, authorSchema, clusterSchema, fundingProgramSchema } from "../content-schema";
-import type { BudgetRule, CatalogCategory, JobOpening, NavItem, NewsArticle, PlannerMaterial, Product, ProductFilters, ServicePage, SiteSettings, StylePackage } from "../types";
+import { isFixedPath } from "@/lib/fixed-pages";
+import { articleSchema, authorSchema, clusterSchema } from "../content-schema";
+import type { CatalogCategory, JobOpening, NewsArticle, PlannerMaterial, Product, ProductFilters, StylePackage } from "../types";
 import { matchesFilters } from "./mock";
 import { z } from "zod";
 import { LAY_PATTERNS, PATTERN_LABELS, type TileLook, type TileShape } from "@/lib/tiles/layout";
 
 /**
- * Frappe adapter (app axtner_web). Same functions as ./mock, but async: the reverse of scripts/export-frappe-seed.ts.
+ * Frappe adapter (app axtner_web): news, jobs, Ratgeber, products and the planner catalogue. Same functions as ./mock, but async:
+ * the reverse of scripts/export-frappe-seed.ts. All other content is part of the website (see src/lib/data/index.ts).
  * Active when FRAPPE_URL is set (see src/lib/data/index.ts).
  */
 
@@ -55,11 +55,6 @@ const lines = (v: unknown) =>
         .map((s) => s.trim())
         .filter(Boolean)
     : [];
-/** Frappe Time fields come as "8:00:00"; the site compares and shows "08:00". */
-const hhmm = (v: unknown) => {
-  const m = /^(\d{1,2}):(\d{2})/.exec(String(v ?? ""));
-  return m ? `${m[1].padStart(2, "0")}:${m[2]}` : "";
-};
 const csv = (v: unknown) =>
   typeof v === "string"
     ? v
@@ -78,102 +73,6 @@ const parse = <T>(v: unknown, fallback: T): T => {
     return fallback;
   }
 };
-
-/* ───────── settings, navigation, home ───────── */
-async function settingsDoc() {
-  return (await frappeGet<Doc>("get_settings")) ?? {};
-}
-
-function legalFrom(s: Doc): SiteSettings["legal"] {
-  const seed = seedSettings.legal;
-  const v = (key: string, fallback: string) => (typeof s[key] === "string" && s[key] ? String(s[key]) : fallback);
-  return {
-    registerCourt: v("register_court", seed.registerCourt),
-    registerNumber: v("register_number", seed.registerNumber),
-    vatId: v("vat_id", seed.vatId),
-    chamber: {
-      name: v("chamber_name", seed.chamber.name),
-      address: v("chamber_address", seed.chamber.address),
-      phone: v("chamber_phone", seed.chamber.phone),
-      email: v("chamber_email", seed.chamber.email),
-      url: v("chamber_url", seed.chamber.url),
-    },
-    contentResponsible: v("content_responsible", seed.contentResponsible),
-    dataProtectionOfficer: v("data_protection_officer", seed.dataProtectionOfficer),
-    hostingProvider: v("hosting_provider", seed.hostingProvider),
-  };
-}
-
-/**
- * Company data for the header, footer, contact page and structured data. A required field that is empty in Desk falls
- * back to src/content/settings.ts, so the site never shows half an address; a value entered in Desk always wins.
- */
-export async function getSettings(): Promise<SiteSettings> {
-  const s = await settingsDoc();
-  const text = (key: string, fallback: string) => str(s[key])?.trim() || fallback;
-  const zip = text("zip", seedSettings.zip);
-  const phone = text("phone", seedSettings.phone);
-  const hours = rows(s.opening_hours).map((h) => ({ days: String(h.days), hours: String(h.hours), dayOfWeek: csv(h.day_of_week), opens: hhmm(h.opens), closes: hhmm(h.closes) }));
-  const geo = { lat: num(s.latitude) ?? 0, lng: num(s.longitude) ?? 0 };
-  const socials = Object.fromEntries(rows(s.socials).map((r) => [String(r.platform).toLowerCase(), String(r.url)]));
-  return noNulls({
-    companyName: text("company_name", seedSettings.companyName),
-    owner: text("owner_name", seedSettings.owner),
-    tagline: text("tagline", seedSettings.tagline),
-    // the local street belongs to the local postcode: never mix it with a new address entered in Desk
-    street: text("street", zip === seedSettings.zip ? seedSettings.street : ""),
-    zip,
-    city: text("city", seedSettings.city),
-    phone,
-    phoneHref: text("phone_href", `tel:${phone.replace(/\(0\)|[^+\d]/g, "")}`),
-    email: text("email", seedSettings.email),
-    openingHours: hours.length ? hours : seedSettings.openingHours,
-    geo: geo.lat && geo.lng ? geo : seedSettings.geo,
-    socials,
-    foundedYear: num(s.founded_year) ?? 1975,
-    defaultOgImage: text("default_og_image", seedSettings.defaultOgImage),
-    showrooms: rows(s.showrooms).map((r) => ({ name: String(r.showroom_name), city: String(r.city), url: str(r.url) })),
-    // Impressum data: Desk value, else the seed (keeps the Impressum complete until the fields are filled in Desk)
-    legal: legalFrom(s),
-  }) as SiteSettings;
-}
-
-export async function getNavigation(): Promise<NavItem[]> {
-  return parse<NavItem[]>((await settingsDoc()).main_navigation, []);
-}
-
-export async function getHome(): Promise<HomeContent> {
-  return (await frappeGet<HomeContent>("get_snippet", { key: "home" })) as HomeContent;
-}
-
-/* ───────── service pages ───────── */
-export async function getPage(slug: string): Promise<ServicePage | null> {
-  const p = await frappeGet<Doc>("get_page", { slug });
-  if (!p) return null;
-  const facts = parse<{ value: string; label: string }[] | null>(p.answer_facts, null);
-  return noNulls({
-    slug: String(p.slug),
-    title: String(p.title),
-    description: String(p.description ?? ""),
-    navLabel: String(p.nav_label ?? ""),
-    hero: {
-      eyebrow: str(p.hero_eyebrow),
-      heading: String(p.hero_heading ?? ""),
-      text: str(p.hero_text),
-      image: p.hero_image_src ? { src: String(p.hero_image_src), alt: String(p.hero_image_alt ?? "") } : undefined,
-      ctas: rows(p.hero_ctas).map((c) => ({ label: String(c.label), href: String(c.href) })),
-      points: lines(p.hero_points).length ? lines(p.hero_points) : undefined,
-    },
-    answer: p.answer_text ? { question: str(p.answer_question), text: String(p.answer_text), facts: facts ?? [] } : undefined,
-    blocks: (p.blocks as ServicePage["blocks"]) ?? [],
-    ogImage: str(p.og_image),
-    noindex: bool(p.noindex),
-  }) as ServicePage;
-}
-
-export async function getAllPageSlugs(): Promise<string[]> {
-  return (await frappeGet<string[]>("get_page_slugs")) ?? [];
-}
 
 /* ───────── news + jobs ───────── */
 function toNews(n: Doc): NewsArticle {
@@ -357,17 +256,7 @@ export async function getPlannerCatalog() {
   return { products: (c?.products ?? []).map(toProduct), materials, stylePackages };
 }
 
-export async function getBudgetRules(): Promise<BudgetRule[]> {
-  return ((await frappeGet<Doc[]>("get_budget_rules", { calculator: "bad-budget" })) ?? []).map((r) => ({
-    size: r.size as BudgetRule["size"],
-    standard: r.standard as BudgetRule["standard"],
-    scope: r.scope as BudgetRule["scope"],
-    min: num(r.price_min) ?? 0,
-    max: num(r.price_max) ?? 0,
-  }));
-}
-
-/* ───────── editorial: articles, authors, clusters, funding ───────── */
+/* ───────── Ratgeber: articles, authors, clusters ───────── */
 function toArticle(a: Doc) {
   return fit(articleSchema, {
     slug: a.slug,
@@ -404,7 +293,7 @@ export async function getArticle(slug: string) {
 }
 
 export async function getArticles() {
-  const list = (await frappeGet<Doc[]>("get_articles")) ?? [];
+  const list = ((await frappeGet<Doc[]>("get_articles")) ?? []).filter((a) => !isFixedPath(`/${a.slug}`));
   const all = await Promise.all(
     list.map((a) =>
       getArticle(String(a.slug)).catch((e) => {
@@ -425,22 +314,5 @@ export async function getAuthors() {
 export async function getClusters() {
   return ((await frappeGet<Doc[]>("get_clusters")) ?? []).map((c) =>
     fit(clusterSchema, { id: c.cluster_id, name: c.cluster_name, pillar: c.pillar, service: c.service, tone: c.tone, description: c.description }),
-  );
-}
-
-export async function getFundingPrograms() {
-  return ((await frappeGet<Doc[]>("get_funding")) ?? []).map((p) =>
-    fit(fundingProgramSchema, {
-      id: p.program_id,
-      name: p.program_name,
-      provider: p.provider,
-      bundesland: p.bundesland,
-      topic: p.topic,
-      amounts: p.amounts,
-      conditions: p.conditions,
-      status: p.status,
-      sourceUrl: p.source_url,
-      lastVerified: p.last_verified,
-    }),
   );
 }

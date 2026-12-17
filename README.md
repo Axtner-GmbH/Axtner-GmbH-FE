@@ -108,7 +108,9 @@ Prices, rates and legal rules are kept once in `src/content/seed/facts.json` and
 
 ### Revalidation
 
-Once Frappe is connected, it calls the revalidation route after a change:
+Only news, jobs, Ratgeber, products and the planner catalogue are read from Frappe. Service pages, homepage, settings, menu, Förderung and budget prices are fixed content in `src/content` and change with a new build; `/foerderung` and the service pages are listed in `src/lib/fixed-pages.ts`.
+
+Frappe calls the revalidation route after a change (tags of fixed content are accepted and have no effect):
 
 ```bash
 curl -X POST https://<domain>/api/revalidate \

@@ -1,5 +1,5 @@
 import "server-only";
-import { getAllPageSlugs, getArticles, getJobs, getNews } from "@/lib/data";
+import { getArticles, getJobs, getNews } from "@/lib/data";
 import { frappeEnabled } from "@/lib/frappe";
 import { isPublishedPath, setLivePaths } from "@/lib/routes";
 
@@ -11,8 +11,8 @@ import { isPublishedPath, setLivePaths } from "@/lib/routes";
  */
 export async function ladeZiele() {
   if (!frappeEnabled()) return;
-  const [pages, articles, news, jobs] = await Promise.all([getAllPageSlugs(), getArticles(), getNews(1, 500), getJobs()]);
-  setLivePaths([...pages, ...articles.map((a) => a.slug), ...news.items.map((n) => `news/${n.slug}`), ...jobs.map((j) => j.slug)].map((s) => `/${s}`));
+  const [articles, news, jobs] = await Promise.all([getArticles(), getNews(1, 500), getJobs()]);
+  setLivePaths([...articles.map((a) => a.slug), ...news.items.map((n) => `news/${n.slug}`), ...jobs.map((j) => j.slug)].map((s) => `/${s}`));
 }
 
 type Ziel = { label: string; href: string };

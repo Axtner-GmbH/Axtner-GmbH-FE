@@ -13,15 +13,8 @@ export type FrappeModul = "inhalte" | "ratgeber" | "news" | "planer" | "anfragen
 
 /** Which module (and so which token) each axtner_web.api method belongs to – the same table as api.py's @module_api. */
 const MODUL_VON_METHODE: Record<string, FrappeModul> = {
-  get_settings: "inhalte",
-  get_page: "inhalte",
   get_paths: "inhalte",
-  get_page_slugs: "inhalte",
   get_jobs: "inhalte",
-  get_funding: "inhalte",
-  get_facts: "inhalte",
-  get_redirects: "inhalte",
-  get_snippet: "inhalte",
   get_article: "ratgeber",
   get_articles: "ratgeber",
   get_glossary: "ratgeber",
@@ -32,7 +25,6 @@ const MODUL_VON_METHODE: Record<string, FrappeModul> = {
   get_products: "planer",
   get_product: "planer",
   get_planner_catalog: "planer",
-  get_budget_rules: "planer",
   save_plan: "planer",
   load_plan: "planer",
   submit_lead: "anfragen",

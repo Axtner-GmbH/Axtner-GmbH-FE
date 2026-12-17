@@ -1,4 +1,5 @@
 import * as source from "@/lib/data/adapters/mock";
+import { isFixedPath } from "@/lib/fixed-pages";
 import { frappeEnabled, frappeGet } from "@/lib/frappe";
 import { kategorienMit } from "@/content/catalog-kategorien";
 
@@ -7,7 +8,7 @@ import { kategorienMit } from "@/content/catalog-kategorien";
  * proxy.ts uses this to answer unknown slugs with a real 404 status: with Cache Components a notFound()
  * inside the page runs after the shell has been sent with status 200 (soft 404).
  * With FRAPPE_URL the published addresses also come from Frappe (get_paths, refreshed every 60 s),
- * so a news post or Ratgeber article published in Frappe is reachable without a new build.
+ * so a news post or Ratgeber article published in Frappe is reachable without a new build. Fixed pages never come from there.
  */
 const STATIC_TOP = new Set(["", "kontakt", "impressum", "datenschutz", "agb", "produkte", "leistungen", "ueber-uns", "samsung-klimaanlage", "ratgeber", "foerderung", "rechner", "opengraph-image", "sitemap.xml", "robots.txt", "icon.svg", "favicon.ico"]);
 
@@ -66,7 +67,7 @@ async function remotePaths(): Promise<Set<string> | null> {
   if (!remote || Date.now() - remote.at > REMOTE_TTL) {
     loading ??= frappeGet<string[]>("get_paths")
       .then((list) => {
-        remote = { at: Date.now(), set: new Set(list ?? []) };
+        remote = { at: Date.now(), set: new Set((list ?? []).filter((p) => !isFixedPath(p))) };
       })
       .catch(() => {
         if (remote) remote.at = Date.now() - REMOTE_TTL + 10_000; // retry in 10 s
@@ -84,7 +85,7 @@ export async function isKnownPathLive(pathname: string) {
   const set = await remotePaths();
   // an article that only exists in the local content is not served while Frappe answers: a real 404 from the first visit on
   const path = pathname.replace(/\/+$/, "");
-  if (set && set.size > 0 && /^\/(ratgeber|foerderung)\/./.test(path)) return set.has(path);
+  if (set && set.size > 0 && /^\/ratgeber\/./.test(path)) return set.has(path);
   if (isKnownPath(pathname)) return true;
   return set ? isKnownPath(pathname, set) : false;
 }
@@ -120,6 +121,7 @@ export function setLivePaths(paths: string[]) {
 export function isPublishedPath(href: string) {
   const path = (href.split(/[?#]/)[0] ?? "").replace(/\/+$/, "") || "/";
   if (STATIC_PAGES.includes(path)) return true;
+  if (isFixedPath(path)) return dynamicPaths().has(path);
   // with Frappe a page that only exists in the local content answers 404: only what the data layer serves counts
   const served = live ?? (remote && remote.set.size > 0 ? remote.set : null);
   if (served && !path.startsWith("/produkte/")) return served.has(path);

@@ -2,14 +2,15 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import * as frappe from "./adapters/frappe";
 import * as mock from "./adapters/mock";
+import { isFixedPath } from "@/lib/fixed-pages";
 import type { ProductFilters } from "./types";
 
 /**
- * Data repository. Same functions as the planned Frappe API
- * (get_page, get_news, get_jobs, get_settings, get_products, get_product, get_catalog …).
- * FRAPPE_URL set → Frappe app axtner_web (./adapters/frappe), with the local content as fallback;
- * otherwise only the local content in src/content (./adapters/mock).
- * Cache tags match the revalidate webhook (/api/revalidate).
+ * Data repository, with two sources:
+ * - Fixed content is part of the website (src/content, ./adapters/mock): settings, menu, homepage, service pages, Förderung,
+ *   budget prices. It changes with a new build only; entries of the same name in Frappe are not read.
+ * - Frappe (app axtner_web, ./adapters/frappe) when FRAPPE_URL is set: news, jobs, Ratgeber, products and the planner
+ *   catalogue, with the local content as fallback. Cache tags match the revalidate webhook (/api/revalidate).
  */
 type Frappe = typeof frappe;
 type Name = { [K in keyof Frappe]: K extends keyof typeof mock ? K : never }[keyof Frappe];
@@ -24,9 +25,7 @@ async function load<K extends Name>(name: K, ...args: Parameters<Frappe[K]>): Pr
   const fromMock = async (): Promise<unknown> => (mock[name] as (...a: unknown[]) => unknown)(...args);
   if (!process.env.FRAPPE_URL) return (await fromMock()) as Result<K>;
   try {
-    const result = await (frappe[name] as (...a: unknown[]) => Promise<unknown>)(...args);
-    if (result == null && name === "getHome") throw new Error("leerer Inhalt");
-    return result as Result<K>;
+    return (await (frappe[name] as (...a: unknown[]) => Promise<unknown>)(...args)) as Result<K>;
   } catch (e) {
     console.warn(`[data] ${name}: Frappe nicht verfügbar, lokale Inhalte werden verwendet. ${e instanceof Error ? e.message : String(e)}`);
     cacheLife("minutes");
@@ -34,40 +33,16 @@ async function load<K extends Name>(name: K, ...args: Parameters<Frappe[K]>): Pr
   }
 }
 
-export async function getSettings() {
-  "use cache";
-  cacheTag("settings");
-  cacheLife("days");
-  return load("getSettings");
-}
+/* ───────── fixed content ───────── */
+export const getSettings = async () => mock.getSettings();
+export const getHome = async () => mock.getHome();
+export const getNavigation = async () => mock.getNavigation();
+export const getPage = async (slug: string) => mock.getPage(slug);
+export const getAllPageSlugs = async () => mock.getAllPageSlugs();
+export const getBudgetRules = async () => mock.getBudgetRules();
+export const getFundingPrograms = async () => mock.getFundingPrograms();
 
-export async function getHome() {
-  "use cache";
-  cacheTag("pages", "page:home");
-  cacheLife("days");
-  return load("getHome");
-}
-
-export async function getNavigation() {
-  "use cache";
-  cacheTag("settings");
-  cacheLife("days");
-  return load("getNavigation");
-}
-
-export async function getPage(slug: string) {
-  "use cache";
-  cacheTag("pages", `page:${slug}`);
-  cacheLife("days");
-  return load("getPage", slug);
-}
-
-export async function getAllPageSlugs() {
-  "use cache";
-  cacheTag("pages");
-  return load("getAllPageSlugs");
-}
-
+/* ───────── from Frappe ───────── */
 export async function getNews(page = 1, pageSize = 100) {
   "use cache";
   cacheTag("news");
@@ -119,15 +94,13 @@ export async function getPlannerCatalog() {
   return load("getPlannerCatalog");
 }
 
-export async function getBudgetRules() {
-  "use cache";
-  cacheTag("budget");
-  return load("getBudgetRules");
-}
-
-/* ───────── Editorial content: Ratgeber Article, Funding Program, Author, Topic Cluster ───────── */
+/* ───────── Ratgeber (the Förderung articles among them are fixed content) ───────── */
 
 export async function getArticle(slug: string) {
+  return isFixedPath(`/${slug}`) ? mock.getArticle(slug) : ratgeberArticle(slug);
+}
+
+async function ratgeberArticle(slug: string) {
   "use cache";
   cacheTag("articles", `article:${slug}`);
   cacheLife("days");
@@ -135,6 +108,12 @@ export async function getArticle(slug: string) {
 }
 
 export async function getArticles() {
+  if (!process.env.FRAPPE_URL) return mock.getArticles();
+  const remote = await ratgeberArticles();
+  return [...mock.getArticles().filter((a) => isFixedPath(`/${a.slug}`)), ...remote.filter((a) => !isFixedPath(`/${a.slug}`))];
+}
+
+async function ratgeberArticles() {
   "use cache";
   cacheTag("articles");
   cacheLife("days");
@@ -153,11 +132,4 @@ export async function getAuthors() {
   cacheTag("articles");
   cacheLife("days");
   return load("getAuthors");
-}
-
-export async function getFundingPrograms() {
-  "use cache";
-  cacheTag("funding");
-  cacheLife("days");
-  return load("getFundingPrograms");
 }
