@@ -2,3 +2,4 @@
 
 [post_model_sync]
 axtner_web.patches.editable_articles
+axtner_web.patches.remove_fixed_content

@@ -1,6 +1,6 @@
 {
  "app": "axtner_web",
- "creation": "2026-12-15 14:00:00.000000",
+ "creation": "2026-12-17 16:30:00.000000",
  "docstatus": 0,
  "doctype": "Sidebar",
  "header_icon": "email-envelope-duotone",
@@ -214,7 +214,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-15 14:00:00.000000",
+ "modified": "2026-12-17 16:30:00.000000",
  "modified_by": "Administrator",
  "module": "Axtner Leads",
  "name": "Anfragen",

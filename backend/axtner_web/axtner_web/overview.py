@@ -279,9 +279,6 @@ def _short_article(a):
 
 def _content_todos():
 	s = frappe.get_cached_doc("Axtner Website Settings")
-	stale = add_days(nowdate(), -90)
-	unchecked = frappe.db.count("Axtner Funding Program", {"last_verified": ("is", "not set")}) + frappe.db.count("Axtner Funding Program", {"last_verified": ("<", stale)})
-	facts = frappe.db.count("Axtner Fact", {"verified": 0})
 	authors = frappe.db.count("Axtner Author", {"confirmed": 0})
 	return [
 		{
@@ -301,18 +298,6 @@ def _content_todos():
 			"title": f"{authors} Autoren bestätigen" if authors else "Autoren bestätigt",
 			"text": "Ratgeber zeigen „Fachlich geprüft von“. Tragen Sie echte Personen mit Qualifikation ein.",
 			"route": ["List", "Axtner Author", {"confirmed": 0}],
-		},
-		{
-			"done": facts == 0,
-			"title": f"{facts} Fakten prüfen" if facts else "Alle Fakten geprüft",
-			"text": "Preise, Fördersätze und Regeln mit Quelle und Stand bestätigen.",
-			"route": ["List", "Axtner Fact", {"verified": 0}],
-		},
-		{
-			"done": unchecked == 0,
-			"title": f"{unchecked} Förderprogramme prüfen" if unchecked else "Förderprogramme aktuell",
-			"text": "Programme ändern sich oft. Prüfen Sie sie mindestens alle 90 Tage.",
-			"route": ["List", "Axtner Funding Program"],
 		},
 	]
 
@@ -402,8 +387,6 @@ def get_planner_overview(days: int = 30):
 			_check("Ohne Richtpreis (Preis auf Anfrage)", frappe.db.sql("select count(*) from `tabAxtner Product` where show_on_website = 1 and hidden = 0 and ifnull(price, 0) = 0")[0][0], ["List", P, {**L, "price": 0}]),
 			_check("Materialien", frappe.db.count("Axtner Planner Material"), ["List", "Axtner Planner Material"]),
 			_check("Stilpakete", frappe.db.count("Axtner Style Package"), ["List", "Axtner Style Package"]),
-			_check("Raumvorlagen", frappe.db.count("Axtner Planner Template"), ["List", "Axtner Planner Template"]),
-			_check("Preisregeln ohne „Stand“", frappe.db.count("Axtner Budget Rule", {"stand": ("is", "not set")}), ["List", "Axtner Budget Rule"], problem=True),
 		]
 	return out
 

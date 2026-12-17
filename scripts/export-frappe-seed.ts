@@ -1,30 +1,17 @@
 /**
- * Exports the website's current content (mock data layer) as import files for the Frappe app `axtner_web`.
+ * Exports the content that is edited in Frappe (settings, Ratgeber, news, jobs, planner materials) as import files for the Frappe app `axtner_web`.
  *   npx tsx scripts/export-frappe-seed.ts
  * Output: backend/axtner_web/axtner_web/seed/*.json, loaded by axtner_web.setup.import_content.run
  * Field names match the DocTypes in backend/tools/doctypes.mjs.
  */
 import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
-import { budgetRules, materials, stylePackages } from "../src/content/catalog";
-import { home } from "../src/content/home";
-import * as ablauf from "../src/content/home/ablauf";
-import * as budget from "../src/content/home/budget";
-import * as faq from "../src/content/home/faq";
-import * as haus from "../src/content/home/haus";
-import * as heizung from "../src/content/home/heizung";
-import * as heizwetter from "../src/content/home/heizwetter";
-import * as leistungen from "../src/content/home/leistungen";
-import * as stile from "../src/content/home/stile";
-import * as wartung from "../src/content/home/wartung";
-import { heroWoerter } from "../src/content/hero-woerter";
+import { materials, stylePackages } from "../src/content/catalog";
 import { jobs } from "../src/content/jobs";
 import { news } from "../src/content/news";
 import { legalNav, mainNav, settings } from "../src/content/settings";
-import rechner from "../src/content/seed/rechner.json";
-import { getAllPageSlugs, getArticles, getAuthors, getClusters, getFacts, getFundingPrograms, getPage } from "../src/lib/data/adapters/mock";
-import type { Block } from "../src/lib/data/types";
-import { templates } from "../src/lib/planner/templates";
+import { getArticles, getAuthors, getClusters } from "../src/lib/data/adapters/mock";
+import { isFixedPath } from "../src/lib/fixed-pages";
 import { PATTERN_LABELS } from "../src/lib/tiles/layout";
 
 const OUT = join(process.cwd(), "backend", "axtner_web", "axtner_web", "seed");
@@ -98,41 +85,11 @@ write("clusters", {
   key: "cluster_id",
   docs: getClusters().map((c) => ({ cluster_id: c.id, cluster_name: c.name, pillar: c.pillar, service: c.service, tone: c.tone ?? "schiefer", description: c.description })),
 });
-write("facts", {
-  doctype: "Axtner Fact",
-  key: "fact_id",
-  docs: Object.entries(getFacts()).map(([id, f]) => ({
-    fact_id: id,
-    label: f.label,
-    value: f.value,
-    stand: f.stand,
-    verified: f.verified ? 1 : 0,
-    source_title: f.source?.title,
-    source_url: f.source?.url,
-    note: (f as { note?: string }).note,
-  })),
-});
-write("funding-programs", {
-  doctype: "Axtner Funding Program",
-  key: "program_id",
-  docs: getFundingPrograms().map((p) => ({
-    program_id: p.id,
-    program_name: p.name,
-    provider: p.provider,
-    bundesland: p.bundesland,
-    topic: p.topic,
-    amounts: p.amounts,
-    conditions: p.conditions,
-    status: p.status,
-    source_url: p.sourceUrl,
-    last_verified: p.lastVerified,
-  })),
-});
 const clusterIds = new Set(getClusters().map((c) => c.id));
 write("articles", {
   doctype: "Axtner Ratgeber Article",
   key: "slug",
-  docs: getArticles().map((a) => ({
+  docs: getArticles().filter((a) => !isFixedPath(`/${a.slug}`)).map((a) => ({
     slug: a.slug,
     published: 1,
     kind: a.kind,
@@ -162,35 +119,6 @@ write("articles", {
     intent: a.intent,
     noindex: a.noindex ? 1 : 0,
   })),
-});
-
-/* ───── service pages ───── */
-write("service-pages", {
-  doctype: "Axtner Service Page",
-  key: "slug",
-  docs: getAllPageSlugs().map((slug) => {
-    const p = getPage(slug)!;
-    return {
-      slug: p.slug,
-      published: 1,
-      title: p.title,
-      nav_label: p.navLabel,
-      description: p.description,
-      hero_eyebrow: p.hero.eyebrow,
-      hero_heading: p.hero.heading,
-      hero_text: p.hero.text,
-      hero_image_src: p.hero.image?.src,
-      hero_image_alt: p.hero.image?.alt,
-      hero_points: lines(p.hero.points),
-      hero_ctas: (p.hero.ctas ?? []).map((c) => ({ label: c.label, href: c.href })),
-      answer_question: p.answer?.question,
-      answer_text: p.answer?.text,
-      answer_facts: p.answer ? json(p.answer.facts) : null,
-      blocks: p.blocks.map((b: Block) => block(b as never)),
-      og_image: p.ogImage,
-      noindex: p.noindex ? 1 : 0,
-    };
-  }),
 });
 
 /* ───── news + jobs ───── */
@@ -230,14 +158,6 @@ write("jobs", {
     employment_type: j.employmentType,
     date_posted: j.datePosted,
   })),
-});
-write("redirects", {
-  doctype: "Axtner Redirect",
-  key: "from_path",
-  docs: [
-    { from_path: "/news/vigourderbyaquawash", to_path: "/news/dusch-wc-nachruesten", code: "301" },
-    { from_path: "/badinspiration", to_path: "/leistungen/bad/badinspiration-und-musterbaeder", code: "301" },
-  ],
 });
 
 /* ───── catalogue + planner ───── */
@@ -289,69 +209,4 @@ write("style-packages", {
     wall_material: s.wallMaterial,
     items: s.items.map((i) => ({ product: i.productSlug, rule: i.rule, variant: i.variant })),
   })),
-});
-write("templates", {
-  doctype: "Axtner Planner Template",
-  key: "template_id",
-  docs: templates.map((t) => {
-    const plan = t.build(`tpl-${t.id}`);
-    const area = plan.rooms.reduce((s, r) => {
-      let a = 0;
-      r.points.forEach(([x1, y1], i) => {
-        const [x2, y2] = r.points[(i + 1) % r.points.length];
-        a += x1 * y2 - x2 * y1;
-      });
-      return s + Math.abs(a) / 2 / 1e6;
-    }, 0);
-    return { template_id: t.id, template_name: t.name, mode: t.mode, description: t.description, area: Math.round(area * 10) / 10, plan_json: json(plan) };
-  }),
-});
-write("budget-rules", {
-  doctype: "Axtner Budget Rule",
-  key: "rule_label",
-  docs: budgetRules.map((r) => ({
-    calculator: "bad-budget",
-    rule_label: ["bad-budget", r.size, r.standard, r.scope].join(" / "),
-    size: r.size,
-    standard: r.standard,
-    scope: r.scope,
-    price_min: r.min,
-    price_max: r.max,
-  })),
-});
-
-/* ───── everything else the pages render (home sections, hero words, calculator parameters) ───── */
-const snippets: { snippet_key: string; description: string; data: string }[] = [
-  { snippet_key: "home", description: "Startseite: Hero und Grunddaten", data: json(home) },
-  { snippet_key: "hero-woerter", description: "Große Hero-Wörter je Seite", data: json(heroWoerter) },
-  { snippet_key: "rechner", description: "Parameter der Rechner (mit Stand)", data: json(rechner) },
-];
-const homeModules: Record<string, Record<string, unknown>> = { ablauf, budget, faq, haus, heizung, heizwetter, leistungen, stile, wartung };
-for (const [file, mod] of Object.entries(homeModules)) {
-  for (const [name, value] of Object.entries(mod)) {
-    if (typeof value === "function" || value === undefined) continue;
-    snippets.push({ snippet_key: `home/${file}/${name}`, description: `Startseite: ${file} (${name})`, data: json(value) });
-  }
-}
-write("snippets", { doctype: "Axtner Content Snippet", key: "snippet_key", docs: snippets });
-
-/* ───── real location from the settings (address known); showrooms need their addresses from Axtner first ───── */
-write("locations", {
-  doctype: "Axtner Location",
-  key: "slug",
-  docs: [
-    {
-      slug: "bad-woerishofen",
-      location_name: `${settings.companyName} – Firmensitz`,
-      location_type: "Firmensitz",
-      street: settings.street,
-      zip: settings.zip,
-      city: settings.city,
-      phone: settings.phone,
-      email: settings.email,
-      latitude: settings.geo.lat,
-      longitude: settings.geo.lng,
-      opening_hours: settings.openingHours.map((h) => ({ days: h.days, hours: h.hours, day_of_week: h.dayOfWeek.join(","), opens: h.opens, closes: h.closes })),
-    },
-  ],
 });

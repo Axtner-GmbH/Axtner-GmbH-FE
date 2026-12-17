@@ -45,17 +45,11 @@ boot_session = "axtner_web.leads.boot_session"
 
 # Tell the Next.js site to refresh a page when its content changes (URL + secret in Axtner Website Settings)
 _content = [
-	"Axtner Service Page",
 	"Axtner Ratgeber Article",
 	"Axtner News Article",
 	"Axtner Glossary Term",
-	"Axtner Funding Program",
-	"Axtner Fact",
-	"Axtner Location",
 	"Axtner Reference Project",
-	"Axtner Redirect",
 	"Axtner Job Opening",
-	"Axtner Content Snippet",
 	"Axtner Product",
 	"Axtner Planner Material",
 	"Axtner Style Package",

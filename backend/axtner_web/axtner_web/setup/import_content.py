@@ -19,19 +19,12 @@ ORDER = [
 	"settings",
 	"authors",
 	"clusters",
-	"facts",
-	"funding-programs",
 	"materials",
 	"products",
 	"style-packages",
-	"templates",
-	"budget-rules",
-	"service-pages",
 	"articles",
 	"news",
 	"jobs",
-	"redirects",
-	"snippets",
 ]
 def run(force: bool = False):
 	files = {p.stem: p for p in SEED.glob("*.json")}

@@ -21,18 +21,17 @@ const FORM_LABELS = {
 };
 const shortcuts = formDoctypes.map((dt) => [FORM_LABELS[dt.name] ?? dt.name.replace(/^Axtner /, ""), dt.name, "Blue", JSON.stringify([[dt.name, "status", "=", "Neu", false]])]);
 const contentShortcuts = [
-  ["Leistungsseiten", "Axtner Service Page", "Grey"],
+  ["News", "Axtner News Article", "Grey"],
   ["Ratgeber", "Axtner Ratgeber Article", "Grey"],
   ["3D-Planungen", "Axtner Room Plan", "Orange"],
   ["Website-Einstellungen", "Axtner Website Settings", "Grey"],
 ];
 const cards = {
   "Formulare (Eingänge)": [...formDoctypes.map((dt) => dt.name), "Axtner Room Plan"],
-  "Seiten & Artikel": ["Axtner Service Page", "Axtner Ratgeber Article", "Axtner News Article", "Axtner Job Opening", "Axtner Glossary Term", "Axtner Content Snippet"],
-  "Fakten & Förderung": ["Axtner Fact", "Axtner Funding Program", "Axtner Author", "Axtner Topic Cluster"],
-  "Standorte & Referenzen": ["Axtner Location", "Axtner Service Area", "Axtner Reference Project"],
-  "Produkte & 3D-Planer": ["Axtner Product", "Axtner Planner Material", "Axtner Style Package", "Axtner Planner Template", "Axtner Budget Rule"],
-  "Einstellungen": ["Axtner Website Settings", "Axtner Redirect"],
+  "Artikel & Stellen": ["Axtner Ratgeber Article", "Axtner News Article", "Axtner Job Opening", "Axtner Glossary Term", "Axtner Author", "Axtner Topic Cluster"],
+  "Einzugsgebiet & Referenzen": ["Axtner Service Area", "Axtner Reference Project"],
+  "Produkte & 3D-Planer": ["Axtner Product", "Axtner Planner Material", "Axtner Style Package"],
+  "Einstellungen": ["Axtner Website Settings"],
 };
 const label = (dt) => dt.replace(/^Axtner /, "");
 
@@ -67,7 +66,7 @@ const ws = {
   is_hidden: 0,
   label: "Axtner",
   links,
-  modified: "2026-12-11 12:00:00.000000",
+  modified: "2026-12-17 16:30:00.000000",
   modified_by: "Administrator",
   module: "Axtner Content",
   name: "Axtner",

@@ -24,14 +24,11 @@ def notify_new_lead(doc):
 
 # Cache tags of the website (src/lib/data/index.ts) per DocType; "{slug}" adds the tag of the single page.
 _TAGS = {
-	"Axtner Service Page": ["pages", "page:{slug}"],
 	"Axtner Ratgeber Article": ["articles", "article:{slug}"],
 	"Axtner Topic Cluster": ["articles"],
 	"Axtner Author": ["articles"],
 	"Axtner Glossary Term": ["articles"],
 	"Axtner News Article": ["news", "news:{slug}"],
-	"Axtner Funding Program": ["funding", "articles"],
-	"Axtner Fact": ["facts", "articles", "pages"],
 	"Axtner Job Opening": ["jobs", "job:{slug}"],
 	"Axtner Product": ["products", "product:{slug}"],
 	"Axtner Planner Material": ["planner"],

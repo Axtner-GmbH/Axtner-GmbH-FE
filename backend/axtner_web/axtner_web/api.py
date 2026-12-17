@@ -1,6 +1,6 @@
 """API for the Next.js website (called server-side only, never by browsers).
 
-Read:   /api/method/axtner_web.api.get_page?slug=leistungen/bad/badmodernisierung
+Read:   /api/method/axtner_web.api.get_article?slug=ratgeber/bad
 Write:  /api/method/axtner_web.api.submit_lead  (POST, JSON body)
 
 Every endpoint belongs to one module and needs that module's API token (api_access.py): Inhalte, Ratgeber,
@@ -50,41 +50,14 @@ def _clean(doc):
 # ───────── content ─────────
 @frappe.whitelist(methods=["GET"])
 @module_api("inhalte")
-def get_settings():
-	d = _clean(frappe.get_single("Axtner Website Settings"))
-	d.pop("revalidate_secret", None)
-	for k in ("main_navigation", "legal_navigation"):
-		d[k] = _json(d.get(k))
-	return d
-
-
-@frappe.whitelist(methods=["GET"])
-@module_api("inhalte")
-def get_page(slug: str):
-	doc = _published("Axtner Service Page", slug)
-	d = _clean(doc)
-	d["blocks"] = _blocks(doc.blocks)
-	d["answer_facts"] = _json(doc.answer_facts)
-	return d
-
-
-@frappe.whitelist(methods=["GET"])
-@module_api("inhalte")
 def get_paths():
 	"""Every published address of the dynamic routes (the website answers unknown ones with a real 404)."""
 	published = {"published": 1}
-	paths = [f"/{s}" for s in frappe.get_all("Axtner Service Page", filters=published, pluck="slug")]
-	paths += [f"/{s}" for s in frappe.get_all("Axtner Ratgeber Article", filters=published, pluck="slug")]
+	paths = [f"/{s}" for s in frappe.get_all("Axtner Ratgeber Article", filters=published, pluck="slug")]
 	paths += [f"/news/{s}" for s in frappe.get_all("Axtner News Article", filters=published, pluck="slug")]
 	paths += [f"/{s}" for s in frappe.get_all("Axtner Job Opening", filters=published, pluck="slug")]
 	paths += [f"/produkte/{s}" for s in frappe.get_all("Axtner Product", filters={"show_on_website": 1, "hidden": 0}, pluck="slug")]
 	return sorted({p.rstrip("/") for p in paths if p and p != "/"})
-
-
-@frappe.whitelist(methods=["GET"])
-@module_api("inhalte")
-def get_page_slugs():
-	return frappe.get_all("Axtner Service Page", filters={"published": 1, "noindex": 0}, pluck="slug", order_by="slug asc")
 
 
 @frappe.whitelist(methods=["GET"])
@@ -153,32 +126,6 @@ def get_glossary():
 
 
 @frappe.whitelist(methods=["GET"])
-@module_api("inhalte")
-def get_funding(topic: str | None = None):
-	filters = {"topic": topic} if topic else {}
-	return frappe.get_all("Axtner Funding Program", filters=filters, fields=["*"], order_by="provider asc, program_name asc")
-
-
-@frappe.whitelist(methods=["GET"])
-@module_api("inhalte")
-def get_facts():
-	rows = frappe.get_all("Axtner Fact", fields=["fact_id", "label", "value", "stand", "verified", "source_title", "source_url", "note"])
-	return {r.pop("fact_id"): r for r in rows}
-
-
-@frappe.whitelist(methods=["GET"])
-@module_api("inhalte")
-def get_redirects():
-	return frappe.get_all("Axtner Redirect", fields=["from_path", "to_path", "code"])
-
-
-@frappe.whitelist(methods=["GET"])
-@module_api("inhalte")
-def get_snippet(key: str):
-	return _json(frappe.db.get_value("Axtner Content Snippet", key, "data"))
-
-
-@frappe.whitelist(methods=["GET"])
 @module_api("ratgeber")
 def get_authors():
 	return frappe.get_all("Axtner Author", fields=["author_id", "author_name", "author_type", "role", "qualification", "bio", "confirmed"])
@@ -227,14 +174,7 @@ def get_planner_catalog():
 		"products": get_products(),
 		"materials": [_clean(frappe.get_doc("Axtner Planner Material", n)) for n in frappe.get_all("Axtner Planner Material", order_by="sort_order asc, creation asc", pluck="name")],
 		"stylePackages": [_clean(frappe.get_doc("Axtner Style Package", n)) for n in frappe.get_all("Axtner Style Package", pluck="name")],
-		"templates": frappe.get_all("Axtner Planner Template", fields=["template_id", "template_name", "mode", "area", "description", "plan_json"]),
 	}
-
-
-@frappe.whitelist(methods=["GET"])
-@module_api("planer")
-def get_budget_rules(calculator: str = "bad-budget"):
-	return frappe.get_all("Axtner Budget Rule", filters={"calculator": calculator}, fields=["size", "standard", "scope", "price_min", "price_max", "stand"])
 
 
 def _plan_code():

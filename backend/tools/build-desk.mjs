@@ -10,7 +10,7 @@ import { formMeta } from "./forms.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const app = path.join(here, "..", "axtner_web", "axtner_web");
-const STAMP = "2026-12-15 14:00:00.000000";
+const STAMP = "2026-12-17 16:30:00.000000"; // Frappe only re-reads a file whose "modified" changed;
 
 const base = { added: 0, child: 0, collapsible: 1, hidden: 0, indent: 0, is_default_module: 0, keep_closed: 0, open_in_new_tab: 0, show_arrow: 0 };
 const page = (label, name, icon) => ({ ...base, label, icon, link_type: "Page", link_to: name, type: "Link" });
@@ -53,10 +53,6 @@ const SIDEBARS = [
       link("Themen", "Axtner Topic Cluster", "folder-tree"),
       link("Autoren & Prüfer", "Axtner Author", "user-check"),
       link("Glossar", "Axtner Glossary Term", "book-a"),
-      ...section("Fakten & Förderung", "badge-check", [
-        ["Fakten & Zahlen", "Axtner Fact"],
-        ["Förderprogramme", "Axtner Funding Program"],
-      ]),
     ],
   },
   {
@@ -64,21 +60,13 @@ const SIDEBARS = [
     title: "Website-Inhalte",
     header_icon: "website-browser-duotone",
     items: [
-      link("Leistungsseiten", "Axtner Service Page", "file-text"),
       link("Stellenanzeigen", "Axtner Job Opening", "user-plus"),
-      ...section("Fakten & Förderung", "badge-check", [
-        ["Fakten & Zahlen", "Axtner Fact"],
-        ["Förderprogramme", "Axtner Funding Program"],
-      ]),
-      ...section("Standorte & Referenzen", "map-pin", [
-        ["Standorte", "Axtner Location"],
+      ...section("Einzugsgebiet & Referenzen", "map-pin", [
         ["Einzugsgebiet (PLZ)", "Axtner Service Area"],
         ["Referenzprojekte", "Axtner Reference Project"],
       ]),
       ...section("Einstellungen", "settings", [
         ["Website-Einstellungen", "Axtner Website Settings"],
-        ["Weiterleitungen", "Axtner Redirect"],
-        ["Textbausteine", "Axtner Content Snippet"],
       ]),
     ],
   },
@@ -93,9 +81,7 @@ const SIDEBARS = [
       ...section("Planer-Bausteine", "layers", [
         ["Materialien", "Axtner Planner Material"],
         ["Stilpakete", "Axtner Style Package"],
-        ["Raumvorlagen", "Axtner Planner Template"],
       ]),
-      ...section("Rechner", "calculator", [["Preisregeln Bad-Budget", "Axtner Budget Rule"]]),
     ],
   },
 ];

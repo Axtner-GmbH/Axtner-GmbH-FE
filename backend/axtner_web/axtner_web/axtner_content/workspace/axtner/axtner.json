@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\":\"axw0000001\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Eingegangene Formulare</b></span>\",\"col\":12}},{\"id\":\"axw0000002\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Kontaktanfragen\",\"col\":4}},{\"id\":\"axw0000003\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Wartungsanfragen\",\"col\":4}},{\"id\":\"axw0000004\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Samsung-Anfragen\",\"col\":4}},{\"id\":\"axw0000005\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Heizungsanfragen\",\"col\":4}},{\"id\":\"axw0000006\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bad-Budget-Anfragen\",\"col\":4}},{\"id\":\"axw0000007\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Leistungsanfragen\",\"col\":4}},{\"id\":\"axw0000008\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Kurzanfragen (Startseite)\",\"col\":4}},{\"id\":\"axw0000009\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"3D-Planer-Anfragen\",\"col\":4}},{\"id\":\"axw0000010\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bewerbungen\",\"col\":4}},{\"id\":\"axw0000011\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"axw0000012\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Website</b></span>\",\"col\":12}},{\"id\":\"axw0000013\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Leistungsseiten\",\"col\":3}},{\"id\":\"axw0000014\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Ratgeber\",\"col\":3}},{\"id\":\"axw0000015\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"3D-Planungen\",\"col\":3}},{\"id\":\"axw0000016\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Website-Einstellungen\",\"col\":3}},{\"id\":\"axw0000017\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"axw0000018\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Alle Bereiche</b></span>\",\"col\":12}},{\"id\":\"axw0000019\",\"type\":\"card\",\"data\":{\"card_name\":\"Formulare (Eingänge)\",\"col\":4}},{\"id\":\"axw0000020\",\"type\":\"card\",\"data\":{\"card_name\":\"Seiten & Artikel\",\"col\":4}},{\"id\":\"axw0000021\",\"type\":\"card\",\"data\":{\"card_name\":\"Fakten & Förderung\",\"col\":4}},{\"id\":\"axw0000022\",\"type\":\"card\",\"data\":{\"card_name\":\"Standorte & Referenzen\",\"col\":4}},{\"id\":\"axw0000023\",\"type\":\"card\",\"data\":{\"card_name\":\"Produkte & 3D-Planer\",\"col\":4}},{\"id\":\"axw0000024\",\"type\":\"card\",\"data\":{\"card_name\":\"Einstellungen\",\"col\":4}}]",
+ "content": "[{\"id\":\"axw0000001\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Eingegangene Formulare</b></span>\",\"col\":12}},{\"id\":\"axw0000002\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Kontaktanfragen\",\"col\":4}},{\"id\":\"axw0000003\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Wartungsanfragen\",\"col\":4}},{\"id\":\"axw0000004\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Samsung-Anfragen\",\"col\":4}},{\"id\":\"axw0000005\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Heizungsanfragen\",\"col\":4}},{\"id\":\"axw0000006\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bad-Budget-Anfragen\",\"col\":4}},{\"id\":\"axw0000007\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Leistungsanfragen\",\"col\":4}},{\"id\":\"axw0000008\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Kurzanfragen (Startseite)\",\"col\":4}},{\"id\":\"axw0000009\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"3D-Planer-Anfragen\",\"col\":4}},{\"id\":\"axw0000010\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bewerbungen\",\"col\":4}},{\"id\":\"axw0000011\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"axw0000012\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Website</b></span>\",\"col\":12}},{\"id\":\"axw0000013\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"News\",\"col\":3}},{\"id\":\"axw0000014\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Ratgeber\",\"col\":3}},{\"id\":\"axw0000015\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"3D-Planungen\",\"col\":3}},{\"id\":\"axw0000016\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Website-Einstellungen\",\"col\":3}},{\"id\":\"axw0000017\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"axw0000018\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Alle Bereiche</b></span>\",\"col\":12}},{\"id\":\"axw0000019\",\"type\":\"card\",\"data\":{\"card_name\":\"Formulare (Eingänge)\",\"col\":4}},{\"id\":\"axw0000020\",\"type\":\"card\",\"data\":{\"card_name\":\"Artikel & Stellen\",\"col\":4}},{\"id\":\"axw0000021\",\"type\":\"card\",\"data\":{\"card_name\":\"Einzugsgebiet & Referenzen\",\"col\":4}},{\"id\":\"axw0000022\",\"type\":\"card\",\"data\":{\"card_name\":\"Produkte & 3D-Planer\",\"col\":4}},{\"id\":\"axw0000023\",\"type\":\"card\",\"data\":{\"card_name\":\"Einstellungen\",\"col\":4}}]",
  "creation": "2026-12-11 12:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -133,21 +133,10 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Seiten & Artikel",
+   "label": "Artikel & Stellen",
    "link_count": 6,
    "onboard": 0,
    "type": "Card Break"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Service Page",
-   "link_count": 0,
-   "link_to": "Axtner Service Page",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
   },
   {
    "dependencies": "",
@@ -197,47 +186,6 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Content Snippet",
-   "link_count": 0,
-   "link_to": "Axtner Content Snippet",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Fakten & Förderung",
-   "link_count": 4,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Fact",
-   "link_count": 0,
-   "link_to": "Axtner Fact",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Funding Program",
-   "link_count": 0,
-   "link_to": "Axtner Funding Program",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Author",
    "link_count": 0,
    "link_to": "Axtner Author",
@@ -259,21 +207,10 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Standorte & Referenzen",
-   "link_count": 3,
+   "label": "Einzugsgebiet & Referenzen",
+   "link_count": 2,
    "onboard": 0,
    "type": "Card Break"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Location",
-   "link_count": 0,
-   "link_to": "Axtner Location",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
   },
   {
    "dependencies": "",
@@ -301,7 +238,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Produkte & 3D-Planer",
-   "link_count": 5,
+   "link_count": 3,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -339,32 +276,10 @@
    "type": "Link"
   },
   {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Planner Template",
-   "link_count": 0,
-   "link_to": "Axtner Planner Template",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Budget Rule",
-   "link_count": 0,
-   "link_to": "Axtner Budget Rule",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
    "hidden": 0,
    "is_query_report": 0,
    "label": "Einstellungen",
-   "link_count": 2,
+   "link_count": 1,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -378,20 +293,9 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Redirect",
-   "link_count": 0,
-   "link_to": "Axtner Redirect",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
   }
  ],
- "modified": "2026-12-11 12:00:00.000000",
+ "modified": "2026-12-17 16:30:00.000000",
  "modified_by": "Administrator",
  "module": "Axtner Content",
  "name": "Axtner",
@@ -487,8 +391,8 @@
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "Leistungsseiten",
-   "link_to": "Axtner Service Page",
+   "label": "News",
+   "link_to": "Axtner News Article",
    "type": "DocType"
   },
   {
