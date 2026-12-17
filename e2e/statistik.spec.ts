@@ -127,7 +127,7 @@ test("Website-Signale: Suche ohne Treffer, Rechner-Schritte, 404 und JavaScript-
   await page.keyboard.press("Control+k");
   const dialog = page.getByRole("dialog", { name: "Suche" });
   await dialog.locator("input").fill("xqzwv");
-  await expect(dialog.getByText(/Nichts gefunden/)).toBeVisible({ timeout: 20_000 });
+  await expect(dialog.getByText(/gibt es keine Seite/)).toBeVisible({ timeout: 20_000 });
   await page.waitForTimeout(2000);
   await dialog.getByRole("button", { name: "Esc" }).click();
 

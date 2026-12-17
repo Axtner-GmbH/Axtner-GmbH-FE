@@ -41,7 +41,7 @@ export function MerkButton({ produkt, kompakt = false }: { produkt: MerkEintrag;
           aria-label={`${produkt.name} merken`}
           title={drauf ? "Von der Merkliste nehmen" : "Merken"}
           className={cn(
-            "absolute right-1.5 top-1.5 z-10 grid size-11 place-items-center rounded-chip border transition-[color,background-color,transform] duration-(--duration-micro) ease-(--ease-snap) active:scale-90",
+            "absolute right-1.5 top-1.5 z-10 grid size-11 place-items-center rounded-card border transition-[color,background-color,transform] duration-(--duration-micro) ease-(--ease-snap) active:scale-90",
             drauf ? "border-ink bg-ink text-keramik" : "border-fuge bg-keramik/95 text-ink hover:border-ink",
           )}
         >
@@ -58,7 +58,7 @@ export function MerkButton({ produkt, kompakt = false }: { produkt: MerkEintrag;
         {drauf ? "Gemerkt" : "Merken"}
         {drauf && <span className="sr-only">, von der Merkliste nehmen</span>}
       </button>
-      {drauf && (
+      {liste.length > 0 && (
         <Link href="/produkte/merkliste" className="inline-flex min-h-11 items-center font-semibold text-wasser underline underline-offset-4 hover:decoration-2">
           Merkliste ansehen ({liste.length})
         </Link>

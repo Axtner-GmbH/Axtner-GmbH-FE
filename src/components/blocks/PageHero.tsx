@@ -37,7 +37,7 @@ export function PageHero({
     <section className="relative bg-kalk text-ink">
       <div
         className={cn(
-          "container-x grid items-center gap-10 pt-10 lg:gap-16",
+          "container-x grid grid-cols-1 items-center gap-10 pt-10 lg:gap-16",
           compact ? "pb-12 md:pb-16" : "pb-16 md:pb-24",
           werkzeug && "max-lg:pb-6 max-lg:pt-5",
           image && "lg:grid-cols-[1.15fr_1fr]",
@@ -46,7 +46,7 @@ export function PageHero({
         <div className={cn(compact ? "lg:py-6" : "lg:py-10")}>
           {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
           {eyebrow && <Label className={cn("mt-8", werkzeug && "max-lg:hidden")}>{eyebrow}</Label>}
-          <h1 data-hero-settle className={cn("max-w-4xl text-display font-bold text-balance", eyebrow ? "mt-3" : "mt-8", werkzeug && "max-lg:text-h2")}>
+          <h1 data-hero-settle className={cn("max-w-4xl text-display font-bold text-balance max-sm:hyphens-auto wrap-break-word", eyebrow ? "mt-3" : "mt-8", werkzeug && "max-lg:text-h2")}>
             {heading}
           </h1>
           {text && <p className={cn("measure mt-6 text-lead text-schiefer", werkzeug && "max-lg:mt-3 max-lg:text-base")}>{text}</p>}

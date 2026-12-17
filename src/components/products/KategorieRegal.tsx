@@ -43,7 +43,7 @@ export function KategorieLeiste({ kategorien, aktuell }: { kategorien: Kategorie
             <Link
               href={`/produkte/${k.slug}`}
               aria-current={k.slug === aktuell ? "page" : undefined}
-              className="inline-flex min-h-11 items-center rounded-chip border border-schiefer/50 px-4 text-sm font-semibold hover:border-ink aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-keramik"
+              className="inline-flex min-h-11 items-center rounded-card border border-schiefer/50 px-4 text-sm font-semibold hover:border-ink aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-keramik"
             >
               {k.name}
             </Link>

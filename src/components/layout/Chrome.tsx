@@ -23,8 +23,8 @@ export function SkipLink() {
 export function TopBar({ settings }: { settings: SiteSettings }) {
   return (
     <div className="relative z-[51] border-b border-fuge bg-kalk text-ink">
-      <div className="container-x flex min-h-11 items-center gap-x-6 text-sm">
-        <a href={settings.phoneHref} className="order-2 ml-auto inline-flex min-h-11 items-center gap-2 font-semibold tabular-nums underline-offset-4 hover:underline md:order-none md:ml-0">
+      <div className="container-x flex min-h-11 items-center gap-x-6 text-sm max-[379px]:gap-x-3 max-[379px]:text-xs">
+        <a href={settings.phoneHref} className="order-2 ml-auto inline-flex min-h-11 items-center whitespace-nowrap gap-2 font-semibold tabular-nums underline-offset-4 hover:underline md:order-none md:ml-0">
           <Icon name="phone" className="size-4" />
           {settings.phone}
         </a>

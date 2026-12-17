@@ -135,7 +135,7 @@ export function BudgetMiniPanel({ rules }: { rules: BudgetRule[] }) {
     : a.href;
 
   return (
-    <div className={cn("mt-6 grid gap-4 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8", s.root)}>
+    <div className={cn("mt-6 grid gap-4 lg:mt-11 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8", s.root)}>
       {/* Inputs */}
       <form className={cn("grid gap-5 p-5 sm:gap-7 sm:p-8", s.tile)} onSubmit={(e) => e.preventDefault()} aria-label="Angaben zu Ihrem Bad">
         <div>

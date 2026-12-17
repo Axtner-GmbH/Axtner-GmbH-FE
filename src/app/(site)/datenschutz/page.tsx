@@ -169,7 +169,7 @@ export default async function DatenschutzPage() {
             (welche Kategorien Sie erlaubt haben, Zeitpunkt, Version {CONSENT_VERSION}) für 180 Tage. Ohne dieses Cookie müssten wir Sie bei
             jedem Seitenaufruf erneut fragen. Rechtsgrundlage: § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. c DSGVO (Nachweis der Einwilligung).
           </p>
-          <p>Ihre Auswahl können Sie jederzeit über das Cookie-Symbol unten links oder hier ändern und widerrufen: <ConsentSettingsButton /></p>
+          <p>Ihre Auswahl können Sie jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite oder hier ändern und widerrufen: <ConsentSettingsButton /></p>
           <h3>Kategorien</h3>
           <ul>
             <li>
@@ -187,12 +187,17 @@ export default async function DatenschutzPage() {
           </ul>
           <h3>Lokaler Speicher Ihres Browsers (localStorage)</h3>
           <p>
-            Einige Werkzeuge speichern Ihren Arbeitsstand nur in Ihrem eigenen Browser, damit Sie später weitermachen können. Diese Daten
-            verlassen Ihr Gerät nicht und wir können sie nicht einsehen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG, weil Sie diese Funktion
-            selbst nutzen.
+            Einige Werkzeuge speichern Ihren Arbeitsstand in Ihrem eigenen Browser, damit Sie später weitermachen können. Wir können diese
+            Einträge nicht einsehen. Daten daraus erhalten wir erst, wenn Sie selbst etwas absenden: eine Planung, die Sie speichern oder
+            anfragen (Abschnitt 9), oder die Merkliste mit dem Kontaktformular. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG, weil Sie diese
+            Funktion selbst nutzen.
           </p>
           <ul>
-            <li>„axtner-planner-last“ und „axtner-plan-…“: Ihre Planungen im 3D-Planer,</li>
+            <li>„axtner-planner-last“ und „axtner-plan-…“: Ihre Planungen im 3D-Planer, einschließlich eigener Bilder, die Sie darin verwenden,</li>
+            <li>
+              „axtner-merkliste“: die Produkte auf Ihrer Merkliste (Name, Marke, Artikelnummer, Ausführung und Bildadresse), bis Sie die Liste leeren oder mit
+              dem Kontaktformular absenden,
+            </li>
             <li>„axtner_checkliste:…“: abgehakte Punkte in Checklisten unserer Ratgeber,</li>
             <li>„axtner:qualitaet“: Ihre Wahl „reduzierte Darstellung“ für Animationen und 3D, wenn Sie sie treffen.</li>
           </ul>
@@ -288,21 +293,31 @@ export default async function DatenschutzPage() {
       content: (
         <>
           <p>
-            Den 3D-Planer können Sie ohne Anmeldung nutzen. Ihre Planung wird in Ihrem Browser gespeichert (Abschnitt 5). Wenn Sie auf
-            „Speichern“ klicken, speichern wir die Planung (Grundriss, Einrichtung, Materialien und den von Ihnen vergebenen Namen) auf unserem
-            Server und geben Ihnen einen sechsstelligen Code. Mit diesem Code kann jede Person, die ihn kennt, die Planung laden; geben Sie ihn
-            deshalb nur weiter, wenn Sie das möchten. Die Planung enthält keine Kontaktdaten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.
+            Den 3D-Planer können Sie ohne Anmeldung nutzen. Solange Sie planen, bleibt Ihre Planung in Ihrem Browser (Abschnitt 5). Das gilt auch
+            für eigene Bilder, die Sie an die Wand hängen, und für die PDF-Planungsmappe: Beides wird auf Ihrem Gerät verarbeitet.
+          </p>
+          <p>
+            Wenn Sie auf „Speichern“ klicken, übertragen wir die Planung an unseren Server und speichern sie dort: Grundriss, Einrichtung,
+            Materialien, den von Ihnen vergebenen Namen und Ihre eigenen Bilder in verkleinerter Form. Sie erhalten einen sechsstelligen Code. Mit
+            diesem Code kann jede Person, die ihn kennt, die Planung mit den Bildern laden; geben Sie ihn deshalb nur weiter, wenn Sie das möchten.
+            Kontaktdaten fragen wir beim Speichern nicht ab. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.
             Möchten Sie eine gespeicherte Planung löschen lassen, nennen Sie uns den Code. <Pruefen note="feste Löschfrist für Planungen ohne Anfrage, z. B. 12 Monate" />
           </p>
           <p>
-            Senden Sie die Planung im Schritt „Kontakt“ an uns, verarbeiten wir Ihre Kontaktdaten und die Planung wie in Abschnitt 6 beschrieben,
-            um Ihnen ein Angebot zu erstellen.
+            Senden Sie die Planung im Schritt „Kontakt“ an uns, speichern wir sie ebenfalls mit Code und Ihren eigenen Bildern. Dazu erhalten wir
+            Ihre Kontaktdaten, eine Zusammenfassung der Planung (Räume, Flächen, Produkte, offene Punkte) und die Preisschätzung. Wir verarbeiten
+            diese Daten wie in Abschnitt 6 beschrieben, um Ihnen ein Angebot zu erstellen.
+          </p>
+          <p>
+            Zum Schutz vor Missbrauch zählen wir auch beim Speichern einer Planung und bei der KI-Visualisierung, wie viele Aufrufe von einer
+            IP-Adresse kommen. Diese Zählung liegt nur im Arbeitsspeicher unseres Webservers.
           </p>
           <h3>KI-Visualisierung mit Google Gemini</h3>
           <p>
             Auf Wunsch können Sie aus der 3D-Ansicht ein fotorealistisches Bild erzeugen lassen. Nur wenn Sie dafür auf den Knopf klicken,
-            sendet unser Server das aktuelle 3D-Bild Ihres Raums und die Namen der gewählten Materialien an die Gemini API von Google. Ihre
-            IP-Adresse und Ihre Kontaktdaten werden dabei nicht übertragen. Anbieter ist Google.{" "}
+            sendet unser Server das aktuelle 3D-Bild Ihres Raums, die Namen der gewählten Boden- und Wandmaterialien, die Raumart und die
+            Lichtstimmung an die Gemini API von Google. Eigene Bilder an den Wänden werden vorher ausgeblendet. Ihre IP-Adresse und Ihre
+            Kontaktdaten werden nicht an Google übertragen. Anbieter ist Google.{" "}
             <Pruefen note="Vertragspartner laut Gemini-API-Vertrag, für Nutzer im EWR in der Regel Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland" /> Eine
             Verarbeitung in den USA ist möglich; Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert, außerdem gelten die
             Standardvertragsklauseln der EU-Kommission. <Pruefen note="kostenpflichtigen Tarif (keine Nutzung der Daten zum Training) und Auftragsverarbeitungsbedingungen von Google bestätigen, dann hier nennen" />

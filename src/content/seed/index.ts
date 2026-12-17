@@ -11,7 +11,7 @@ import clusters from "./clusters.json";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-/** Every JSON file in ./articles is an article – no list to maintain (server-only: read once when this module loads, so a running dev server needs a change in this file to see new or edited articles). */
+/** Every JSON file in ./articles is an article – no list to maintain (server-only: read once when this module loads, so a running dev server has to reload this file to see new or changed articles). */
 const dir = path.join(process.cwd(), "src/content/seed/articles");
 const articles: unknown[] = readdirSync(dir)
   .filter((f) => f.endsWith(".json"))

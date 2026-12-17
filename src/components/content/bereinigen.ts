@@ -1,6 +1,6 @@
 import type { Article, RichNode } from "@/lib/data/content-schema";
 import type { Block, ServicePage } from "@/lib/data/types";
-import { ohneOffene, saetze } from "./offeneWerte";
+import { ohneOffene as ohneWerte, saetze } from "./offeneWerte";
 import { ziel, zielOderKontakt, zielOk } from "./ziele";
 
 /**
@@ -14,12 +14,40 @@ import { ziel, zielOderKontakt, zielOk } from "./ziele";
  * Every removed open point is returned in `offen` and rendered as a hidden marker for scripts/content-qa.mjs.
  */
 
+const LINK = /\[([^\]]+)\]\((\/[^)\s]+)\)/g;
+/** Words right before a link that send the reader to it ("… erklärt der Ratgeber [X]"). */
+const VERWEIS = /(?:\bArtikeln?|[Rr]atgeber|Glossar|Glossarbeitrag|\bSeite|\bRubrik|\bunter|\bsiehe|Badinspiration|\bBlick auf die)(?: zum| unter)?\s*$/;
+
+/** true = the passage sends the reader to a page that does not exist. A linked term inside a statement ("Das [Kältemittel](…) ist …") is none. */
+const verweistInsLeere = (s: string) => [...s.matchAll(LINK)].some((m) => !zielOk(m[2]) && VERWEIS.test(s.slice(0, m.index)));
+
+/**
+ * "Mehr dazu im Artikel X" promises a page. While X is not published the pointer goes: only the clause when it hangs
+ * on a statement ("… – mehr dazu im Ratgeber X.", "…; siehe X"), otherwise the sentence. External sources stay.
+ */
+function ohneVerweise(text: string) {
+  if (!verweistInsLeere(text)) return text;
+  return saetze(text)
+    .flatMap((s) => {
+      if (!verweistInsLeere(s) || /\]\(https?:/.test(s)) return [s];
+      const teile = s.split(/(?:;| –) /);
+      const rest = teile.filter((t) => !verweistInsLeere(t));
+      if (rest.length === 0 || verweistInsLeere(teile[0])) return rest.length && /;/.test(s) ? [`${gross(rest.join("; ").replace(/[.]$/, ""))}.`] : [];
+      const ende = s.trimEnd().match(/[.!?]$/)?.[0] ?? "";
+      return [`${s.slice(0, s.indexOf(teile[1], teile[0].length)).replace(/(?:;| –) $/, "").replace(/[.!?]$/, "")}${ende}`];
+    })
+    .join(" ");
+}
+
+/** Text ready to show: without open values and without pointers to missing pages. */
+const ohneOffene = (text: string, offen?: string[]) => ohneVerweise(ohneWerte(text, offen));
+
 /** Where a visitor gets a price on this page. */
 type Kontext = { thema: "bad" | "heizung" | "sonst"; anfrage: string };
 
-export function kontextVon(slug: string): Kontext {
+export function kontextVon(slug: string, formular = false): Kontext {
   const thema = /(^|\/)bad(\/|$)|badsanierung|zuschuss-barriere/.test(slug) ? "bad" : /heizung|waermepumpe/.test(slug) ? "heizung" : "sonst";
-  const anfrage = slug === "samsung-klimaanlage" ? "#angebot" : slug.startsWith("leistungen/") ? "#anfrage" : "/kontakt";
+  const anfrage = slug === "samsung-klimaanlage" ? "#angebot" : formular ? "#anfrage" : "/kontakt";
   return { thema, anfrage };
 }
 
@@ -69,7 +97,8 @@ function ohnePreisCaption(caption: string, kopf: string[]) {
 
 /** null = nothing left to show. `preisWeg` = the table promised prices and most of them are open. */
 function tabelle(n: Tabelle, offen: string[]): { node: Tabelle | null; preisWeg: boolean } {
-  const roh = n.rows.map((r) => r.map((c) => ohneOffene(c, offen)));
+  // a cell that only names a missing page ("Mehr dazu": [X]) is empty; the first column names the row and stays
+  const roh = n.rows.map((r) => r.map((c, ci) => (ci > 0 && /^\[[^\]]+\]\(\/[^)\s]+\)$/.test(c) && !zielOk(c.slice(c.indexOf("](") + 2, -1)) ? "" : ohneOffene(c, offen))));
   const note = n.note ? ohneOffene(n.note, offen) : undefined;
   const luecke = (ri: number, ci: number) => n.rows[ri][ci] !== "" && roh[ri][ci] === "";
   let preisWeg = false;
@@ -267,7 +296,7 @@ function bereinigeBlock(b: Block, k: Kontext, offen: string[]): Block | null {
 /** A service page ready to render. Await ladeZiele() first. */
 export function bereinigeSeite(page: ServicePage): { page: ServicePage; offen: string[] } {
   const offen: string[] = [];
-  const k = kontextVon(page.slug);
+  const k = kontextVon(page.slug, page.blocks.some((b) => b.type === "anfrage" || b.type === "form"));
   const t = (s: string) => ohneOffene(s, offen);
   const answerText = page.answer ? t(page.answer.text) : "";
   return {

@@ -16,7 +16,8 @@ import { useEffect } from "react";
  *   and card links (rounded-card) rise under the pointer (data-lift). Sections with hand-placed attributes keep their
  *   own timing, but every list and card grid in them that has none still comes in item by item.
  * CSS (globals.css, "Entrances") holds the looks. Only elements below the visible area are put on hold (data-wait), so
- * nothing above the fold ever flickers and without JavaScript everything is simply there.
+ * nothing above the fold ever flickers and without JavaScript everything is simply there. The page is tagged once React has
+ * hydrated it; what has scrolled into view by then simply stays, so waiting costs an entrance at most, never a flash.
  */
 
 /** Visible part of the viewport that counts as "arrived": a little above the bottom edge. */
@@ -27,6 +28,18 @@ const SKIP = "[data-anim], [data-stagger], [data-no-anim], .rise, .reveal, heade
 const HARD = "[data-no-anim], .rise, .reveal, header, nav, aside, dialog, [role=dialog], form, details, .sticky, .fixed, [data-leitung-aus], .pin-spacer";
 /** Routes that are applications, not pages: no automatic entrances there. */
 const APP_ROUTES = ["/3d-planer"];
+
+/**
+ * Has React already taken over this element? Parts of a page hydrate one after another (Suspense boundaries), and
+ * attributes added to server HTML before that are reported as a hydration mismatch. React marks an element it has
+ * compared with a private key; there is no public signal for it. Should the key ever change, WAIT_MAX below lets
+ * everything through, so the entrances keep working.
+ */
+const hydrated = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactFiber$"));
+/** Everything the passes below may write to. */
+const TOUCHED = "section, h2, h2 + p, ul, ol, .grid, figure, img, details, a[class*='rounded-card'], [data-anim], [data-stagger], [data-stagger] > *, .container-x > *";
+const RETRY_MS = 120;
+const WAIT_MAX_MS = 8000;
 
 /** The element whose children are the blocks of a section: its container, without single wrapper divs. */
 function contentRoot(section: Element) {
@@ -152,8 +165,15 @@ export function Entrances() {
     );
 
     /** Tags the page; anything already passed or in view shows at once, the rest waits for its entrance. */
+    const started = performance.now();
+    let retry = 0;
     const prepare = () => {
       const main = document.querySelector<HTMLElement>("main") ?? document.body;
+      clearTimeout(retry);
+      if (performance.now() - started < WAIT_MAX_MS && !Array.from(main.querySelectorAll(TOUCHED)).every(hydrated)) {
+        retry = window.setTimeout(prepare, RETRY_MS);
+        return;
+      }
       autoTag(main);
       main.querySelectorAll<HTMLElement>("[data-stagger]").forEach((group) => {
         const kind = group.dataset.stagger || "up";
@@ -186,6 +206,7 @@ export function Entrances() {
 
     return () => {
       clearTimeout(timer);
+      clearTimeout(retry);
       io.disconnect();
       mo.disconnect();
       root.classList.remove("ax-motion");

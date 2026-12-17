@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { NavItem, SiteSettings } from "@/lib/data/types";
 import { buttonClass, iconButton } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { MerklisteLink } from "@/components/products/MerkButton";
 import { CookieSettingsLink } from "./QualityToggle";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
@@ -70,9 +71,10 @@ export function MobileMenu({ open, onClose, nav, settings }: { open: boolean; on
                 <MobileItem key={item.href} item={item} index={i} />
               ))}
             </ul>
-            {/* opens the consent dialog, so the menu closes first */}
-            <div onClick={onClose} className="mt-3 border-t border-fuge pt-3 text-schiefer">
-              <CookieSettingsLink className="min-h-11" />
+            {/* both leave the menu: the list (shown once something is on it) and the consent dialog */}
+            <div onClick={onClose} className="mt-3 flex flex-col items-start gap-1 border-t border-fuge pt-3">
+              <MerklisteLink className="text-lg" />
+              <CookieSettingsLink className="min-h-11 text-schiefer" />
             </div>
           </nav>
           <div className="container-x grid shrink-0 grid-cols-2 gap-3 border-t border-fuge bg-kalk pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4">

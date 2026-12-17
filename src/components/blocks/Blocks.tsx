@@ -13,7 +13,7 @@ import { Schritte, type Ton } from "./Schritte";
 import { LeistungForm } from "@/components/forms/LeistungForm";
 import { DirektKontakt } from "./DirektKontakt";
 import { SectionTitle } from "./SectionTitle";
-import { LinkButton } from "@/components/ui/Button";
+import { buttonClass, LinkButton } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Icon } from "@/components/ui/Icon";
 import { Img } from "@/components/ui/Img";
@@ -421,10 +421,10 @@ function Brands({ block, tone }: { block: B<"brands">; tone: Tone }) {
                 href={b.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-chip bg-white px-5 py-3 font-semibold ring-1 ring-fuge transition-[box-shadow] duration-(--duration-micro) hover:ring-ink"
+                className={buttonClass("outline", "gap-2", "sm")}
               >
                 {b.name}
-                <Icon name="external" className="size-4 text-schiefer" />
+                <Icon name="external" className="size-4" />
                 <span className="sr-only">(externer Link)</span>
               </a>
             </li>

@@ -2,7 +2,7 @@ import type { PlacementRule, Product, Style, StylePackage } from "@/lib/data/typ
 import { isBuilding } from "./floors";
 import { inwardNormal, openingsOnWall, pointInPolygon, polygonArea, walls, type Pt, type Wall } from "./geometry";
 import type { Plan, PlanItem, Room } from "./schema";
-import { band, blocksWalking, closedStretches, doorZones, footprint, frontZone, insideRoom, overlap, standingPoint, takesSpace, useSpace, walkable } from "./space";
+import { band, blocksWalking, closedStretches, doorZones, footprint, frontZone, insideRoom, overlap, standingPoint, takesSpace, spaceInFront, walkable } from "./space";
 
 
 /** Rotation (deg) so the item's front (local +y) faces along the inward normal. */
@@ -107,7 +107,7 @@ class Space {
     if (!insideRoom(box, this.room)) return null;
     const [lo, hi] = band(p);
     if (takesSpace(p) && lo < 2000 && this.doors.some((d) => overlap(box, d.zone, 20))) return null;
-    const need = useSpace(p);
+    const need = spaceInFront(p);
     const front = need ? frontZone(spot, p, need) : null;
     if (front && !insideRoom(front, this.room)) return null;
     const side = SIDE[p.shape] ?? 0;
@@ -254,7 +254,7 @@ function comfort(s: Space, placed: Placed[]): number | null {
   if (!first) return 0;
   const walk = walkable(s.room, boxes, first, 250);
   if (!s.doors.every((d) => walk.reaches(d.step, 250))) return null;
-  if (!placed.every((c) => !useSpace(c.piece.p) || walk.reaches(standingPoint(c.spot, c.piece.p), 250))) return null;
+  if (!placed.every((c) => !spaceInFront(c.piece.p) || walk.reaches(standingPoint(c.spot, c.piece.p), 250))) return null;
   return walk.area;
 }
 

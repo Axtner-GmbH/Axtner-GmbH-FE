@@ -28,6 +28,16 @@ export function ContactForm({ source }: { source: "kontakt" | "wartung" }) {
   return <Formular key={runde} source={source} onGesendet={() => (gesendet.current = true)} />;
 }
 
+/** Brings an element into view below the sticky header and focuses it (Lenis keeps its own scroll position). */
+function zeige(el: HTMLElement | null) {
+  if (!el) return;
+  const lenis = (window as Window & { __lenis?: { scrollTo: (y: number, o: object) => void } }).__lenis;
+  const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 120);
+  if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+  else window.scrollTo({ top: y, behavior: "instant" });
+  el.focus({ preventScroll: true });
+}
+
 function Formular({ source, onGesendet }: { source: "kontakt" | "wartung"; onGesendet: () => void }) {
   const { register, handleSubmit, setError, setValue, getValues, formState: { errors } } = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
@@ -38,6 +48,8 @@ function Formular({ source, onGesendet }: { source: "kontakt" | "wartung"; onGes
   /** Products handed over by the Merkliste or a product page; they end up as text in "Nachricht" */
   const [produkte, setProdukte] = useState<MerkEintrag[]>([]);
   const ausListe = useRef(false);
+  const hinweis = useRef<HTMLParagraphElement>(null);
+  const danke = useRef<HTMLDivElement>(null);
   /** Subject written by this form, so it may be brought up to date without touching the visitor's own words */
   const eigenerBetreff = useRef("");
 
@@ -55,30 +67,38 @@ function Formular({ source, onGesendet }: { source: "kontakt" | "wartung"; onGes
     // what the visitor typed stays
     if ((getValues("betreff") ?? "") === eigenerBetreff.current) setValue("betreff", (eigenerBetreff.current = betreffFuer(neu)));
     setValue("nachricht", nachrichtMit(neu, getValues("nachricht") ?? ""));
+    // after the jump to the top that every page change makes (SmoothScroll)
+    const t = window.setTimeout(() => zeige(hinweis.current), 120);
+    return () => window.clearTimeout(t);
   }, [source, setValue, getValues]);
 
   useEffect(() => {
     if (!done) return;
     onGesendet();
+    zeige(danke.current); // the long form is gone: without this the visitor would look at the section below
     if (ausListe.current) merklisteLeeren(); // sent: nothing needs to stay on the device
   }, [done, onGesendet]);
 
   if (done)
     return (
-      <Celebration title="Vielen Dank!">
-        Ihre Nachricht ist bei uns angekommen. Wir melden uns so schnell wie möglich bei Ihnen.
-        {produkte.length > 0 && (
-          <Link href="/produkte" className="mt-6 inline-flex min-h-11 items-center font-semibold text-wasser underline underline-offset-4">
-            Zurück zu den Produkten
-          </Link>
-        )}
-      </Celebration>
+      <div ref={danke} tabIndex={-1} className="outline-none">
+        <Celebration title="Vielen Dank!">
+          Ihre Nachricht ist bei uns angekommen. Wir melden uns so schnell wie möglich bei Ihnen.
+          {produkte.length > 0 && (
+            <p className="mt-4">
+              <Link href="/produkte" className="inline-flex min-h-11 items-center font-semibold text-wasser underline underline-offset-4">
+                Zurück zu den Produkten
+              </Link>
+            </p>
+          )}
+        </Celebration>
+      </div>
     );
 
   return (
     <form onSubmit={handleSubmit(submit)} noValidate className="relative grid gap-5 sm:grid-cols-6" aria-label={source === "wartung" ? "Wartung und Service anfragen" : "Kontaktformular"}>
       {produkte.length > 0 && (
-        <p role="status" className="rounded-card bg-kalk p-4 text-sm sm:col-span-6">
+        <p ref={hinweis} tabIndex={-1} className="rounded-card bg-kalk p-4 text-sm outline-none sm:col-span-6">
           <strong>{produkte.length === 1 ? produkte[0].name : `${produkte.length} Produkte`}</strong> {produkte.length === 1 ? "steht" : "stehen"} schon in Ihrer Nachricht. Sie können den Text unten ändern.
         </p>
       )}

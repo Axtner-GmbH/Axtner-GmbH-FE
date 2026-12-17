@@ -33,7 +33,7 @@ const waermepumpe: ServicePage = {
     facts: [
       { value: "{{f:wp-vorlauf}}", label: "Vorlauftemperatur oder weniger: gut geeignet für eine Wärmepumpe" },
       { value: "{{f:wp-jaz-bestand}}", label: "Jahresarbeitszahl (JAZ) von Luft-Wasser-Wärmepumpen in Bestandsgebäuden (Feldmessungen)" },
-      { value: "bis zu {{f:beg-heizung-max-quote}}", label: "Zuschuss der KfW für den Heizungstausch" },
+      { value: "bis zu {{f:beg-heizung-max-quote}}", label: "Zuschuss der KfW für den Heizungstausch, bei niedrigem Haushaltseinkommen bis zu {{f:beg-heizung-max-quote-niedrig}}" },
     ],
   },
   blocks: [
@@ -90,7 +90,7 @@ const waermepumpe: ServicePage = {
         "Mit eigenem Solarstrom betreiben Sie Ihre Wärmepumpe noch günstiger. Ein Speicher macht den Strom auch abends nutzbar.",
         "Im Sommer deckt die Photovoltaikanlage den Warmwasserbedarf oft vollständig. Im Winter liefert sie weniger – eine gute Regelung legt Warmwasser und Speicherladung deshalb gezielt in sonnige Stunden.",
       ],
-      bullets: ["Unsere Leistungen für die Kombination:", "Abgestimmte Planung von Wärmepumpe, PV-Anlage und Speicher", "Regelung für möglichst hohen Eigenverbrauch"],
+      bullets: ["Abgestimmte Planung von Wärmepumpe, PV-Anlage und Speicher", "Regelung für möglichst hohen Eigenverbrauch"],
       image: img("waermepumpe-pv", "Haus mit Photovoltaikanlage und Wärmepumpe", "4:3"),
       cta: { label: "Photovoltaik vom Fachbetrieb", href: "/leistungen/haustechnik/photovoltaik" },
       reverse: true,
@@ -116,7 +116,7 @@ const waermepumpe: ServicePage = {
         },
         {
           title: "Förderantrag",
-          text: "Förderfähiges Angebot und Vertrag mit auflösender Bedingung; den Antrag bei der KfW stellen Sie mit unseren Unterlagen.",
+          text: "Förderfähiges Angebot und Vertrag mit auflösender oder aufschiebender Bedingung; den Antrag bei der KfW stellen Sie mit unseren Unterlagen.",
           points: ["Bestätigung zum Antrag", "Vor Baubeginn"],
           image: img("foerderung", "Grundriss, Unterlagen und Taschenrechner auf einem Holztisch", "4:3"),
         },
@@ -168,7 +168,7 @@ const waermepumpe: ServicePage = {
             ["Luft-Wasser-Wärmepumpe", "{{f:preis-waermepumpe}}", "Grundförderung {{f:beg-heizung-grund}} plus Boni"],
             ["Sole-Wasser-Wärmepumpe", "{{f:preis-erdwaermepumpe}}", "Grundförderung {{f:beg-heizung-grund}} plus Boni"],
           ],
-          note: "Zusammen höchstens {{f:beg-heizung-max-quote}} der förderfähigen Kosten. Was den Preis bestimmt: Leistung, Aufstellort, Speicher und ein möglicher Heizkörpertausch. Details im Ratgeber [Wärmepumpe: Kosten](/ratgeber/waermepumpe/kosten) und mit dem [Wärmepumpen-Kostenrechner](/rechner/waermepumpe-kosten).",
+          note: "Zusammen in der Regel höchstens {{f:beg-heizung-max-quote}}, bei niedrigem Haushaltseinkommen bis zu {{f:beg-heizung-max-quote-niedrig}} der förderfähigen Kosten. Was den Preis bestimmt: Leistung, Aufstellort, Speicher und ein möglicher Heizkörpertausch. Details im Ratgeber [Wärmepumpe: Kosten](/ratgeber/waermepumpe/kosten) und mit dem [Wärmepumpen-Kostenrechner](/rechner/waermepumpe-kosten).",
         },
       ],
     },
@@ -202,7 +202,7 @@ const waermepumpe: ServicePage = {
         { question: "Brauche ich für eine Wärmepumpe eine Fußbodenheizung?", answer: "Nein. Werden Ihre Räume an kalten Tagen mit {{f:wp-vorlauf}} Vorlauftemperatur oder weniger warm, arbeitet die Wärmepumpe auch mit Heizkörpern effizient. Wo das nicht reicht, tauschen wir gezielt einzelne Heizkörper." },
         { question: "Wie lange dauert der Einbau?", answer: "Der Einbau selbst dauert meist zwei bis fünf Arbeitstage. Davor liegen Besichtigung, Auslegung und Förderantrag; danach stellen wir die Heizkurve ein und justieren nach einigen Wochen nach." },
         { question: "Lohnt sich Photovoltaik zur Wärmepumpe?", answer: "Meist ja, vor allem für Warmwasser und die Übergangszeit. Im Winter deckt die PV-Anlage nur einen kleinen Teil. Wie viel Sie sparen, hängt von Anlagengröße, Speicher und Verbrauch ab." },
-        { question: "Welche Förderung bekomme ich für eine Wärmepumpe?", answer: "Die KfW zahlt eine Grundförderung von {{f:beg-heizung-grund}} plus Boni für selbst nutzende Eigentümer, zusammen höchstens {{f:beg-heizung-max-quote}}. Wir erstellen die Unterlagen für Ihren Antrag." },
+        { question: "Welche Förderung bekomme ich für eine Wärmepumpe?", answer: "Die KfW zahlt eine Grundförderung von {{f:beg-heizung-grund}} plus Boni für selbst nutzende Eigentümer, zusammen in der Regel höchstens {{f:beg-heizung-max-quote}}, bei niedrigem Haushaltseinkommen bis zu {{f:beg-heizung-max-quote-niedrig}}. Wir erstellen die Unterlagen für Ihren Antrag." },
       ],
     },
     {
@@ -248,7 +248,7 @@ const pelletheizung: ServicePage = {
     text: "Für Häuser, die an kalten Tagen hohe Vorlauftemperaturen brauchen – etwa unsanierte Altbauten mit kleinen Heizkörpern. Ein Pelletkessel erreicht diese Temperaturen problemlos. Dafür braucht er einen trockenen Lagerraum, eine regelmäßige Anlieferung und mehr Wartung als eine Wärmepumpe.",
     facts: [
       { value: "{{f:beg-heizung-grund}}", label: "Grundförderung der KfW für den Tausch gegen eine Pelletheizung, plus Boni" },
-      { value: "bis zu {{f:beg-heizung-max-quote}}", label: "Zuschuss zusammen mit den Boni für selbst nutzende Eigentümer" },
+      { value: "bis zu {{f:beg-heizung-max-quote}}", label: "Zuschuss zusammen mit den Boni für selbst nutzende Eigentümer, bei niedrigem Haushaltseinkommen bis zu {{f:beg-heizung-max-quote-niedrig}}" },
     ],
   },
   blocks: [
@@ -324,7 +324,7 @@ const pelletheizung: ServicePage = {
         },
         {
           title: "Förderantrag",
-          text: "Förderfähiges Angebot und Vertrag mit auflösender Bedingung; den Antrag bei der KfW stellen Sie mit unseren Unterlagen.",
+          text: "Förderfähiges Angebot und Vertrag mit auflösender oder aufschiebender Bedingung; den Antrag bei der KfW stellen Sie mit unseren Unterlagen.",
           points: ["Bestätigung zum Antrag", "Vor Baubeginn"],
           image: img("foerderung-heizung", "Neu installierte Wärmepumpen-Inneneinheit im Technikraum, daneben ein Ordner mit Unterlagen für den Förderantrag", "4:3"),
         },
@@ -346,7 +346,7 @@ const pelletheizung: ServicePage = {
           caption: "Richtwert für eine Pelletheizung im Einfamilienhaus, inklusive Montage",
           head: ["System", "Richtwert vor Förderung", "Förderung (KfW 458)"],
           rows: [["Pelletheizung", "{{f:preis-pellet}}", "Grundförderung {{f:beg-heizung-grund}} plus Boni"]],
-          note: "Zusammen höchstens {{f:beg-heizung-max-quote}} der förderfähigen Kosten. Was den Preis bestimmt: Lagerraum, Austragung, Pufferspeicher und Schornstein. Über die Nutzungsdauer gerechnet vergleicht der [Heizkostenvergleich](/rechner/heizkostenvergleich) die Systeme.",
+          note: "Zusammen in der Regel höchstens {{f:beg-heizung-max-quote}}, bei niedrigem Haushaltseinkommen bis zu {{f:beg-heizung-max-quote-niedrig}} der förderfähigen Kosten. Was den Preis bestimmt: Lagerraum, Austragung, Pufferspeicher und Schornstein. Über die Nutzungsdauer gerechnet vergleicht der [Heizkostenvergleich](/rechner/heizkostenvergleich) die Systeme.",
         },
       ],
     },
@@ -384,7 +384,7 @@ const pelletheizung: ServicePage = {
         { question: "Pelletheizung oder Wärmepumpe?", answer: "Braucht Ihr Haus an kalten Tagen hohe Vorlauftemperaturen, ist die Pelletheizung oft die einfachere Lösung. Kommt es mit {{f:wp-vorlauf}} oder weniger aus, arbeitet meist eine Wärmepumpe günstiger und braucht kein Brennstofflager. Wir prüfen beides bei der Besichtigung." },
         { question: "Wie viel Platz braucht das Pelletlager?", answer: "Das hängt von Ihrem Jahresverbrauch und davon ab, wie oft Sie liefern lassen möchten. Wir legen das Lager bei der Planung passend aus – als Lagerraum oder als Gewebetank." },
         { question: "Wie oft muss eine Pelletheizung gewartet werden?", answer: "Ein Pelletkessel braucht mehr Pflege als eine Wärmepumpe. Wir empfehlen eine jährliche Wartung; Asche leeren Sie je nach Modell selbst zwischendurch." },
-        { question: "Wird eine Pelletheizung gefördert?", answer: "Ja. Die KfW zahlt eine Grundförderung von {{f:beg-heizung-grund}} plus Boni für selbst nutzende Eigentümer, zusammen höchstens {{f:beg-heizung-max-quote}}. Wir erstellen die Unterlagen für Ihren Antrag." },
+        { question: "Wird eine Pelletheizung gefördert?", answer: "Ja. Die KfW zahlt eine Grundförderung von {{f:beg-heizung-grund}} plus Boni für selbst nutzende Eigentümer, zusammen in der Regel höchstens {{f:beg-heizung-max-quote}}, bei niedrigem Haushaltseinkommen bis zu {{f:beg-heizung-max-quote-niedrig}}. Wir erstellen die Unterlagen für Ihren Antrag." },
       ],
     },
     {
@@ -492,7 +492,7 @@ const solarthermie: ServicePage = {
         },
         {
           title: "Förderantrag",
-          text: "Förderfähiges Angebot und Vertrag mit auflösender Bedingung; den Antrag bei der KfW stellen Sie mit unseren Unterlagen.",
+          text: "Förderfähiges Angebot und Vertrag mit auflösender oder aufschiebender Bedingung; den Antrag bei der KfW stellen Sie mit unseren Unterlagen.",
           points: ["Bestätigung zum Antrag", "Vor Baubeginn"],
           image: img("ueber-uns-foerderung", "Angebot und Antragsunterlagen in einem Ordner auf einem Schreibtisch im Büro", "4:3"),
         },

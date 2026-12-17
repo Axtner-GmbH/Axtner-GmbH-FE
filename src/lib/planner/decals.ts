@@ -203,6 +203,10 @@ export function suggestDecal(plan: Plan, room: Room, size: { width: number; heig
       ...openingsOnWall(plan, room, w)
         .filter((o) => y - size.height / 2 < o.sill + o.height && y + size.height / 2 > o.sill)
         .map((o): [number, number] => [o.offset - o.width / 2 - 60, o.offset + o.width / 2 + 60]),
+      // pictures that already hang there
+      ...plan.decals
+        .filter((d) => d.roomId === room.id && d.wall === w.index && Math.abs(d.y - y) < size.height / 2 + halfBox(d).hh)
+        .map((d): [number, number] => [d.offset - halfBox(d).hw - 60, d.offset + halfBox(d).hw + 60]),
       [w.length, w.length],
     ].sort((a, b) => a[0] - b[0]);
     let from = 0;

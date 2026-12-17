@@ -6,7 +6,7 @@ import { useForm, type UseFormSetError } from "react-hook-form";
 import { leistungSchema, type ContactValues, type LeistungValues } from "@/lib/validation/forms";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { Celebration } from "./Celebration";
+import { Danke } from "./Danke";
 import { ConsentField, FieldError, FormMessage, Honeypot, RequiredNote, TextArea, TextField } from "./fields";
 import { useLeadSubmit } from "./useLeadSubmit";
 
@@ -32,14 +32,20 @@ export function LeistungForm({ source = "leistung", thema, fragen, submit: submi
 
   if (done)
     return (
-      <Celebration title="Vielen Dank!">
+      <Danke title="Vielen Dank!">
         Ihre Anfrage zum Thema „{thema}“ ist bei uns angekommen. Wir melden uns so schnell wie möglich bei Ihnen.
-      </Celebration>
+      </Danke>
     );
 
-  const onValid = (values: LeistungValues) => {
+  /** Marks required questions without an answer, so they show together with the open contact fields. */
+  const offeneFragen = () => {
     const open = fragen.filter((f) => f.required && !antworten[f.id]).map((f) => f.id);
     setMissing(open);
+    return open;
+  };
+
+  const onValid = (values: LeistungValues) => {
+    const open = offeneFragen();
     if (open.length) {
       document.getElementById(`frage-${open[0]}`)?.scrollIntoView({ block: "center", behavior: "smooth" });
       return;
@@ -58,7 +64,7 @@ export function LeistungForm({ source = "leistung", thema, fragen, submit: submi
   };
 
   return (
-    <form onSubmit={handleSubmit(onValid)} noValidate className="grid gap-8" aria-label={`Anfrage: ${thema}`}>
+    <form onSubmit={handleSubmit(onValid, offeneFragen)} noValidate className="grid gap-8" aria-label={`Anfrage: ${thema}`}>
       {fragen.map((f) => {
         const fehlt = missing.includes(f.id);
         return (
@@ -120,7 +126,7 @@ export function LeistungForm({ source = "leistung", thema, fragen, submit: submi
             {(["E-Mail", "Rückruf vormittags", "Rückruf nachmittags"] as const).map((o) => (
               <label
                 key={o}
-                className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-schiefer/40 bg-keramik px-4 py-2 text-sm font-semibold transition-colors duration-(--duration-micro) hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-keramik has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-signal"
+                className="relative inline-flex min-h-11 cursor-pointer items-center rounded-full border border-schiefer/40 bg-keramik px-4 py-2 text-sm font-semibold transition-colors duration-(--duration-micro) hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-keramik has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-signal"
               >
                 <input type="radio" value={o} className="sr-only" {...register("rueckmeldung")} />
                 {o}

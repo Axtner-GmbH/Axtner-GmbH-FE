@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getSettings } from "@/lib/data";
+import { ladeZiele } from "@/components/content/ziele";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { pageMeta, partners } from "@/content/pages/misc";
 import { styleLabels } from "@/content/catalog";
@@ -16,7 +17,7 @@ export const metadata = pageMetadata({ ...pageMeta.elementsPlus, path: "/leistun
 
 /*
  * Own virtual showroom. It replaces the embedded ELEMENTS Plus app: nothing is taken from
- * elements-show.de / ELEMENTS Plus (brief hard rule). Styles link into our own catalogue.
+ * elements-show.de / ELEMENTS Plus (brief hard rule). The styles are pictures to choose a direction; the catalogue has no style filter, so they are no links.
  * Layout: dark curved hero (homepage language), the four styles as a staggered gallery,
  * the bathroom brands we install, the real showrooms, then the other tools.
  */
@@ -31,7 +32,7 @@ const styles: { id: Style; text: string; image: ImageRef }[] = [
 const BAD_MARKEN = ["Geberit", "GROHE", "Ideal Standard", "SCHELL", "VIGOUR", "Viega", "Grünbeck", "KEMPER"];
 
 export default async function VirtualShowroomPage() {
-  const s = await getSettings();
+  const [s] = await Promise.all([getSettings(), ladeZiele()]);
   const crumbs = [
     { name: "Home", href: "/" },
     { name: "Planungshilfen", href: "/leistungen/planungshilfen" },
@@ -71,7 +72,7 @@ export default async function VirtualShowroomPage() {
             </h1>
             <div className="lg:col-span-5">
               <p className="text-lg leading-relaxed text-keramik/80">
-                Vier Richtungen als Ausgangspunkt. Ein Klick zeigt Ihnen die passenden Produkte aus unserem Katalog – Ihre Favoriten übernehmen Sie in den 3D-Planer.
+                Vier Richtungen als Ausgangspunkt. Waschtische, Armaturen und Duschen dazu finden Sie in unserem Katalog, Ihre Favoriten übernehmen Sie in den 3D-Planer.
               </p>
             </div>
           </div>
@@ -80,26 +81,19 @@ export default async function VirtualShowroomPage() {
           <ul className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:mt-12 lg:grid-cols-4">
             {styles.map((st, i) => (
               <li key={st.id} className="w-[78%] shrink-0 snap-start sm:w-auto">
-                <Link href={`/produkte?style=${st.id}&room=bad`} className="group relative isolate block overflow-hidden rounded-card">
+                <div className="relative isolate overflow-hidden rounded-card">
                   <Img
                     image={st.image}
                     priority={i < 2}
                     sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 80vw"
                     className="aspect-[4/5] lg:aspect-[3/4]"
-                    imgClassName="transition-transform duration-(--duration-scene) ease-(--ease-settle) group-hover:scale-[1.05]"
                   />
                   <span aria-hidden className="absolute inset-x-0 bottom-0 -z-0 h-2/3 bg-[linear-gradient(to_top,rgb(7_6_4/0.88),rgb(7_6_4/0))]" />
                   <span className="absolute inset-x-0 bottom-0 p-5">
                     <span className="block text-2xl font-bold">{styleLabels[st.id]}</span>
                     <span className="mt-1 block text-sm text-keramik/85">{st.text}</span>
-                    <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-keramik underline decoration-signal decoration-2 underline-offset-[6px]">
-                      Produkte ansehen
-                      <svg viewBox="0 0 16 16" className="size-4 transition-transform duration-(--duration-short) ease-(--ease-flow) group-hover:translate-x-1" aria-hidden>
-                        <path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" strokeWidth="1.75" fill="none" />
-                      </svg>
-                    </span>
                   </span>
-                </Link>
+                </div>
               </li>
             ))}
           </ul>
@@ -107,6 +101,9 @@ export default async function VirtualShowroomPage() {
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
             <LinkButton href="/leistungen/planungshilfen/3d-planer" arrow className="rounded-card px-6 py-3.5">
               Bad in 3D planen
+            </LinkButton>
+            <LinkButton href="/produkte" variant="outline-light" className="rounded-card px-6 py-3.5">
+              Produkte ansehen
             </LinkButton>
             <Link href="/leistungen/bad/badinspiration-und-musterbaeder" className="font-semibold text-keramik underline underline-offset-4 hover:decoration-2">
               Mehr Ideen: Badinspiration und Musterbäder

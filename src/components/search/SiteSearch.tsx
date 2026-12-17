@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { buttonClass } from "@/components/ui/Button";
 import type { SearchEntry } from "@/lib/search-index";
 import { meldeSuche } from "@/lib/analytics/melden";
 import { cn } from "@/lib/utils";
@@ -198,7 +199,7 @@ export function SiteSearch() {
             <ul className="flex flex-wrap gap-2">
               {THEMEN.map((t) => (
                 <li key={t.href}>
-                  <Link href={t.href} onClick={() => dialog.current?.close()} className="inline-flex min-h-11 items-center rounded-chip border border-schiefer/50 px-4 text-sm font-semibold hover:border-ink">
+                  <Link href={t.href} onClick={() => dialog.current?.close()} className={buttonClass("outline", "text-sm", "sm")}>
                     {t.label}
                   </Link>
                 </li>

@@ -11,7 +11,7 @@ import type { Plan } from "@/lib/planner/schema";
 import { bestShots } from "@/lib/planner/shapes";
 import { usePlanner } from "@/lib/planner/store";
 import { barriers, EYE, eyeShot, walkStep } from "@/lib/planner/view";
-import { focusTarget, walkStick, type CameraMode } from "./shared";
+import { focusTarget, wakeScene, walkStick, type CameraMode } from "./shared";
 
 /** Vertical field of view: wider on upright phone screens, so a small room still fits. */
 const fovFor = (aspect: number) => (aspect < 1 ? 76 : aspect < 1.3 ? 68 : 62);
@@ -43,6 +43,13 @@ export function CameraRig({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMo
   const look = useRef({ yaw: 0, pitch: 0, pointer: -1, x: 0, y: 0 });
   const productMap = usePlanner((s) => s.productMap);
   const solid = useMemo(() => (mode === "walk" ? barriers(plan, productMap) : null), [mode, plan, productMap]);
+
+  useEffect(() => {
+    wakeScene.current = invalidate;
+    return () => {
+      wakeScene.current = null;
+    };
+  }, [invalidate]);
 
   const skipFly = useRef(false);
   const lastKey = useRef("");
@@ -83,7 +90,7 @@ export function CameraRig({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMo
     let target = center.clone();
     if (mode === "dollhouse") {
       target.y = 0.6;
-      to = new THREE.Vector3(center.x + span * 0.85, span * 1.5 + 2.2, center.z + span * 1.15);
+      to = new THREE.Vector3(center.x + span * 0.95, span * 1.7 + 2.4, center.z + span * 1.3);
     } else {
       to = new THREE.Vector3(shot ? shot.from[0] / 1000 : center.x, EYE, shot ? shot.from[1] / 1000 : center.z);
       // the point the view turns around lies close in front of the eyes, so turning the view stays in the room
@@ -101,7 +108,7 @@ export function CameraRig({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMo
       controls.current?.update();
     } else fly.current = { from: camera.position.clone(), to, t: 0 };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, plan.id, viewRoom, presenting, reframe]);
+  }, [mode, plan.id, viewRoom, presenting, reframe]); // a new storey always brings a new viewRoom
 
   // Map mode keys: W A S D (and arrows when nothing is selected) move the view over the floor, Q / E rotate
   useEffect(() => {
@@ -157,8 +164,7 @@ export function CameraRig({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMo
     };
     const held = keys.current;
     const blur = () => held.clear();
-    const touch = el.style.touchAction;
-    el.style.touchAction = "none";
+    const l0 = look.current;
     window.addEventListener("keydown", kd);
     window.addEventListener("keyup", ku);
     window.addEventListener("blur", blur);
@@ -167,9 +173,8 @@ export function CameraRig({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMo
     window.addEventListener("pointerup", pu);
     window.addEventListener("pointercancel", pu);
     return () => {
-      el.style.touchAction = touch;
       held.clear();
-      look.current.pointer = -1;
+      l0.pointer = -1;
       walkStick.x = walkStick.y = 0;
       window.removeEventListener("blur", blur);
       window.removeEventListener("pointercancel", pu);

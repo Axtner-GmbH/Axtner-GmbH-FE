@@ -107,8 +107,8 @@ export const mainNav: NavItem[] = [
     label: "Planungshilfen",
     href: "/leistungen/planungshilfen",
     children: [
-      { label: "3D Planer", href: "/leistungen/planungshilfen/3d-planer", description: "Bad und Wohnung in 3D planen" },
-      { label: "Heizungsanfrage-Assistent", href: "/leistungen/planungshilfen/heizungsanfrage-assistent", description: "In 3 Schritten zur Heizungsanfrage" },
+      { label: "3D-Planer", href: "/leistungen/planungshilfen/3d-planer", description: "Bad und Wohnung in 3D planen" },
+      { label: "Heizungsanfrage-Assistent", href: "/leistungen/planungshilfen/heizungsanfrage-assistent", description: "Mit 3 Fragen zur Heizungsanfrage" },
       { label: "Bad-Budgetkalkulator", href: "/leistungen/planungshilfen/bad-budgetkalkulator", description: "Preisrahmen für Ihr neues Bad" },
       { label: "Virtueller Showroom", href: "/leistungen/planungshilfen/elements-plus", description: "Stile und Marken entdecken" },
     ],

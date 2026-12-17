@@ -12,8 +12,8 @@ import { z } from "zod";
  */
 const bodySchema = z.object({
   image: z.string().regex(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/).max(4_500_000),
-  floors: z.array(z.string().max(60).regex(/^[\p{L}\p{N} .,&()\-/]+$/u)).max(8),
-  walls: z.array(z.string().max(60).regex(/^[\p{L}\p{N} .,&()\-/]+$/u)).max(8),
+  floors: z.array(z.string().max(60).regex(/^[\p{L}\p{N} .,&()×\-/]+$/u)).max(8),
+  walls: z.array(z.string().max(60).regex(/^[\p{L}\p{N} .,&()×\-/]+$/u)).max(8),
   lighting: z.enum(["tag", "abend"]),
   room: z.enum(["bad", "wohnung"]),
 });

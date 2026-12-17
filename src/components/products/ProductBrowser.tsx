@@ -240,7 +240,7 @@ function Ansicht({ products, alleVerlinken = false, params }: Props & { params: 
           <ul className="mt-4 flex flex-wrap items-center gap-2" aria-label="Aktive Filter">
             {aktiv.map((a) => (
               <li key={a.key}>
-                <button type="button" onClick={() => entfernen(a.key)} className="inline-flex min-h-11 items-center gap-2 rounded-chip border border-ink bg-kalk px-3 text-sm font-semibold hover:bg-fuge">
+                <button type="button" onClick={() => entfernen(a.key)} className="inline-flex min-h-11 items-center gap-2 rounded-card border border-ink bg-kalk px-3 text-sm font-semibold hover:bg-fuge">
                   <span className="sr-only">Filter entfernen: </span>
                   {a.label}
                   <Icon name="close" className="size-4" />

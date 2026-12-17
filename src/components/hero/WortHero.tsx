@@ -265,7 +265,8 @@ export function WortHero({
             className={dark ? "fill-ink" : "fill-kalk"}
             mask={`url(#${mask})`}
           />
-          {/* the edge of the letters, so the word keeps its shape where the photo comes close to the ground */}
+          {/* the edge of the letters, so the word keeps its shape where the photo comes close to the ground;
+              masked to its outer half, because the font's letters overlap inside (the bar of the A) */}
           <text
             x="800"
             y={y}
@@ -275,8 +276,9 @@ export function WortHero({
             fontSize={fontSize}
             fontWeight="800"
             className={cn("font-display uppercase", tech ? "stroke-[#8fa3b5]" : dark ? "stroke-keramik" : "stroke-ink")}
-            strokeWidth={tech ? 2.5 : 2}
+            strokeWidth={tech ? 5 : 4}
             fill="none"
+            mask={`url(#${mask})`}
           >
             {word}
           </text>
@@ -304,8 +306,8 @@ export function WortHero({
           />
         </svg>
 
-        {/* 4 the text of the first view, on top; the word fills the space below */}
-        <div className={cn("relative max-lg:order-first", s.copy)}>
+        {/* 4 the text of the first view, on top; the word fills the space below. z-1: `order` also moves it under the stone in paint order */}
+        <div className={cn("relative z-1 max-lg:order-first", s.copy)}>
           <div className="container-x pt-6 lg:pt-8">
             <Breadcrumbs items={crumbs} light={dark} />
             {eyebrow && (
@@ -319,7 +321,7 @@ export function WortHero({
               </p>
             )}
           </div>
-          <div className="container-x mt-4 grid gap-5 md:grid-cols-[1fr_auto] md:items-end md:gap-16">
+          <div className="container-x mt-4 grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
             <div>
               <h1
                 id={h1}

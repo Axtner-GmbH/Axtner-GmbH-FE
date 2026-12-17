@@ -3,11 +3,13 @@
 import type { Product } from "@/lib/data/types";
 import { roomLabels } from "@/content/catalog";
 import { formatEuro } from "@/lib/utils";
-import { areaM2, centroid, formatMm, planBounds, walls, type Pt } from "./geometry";
+import { areaM2, centroid, formatMm, inwardNormal, planBounds, walls, type Pt } from "./geometry";
 import { wallMaterialOf } from "./rooms";
 import type { Plan } from "./schema";
+import { isBuilding, isWell, usedFloors } from "./floors";
 import { estimatePlan, estimateText, priceLabel } from "./price";
-import type { Catalog } from "./store";
+import { FITTING_LABELS } from "./start";
+import { decorationText, type Catalog } from "./store";
 
 type RGB = [number, number, number];
 const INK: RGB = [7, 6, 4];
@@ -21,7 +23,7 @@ const SIGNAL: RGB = [203, 36, 30];
 
 /**
  * A4 "Planungsmappe": cover with the visualisation (AI image if one was made, else the 3D snapshot),
- * key figures, floor plan on a grid, room and product tables, price estimate and the next step.
+ * key figures, floor plan on a grid (one page per further storey), room and product tables, price estimate and the next step.
  * Design follows the site: limestone paper, ink rules, the pipe line (water → copper → red) as the one accent.
  * jsPDF is loaded on demand; built-in Helvetica keeps the file small.
  */
@@ -148,10 +150,10 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
     y += 8;
   }
 
-  /* ───────── Floor plan ───────── */
-  const boxH = hero ? 74 : 120;
-  if (y + boxH + 12 > 280) newPage();
-  label("Grundriss", M, y);
+  /* ───────── Floor plans ───────── */
+  const floors = usedFloors(plan);
+  const drawFloor = (plan: Plan, title: string, boxH: number) => {
+  label(title, M, y);
   y += 4;
   fill([255, 255, 255]);
   doc.rect(M, y, CW, boxH, "F");
@@ -173,6 +175,7 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
   for (const it of plan.items) {
     const p = productMap.get(it.productSlug);
     if (!p || p.mount === "ceiling") continue;
+    const well = isWell(it.productSlug);
     const a = (it.rotation * Math.PI) / 180;
     const corners: [number, number][] = [
       [-p.width / 2, -p.depth / 2],
@@ -180,9 +183,10 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
       [p.width / 2, p.depth / 2],
       [-p.width / 2, p.depth / 2],
     ].map(([x, yy]) => P([it.x + x * Math.cos(a) - yy * Math.sin(a), it.y + x * Math.sin(a) + yy * Math.cos(a)]));
-    fill(KALK);
+    fill(well ? [255, 255, 255] : KALK);
     stroke(SCHIEFER);
     doc.setLineWidth(0.2);
+    if (well) doc.setLineDashPattern([1, 0.8], 0);
     doc.lines(
       corners.slice(1).map((c, i) => [c[0] - corners[i][0], c[1] - corners[i][1]]),
       corners[0][0],
@@ -191,6 +195,13 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
       "FD",
       true,
     );
+    doc.setLineDashPattern([], 0);
+    if (isBuilding(it.productSlug)) {
+      const c = P([it.x, it.y]);
+      font("normal", 6);
+      ink(SCHIEFER);
+      doc.text(well ? "Öffnung" : "Treppe", c[0], c[1] + 0.8, { align: "center" });
+    }
   }
   for (const r of plan.rooms) {
     stroke(INK);
@@ -201,8 +212,21 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
       doc.line(a[0], a[1], c[0], c[1]);
       const mid = P([(w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2]);
       font("normal", 6.5);
+      // inside the room, beside its wall, on a small clear field so furniture lines do not run through the figure
+      const text = formatMm(w.length);
+      const tw = doc.getTextWidth(text);
+      if (tw + 2 > w.length * s) continue;
+      const n = inwardNormal(r, w);
+      const tx = mid[0] + n[0] * 2.6;
+      const ty = mid[1] + n[1] * 2.6;
+      // upright walls: the figure reads from bottom to top
+      const upright = Math.abs(w.b[1] - w.a[1]) > Math.abs(w.b[0] - w.a[0]);
+      fill([255, 255, 255]);
+      if (upright) doc.rect(tx - 1.4, ty - tw / 2 - 0.5, 2.8, tw + 1, "F");
+      else doc.rect(tx - tw / 2 - 0.5, ty - 1.4, tw + 1, 2.8, "F");
       ink(SCHIEFER);
-      doc.text(formatMm(w.length), mid[0], mid[1] - 1.4, { align: "center" });
+      if (upright) doc.text(text, tx + 0.8, ty + tw / 2, { angle: 90 });
+      else doc.text(text, tx - tw / 2, ty + 0.8);
     }
     const c = P(centroid(r.points as Pt[]));
     font("bold", 7.5);
@@ -227,7 +251,16 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
   y += boxH + 4;
   font("normal", 7);
   ink(SCHIEFER);
-  doc.text("Maße in mm. Türen und Fenster farbig markiert.", M, y);
+  doc.text("Lichte Innenmaße. Türen und Fenster farbig markiert.", M, y);
+  };
+  const boxH = hero ? 74 : 120;
+  if (y + boxH + 12 > 280) newPage();
+  const ground = floors[0] ?? { name: plan.floors[0], view: plan };
+  drawFloor(ground.view, floors.length > 1 ? `Grundriss ${ground.name}` : "Grundriss", boxH);
+  for (const f of floors.slice(1)) {
+    newPage();
+    drawFloor(f.view, `Grundriss ${f.name}`, 170);
+  }
 
   /* ───────── Details ───────── */
   newPage();
@@ -241,12 +274,14 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
     y += 6;
   };
   const row = (left: string, right = "", bold = false) => {
-    ensure(8);
+    font(bold ? "bold" : "normal", 9.5);
+    const lines = doc.splitTextToSize(left, CW - 38) as string[];
+    ensure(8 + (lines.length - 1) * 4.2);
     font(bold ? "bold" : "normal", 9.5);
     ink(INK);
-    doc.text((doc.splitTextToSize(left, CW - 38) as string[])[0], M, y);
+    doc.text(lines, M, y, { lineHeightFactor: 1.25 });
     if (right) doc.text(right, W - M, y, { align: "right" });
-    y += 3;
+    y += 3 + (lines.length - 1) * 4.2;
     stroke(FUGE);
     doc.setLineWidth(0.15);
     doc.line(M, y, W - M, y);
@@ -254,11 +289,15 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
   };
 
   heading("Räume und Oberflächen");
-  for (const r of plan.rooms) {
+  for (const r of [...plan.rooms].sort((a, b) => (a.level ?? 0) - (b.level ?? 0))) {
     const floor = catalog.materials.find((m) => m.id === r.floorMaterial)?.name ?? "–";
     const wall = [...new Set(walls(r).map((w) => wallMaterialOf(r, w.index)))].map((id) => catalog.materials.find((m) => m.id === id)?.name ?? "–").join(", ");
-    row(`${r.name || roomLabels[r.type]}  ·  Boden: ${floor}  ·  Wand: ${wall}`, `${areaM2(r).toLocaleString("de-DE")} m²`);
+    row(`${floors.length > 1 ? `${plan.floors[r.level ?? 0]}, ` : ""}${r.name || roomLabels[r.type]}. Boden: ${floor}. Wand: ${wall}`, `${areaM2(r).toLocaleString("de-DE")} m²`);
   }
+  if (plan.rooms.some((r) => r.type === "bad" || r.type === "wc")) row("Oberfläche der Armaturen", FITTING_LABELS[plan.fittings]);
+  if (plan.stairs.length) row("Treppen", String(plan.stairs.length));
+  const decoration = decorationText(plan);
+  if (decoration) row(`Wanddekoration: ${decoration}`);
   y += 6;
 
   heading("Produkte");

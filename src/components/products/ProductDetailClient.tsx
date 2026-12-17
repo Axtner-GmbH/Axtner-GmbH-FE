@@ -37,7 +37,7 @@ export function ProductDetailClient({ product, missingPhotos = [] }: { product: 
               type="button"
               onClick={() => setView(v)}
               aria-pressed={view === v}
-              className="rounded-full border border-fuge px-4 py-1.5 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-keramik"
+              className="min-h-11 rounded-card border border-schiefer/60 px-4 py-2 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-keramik"
             >
               {v === "foto" ? "Foto" : "3D-Ansicht"}
             </button>

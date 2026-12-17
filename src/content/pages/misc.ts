@@ -297,7 +297,7 @@ export const miscPages: ServicePage[] = [
       },
       {
         type: "features",
-        heading: "Erfahren Sie mehr über die Kosten einer Klimaanlage für Ihr Haus oder Ihre Wohnung:",
+        heading: "Drei Samsung-Geräte für Haus und Wohnung",
         items: [
           { title: "Samsung Airise Living", text: "Der kompakte Einstieg für Wohn- und Schlafräume.", icon: "wind" },
           { title: "Samsung Wind-Free", text: "Kühlen ohne direkten Luftzug.", icon: "leaf" },
@@ -392,11 +392,6 @@ export const pageMeta = {
     title: "Virtueller Showroom: Badstile entdecken | Axtner",
     description:
       "Badstile von modern bis klassisch, starke Marken und Produkte: Entdecken Sie den virtuellen Showroom und übernehmen Sie Favoriten in den 3D-Planer.",
-  },
-  produkte: {
-    title: "Produkte für Bad & Heizung vom Fachbetrieb | Axtner",
-    description:
-      "Waschtische, Duschen, WCs, Armaturen und Heizkörper: Filtern Sie nach Raum, Marke, Stil und Preis und übernehmen Sie Produkte in den 3D-Planer.",
   },
   impressum: {
     title: "Impressum | Axtner GmbH in Bad Wörishofen",

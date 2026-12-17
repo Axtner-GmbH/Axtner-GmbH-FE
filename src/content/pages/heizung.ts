@@ -31,7 +31,7 @@ export const heizungPages: ServicePage[] = [
       facts: [
         { value: "Seit 1975", label: "Heizungsbau aus Bad Wörishofen" },
         { value: "2–5 Arbeitstage", label: "dauert der Einbau einer neuen Heizung meist" },
-        { value: "bis zu {{f:beg-heizung-max-quote}}", label: "Zuschuss für eine klimafreundliche Heizung" },
+        { value: "bis zu {{f:beg-heizung-max-quote}}", label: "Zuschuss für eine klimafreundliche Heizung, bei niedrigem Haushaltseinkommen bis zu {{f:beg-heizung-max-quote-niedrig}}" },
       ],
     },
     blocks: [
@@ -175,7 +175,7 @@ export const heizungPages: ServicePage[] = [
       {
         type: "foerderBox",
         heading: "Bis zu {{f:beg-heizung-max-quote}} Zuschuss für eine klimafreundliche Heizung",
-        text: "Für Wärmepumpe, Pellets und Solarthermie gibt es Zuschüsse der KfW. Wir erstellen das förderfähige Angebot und die Bestätigung zum Antrag.",
+        text: "Für Wärmepumpe, Pellets und Solarthermie gibt es Zuschüsse der KfW, bei niedrigem Haushaltseinkommen sogar bis zu {{f:beg-heizung-max-quote-niedrig}}. Wir erstellen das förderfähige Angebot und die Bestätigung zum Antrag.",
         programs: ["kfw-458"],
         primary: { label: "So begleiten wir Ihren Antrag", href: "/leistungen/heizung/foerderung-heizung" },
         secondary: { label: "Alle Förderprogramme", href: "/foerderung" },
@@ -460,7 +460,7 @@ export const heizungPages: ServicePage[] = [
       text: "Das entscheidet vor allem die Vorlauftemperatur, die Ihr Haus an kalten Tagen braucht. Kommt es mit {{f:wp-vorlauf}} oder weniger aus, ist meist die Wärmepumpe die beste Wahl. Braucht es deutlich mehr, ist die Pelletheizung oft einfacher. Solarthermie ergänzt beide, ersetzt aber keine Heizung.",
       facts: [
         { value: "{{f:wp-vorlauf}}", label: "Vorlauftemperatur oder weniger: gut geeignet für eine Wärmepumpe" },
-        { value: "bis zu {{f:beg-heizung-max-quote}}", label: "Zuschuss der KfW für Wärmepumpe, Pellets und Solarthermie" },
+        { value: "bis zu {{f:beg-heizung-max-quote}}", label: "Zuschuss der KfW für Wärmepumpe, Pellets und Solarthermie, bei niedrigem Haushaltseinkommen bis zu {{f:beg-heizung-max-quote-niedrig}}" },
       ],
     },
     blocks: [
@@ -537,7 +537,7 @@ export const heizungPages: ServicePage[] = [
         items: [
           { question: "Welches System ist das richtige für mich?", answer: "Das zeigt die Besichtigung: Wir messen nicht nach Gefühl, sondern berechnen die Heizlast raumweise und prüfen, welche Vorlauftemperatur Ihr Haus an kalten Tagen braucht. Danach empfehlen wir das System, das in Ihrem Haus am sparsamsten läuft." },
           { question: "Kann ich mehrere Systeme kombinieren?", answer: "Ja. Häufig sind Wärmepumpe mit Photovoltaik und Pelletheizung mit Solarthermie. Bei hohem Wärmebedarf kann auch eine Hybridheizung aus Wärmepumpe und Gas-Brennwert sinnvoll sein." },
-          { question: "Welche Förderung gibt es?", answer: "Die KfW fördert Wärmepumpe, Pelletheizung und Solarthermie mit einer Grundförderung von {{f:beg-heizung-grund}} plus Boni für selbst nutzende Eigentümer, zusammen höchstens {{f:beg-heizung-max-quote}}. Wir erstellen die Unterlagen für Ihren Antrag." },
+          { question: "Welche Förderung gibt es?", answer: "Die KfW fördert Wärmepumpe, Pelletheizung und Solarthermie mit einer Grundförderung von {{f:beg-heizung-grund}} plus Boni für selbst nutzende Eigentümer, zusammen in der Regel höchstens {{f:beg-heizung-max-quote}}, bei niedrigem Haushaltseinkommen bis zu {{f:beg-heizung-max-quote-niedrig}}. Wir erstellen die Unterlagen für Ihren Antrag." },
         ],
       },
       {
@@ -575,7 +575,7 @@ export const heizungPages: ServicePage[] = [
     },
     answer: {
       question: "Wie beantrage ich die Förderung für eine neue Heizung?",
-      text: "Den Zuschuss für Ihre neue Heizung beantragen Sie selbst bei der KfW, und zwar vor Beginn der Arbeiten. Alle Unterlagen dafür erstellen wir: förderfähiges Angebot, Vertrag mit auflösender Bedingung, Bestätigung zum Antrag und nach dem Einbau die Nachweise.",
+      text: "Den Zuschuss für Ihre neue Heizung beantragen Sie selbst bei der KfW, und zwar vor Beginn der Arbeiten. Alle Unterlagen dafür erstellen wir: förderfähiges Angebot, Vertrag mit auflösender oder aufschiebender Bedingung, Bestätigung zum Antrag und nach dem Einbau die Nachweise.",
       facts: [
         { value: "KfW 458", label: "Zuschuss für die neue Heizung – den Antrag stellen Sie, die Unterlagen kommen von uns" },
         { value: "{{f:beg-heizung-kosten-max}}", label: "förderfähige Kosten höchstens für die erste Wohneinheit" },
@@ -587,7 +587,7 @@ export const heizungPages: ServicePage[] = [
         type: "intro",
         heading: "Passende Möglichkeiten im Überblick",
         paragraphs: [
-          "Hilfe beim Förderantrag für Ihre Heizung: Den Zuschuss beantragen Sie selbst bei der KfW, die Unterlagen dafür erstellen wir – ein förderfähiges Angebot, einen Vertrag mit auflösender Bedingung, die Bestätigung zum Antrag und nach dem Einbau alle Nachweise für die Auszahlung.",
+          "Hilfe beim Förderantrag für Ihre Heizung: Den Zuschuss beantragen Sie selbst bei der KfW, die Unterlagen dafür erstellen wir – ein förderfähiges Angebot, einen Vertrag mit auflösender oder aufschiebender Bedingung, die Bestätigung zum Antrag und nach dem Einbau alle Nachweise für die Auszahlung.",
           "Die Förderlandschaft ändert sich regelmäßig; zuletzt wurde die Heizungsförderung zum {{f:beg-reform-datum}} neu gefasst. Welche Programme es gibt und wie sie funktionieren, erklärt unser Überblick [Förderung für Heizung und Bad](/foerderung).",
         ],
       },
@@ -608,14 +608,14 @@ export const heizungPages: ServicePage[] = [
           { value: "{{f:beg-heizung-grund}}", label: "Grundförderung" },
           { value: "{{f:beg-heizung-klimabonus}}", label: "Klimageschwindigkeitsbonus für selbst nutzende Eigentümer" },
           { value: "{{f:beg-heizung-einkommensbonus}}", label: "Einkommensbonus, gestaffelt" },
-          { value: "{{f:beg-heizung-max-quote}}", label: "Förderung höchstens möglich" },
+          { value: "{{f:beg-heizung-max-quote}}", label: "Obergrenze in der Regel; {{f:beg-heizung-max-quote-niedrig}} bei höchstens 30.000 € zu versteuerndem Haushaltseinkommen, mit Kind 40.000 €" },
         ],
       },
       {
         type: "textImage",
         heading: "Wer kann Fördermittel beantragen?",
         paragraphs: [
-          "Antragsberechtigt sind in der Regel Eigentümerinnen und Eigentümer von Wohngebäuden, Wohnungseigentümergemeinschaften und unter bestimmten Bedingungen auch Mieter. Die Boni erhalten nur Eigentümer, die das Haus selbst bewohnen.",
+          "Den Zuschuss der KfW beantragen private Eigentümerinnen und Eigentümer von bestehenden Wohngebäuden sowie Wohnungseigentümergemeinschaften – auch für vermietete Häuser und Wohnungen. Mieter können ihn nicht beantragen. Die Boni erhalten nur Eigentümer, und zwar für die Wohnung, die sie selbst bewohnen.",
           "Die genauen Bedingungen prüfen wir gemeinsam – am besten, bevor Sie einen Vertrag unterschreiben.",
         ],
         image: img("ratgeber-waermepumpe-altbau", "Älteres Wohnhaus mit Fensterläden und Wärmepumpe im Garten", "4:3"),
@@ -646,12 +646,12 @@ export const heizungPages: ServicePage[] = [
             head: ["Schritt", "Das machen Sie", "Das machen wir"],
             rows: [
               ["Angebot", "Vorhaben mit uns besprechen", "förderfähiges Angebot mit allen nötigen Positionen"],
-              ["Vertrag", "Vertrag mit auflösender Bedingung unterschreiben", "Vertrag vorbereiten"],
+              ["Vertrag", "Vertrag mit auflösender oder aufschiebender Bedingung unterschreiben", "Vertrag vorbereiten"],
               ["Antrag", "Antrag im KfW-Kundenportal stellen", "Bestätigung zum Antrag (BzA) erstellen"],
               ["Einbau", "Termin abstimmen", "Einbau, hydraulischer Abgleich, Inbetriebnahme"],
               ["Auszahlung", "Nachweis im Portal einreichen", "Bestätigung nach Durchführung (BnD) und Rechnung"],
             ],
-            note: "Bezeichnungen der Bestätigungen nach dem bisherigen Verfahren der KfW [PRÜFEN: Verfahren nach der Neufassung 07/2026].",
+            note: "Ablauf nach dem Merkblatt der KfW zum Programm 458, Stand 12/2026.",
           },
         ],
       },
@@ -690,8 +690,8 @@ export const heizungPages: ServicePage[] = [
         items: [
           { question: "Gibt es 2027 noch Heizungsförderungen?", answer: "Ja, klimafreundliche Heizungen werden weiterhin gefördert, für Wärmepumpe, Pellets und Solarthermie gibt es Zuschüsse der KfW." },
           { question: "Wird eine Wärmepumpe gefördert?", answer: "Ja, Wärmepumpen gehören zu den förderfähigen Heizsystemen. Zur Grundförderung von {{f:beg-heizung-grund}} kommen für selbst nutzende Eigentümer Boni hinzu." },
-          { question: "Wie hoch ist die Förderung?", answer: "Sie setzt sich aus Grundförderung, Klimageschwindigkeitsbonus und Einkommensbonus zusammen, zusammen höchstens {{f:beg-heizung-max-quote}} der förderfähigen Kosten von bis zu {{f:beg-heizung-kosten-max}} für die erste Wohneinheit. Wir rechnen das für Sie konkret aus." },
-          { question: "Wann muss ich die Förderung beantragen?", answer: "Nach Abschluss des Vertrags mit auflösender Bedingung und vor Beginn der Arbeiten. Deshalb sollten Sie frühzeitig mit uns sprechen." },
+          { question: "Wie hoch ist die Förderung?", answer: "Sie setzt sich aus Grundförderung, Klimageschwindigkeitsbonus und Einkommensbonus zusammen, zusammen in der Regel höchstens {{f:beg-heizung-max-quote}}, bei niedrigem Haushaltseinkommen bis zu {{f:beg-heizung-max-quote-niedrig}} der förderfähigen Kosten. Angerechnet werden bis zu {{f:beg-heizung-kosten-max}} für die erste Wohneinheit. Wir rechnen das für Sie konkret aus." },
+          { question: "Wann muss ich die Förderung beantragen?", answer: "Nach Abschluss des Vertrags mit auflösender oder aufschiebender Bedingung und vor Beginn der Arbeiten. Deshalb sollten Sie frühzeitig mit uns sprechen." },
           { question: "Wird eine neue Gasheizung gefördert?", answer: "Nein. Gas- und Ölheizungen werden nicht gefördert. Bei einer Hybridheizung kann der Teil mit erneuerbarer Energie förderfähig sein – das prüfen wir im Einzelfall." },
         ],
       },
@@ -907,7 +907,7 @@ export const heizungPages: ServicePage[] = [
       text: "Eine neue Gasheizung darf wieder ohne Vorgabe zu erneuerbaren Energien eingebaut werden. Ob sie sich über 20 Jahre lohnt oder eine Wärmepumpe oder Hybridlösung günstiger ist, rechnen wir mit Ihnen offen durch.",
       facts: [
         { value: "1–3 Arbeitstage", label: "Einbau inklusive Abgasanlage" },
-        { value: "Ab 2029", label: "müssen Gaslieferanten einen steigenden Bio-Anteil beimischen" },
+        { value: "Ab 2029", label: "müssen Eigentümer bei neu eingebauten Gasheizungen einen steigenden Anteil erneuerbarer Wärme sicherstellen" },
         { value: "Über 20 Jahre", label: "rechnen wir Gas, Hybrid und Wärmepumpe für Ihr Haus offen gegeneinander" },
       ],
     },
@@ -916,7 +916,7 @@ export const heizungPages: ServicePage[] = [
         type: "intro",
         heading: "Effizienter heizen, Umwelt schonen",
         paragraphs: [
-          "Sie möchten im Allgäu eine Gasheizung einbauen? Das ist wieder ohne Vorgabe zu erneuerbaren Energien möglich: Mit dem {{f:gesetz-gmodg}} ist die 65-Prozent-Regel {{f:gesetz-65-regel}}. Dafür müssen Lieferanten ab 2029 einen steigenden Bio-Anteil beimischen, und die CO₂-Kosten auf Gas steigen.",
+          "Sie möchten im Allgäu eine Gasheizung einbauen? Das ist wieder ohne Vorgabe zu erneuerbaren Energien möglich: Mit dem {{f:gesetz-gmodg}}, ist die 65-Prozent-Regel {{f:gesetz-65-regel}}. Dafür müssen Sie als Eigentümer bei einer neuen Gasheizung sicherstellen, dass ein Mindestanteil der Wärme aus Biomethan, biogenem Flüssiggas oder Wasserstoff stammt: {{f:gesetz-biotreppe}}. Wer Solarthermie, eine Lüftung mit Wärmerückgewinnung oder eine Hybridheizung einbaut, kann die Pflicht unter bestimmten Voraussetzungen auch damit erfüllen.",
           "Wir bauen Gas-Brennwertgeräte und Gas-Hybridheizungen ein – und rechnen mit Ihnen offen durch, ob sich eine Gasheizung über 20 Jahre für Ihr Haus lohnt oder ob eine Wärmepumpe oder Hybridlösung günstiger ist.",
         ],
       },
@@ -951,7 +951,7 @@ export const heizungPages: ServicePage[] = [
             rows: [
               ["Anschaffung", "{{f:preis-gas-brennwert}}", "{{f:preis-hybrid}}"],
               ["Betriebskosten", "abhängig vom Gaspreis inklusive CO₂-Kosten", "großer Teil über die Wärmepumpe, Gas nur an kalten Tagen"],
-              ["Förderung", "keine", "für den Wärmepumpen-Teil möglich [PRÜFEN: Förderfähigkeit nach Neufassung 07/2026]"],
+              ["Förderung", "keine", "anteilig für die Wärmepumpe, nicht für das Gasgerät"],
               ["Gut geeignet für", "Häuser, in denen eine Wärmepumpe absehbar nicht in Frage kommt", "Häuser mit hohem Wärmebedarf, die schrittweise saniert werden"],
             ],
           },
@@ -992,7 +992,7 @@ export const heizungPages: ServicePage[] = [
         type: "faq",
         heading: "Häufige Fragen zur Gasheizung",
         items: [
-          { question: "Darf ich 2027 noch eine neue Gasheizung einbauen?", answer: "Ja. Nach der Reform zum Gebäudemodernisierungsgesetz gilt die 65-Prozent-Vorgabe für neue Heizungen nicht mehr. Ab 2029 müssen Gaslieferanten einen steigenden Bio-Anteil beimischen, was den Gaspreis beeinflussen kann." },
+          { question: "Darf ich 2027 noch eine neue Gasheizung einbauen?", answer: "Ja. Nach der Reform zum Gebäudemodernisierungsgesetz gilt die 65-Prozent-Vorgabe für neue Heizungen nicht mehr. Als Eigentümer müssen Sie aber sicherstellen, dass ein steigender Anteil der Wärme aus erneuerbaren Brennstoffen stammt: {{f:gesetz-biotreppe}}. Das kann die Heizkosten erhöhen." },
           { question: "Lohnt sich eine Gasheizung noch?", answer: "Die Anschaffung ist günstig, die Betriebskosten hängen aber von Gas- und CO₂-Preis ab, die tendenziell steigen. Über 20 Jahre gerechnet ist eine Wärmepumpe oder Hybridheizung oft günstiger. Wir rechnen beides für Ihr Haus durch." },
           { question: "Kann ich meine Gasheizung später zur Hybridheizung erweitern?", answer: "Oft ja. Viele Brennwertgeräte lassen sich mit einer Wärmepumpe kombinieren, wenn Regelung und Hydraulik darauf vorbereitet sind. Sprechen Sie das beim Tausch an, dann planen wir die Anschlüsse mit." },
           { question: "Was ist mit Flüssiggas?", answer: "Flüssiggas eignet sich für Häuser ohne Gasanschluss. Es braucht einen Tank im Garten oder im Erdreich. Für Flüssiggas gelten dieselben Regeln wie für Erdgas." },

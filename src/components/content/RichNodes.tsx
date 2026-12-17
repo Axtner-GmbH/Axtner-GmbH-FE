@@ -4,7 +4,7 @@ import type { RichNode } from "@/lib/data/content-schema";
 import { getFacts, getFundingPrograms } from "@/lib/data/adapters/mock";
 import { Schritte } from "@/components/blocks/Schritte";
 import { cn } from "@/lib/utils";
-import { RichText } from "./RichText";
+import { RichText, plainText } from "./RichText";
 import { zielOk } from "./ziele";
 import { WaermepumpeKreislauf } from "./Diagrams";
 
@@ -172,6 +172,9 @@ function standVon(...texte: string[]) {
     .sort((a, b) => monat(b) - monat(a))[0];
 }
 
+/** Status texts of a programme nobody can apply for at the moment ("Mittel für 2026 ausgeschöpft, derzeit keine Anträge möglich"). */
+const GESCHLOSSEN = /ausgeschöpft|aufgebraucht|keine (?:neuen )?Anträge|nicht (?:mehr )?(?:beantragbar|möglich)|beendet|ausgelaufen|eingestellt/i;
+
 /** Funding programmes: name, provider and amount at a glance; conditions and status fold out (native details, in the server HTML). */
 function Programs({ ids }: { ids: string[] }) {
   const all = getFundingPrograms();
@@ -180,12 +183,18 @@ function Programs({ ids }: { ids: string[] }) {
     <ul className="not-prose grid gap-3">
       {programs.map((p) => {
         const stand = standVon(p.amounts, p.conditions, p.status);
+        const zu = GESCHLOSSEN.test(plainText(p.status));
         return (
           <li key={p.id} className="rounded-chip border border-schiefer/40 bg-keramik p-4 font-sans sm:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <p className="font-display text-lg font-bold text-ink">{p.name}</p>
               <span className="rounded-chip bg-kalk px-2 py-0.5 text-sm font-semibold text-schiefer">{p.provider}</span>
             </div>
+            {zu && (
+              <p className="mt-3 border-l-4 border-signal bg-kalk px-3 py-2 text-[0.95rem] text-ink">
+                <strong>Derzeit nicht zu beantragen.</strong> <RichText text={p.status} />
+              </p>
+            )}
             <p className="mt-2 text-[0.95rem] text-ink">
               <RichText text={p.amounts} />
             </p>
@@ -199,9 +208,11 @@ function Programs({ ids }: { ids: string[] }) {
               <p className="pb-2 text-ink-700">
                 <RichText text={p.conditions} />
               </p>
-              <p className="pb-2 text-ink-700">
-                Status: <RichText text={p.status} />
-              </p>
+              {!zu && (
+                <p className="pb-2 text-ink-700">
+                  Status: <RichText text={p.status} />
+                </p>
+              )}
             </details>
             <p className="mt-1 text-sm text-schiefer">
               {p.lastVerified ? `Geprüft am ${p.lastVerified.split("-").reverse().join(".")}. ` : stand ? `Stand ${stand}. ` : ""}

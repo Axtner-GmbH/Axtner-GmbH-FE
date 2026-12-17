@@ -46,3 +46,7 @@ export function choicePlan(id: string, c: StartChoices): Plan {
     lighting: c.lampTone === "warm" ? "abend" : "tag",
   };
 }
+
+/** The choices in words. */
+export const choiceText = (c: StartChoices) =>
+  [START_MATERIALS.find((m) => m.id === c.wallMaterial)?.name, c.fittings && `Armaturen ${FITTING_LABELS[c.fittings]}`, c.lampTone && `Licht ${c.lampTone === "warm" ? "warm" : "neutral"}`].filter(Boolean).join(", ");

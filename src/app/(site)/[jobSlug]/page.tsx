@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { JobView, jobMetadata } from "@/components/jobs/JobView";
 import { getJobs } from "@/lib/data";
+import { KEIN_EINTRAG, mindestensEins } from "@/lib/static-params";
 
 /**
  * The 7 job pages that live at root level on the old site (e.g. /anlagenmechaniker-shk-mwd).
@@ -8,7 +9,8 @@ import { getJobs } from "@/lib/data";
  */
 export async function generateStaticParams() {
   const jobs = await getJobs();
-  return jobs.filter((j) => !j.slug.includes("/")).map((j) => ({ jobSlug: j.slug }));
+  const params = jobs.filter((j) => !j.slug.includes("/")).map((j) => ({ jobSlug: j.slug }));
+  return mindestensEins(params, { jobSlug: KEIN_EINTRAG });
 }
 
 export async function generateMetadata({ params }: PageProps<"/[jobSlug]">) {

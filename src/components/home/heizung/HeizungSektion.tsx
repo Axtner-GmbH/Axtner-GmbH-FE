@@ -20,7 +20,7 @@ export function HeizungSektion() {
           </LinkButton>
         </div>
 
-        <ul data-stagger="up" className="wisch mt-5 md:mt-7 md:grid md:grid-cols-3 md:gap-5">
+        <ul data-stagger="up" className="wisch mt-5 md:mt-7 lg:mt-10 md:grid md:grid-cols-3 md:gap-5">
           {c.systeme.map((s) => (
             <li key={s.title} className="flex">
               <Link href={s.link.href} className="lift group flex w-full flex-col overflow-hidden rounded-card bg-white shadow-1 ring-1 ring-fuge transition-shadow duration-(--duration-short) hover:shadow-2 hover:ring-ink">

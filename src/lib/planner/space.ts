@@ -199,7 +199,7 @@ export function walkable(room: Room, obstacles: Pt[][], from: Pt, radius: number
 /* ───────── check of a finished layout ───────── */
 
 /** Free space a fixture needs in front of it to be used (mm): planning value, never more than the product asks for. */
-export const useSpace = (p: Product) => (p.clearance ? Math.min(p.clearance, 600) : 0);
+export const spaceInFront = (p: Product) => (p.clearance ? Math.min(p.clearance, 600) : 0);
 
 /** Everything that is wrong with the furniture of a plan: overlaps, items outside rooms, blocked doors, fixtures without space in front. */
 export function layoutProblems(plan: Plan, productMap: Map<string, Product>): string[] {
@@ -228,7 +228,7 @@ export function layoutProblems(plan: Plan, productMap: Map<string, Product>): st
       if (lo < hi2 && lo2 < hi && overlap(box, footprint(jt, q), 5)) out.push(`${p.name} und ${q.name} überschneiden sich`);
     }
     if (lo < 2000) for (const z of doorZones(plan, room)) if (overlap(box, z.zone, 20)) out.push(`${p.name}: steht im Weg der Tür`);
-    const need = useSpace(p);
+    const need = spaceInFront(p);
     if (!need) return;
     const zone = frontZone(it, p, need);
     if (!insideRoom(zone, room)) out.push(`${p.name}: weniger als ${need} mm Platz davor`);
@@ -240,7 +240,7 @@ export function layoutProblems(plan: Plan, productMap: Map<string, Product>): st
     const here = entries.filter((e) => e.room.id === room.id);
     const walk = walkable(room, here.filter((e) => blocksWalking(e.p) && e.p.shape !== "chair").map((e) => footprint(e.it, e.p)), doors[0].step, 250);
     for (const d of doors) if (!walk.reaches(d.step, 250)) out.push(`${room.name}: Tür nicht erreichbar`);
-    for (const { it, p } of here) if (useSpace(p) && !walk.reaches(standingPoint(it, p), 250)) out.push(`${p.name}: nicht erreichbar`);
+    for (const { it, p } of here) if (spaceInFront(p) && !walk.reaches(standingPoint(it, p), 250)) out.push(`${p.name}: nicht erreichbar`);
   }
   return out;
 }

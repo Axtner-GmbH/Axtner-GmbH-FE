@@ -224,8 +224,8 @@ export function HausSchnitt({ vorlauf, ungeprueft }: { vorlauf: string; ungeprue
               ))}
             </ul>
             {ungeprueft && (
-              <p className="mt-4 text-sm text-schiefer">
-                <mark data-pruefen className="rounded bg-amber-100 px-1 text-[0.8em] font-bold text-amber-900 ring-1 ring-amber-300">
+              <p data-pruefen className="mt-4 text-sm text-schiefer">
+                <mark className="rounded bg-amber-100 px-1 text-[0.8em] font-bold text-amber-900 ring-1 ring-amber-300">
                   [PRÜFEN: Vorlauftemperatur gegen die Quelle prüfen]
                 </mark>
               </p>

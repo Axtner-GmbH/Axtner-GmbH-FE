@@ -53,13 +53,13 @@ export function SituationPicker({
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
       <div>
         {children}
-        <ul className="relative mt-5 md:mt-8">
+        <ul className="relative mt-5 md:mt-8 md:grid md:grid-cols-2 md:gap-x-10 lg:block">
           {/* the pipe: one quiet line through all rows; the active row lights its own segment */}
           <span aria-hidden className="absolute inset-y-0 left-0 hidden w-[3px] rounded-full bg-fuge lg:block" />
           {items.map((it, i) => {
             const on = i === active;
             return (
-              <li key={it.text} style={{ "--line": LINE[it.flow] } as CSSProperties} className="relative border-t border-fuge last:border-b lg:border-0">
+              <li key={it.text} style={{ "--line": LINE[it.flow] } as CSSProperties} className="relative border-t border-fuge last:border-b md:max-lg:nth-last-2:border-b lg:border-0">
                 <span
                   aria-hidden
                   className={cn(

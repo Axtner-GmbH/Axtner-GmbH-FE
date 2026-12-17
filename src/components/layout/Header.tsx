@@ -17,6 +17,7 @@ import { Magnetic } from "@/components/motion/Magnetic";
 import { useReducedMotion } from "@/lib/motion/hooks";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
+import { KopfMerkliste } from "./KopfMerkliste";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { SearchButton } from "@/components/search/SiteSearch";
@@ -278,20 +279,23 @@ export function Header({
             shrunk && "-translate-y-2",
           )}
         >
-          <nav aria-label="Hauptnavigation links" className="hidden lg:block">
-            <ul className="flex flex-nowrap items-center gap-0 xl:gap-1">
-              {left.map(renderItem)}
-            </ul>
-          </nav>
-          <button
-            type="button"
-            className={cn(iconButton, "-ml-2.5 justify-self-start lg:hidden")}
-            aria-label="Menü öffnen"
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen(true)}
-          >
-            <Icon name="menu" />
-          </button>
+          <div className="flex flex-nowrap items-center">
+            <nav aria-label="Hauptnavigation links" className="hidden lg:block">
+              <ul className="flex flex-nowrap items-center gap-0 xl:gap-1">
+                {left.map(renderItem)}
+              </ul>
+            </nav>
+            <button
+              type="button"
+              className={cn(iconButton, "-ml-2.5 lg:hidden")}
+              aria-label="Menü öffnen"
+              aria-expanded={mobileOpen}
+              onClick={() => setMobileOpen(true)}
+            >
+              <Icon name="menu" />
+            </button>
+            <KopfMerkliste />
+          </div>
 
           <Link
             href="/"
@@ -522,7 +526,7 @@ function MegaPanel({ item, reduced }: { item: NavItem; reduced: boolean }) {
             href="/leistungen/planungshilfen/3d-planer"
             className={buttonClass("primary", "mt-5", "sm")}
           >
-            Zum 3D Planer
+            Zum 3D-Planer
           </Link>
         </div>
       </div>

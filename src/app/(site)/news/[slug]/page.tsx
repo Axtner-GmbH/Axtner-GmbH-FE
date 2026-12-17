@@ -9,7 +9,9 @@ import { Icon } from "@/components/ui/Icon";
 import { formatDate, vtName } from "@/lib/utils";
 import { RichNodes } from "@/components/content/RichNodes";
 import { RichText } from "@/components/content/RichText";
+import { ladeZiele } from "@/components/content/ziele";
 import type { NewsArticle } from "@/lib/data/types";
+import { KEIN_EINTRAG, mindestensEins } from "@/lib/static-params";
 
 /** Related Ratgeber/service pages per news category (wave 1: news link into the topic clusters). Unpublished targets are skipped. */
 const RELATED_BY_CATEGORY: Record<NewsArticle["category"], { label: string; href: string; text?: string }[]> = {
@@ -49,7 +51,7 @@ const RELATED_BY_SLUG: Record<string, { label: string; href: string; text?: stri
 
 export async function generateStaticParams() {
   const { items } = await getNews(1, 1000);
-  return items.map((n) => ({ slug: n.slug }));
+  return mindestensEins(items.map((n) => ({ slug: n.slug })), { slug: KEIN_EINTRAG });
 }
 
 /** Keyword map: news titles ≤ 65 chars, brand suffix only when it fits. */
@@ -68,7 +70,7 @@ export async function generateMetadata({ params }: PageProps<"/news/[slug]">) {
 
 export default async function NewsArticlePage({ params }: PageProps<"/news/[slug]">) {
   const { slug } = await params;
-  const [article, settings, { items }] = await Promise.all([getNewsArticle(slug), getSettings(), getNews(1, 100)]);
+  const [article, settings, { items }] = await Promise.all([getNewsArticle(slug), getSettings(), getNews(1, 100), ladeZiele()]);
   if (!article) notFound();
   const crumbs = [
     { name: "Home", href: "/" },
@@ -82,7 +84,7 @@ export default async function NewsArticlePage({ params }: PageProps<"/news/[slug
       <JsonLd data={[newsLd(article, settings), breadcrumbLd(crumbs)]} />
       <PageHero eyebrow={article.category} heading={article.h1} image={article.cover} breadcrumbs={crumbs} transitionName={vtName(`/news/${article.slug}`)} compact />
       <article className="section-y">
-        <div className="container-x grid gap-12 lg:grid-cols-[14rem_1fr]">
+        <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-[14rem_1fr]">
           <aside className="text-sm">
             <dl className="space-y-4 border-t border-fuge pt-4">
               <div>

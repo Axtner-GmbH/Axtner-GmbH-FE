@@ -1,4 +1,5 @@
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { ladeZiele } from "@/components/content/ziele";
 import { pageMeta } from "@/content/pages/misc";
 import { heizungSteps } from "@/lib/validation/forms";
 import { PlanningTools } from "@/components/blocks/PlanningTools";
@@ -15,7 +16,8 @@ import { heizungAblauf, heizungBlocks, heizungVorbereitung } from "@/content/pag
 export const metadata = pageMetadata({ ...pageMeta.heizungsanfrage, path: "/leistungen/planungshilfen/heizungsanfrage-assistent" });
 
 /** The assistant is the hero: the page opens on the first question (dark tone, copper heat line). */
-export default function HeizungsanfragePage() {
+export default async function HeizungsanfragePage() {
+  await ladeZiele();
   const crumbs = [
     { name: "Home", href: "/" },
     { name: "Planungshilfen", href: "/leistungen/planungshilfen" },

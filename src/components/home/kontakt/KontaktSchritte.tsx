@@ -180,8 +180,9 @@ export function KontaktSchritte({ className }: { className?: string }) {
                     )}
                   >
                     <input type="radio" value={o} aria-describedby={described("anliegen")} className="sr-only" {...register("anliegen")} />
-                    <svg viewBox="0 0 16 16" aria-hidden className="size-4 scale-0 transition-transform duration-(--duration-short) ease-(--ease-snap) group-has-[:checked]/chip:scale-100">
-                      <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2.5" />
+                    <svg viewBox="0 0 16 16" aria-hidden className="size-4" fill="none" stroke="currentColor">
+                      <circle cx="8" cy="8" r="6.5" strokeWidth="1.5" className="opacity-70 group-has-[:checked]/chip:opacity-0" />
+                      <path d="M3 8.5l3 3 7-7" strokeWidth="2.5" className="origin-center scale-0 transition-transform duration-(--duration-short) ease-(--ease-snap) group-has-[:checked]/chip:scale-100" />
                     </svg>
                     {o}
                   </label>

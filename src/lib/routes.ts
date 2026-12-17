@@ -118,6 +118,7 @@ export function isPublishedPath(href: string) {
   const path = (href.split(/[?#]/)[0] ?? "").replace(/\/+$/, "") || "/";
   if (STATIC_PAGES.includes(path)) return true;
   // with Frappe a page that only exists in the local content answers 404: only what the data layer serves counts
-  if (live && !path.startsWith("/produkte/")) return live.has(path);
+  const served = live ?? (remote && remote.set.size > 0 ? remote.set : null);
+  if (served && !path.startsWith("/produkte/")) return served.has(path);
   return dynamicPaths().has(path) || Boolean(remote?.set.has(path));
 }

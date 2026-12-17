@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
+import { buttonClass } from "@/components/ui/Button";
 import { useReducedMotion } from "@/lib/motion/hooks";
 import { cn } from "@/lib/utils";
 
@@ -140,7 +141,7 @@ export function BadVerwandlung({ photos, video }: { photos: { src: string; alt: 
             <p className="measure mt-5 text-lead text-ink-700">Ziehen Sie den Regler und sehen Sie, wie aus dem alten Bad Schritt für Schritt das neue wird.</p>
           </div>
           {video && (
-            <button type="button" onClick={() => setFilm((f) => !f)} aria-pressed={film} className="rounded-chip border border-ink px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-ink hover:text-keramik aria-pressed:bg-ink aria-pressed:text-keramik">
+            <button type="button" onClick={() => setFilm((f) => !f)} aria-pressed={film} className={buttonClass("outline", "aria-pressed:bg-ink aria-pressed:text-keramik", "sm")}>
               {film ? "Zurück zu den Etappen" : "Film ansehen"}
             </button>
           )}

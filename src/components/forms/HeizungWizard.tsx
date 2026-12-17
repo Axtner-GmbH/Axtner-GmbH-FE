@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Controller, useForm, type UseFormRegister, type FieldErrors } from "react-hook-form";
 import { heizungSchema, heizungSteps, type BadValues, type HeizungValues } from "@/lib/validation/forms";
-import { Celebration } from "./Celebration";
+import { Danke } from "./Danke";
 import { ContactStep, preventEarlySubmit } from "./ContactStep";
 import { ChoiceCards, FormMessage, Honeypot } from "./fields";
 import { useLeadSubmit } from "./useLeadSubmit";
@@ -28,9 +28,9 @@ export function HeizungWizard() {
 
   if (done)
     return (
-      <Celebration title="Heizungsanfrage gesendet!">
+      <Danke title="Heizungsanfrage gesendet!">
         Vielen Dank. Wir prüfen Ihre Angaben und melden uns mit einem Terminvorschlag für die Beratung vor Ort.
-      </Celebration>
+      </Danke>
     );
 
   const go = (d: 1 | -1) => {

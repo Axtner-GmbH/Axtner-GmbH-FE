@@ -9,7 +9,8 @@ import { meldeWerkzeug } from "@/lib/analytics/melden";
 import { roomLabels } from "@/content/catalog";
 import { areaM2 } from "@/lib/planner/geometry";
 import { estimatePlan, estimateText, priceLabel } from "@/lib/planner/price";
-import { usePlanner } from "@/lib/planner/store";
+import { FITTING_LABELS } from "@/lib/planner/start";
+import { decorationText, usePlanner } from "@/lib/planner/store";
 import { plannerContactSchema, type PlannerContactValues } from "@/lib/validation/forms";
 
 import { Button } from "@/components/ui/Button";
@@ -27,6 +28,7 @@ export function KontaktStep() {
   const shareCode = usePlanner((s) => s.shareCode);
   const est = estimatePlan(plan, catalog, productMap);
   const price = estimateText(est);
+  const several = plan.floors.length > 1;
   const issues = usePlanIssues();
   const [accepted, setAccepted] = useState(false);
   const [pending, start] = useTransition();
@@ -37,7 +39,10 @@ export function KontaktStep() {
   const summary = [
     `${plan.name} (${plan.mode === "bad" ? "Bad" : "Wohnung"})`,
     `${price.title}: ${price.amount}. ${price.note}`,
-    ...plan.rooms.map((r) => `${r.name || roomLabels[r.type]}: ${areaM2(r)} m²`),
+    ...plan.rooms.map((r) => `${several ? `${plan.floors[r.level ?? 0]}, ` : ""}${r.name || roomLabels[r.type]}: ${areaM2(r)} m²`),
+    ...(plan.stairs.length ? [`Treppen: ${plan.stairs.length}`] : []),
+    ...(plan.rooms.some((r) => r.type === "bad" || r.type === "wc") ? [`Oberfläche der Armaturen: ${FITTING_LABELS[plan.fittings]}`] : []),
+    ...(decorationText(plan) ? [`Wanddekoration: ${decorationText(plan)}`] : []),
     ...plan.items.map((it) => {
       const p = productMap.get(it.productSlug);
       return `${p?.name ?? it.productSlug} (${priceLabel(p)})`;
@@ -79,7 +84,10 @@ export function KontaktStep() {
         <dl className="mt-6 space-y-2 text-sm">
           {plan.rooms.map((r) => (
             <div key={r.id} className="flex justify-between gap-4">
-              <dt>{r.name || roomLabels[r.type]}</dt>
+              <dt>
+                {several && <span className="text-schiefer">{plan.floors[r.level ?? 0]}, </span>}
+                {r.name || roomLabels[r.type]}
+              </dt>
               <dd className="font-semibold">{areaM2(r).toLocaleString("de-DE")} m²</dd>
             </div>
           ))}

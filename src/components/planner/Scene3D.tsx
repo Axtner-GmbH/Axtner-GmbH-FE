@@ -61,7 +61,7 @@ export default function Scene3D() {
   );
 
   return (
-    <div className="relative size-full" style={{ cursor: placing ? "crosshair" : undefined }}>
+    <div className="relative size-full [&_canvas]:touch-none!" style={{ cursor: placing ? "crosshair" : undefined }}>
       <ItemKeys walk={mode === "walk"} />
       <Canvas
         shadows="percentage"

@@ -87,8 +87,24 @@ function sammeln(el: HTMLElement, rechts: number, ziele?: Ziel[]): Fund[] {
 /** Everything on the page the line must not touch, relative to the wrapper. */
 function hindernisse(el: HTMLElement, b: DOMRect): Box[] {
   const out: Box[] = [];
-  const add = (r: DOMRect) => {
-    if (r.width > 2 && r.height > 2) out.push({ l: r.left - b.left, r: r.right - b.left, t: r.top - b.top, b: r.bottom - b.top });
+  // what an ancestor cuts off (rolling digits, swipe rows, closed panels) is not there for the line either
+  const schnitte = new Map<Element, Box | null>();
+  const schnitt = (e: Element | null): Box | null => {
+    if (!e || e === el) return null;
+    const schon = schnitte.get(e);
+    if (schon !== undefined) return schon;
+    let c = schnitt(e.parentElement);
+    if (getComputedStyle(e).overflowY !== "visible") {
+      const r = e.getBoundingClientRect();
+      c = c ? { l: Math.max(c.l, r.left), r: Math.min(c.r, r.right), t: Math.max(c.t, r.top), b: Math.min(c.b, r.bottom) } : { l: r.left, r: r.right, t: r.top, b: r.bottom };
+    }
+    schnitte.set(e, c);
+    return c;
+  };
+  const add = (q: DOMRect, eltern: Element | null) => {
+    const c = schnitt(eltern);
+    const r = c ? { l: Math.max(q.left, c.l), r: Math.min(q.right, c.r), t: Math.max(q.top, c.t), b: Math.min(q.bottom, c.b) } : { l: q.left, r: q.right, t: q.top, b: q.bottom };
+    if (r.r - r.l > 2 && r.b - r.t > 2) out.push({ l: r.l - b.left, r: r.r - b.left, t: r.t - b.top, b: r.b - b.top });
   };
   const sichtbar = (e: Element) => e.checkVisibility?.({ visibilityProperty: true }) ?? true;
   const texte = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, (n) => (n.nodeValue?.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT));
@@ -97,10 +113,10 @@ function hindernisse(el: HTMLElement, b: DOMRect): Box[] {
     const eltern = texte.currentNode.parentElement;
     if (!eltern || /^(SCRIPT|STYLE)$/.test(eltern.tagName) || eltern.closest("svg.leitung") || !sichtbar(eltern)) continue;
     range.selectNodeContents(texte.currentNode);
-    for (const r of range.getClientRects()) add(r);
+    for (const r of range.getClientRects()) add(r, eltern);
   }
   el.querySelectorAll(HINDERNIS).forEach((e) => {
-    if (!e.closest("svg.leitung") && sichtbar(e)) add(e.getBoundingClientRect());
+    if (!e.closest("svg.leitung") && sichtbar(e)) add(e.getBoundingClientRect(), e.parentElement);
   });
   return out;
 }

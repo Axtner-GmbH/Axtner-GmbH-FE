@@ -10,7 +10,9 @@ import type { Opening, Plan, Room } from "@/lib/planner/schema";
 import { roomBox } from "@/lib/planner/shapes";
 import { usePlanner } from "@/lib/planner/store";
 import { plainMaterial, shadowOnly, surfaceOf } from "@/lib/three/surfaces";
+import { Decal3D } from "./Decal3D";
 import { exteriorMaterial } from "./exterior";
+import { stairHoles } from "./Stairs";
 import { cut, focusTarget, isHidden, parts, setHidden, type CameraMode } from "./shared";
 
 const OUTSIDE = plainMaterial("#e7e3db");
@@ -35,12 +37,19 @@ function useSurface(id: string) {
 const isClick = (e: ThreeEvent<MouseEvent>) => e.delta < 5;
 
 /* ───────── floor and ceiling ───────── */
-const outline = (room: Room) => new THREE.Shape(room.points.map(([x, y]) => new THREE.Vector2(x / 1000, -y / 1000)));
+const point2 = ([x, y]: readonly [number, number] | number[]) => new THREE.Vector2(x / 1000, -y / 1000);
+/** Room outline with the stair openings cut out (`holes` as JSON, so dragging furniture does not rebuild the surface). */
+const outline = (room: Room, holes: string) => {
+  const s = new THREE.Shape(room.points.map(point2));
+  s.holes = (JSON.parse(holes) as number[][][]).map((h) => new THREE.Path(h.map(point2)));
+  return s;
+};
 
-function Floor({ room }: { room: Room }) {
+function Floor({ room, plan }: { room: Room; plan: Plan }) {
+  const holes = JSON.stringify(stairHoles(room, plan.items, "well"));
   const { material, size, rotation } = useSurface(room.floorMaterial);
   const geo = useMemo(() => {
-    const g = new THREE.ShapeGeometry(outline(room));
+    const g = new THREE.ShapeGeometry(outline(room, holes));
     g.rotateX(-Math.PI / 2);
     // tiles laid from the room's corner, in real size
     const pos = g.attributes.position;
@@ -55,7 +64,7 @@ function Floor({ room }: { room: Room }) {
       uv.setXY(i, (x * c - z * s) / size[0], (x * s + z * c) / size[1]);
     }
     return g;
-  }, [room.points, size, rotation]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [room.points, holes, size, rotation]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => geo.dispose(), [geo]);
   return (
     <mesh
@@ -75,16 +84,17 @@ function Floor({ room }: { room: Room }) {
   );
 }
 
-function Ceiling({ room, mode }: { room: Room; mode: CameraMode }) {
+function Ceiling({ room, plan, mode }: { room: Room; plan: Plan; mode: CameraMode }) {
+  const holes = JSON.stringify(stairHoles(room, plan.items, "stairs"));
   const ref = useRef<THREE.Group>(null);
   const key = `c-${room.id}`;
   const H = room.height / 1000;
   const box = roomBox(room);
   const geo = useMemo(() => {
-    const g = new THREE.ExtrudeGeometry(outline(room), { depth: 0.04, bevelEnabled: false });
+    const g = new THREE.ExtrudeGeometry(outline(room, holes), { depth: 0.04, bevelEnabled: false });
     g.rotateX(-Math.PI / 2);
     return g;
-  }, [room.points]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [room.points, holes]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => geo.dispose(), [geo]);
   useLayoutEffect(() => {
     if (ref.current) parts.set(key, { solid: ref.current, hidden: false });
@@ -336,8 +346,9 @@ function WallView({ plan, room, w, mode, evening, ghost, setGhost }: { plan: Pla
     onPointerDown: (e: ThreeEvent<PointerEvent>) => {
       if (e.button !== 0 || placing || isHidden(key) || !e.ray.intersectPlane(plane, hit)) return;
       e.stopPropagation();
+      if (mode === "walk") return;
       usePlanner.getState().select({ kind: "opening", id: o.id });
-      if (mode === "walk" || usePlanner.getState().presenting) return;
+      if ( usePlanner.getState().presenting) return;
       (e.target as Element).setPointerCapture(e.pointerId);
       drag.current = { id: o.id, pointer: e.pointerId, grab: alongOf(hit) - o.offset, moved: false };
       setOrbit(false);
@@ -363,7 +374,11 @@ function WallView({ plan, room, w, mode, evening, ghost, setGhost }: { plan: Pla
     },
     onPointerUp: endDrag,
     onPointerCancel: endDrag,
-    onClick: (e: ThreeEvent<MouseEvent>) => !placing && !isHidden(key) && e.stopPropagation(),
+    onClick: (e: ThreeEvent<MouseEvent>) => {
+      if (placing || isHidden(key)) return;
+      e.stopPropagation();
+      if (mode === "walk" && isClick(e)) usePlanner.getState().select({ kind: "opening", id: o.id });
+    },
   });
 
   const selected = selection?.kind === "wall" && selection.id === room.id && selection.wall === w.index;
@@ -400,6 +415,11 @@ function WallView({ plan, room, w, mode, evening, ghost, setGhost }: { plan: Pla
             </group>
           );
         })}
+        {plan.decals
+          .filter((d) => d.roomId === room.id && d.wall === w.index)
+          .map((d) => (
+            <Decal3D key={d.id} plan={plan} room={room} decal={d} wallKey={key} plane={plane} alongOf={alongOf} flip={flip} face={pieces.find((p) => d.offset / 1000 >= p.s && d.offset / 1000 <= p.e)?.inn ?? 0} mode={mode} />
+          ))}
         {showGhost && (
           <mesh position={[ghost.offset / 1000, (ghostSize.sill + ghostSize.height / 2) / 1000, 0]} material={GHOST} raycast={() => null}>
             <boxGeometry args={[Math.min(ghostSize.width, w.length - 100) / 1000, ghostSize.height / 1000, 0.1]} />
@@ -427,8 +447,8 @@ export function Rooms({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMode; 
         .filter((r) => mode !== "orbit" || r.id === viewRoom)
         .map((r) => (
           <group key={r.id}>
-            <Floor room={r} />
-            <Ceiling room={r} mode={mode} />
+            <Floor room={r} plan={plan} />
+            <Ceiling room={r} plan={plan} mode={mode} />
             {walls(r).map((w) => (
               <WallView key={w.index} plan={plan} room={r} w={w} mode={mode} evening={evening} ghost={ghost} setGhost={setGhost} />
             ))}

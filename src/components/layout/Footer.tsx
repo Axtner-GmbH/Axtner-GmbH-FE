@@ -26,10 +26,10 @@ export function Footer({ settings, legal, nav }: { settings: SiteSettings; legal
       <section className="section-y bg-ink text-keramik" aria-labelledby="kontakt-titel">
         <div className="container-x">
           <KontaktTitel id="kontakt-titel" text="Drei Wege zu uns" />
-          <div className="mt-7 grid gap-10 lg:mt-10 lg:grid-cols-[1fr_1.35fr_1.25fr] lg:gap-0 lg:divide-x lg:divide-keramik/20">
+          <div className="mt-7 grid gap-10 md:grid-cols-2 lg:mt-10 lg:grid-cols-[1fr_1.35fr_1.25fr] lg:gap-0 lg:divide-x lg:divide-keramik/20">
             <div className="lg:pr-10">
               <h3 className="text-lg font-bold text-keramik">Anrufen</h3>
-              <a href={settings.phoneHref} className="figure mt-4 block text-3xl underline decoration-transparent underline-offset-4 hover:decoration-keramik">
+              <a href={settings.phoneHref} className="figure mt-3 flex min-h-11 w-fit items-center text-3xl underline decoration-transparent underline-offset-4 hover:decoration-keramik">
                 {settings.phone}
               </a>
               <OpenStatus hours={settings.openingHours} className="mt-3 font-semibold" />
@@ -47,20 +47,20 @@ export function Footer({ settings, legal, nav }: { settings: SiteSettings; legal
               </a>
             </div>
             {/* pages with their own enquiry form (#anfrage) point to it instead of showing a second form here */}
-            <div className="lg:px-10 [body:has(#anfrage)_&]:hidden">
+            <div className="md:col-start-2 md:row-span-2 md:row-start-1 lg:px-10 [body:has(#anfrage)_&]:hidden">
               <h3 className="text-lg font-bold text-keramik">Schreiben</h3>
               <div className="mt-4">
                 <KontaktSchritte />
               </div>
             </div>
-            <div className="hidden lg:px-10 [body:has(#anfrage)_&]:block">
+            <div className="hidden md:col-start-2 md:row-span-2 md:row-start-1 lg:px-10 [body:has(#anfrage)_&]:block">
               <h3 className="text-lg font-bold text-keramik">Schreiben</h3>
               <p className="mt-4 text-keramik/80">Ihre Anfrage zu diesem Thema stellen Sie am besten direkt im Formular auf dieser Seite – mit den passenden Fragen.</p>
               <a href="#anfrage" className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-signal decoration-2 underline-offset-8 hover:text-keramik">
                 Zum Anfrageformular <span aria-hidden>↑</span>
               </a>
             </div>
-            <div className="lg:pl-10">
+            <div className="lg:col-start-3 lg:row-start-1 lg:pl-10">
               <h3 className="text-lg font-bold text-keramik">Vorbeikommen</h3>
               <address className="mt-4 text-lg not-italic">
                 <span className="font-bold">{settings.companyName}</span>

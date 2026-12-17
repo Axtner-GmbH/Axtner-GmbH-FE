@@ -3,11 +3,11 @@
   "kind": "cluster",
   "cluster": "waermepumpe",
   "title": "Wärmepumpe Kosten: Anschaffung, Einbau, Betrieb | Axtner",
-  "description": "Was eine Wärmepumpe mit Einbau kostet, welche Faktoren den Preis treiben und wie hoch die laufenden Kosten sind – mit Richtwerten und Förderung.",
+  "description": "Woraus sich die Kosten einer Wärmepumpe zusammensetzen, was den Einbau teurer macht und wie Förderung und Stromtarif die Rechnung verändern.",
   "h1": "Was kostet eine Wärmepumpe?",
   "navLabel": "Kosten",
   "eyebrow": "Ratgeber · Wärmepumpe",
-  "lead": "Bei den Kosten einer Wärmepumpe inklusive Einbau zählt weniger das Gerät als die Wärmequelle und die Arbeiten am Haus: Aufstellung, Elektrik, Speicher und gegebenenfalls neue Heizkörper. Als Richtwert für eine Luft-Wasser-Wärmepumpe im Einfamilienhaus gilt {{f:preis-waermepumpe}}, für eine Erdwärmepumpe {{f:preis-erdwaermepumpe}} – jeweils vor Abzug der Förderung, die zusammen bis zu {{f:beg-heizung-max-quote}} der förderfähigen Kosten abdecken kann. Die laufenden Kosten ergeben sich aus Wärmebedarf, Jahresarbeitszahl und Strompreis.",
+  "lead": "Bei den Kosten einer Wärmepumpe inklusive Einbau zählt weniger das Gerät als die Wärmequelle und die Arbeiten am Haus: Aufstellung, Elektrik, Speicher und gegebenenfalls neue Heizkörper. Als Richtwert für eine Luft-Wasser-Wärmepumpe im Einfamilienhaus gilt {{f:preis-waermepumpe}}, für eine Erdwärmepumpe {{f:preis-erdwaermepumpe}} – jeweils vor Abzug der Förderung, die in der Regel bis zu {{f:beg-heizung-max-quote}} der förderfähigen Kosten abdecken kann, bei niedrigem Haushaltseinkommen bis zu {{f:beg-heizung-max-quote-niedrig}}. Die laufenden Kosten ergeben sich aus Wärmebedarf, Jahresarbeitszahl und Strompreis.",
   "primaryKeyword": "Wärmepumpe Kosten",
   "secondaryKeywords": ["Wärmepumpe Preis mit Einbau", "Wärmepumpe Betriebskosten"],
   "intent": "commercial/informational",
@@ -89,7 +89,7 @@
     { "type": "ul", "items": [
       "Gerätetyp, Leistung und Kältemittel sind genannt, ebenso die Grundlage der Auslegung (Heizlastberechnung).",
       "Aufstellung, Elektroarbeiten, Speicher, Heizkörper und Demontage sind als eigene Positionen aufgeführt – oder ausdrücklich ausgeschlossen.",
-      "Die Förderfähigkeit ist bestätigt, und der Vertrag enthält eine auflösende Bedingung für den Fall, dass der Zuschuss nicht bewilligt wird.",
+      "Die Förderfähigkeit ist bestätigt, und der Vertrag enthält eine auflösende oder aufschiebende Bedingung für den Fall, dass der Zuschuss nicht bewilligt wird.",
       "Inbetriebnahme, Einweisung und eine Nachjustierung nach den ersten Wochen sind enthalten.",
       "Der Betrieb ist erklärt: erwartete Jahresarbeitszahl, Vorlauftemperatur und Schallwerte am Nachbarhaus."
     ] },

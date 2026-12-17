@@ -39,7 +39,7 @@ test("Bad-Budgetkalkulator zeigt einen Preisrahmen", async ({ page }) => {
   await page.goto("/leistungen/planungshilfen/bad-budgetkalkulator");
   await rejectCookies(page);
   await expect(page.locator("h1")).toHaveText("Was kostet Ihr neues Bad?");
-  const result = page.getByRole("heading", { name: "Ihr geschätzter Preisrahmen" });
+  const result = page.getByRole("heading", { name: "Ihr Preisrahmen zur Orientierung" });
   // Each answer auto-advances to the next question
   for (let i = 0; i < 12 && !(await result.isVisible()); i++) {
     const legend = await page.locator("form legend").first().textContent();
@@ -53,7 +53,7 @@ test("Bad-Budgetkalkulator zeigt einen Preisrahmen", async ({ page }) => {
 test("Produkte: Filter über die URL", async ({ page }) => {
   await page.goto("/produkte?category=wc");
   await rejectCookies(page);
-  await expect(page.getByText(/\d+ Produkte?/)).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: /von \d+ Produkten/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /WC/ }).first()).toBeVisible();
 });
 

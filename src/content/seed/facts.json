@@ -71,10 +71,10 @@
     "stand": "12/2026",
     "verified": true,
     "source": {
-      "title": "BAFA – Heizungsoptimierung",
-      "url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Heizungsoptimierung/heizungsoptimierung_node.html"
+      "title": "Bundesanzeiger – Richtlinie BEG Einzelmaßnahmen vom 17.08.2026 (BAnz AT 27.08.2026 B1)",
+      "url": "https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline"
     },
-    "note": "Am 16.12.2026 an der Quelle gelesen: „Der Grundfördersatz beträgt 15 % der förderfähigen Ausgaben.“ Bisher stand hier „15 % (+ 5 % mit iSFP)“: Der iSFP-Bonus gilt nur noch für den Betrag über dem Mindestinvestitionsvolumen (siehe isfp-bonus). Für Hülle und Lüftung steht der Satz in der Richtlinie BEG EM Nr. 8.4.1."
+    "note": "Am 16.12.2026 an der Quelle gelesen: Nr. 8.4.1 „Für Maßnahmen nach Nummer 5.1 beträgt der Fördersatz 15 %“, ebenso für Nr. 5.2 (Anlagentechnik außer Heizung). Bisher stand hier „15 % (+ 5 % mit iSFP)“: Der iSFP-Bonus gilt nur noch für den Betrag über dem Mindestinvestitionsvolumen (siehe isfp-bonus)."
   },
   "beg-heizungsoptimierung": {
     "value": "15 %",
@@ -1528,10 +1528,10 @@
     "stand": "12/2026",
     "verified": true,
     "source": {
-      "title": "KfW – Merkblatt Heizungsförderung für Privatpersonen (458), Stand 09/2026",
-      "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000005131_M_458.pdf"
+      "title": "Bundesanzeiger – Richtlinie BEG Einzelmaßnahmen vom 17.08.2026 (BAnz AT 27.08.2026 B1)",
+      "url": "https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline"
     },
-    "note": "Am 16.12.2026 an der Quelle gelesen: Absenkung um 750 € zum 01.02.2027, danach halbjährlich weitere 750 €."
+    "note": "Am 16.12.2026 an der Quelle gelesen: Staffel der Richtlinie „1. Februar 2027 bis 31. Juli 2027: 27 250 Euro“; danach halbjährlich 750 € weniger."
   },
   "beg-heizung-klimabonus-2027": {
     "value": "12 %",

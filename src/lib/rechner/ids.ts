@@ -7,6 +7,7 @@ export const BEDARF_PARAM_IDS = ["nutzungsgrad-gas-brennwert", "nutzungsgrad-gas
 export const FOERDER_PARAM_IDS = [
   "beg-grundfoerderung",
   "beg-klimabonus",
+  "beg-klimabonus-2027",
   "beg-klimabonus-mindestalter",
   "beg-einkommensbonus-1",
   "beg-einkommensgrenze-1",
@@ -14,8 +15,15 @@ export const FOERDER_PARAM_IDS = [
   "beg-einkommensgrenze-2",
   "beg-einkommensbonus-3",
   "beg-einkommensgrenze-3",
+  "beg-familienzuschlag",
   "beg-hoechstfoerdersatz",
+  "beg-hoechstfoerdersatz-niedrig",
   "beg-kosten-max",
+  "beg-kosten-max-2027",
+  "beg-kosten-we2",
+  "beg-kosten-we7",
+  "beg-wp-grund-2027",
+  "beg-wp-wertschoepfungsbonus-2027",
   "beg-effizienzbonus",
 ] as const;
 

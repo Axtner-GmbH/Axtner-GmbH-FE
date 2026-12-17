@@ -100,6 +100,17 @@ const CTAS: Record<Article["cta"], Parameters<typeof Cta>[0]["block"]> = {
   },
 };
 
+/**
+ * Funding guides: the second button leads on within the topic (calculator, all programmes). Taken from the address,
+ * because the field "cta" in Frappe has no choice for it.
+ */
+function ctaFuer(a: Article) {
+  const cta = CTAS[a.cta];
+  if (!a.slug.startsWith("foerderung")) return cta;
+  if (a.cta === "heizung-assistent") return { ...cta, secondary: { label: "Zuschuss berechnen", href: "/rechner/heizungsfoerderung" } };
+  return a.slug === "foerderung" ? cta : { ...cta, secondary: { label: "Alle Förderprogramme", href: "/foerderung" } };
+}
+
 function articleLd(a: Article, author: Author | undefined, reviewer: Author | undefined, s: SiteSettings) {
   return {
     "@context": "https://schema.org",
@@ -300,7 +311,7 @@ export async function ArticleView({ slug }: { slug: string }) {
         </article>
       </div>
 
-      <Cta block={CTAS[a.cta]} />
+      <Cta block={ctaFuer(a)} />
     </>
   );
 }

@@ -8,6 +8,7 @@ import { LinkButton } from "@/components/ui/Button";
 import { Accordion } from "@/components/ui/Accordion";
 import { Img } from "@/components/ui/Img";
 import { RichText } from "@/components/content/RichText";
+import { ladeZiele } from "@/components/content/ziele";
 import { Zaehler } from "@/components/home/hero/Zaehler";
 import { partners } from "@/content/pages/misc";
 import { home } from "@/content/home";
@@ -28,7 +29,7 @@ const STAND = { monat: "12", jahr: 2026 };
 const datum = (iso: string) => new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
 
 export default async function UeberUnsPage() {
-  const [page, settings, jobs, { items: news }] = await Promise.all([getPage("ueber-uns"), getSettings(), getJobs(), getNews(1, 1)]);
+  const [page, settings, jobs, { items: news }] = await Promise.all([getPage("ueber-uns"), getSettings(), getJobs(), getNews(1, 1), ladeZiele()]);
   if (!page) return null;
 
   const crumbs = [

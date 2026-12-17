@@ -75,7 +75,7 @@ export async function RechnerPage({
     offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
     provider: { "@type": "Organization", name: settings.companyName, url: absoluteUrl("/") },
   };
-  const params = annahmen.map((id) => getRechnerParameter(id));
+  const params = [...new Set(annahmen)].map((id) => getRechnerParameter(id)); // a value used for two systems is listed once
 
   return (
     <>
@@ -155,34 +155,36 @@ export async function RechnerPage({
                     <th scope="row" className="font-semibold text-ink max-md:col-span-2 md:px-5 md:py-3">
                       {p.label}
                     </th>
-                    <td className="whitespace-nowrap font-semibold text-ink md:px-5 md:py-3 md:font-normal">
-                      {p.value === null ? (
-                        <>
-                          Ihre Eingabe <Pruefen note="kein Wert hinterlegt" />
-                        </>
-                      ) : (
-                        `${fmtNumber(p.value, 3)}${p.unit ? ` ${p.unit}` : ""}`
-                      )}
-                    </td>
-                    <td className="whitespace-nowrap max-md:text-right max-md:text-schiefer md:px-5 md:py-3">
-                      <span className="md:hidden">Stand </span>
-                      {p.stand}
-                      {!p.verified && p.value !== null && (
-                        <span data-pruefen title={p.note ?? p.label} className="ml-1 text-sm font-bold text-amber-900">
-                          ungeprüft
-                        </span>
-                      )}
-                    </td>
-                    <td className="max-md:col-span-2 max-md:empty:hidden md:px-5 md:py-3">
-                      {p.source ? (
-                        <a href={p.source.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-wasser underline underline-offset-4">
-                          {p.source.title}
-                          <span className="sr-only"> (externer Link)</span>
-                        </a>
-                      ) : (
-                        p.value !== null && <span className="text-schiefer">Eigene Annahme zur Orientierung</span>
-                      )}
-                    </td>
+                    {p.value === null ? (
+                      <td colSpan={3} className="text-ink max-md:col-span-2 md:px-5 md:py-3">
+                        Ihre Eingabe im Rechner <Pruefen note="kein Wert hinterlegt" />
+                      </td>
+                    ) : (
+                      <>
+                        <td className="whitespace-nowrap font-semibold text-ink md:px-5 md:py-3 md:font-normal">
+                          {`${fmtNumber(p.value, 3)}${p.unit ? ` ${p.unit}` : ""}`}
+                        </td>
+                        <td className="whitespace-nowrap max-md:text-right max-md:text-schiefer md:px-5 md:py-3">
+                          <span className="md:hidden">Stand </span>
+                          {p.stand}
+                          {!p.verified && (
+                            <span data-pruefen title={p.note ?? p.label} className="ml-1 text-sm font-bold text-amber-900">
+                              ungeprüft
+                            </span>
+                          )}
+                        </td>
+                        <td className="max-md:col-span-2 md:px-5 md:py-3">
+                          {p.source ? (
+                            <a href={p.source.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-wasser underline underline-offset-4">
+                              {p.source.title}
+                              <span className="sr-only"> (externer Link)</span>
+                            </a>
+                          ) : (
+                            <span className="text-schiefer">Eigene Annahme zur Orientierung</span>
+                          )}
+                        </td>
+                      </>
+                    )}
                   </tr>
                 ))}
               </tbody>

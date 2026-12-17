@@ -9,7 +9,7 @@ import type { BudgetRule } from "@/lib/data/types";
 import { badSchema, badSteps, type BadValues, type HeizungValues } from "@/lib/validation/forms";
 import { Counter } from "@/components/motion/Counter";
 import { spring } from "@/lib/motion/tokens";
-import { Celebration } from "./Celebration";
+import { Danke } from "./Danke";
 import { ContactStep, preventEarlySubmit } from "./ContactStep";
 import { ChoiceCards, FormMessage, Honeypot } from "./fields";
 import { useLeadSubmit } from "./useLeadSubmit";
@@ -36,9 +36,9 @@ export function BadBudgetWizard({ rules }: { rules: BudgetRule[] }) {
 
   if (done)
     return (
-      <Celebration title="Badanfrage gesendet!">
+      <Danke title="Badanfrage gesendet!">
         Vielen Dank. Wir melden uns, um Ihr Bad und den Preisrahmen gemeinsam zu konkretisieren.
-      </Celebration>
+      </Danke>
     );
 
   const go = (d: 1 | -1) => {

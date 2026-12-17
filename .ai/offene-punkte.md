@@ -1,78 +1,57 @@
-# Open points (all former sessions, merged 2026-12-16)
+# Open points (all former sessions, merged 2026-12-16, updated 2026-12-17)
 
-Sources: UI/UX review, product review, forms test, planner check, 3D session. One session (the lead) keeps this list.
-Status: `[ ]` open · `[x]` done and checked · `[A]` needs an answer or data from Axtner.
+One session (the lead) keeps this list. Status: `[ ]` open · `[x]` done · `[A]` needs an answer or data from Axtner.
+Round 1 (sections A to E) was coded by five agents and reviewed together on a production build on 2026-12-17.
 
-## A. Design, layout, mobile (senior UI designer)
-- [ ] Pipe line runs through text (Rechner, Ratgeber, Klima, news, jobs; homepage "Gebäudemanagement", "WÄRMEPUMPE", kink at "Wartung")
-- [ ] Homepage 20 px too wide on phones, open menu cut off
-- [ ] Mobile menu without main button
-- [ ] Cookie button covers text, links and planner buttons
-- [ ] Quick-action bar hides while scrolling down
-- [ ] Footer links too small to tap; 12 px labels; logo tagline 9 px
-- [ ] Giant photo words hard to read and push content down; blank strip under the homepage hero
-- [ ] Buttons: square, rounded and pill mixed; four styles of process steps
-- [ ] Homepage very long (20 screens desktop, 33 phone)
+## Open: decisions by the owner
+- [ ] Homepage is still 24 phone screens (was 33). Proposal: merge "Badstile" with the 3D-planner preview, shorten Wärmepumpe, merge Wartung into Heizung, reduce Karriere to one strip. No section is removed without an OK.
+- [ ] Upload of a CV in the job form: needs an upload endpoint, size/type limits, virus check, privacy text and a retention period. Frappe already has the field `lebenslauf`.
 
-## B. Products and contact (senior product manager)
-- [x] /produkte empty (restart by the user; empty answers are no longer cached)
-- [ ] Placeholder products visible; price filter useless; style filter says the same for every product
-- [ ] Product enquiry is a dead end: no list of several products, only the subject is prefilled
-- [ ] Category pages missing (guide links point to them)
-- [ ] Product pages thin, similar products missing
-- [ ] Contact page: no street address, empty map area
+## Open: needs server access (Frappe import, without `--force`)
+Until then these are not live with FRAPPE_URL set; links to missing articles fall back to the overview page.
+- [ ] New articles: foerderung-heizungsfoerderung, foerderung-foerderung-badsanierung, foerderung-zuschuss-barrierefreies-bad, ratgeber-heizung-heizung-tauschen-ablauf
+- [ ] Changed articles: foerderung, ratgeber-heizung, ratgeber-waermepumpe, ratgeber-waermepumpe-kosten, ratgeber-waermepumpe-altbau, ratgeber-waermepumpe-mit-heizkoerpern, ratgeber-bad-badsanierung-kosten
+- [ ] funding-programs.json, facts.json, rechner.json
+- [ ] Pages: heizung.ts, heizung-erneuerbar.ts, bad.ts, haustechnik.ts, misc.ts (Samsung); settings.ts (navigation: "3D-Planer", "Mit 3 Fragen zur Heizungsanfrage")
+- [ ] jobs.ts (8 jobs, Sie form), news.ts (VIGOUR SMART article, "3D-Planer")
 
-## C. 3D planner (senior 3D product designer)
-- [ ] Total counts products without a price as 0 €
-- [ ] "Familienbad" template opens an empty room; auto-furnish "Modern" without bathtub
-- [ ] "Augenhöhe" shows the room from above
-- [ ] Start screen without logo/way back; templates without preview
-- [ ] Steps 4 and 5 off-screen on phones
-- [ ] Homepage choices (tile, tap, light) are ignored
-- [ ] Angle display at the room corners: check
-- [ ] Walk mode passes through walls; no joystick check
-- [ ] Wall stickers/pictures
-- [ ] Several floors
+## Open: before launch
+- [ ] Hidden `[PRÜFEN]` markers are still in the page source (58 pages in the Frappe build). Visitors do not see them, search engines can read them.
+- [ ] 130 of 162 facts are not verified yet
+- [ ] Real phones, Safari, screen reader, Lighthouse; sending every form and saving a plan against the real Frappe (creates test records, ask first)
+- [ ] Style names: "Badstile" on the homepage are really room types (Familienbad, Duschbad …)
+- [ ] 44 product pages with a title or description outside the usual length (`npm run qa:content`)
+- [ ] Four images requested in `.ai/image-requests.md`; then set `image.name` and alt text in the four new articles
+- [ ] `docs/design/HOMEPAGE-STIL.md` sections 4 and 5: button radius and section spacing changed
 
-## D. Service pages, forms, calculators, search (senior UX designer)
-- [ ] Price tables with empty "Richtwert" column; empty "Puffer einplanen" box
-- [ ] Internal note "Noch nicht gegen die Quelle geprüft" is public
-- [ ] Links to pages that do not exist (buttons)
-- [ ] "Drei Wege zu uns" on every page, even below the contact form; phone number repeated
-- [ ] Step counts do not match the promise ("Sechs Fragen" → "Schritt 1 von 8")
-- [ ] Budget result promises a concrete offer
-- [ ] Calculators start below a long intro on phones; source table cut off
-- [ ] Search without results offers no help
-- [ ] "Mehr erfahren" links without target name; Du/Sie mixed; "Badstile"; "3D Planer"/"3D-Planer"
-- [ ] Wartung form is not used; job application without CV upload
+## Dates
+- **2027-02-01:** move the 2027 funding values in `rechner.json` and `facts.json` to current (climate bonus 12 %, cost limit 27,250 €) and enter the next step (from 2027-08-01: 8 %, 26,500 €)
+- **Q1 2027, start day not published yet:** heat pump grant changes to 15 % plus 15 points for EU origin
+- **2027:** check whether KfW 455-B opens again
 
-## E. Missing pages (senior SHK editor)
-- [ ] /foerderung/heizungsfoerderung, /foerderung/foerderung-badsanierung, /foerderung/zuschuss-barrierefreies-bad
-- [ ] /ratgeber/heizung/heizung-tauschen-ablauf
-- [ ] Further Heizung and Haustechnik guides, Förderung sub-pages, Glossar, style pages, Marken, Standorte (next wave)
+## Next round: missing pages
+1. foerderung: heizungsgesetz-geg, steuerbonus-sanierung, bafa-einzelmassnahmen, hydraulischer-abgleich, sanierungsfahrplan-isfp
+2. Heizung guides: heizlast-berechnen, hybridheizung, gasheizung-alternativen, pelletheizung, heizkoerper-austauschen, fussbodenheizung-nachruesten, heizung-stoerung-was-tun, heizungswartung, heizkosten-sparen, heizung-entlueften, solarthermie
+3. Haustechnik guides: wasserenthaertung, trinkwasserhygiene-legionellen, warmwasserbereitung, kontrollierte-wohnraumlueftung, wasserschaden-vorbeugen, smart-home-heizung, regenwassernutzung
+4. Glossar, style pages, Marken, Standorte, Einzugsgebiet; Bundesländer only with verified programmes
 
 ## Needs Axtner
-- [A] Service area (postcodes), street address, real prices and budget ranges
-- [A] Photo usage rights, team photos, reference projects, reviews, reviewer name
-- [A] Datenschutz: hosting provider, storage periods, Google contract; AGB text
-- [A] Funding facts: 151 values, none confirmed yet
+- [A] Bathroom price ranges are shown (homepage 17,000 to 24,000 € for 8 m²) but not confirmed by Axtner
+- [A] Homepage says 20 brands, /produkte says 26: which is right?
+- [A] Service area postcodes and the text for enquiries from outside
+- [A] Product data: prices (none of 201), article numbers (41 missing, many shared), exact dimensions (119 approximate), photos/3D models; 5 Hansa sets listed twice; wrong descriptions (Sigma30/Sigma20, Hansa Aurelia, V&B Antao "500x750 mm")
+- [A] Photo usage rights, team photos, reference projects, reviews, reviewer name, Handwerksrolle entry
+- [A] Datenschutz: hosting provider, data protection officer, storage periods (enquiries, plans, logs), who deletes a saved plan; Google contract (party, paid tier without training, data processing terms); AGB text
+- [A] Promises on the pages: Samsung "24 Stunden" reply and "7 Tage" installation, job benefits
 
-## Where the agents stopped (2026-12-16, changes on disk, not committed, not reviewed)
-- **UI designer (A): stopped by the owner.** About 40 files changed (layout, consent, home, hero, both Leitung files, Button, globals.css). Final check missing: screenshots at 390/768/1440 px, overflow, line against text boxes. Section A points stay open until checked.
-- **Product manager (B): stopped by the owner.** Merkliste, category pages, product page parts and contact page changed. Two known faults still to fix or confirm:
-  - [ ] Handing over the Merkliste lands at the top of /kontakt instead of at the form
-  - [ ] After sending, the thank-you message is scrolled out of view
-- Check at 15:47: `tsc` without errors, main pages answer 200 on the test server (port 3200).
-- **3D product designer (C): stopped.** Price note, templates, furnishing, start choices, eye level/walk collision and pictures on walls are in the code (price.ts, space.ts, start.ts, view.ts, decals.ts, images.ts, PriceNote.tsx); floors.ts exists, how far several floors got is unknown. Geometry check for walk mode passed, browser check and planner tests missing.
-- **UX designer (D): stopped** during visual checks. Empty price values, link fallback, process steps, search ranking, wizards and calculators changed; which of the 12 points are finished is unknown.
-- **SHK editor (E): stopped** during final checks. All four missing articles exist without [PRÜFEN] text. 32 of 162 facts are now marked `verified`: have them checked against the sources before launch.
+## Done in round 1 (2026-12-16/17)
+- [x] **A. Layout and mobile:** pipe line, sideways overflow, mobile menu, cookie button, quick-action bar, footer targets, photo words, one button system, hash links, Merkliste in the header
+- [x] **B. Products and contact:** 201 real products, 9 category pages, Merkliste with hand-over to the form, similar products, address and map box
+- [x] **C. 3D planner:** honest totals, templates, auto-furnish, eye level, start screen, phone steps, homepage choices, corner angles, walk mode with joystick, stickers and own pictures, several floors
+- [x] **D. Services, forms, tools:** empty price values, internal notes, link fallback, step counts, wording, calculators on phones, search ranking, Wartung form, privacy text for plans and Merkliste
+- [x] **E. Content:** three funding pages, one Heizung guide, funding calculator corrected (80 % cap, children, several dwellings, 2027 values)
+- [x] **Found in the review:** build failed with Frappe content because no funding sub-page exists there (`src/lib/static-params.ts`); cut-off text on the phone homepage; long headline on a news page
 
-### State at the save (branch `website-verbesserungen`, not pushed)
-- `tsc`: no errors. `eslint`: 5 errors, 4 warnings (visible ones in scene/Rig.tsx, furnish.ts, space.ts; `useSpace` is a plain function with a hook-like name → rename). No production build and no e2e tests run.
-- Scan of all agent changes: no secrets, no new network calls, no files outside the planned areas.
-
-### How to continue
-1. Start the test server: `FRAPPE_URL="" NEXT_DIST_DIR=.next-check FORM_LIMIT_PRO_STUNDE=1000 npx next dev -p 3200`
-2. Fix the eslint errors, then check sections A to E point by point (screenshots 390/768/1440 px) and finish what is open.
-3. Production build and e2e tests, then the owner rebuilds port 3000.
-4. Import new and changed texts/articles into Frappe (needs server access from the owner); until then the new articles are not live with FRAPPE_URL set.
+## How to test
+- Build and tests with local content: `FRAPPE_URL= NEXT_DIST_DIR=.next-check npx next build`, then `FRAPPE_URL= NEXT_DIST_DIR=.next-check E2E_PORT=3200 npx playwright test --workers=1`
+- Always build once with Frappe content too: `NEXT_DIST_DIR=.next-check npx next build`

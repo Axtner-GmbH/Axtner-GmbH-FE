@@ -14,7 +14,7 @@ import type { Plan, Room } from "@/lib/planner/schema";
 import { sceneCapture } from "@/lib/planner/store";
 import { onSurfaceReady, probeBox } from "@/lib/three/surfaces";
 import { onExteriorReady } from "./exterior";
-import { withWholeRoom, type CameraMode } from "./shared";
+import { LAMP_COLOR, OWN_PICTURE, withWholeRoom, type CameraMode } from "./shared";
 
 type WindowInfo = { pos: [number, number, number]; inward: [number, number]; w: number; h: number };
 
@@ -96,7 +96,7 @@ function Skylight({ windows }: { windows: WindowInfo[] }) {
 }
 
 /** Ceiling light with soft shadows: grounds the furniture by day, the main light in the evening. */
-function CeilingLight({ room, evening }: { room: Room; evening: boolean }) {
+function CeilingLight({ room, evening, tone }: { room: Room; evening: boolean; tone: Plan["lampTone"] }) {
   const ref = useRef<THREE.SpotLight>(null);
   const scene = useThree((s) => s.scene);
   const [cx, cz] = interiorPoint(room);
@@ -119,7 +119,7 @@ function CeilingLight({ room, evening }: { room: Room; evening: boolean }) {
       decay={1.4}
       distance={Math.max(6, (box.w + box.d) / 1000)}
       intensity={evening ? 1.6 : 2}
-      color={evening ? "#ffe8d0" : "#fff8ee"}
+      color={evening ? LAMP_COLOR[tone] : "#fff8ee"}
       castShadow
       shadow-mapSize={[1024, 1024]}
       shadow-bias={-0.0006}
@@ -182,7 +182,7 @@ function RoomProbe({ plan, room, evening, enabled }: { plan: Plan; room?: Room; 
       own.current ? 220 : 30,
     );
     return () => clearTimeout(t);
-  }, [plan.items, plan.rooms, plan.openings, roomId, evening, enabled, version]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [plan.items, plan.rooms, plan.openings, roomId, evening, enabled, version, plan.lampTone, plan.fittings]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useFrame(() => {
     if (!rounds.current || !room) return;
@@ -246,14 +246,18 @@ function Effects({ evening, strong }: { evening: boolean; strong: boolean }) {
   const composer = useRef<{ render: (dt?: number) => void; setSize: (w: number, h: number) => void } | null>(null);
   useEffect(() => {
     // pictures are taken at double resolution, whatever the screen shows
-    sceneCapture.current = () => {
+    sceneCapture.current = (opts) => {
       const { size, viewport } = get();
+      const own: THREE.Object3D[] = [];
+      if (opts?.hideOwn) scene.traverse((o) => void (o.name === OWN_PICTURE && o.visible && own.push(o)));
+      for (const o of own) o.visible = false;
       const scale = Math.max(viewport.dpr, Math.min(2.5, 2200 / size.width));
       gl.setPixelRatio(scale);
       composer.current?.setSize(size.width, size.height);
       if (composer.current) composer.current.render(0.016);
       else gl.render(scene, camera);
       const url = gl.domElement.toDataURL("image/jpeg", 0.9);
+      for (const o of own) o.visible = true;
       gl.setPixelRatio(viewport.dpr);
       composer.current?.setSize(size.width, size.height);
       get().invalidate();
@@ -295,7 +299,7 @@ export function Light({ plan, mode, room, center, span, strong }: { plan: Plan; 
       <hemisphereLight args={[evening ? "#4a3d30" : "#ffffff", evening ? "#1a140e" : "#d8d0c4", evening ? (model ? 2.2 : 0.15) : model ? 0.9 : 0.4]} />
       <Sun center={roomCenter} span={roomSpan} window={windows[0]} evening={evening} model={model} />
       {!model && !evening && <Skylight windows={windows} />}
-      {!model && room && <CeilingLight room={room} evening={evening} />}
+      {!model && room && <CeilingLight room={room} evening={evening} tone={plan.lampTone} />}
       {/* soft light panels: the first light before the room's own reflections are ready, and the model view */}
       <Environment key={evening ? "a" : "t"} resolution={128} environmentIntensity={model ? (evening ? 0.35 : 0.7) : 0.82}>
         <color attach="background" args={[evening ? "#24211e" : "#8f8a82"]} />

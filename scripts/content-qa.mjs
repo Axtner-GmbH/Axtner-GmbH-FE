@@ -324,9 +324,9 @@ const ABWEICHUNGEN = [
   "Notdienst-Aussage und Wartungsvertrag-Erinnerung entfernt (nicht verifiziert).",
   "`budgetRules` in `src/content/catalog.ts` sind Platzhalterwerte.",
   "Fachprüfer ist Platzhalter.",
-  "KfW 455-B: Antragsstopp seit 31.07.2026 laut Sekundärquellen.",
+  "KfW 455-B: Mittel für 2026 ausgeschöpft, laut KfW derzeit keine Anträge möglich (gelesen am 16.12.2026). 2027 erneut prüfen.",
   "Alle Preisfakten sind `null`, bis Axtner-Daten vorliegen.",
-  "GModG/BEG-Reform: Stand Dez 2026 aus Sekundärquellen.",
+  "BEG und GModG: an Richtlinie, KfW-Merkblatt 458 und Gesetzestext geprüft (16.12.2026). Zum 01.02.2027 (Klimabonus, Kostenobergrenze) und im 1. Quartal 2027 (Wärmepumpen) anpassen.",
 ];
 
 export function renderReport({ base, generatedAt, results, facts, programs }) {

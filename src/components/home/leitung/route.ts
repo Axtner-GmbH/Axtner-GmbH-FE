@@ -15,19 +15,20 @@ export type Route = { strecken: Punkt[][]; marken: Marke[] };
 
 /** room the pair of lines needs on both sides of its centre line (the blue one runs 6 px beside the red one) */
 const RAND = 9;
-/** free space above and below a crossing */
-const LUFT = 14;
+/** free space above and below a crossing (more below: the blue line runs 6 px under the red one) */
+const DRUEBER = 10;
+const DRUNTER = 15;
 /** shortest piece worth drawing */
 const MIN = 56;
 
 /** Free vertical stretches between y0 and y1 for a strip from l to r. */
-export function frei(boxes: Box[], l: number, r: number, y0: number, y1: number, luft: number) {
-  const im = boxes.filter((b) => b.r > l && b.l < r && b.b + luft > y0 && b.t - luft < y1).sort((a, b) => a.t - b.t);
+export function frei(boxes: Box[], l: number, r: number, y0: number, y1: number, drueber: number, drunter = drueber) {
+  const im = boxes.filter((b) => b.r > l && b.l < r && b.b + drueber > y0 && b.t - drunter < y1).sort((a, b) => a.t - b.t);
   const out: { t: number; b: number }[] = [];
   let y = y0;
   for (const b of im) {
-    if (b.t - luft > y) out.push({ t: y, b: b.t - luft });
-    y = Math.max(y, b.b + luft);
+    if (b.t - drunter > y) out.push({ t: y, b: b.t - drunter });
+    y = Math.max(y, b.b + drueber);
   }
   if (y < y1) out.push({ t: y, b: y1 });
   return out;
@@ -73,7 +74,7 @@ export function route(ziele: Ankunft[], boxes: Box[], spur: { l: number; r: numb
 
   /** the widest empty band across the page between y0 and y1 */
   const band = (y0: number, y1: number) => {
-    const quer = frei(boxes, spur.l - RAND, spur.r + RAND, y0, y1, LUFT).filter((f) => f.b - f.t >= 8);
+    const quer = frei(boxes, spur.l - RAND, spur.r + RAND, y0, y1, DRUEBER, DRUNTER).filter((f) => f.b - f.t >= 4);
     if (!quer.length) return null;
     const f = quer.reduce((a, b) => (b.b - b.t > a.b - a.t ? b : a));
     let y = (f.t + f.b) / 2;

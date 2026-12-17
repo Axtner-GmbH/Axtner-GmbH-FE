@@ -75,17 +75,20 @@ export function Editor2D() {
     const el = wrapRef.current;
     if (!el) return;
     const b = planBounds(plan.rooms.length || !below ? plan : below);
-    const pad = el.clientWidth < 500 ? 450 : 900;
+    const small = el.clientWidth < 500;
+    const pad = small ? 320 : 900;
     const w = b.maxX - b.minX + pad * 2;
     const h = b.maxY - b.minY + pad * 2;
-    const aspect = el.clientWidth / Math.max(1, el.clientHeight);
-    const vw = Math.max(w, h * aspect);
-    const vh = vw / aspect;
+    // small screens: the plan stays above the zoom buttons
+    const reserve = small ? 64 : 0;
+    const high = Math.max(1, el.clientHeight - reserve);
+    const vw = Math.max(w, (h * el.clientWidth) / high);
+    const mmPerPx = vw / Math.max(1, el.clientWidth);
     setView({
       x: b.minX - pad - (vw - w) / 2,
-      y: b.minY - pad - (vh - h) / 2,
+      y: b.minY - pad - (high * mmPerPx - h) / 2,
       w: vw,
-      h: vh,
+      h: el.clientHeight * mmPerPx,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plan.id, plan.rooms.length, level]);
@@ -222,7 +225,7 @@ export function Editor2D() {
       }));
       const dragged = plan.rooms.find((r) => r.id === d.roomId);
       const corner = dragged && cornerAngles({ ...dragged, points: dragged.points.map((pt, i) => (i === d.index ? q : pt)) })[d.index];
-      setHint(`Ecke: ${formatMm(q[0])} / ${formatMm(q[1])}${corner ? ` · Winkel ${Math.round(corner.deg)}°` : ""}`);
+      setHint(`Ecke: ${formatMm(q[0])} / ${formatMm(q[1])}${corner ? `, Winkel ${Math.round(corner.deg)}°` : ""}`);
     } else if (d.kind === "room") {
       // magnetic: rooms click together with exactly one wall between them
       const raw = d.orig.points.map(([x, y]) => [x + snap(p[0] - d.start[0]), y + snap(p[1] - d.start[1])] as Pt);
@@ -462,7 +465,8 @@ export function Editor2D() {
                   strokeWidth={0.5 * k}
                   className={editOpenings || editRooms ? "cursor-pointer" : ""}
                   onPointerDown={(e) => {
-                    if (editOpenings) {
+                    // while furnishing: the wall a picture or sticker should go on
+                    if (editOpenings || step === "einrichten") {
                       e.stopPropagation();
                       select({ kind: "wall", id: room.id, wall: w.index });
                     }
@@ -532,7 +536,7 @@ export function Editor2D() {
             );
           const stairs = isStairs(it.productSlug);
           return (
-            <g key={it.id} transform={`translate(${it.x} ${it.y}) rotate(${it.rotation})`} opacity={editItems ? 1 : 0.55}>
+            <g key={it.id} transform={`translate(${it.x} ${it.y}) rotate(${it.rotation})`} opacity={editItems || stairs ? 1 : 0.55}>
               {ceiling ? (
                 <circle r={Math.max(p.width / 2, 60)} fill="#fff7e6" stroke={selected ? "#cb241e" : "#b9a37b"} strokeWidth={(selected ? 3 : 1.5) * k} strokeDasharray={`${6 * k} ${4 * k}`} />
               ) : (
@@ -557,9 +561,9 @@ export function Editor2D() {
                 width={Math.max(p.width, 200)}
                 height={Math.max(p.depth, 200)}
                 fill="transparent"
-                className={editItems ? "cursor-grab active:cursor-grabbing" : ""}
+                className={editItems || stairs ? "cursor-grab active:cursor-grabbing" : ""}
                 onPointerDown={(e) => {
-                  if (!editItems) return;
+                  if (!editItems && !stairs) return;
                   const q = toPlan(e);
                   onDown(
                     e,
@@ -574,7 +578,7 @@ export function Editor2D() {
               >
                 <title>{p.name}</title>
               </rect>
-              {selected && editItems && (
+              {selected && (editItems || stairs) && (
                 <g onPointerDown={(e) => onDown(e, { kind: "rotate", id: it.id })} className="cursor-alias">
                   <line x1={0} y1={-p.depth / 2} x2={0} y2={-p.depth / 2 - 28 * k} stroke="#cb241e" strokeWidth={2 * k} />
                   <circle cy={-p.depth / 2 - 34 * k} r={7 * k} fill="#cb241e" />
@@ -654,7 +658,7 @@ export function Editor2D() {
                 const r = fs * 1.5;
                 const label = Math.abs(deg - Math.round(deg)) < 0.05 ? `${Math.round(deg)}°` : `${deg.toLocaleString("de-DE", { maximumFractionDigits: 1 })}°`;
                 // further out in sharp corners, where the walls leave less room for the number
-                const away = Math.min(fs * 4.6, Math.max(fs * 2.4, (fs * 1.25) / Math.max(0.2, Math.sin((Math.min(deg, 180) * Math.PI) / 360))));
+                const away = Math.min(fs * 4.8, Math.max(fs * 3.5, (fs * 1.25) / Math.max(0.2, Math.sin((Math.min(deg, 180) * Math.PI) / 360))));
                 const tx = cx + inward[0] * away,
                   ty = cy + inward[1] * away;
                 const ox = cx + (v[0] + u[0]) * half,
@@ -750,14 +754,14 @@ export function Editor2D() {
       </svg>
 
       {/* Zoom controls */}
-      <div className="absolute bottom-4 right-4 flex flex-col overflow-hidden rounded-card bg-paper shadow-lg">
+      <div className="absolute bottom-3 right-3 flex overflow-hidden rounded-card bg-paper shadow-lg lg:bottom-4 lg:right-4 lg:flex-col">
         <button type="button" onClick={() => zoom(0.8)} className="grid size-11 place-items-center text-xl font-bold hover:bg-stone-100" aria-label="Vergrößern">
           +
         </button>
-        <button type="button" onClick={() => zoom(1.25)} className="grid size-11 place-items-center border-t border-stone-200 text-xl font-bold hover:bg-stone-100" aria-label="Verkleinern">
+        <button type="button" onClick={() => zoom(1.25)} className="grid size-11 place-items-center border-stone-200 text-xl font-bold hover:bg-stone-100 max-lg:border-l lg:border-t" aria-label="Verkleinern">
           −
         </button>
-        <button type="button" onClick={fit} className="grid size-11 place-items-center border-t border-stone-200 text-xs font-bold hover:bg-stone-100" aria-label="Grundriss einpassen">
+        <button type="button" onClick={fit} className="grid size-11 place-items-center border-stone-200 text-xs font-bold hover:bg-stone-100 max-lg:border-l lg:border-t" aria-label="Grundriss einpassen">
           ⤢
         </button>
       </div>
@@ -791,7 +795,7 @@ function EmptyHint() {
   return (
     <div className="pointer-events-none absolute inset-0 grid place-items-center p-6">
       <p className="max-w-sm rounded-float bg-paper/90 p-6 text-center text-sm shadow-lg">
-        Noch kein Raum. Legen Sie links mit <strong>„Raum hinzufügen“</strong> Ihren ersten Raum an – Maße können Sie danach direkt eingeben oder an den Ecken ziehen.
+        Noch kein Raum. Legen Sie mit <strong>„Raum hinzufügen“</strong> Ihren ersten Raum an. Die Maße können Sie danach eingeben oder an den Ecken ziehen.
       </p>
     </div>
   );

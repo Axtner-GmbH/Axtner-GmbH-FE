@@ -2,8 +2,8 @@
   "slug": "ratgeber/bad/badsanierung-kosten",
   "kind": "cluster",
   "cluster": "bad",
-  "title": "Badsanierung Kosten: Richtwerte pro m² & Bad | Axtner",
-  "description": "Was ein neues Bad kostet – nach Größe, Ausstattung und Umfang, mit Richtwerten, Kostentreibern und Tipps zum Sparen. Jetzt Preisrahmen berechnen.",
+  "title": "Badsanierung: Kosten richtig einschätzen | Axtner",
+  "description": "Wovon die Kosten einer Badsanierung abhängen: Größe, Ausstattung und Umfang, dazu Kostentreiber und Tipps zum Sparen. Jetzt den Preisrahmen berechnen.",
   "h1": "Was kostet eine Badsanierung?",
   "navLabel": "Kosten",
   "eyebrow": "Ratgeber · Bad",
@@ -92,7 +92,7 @@
     { "type": "ul", "items": [
       "**Pflegekasse:** Bei anerkanntem Pflegegrad gibt es {{f:pflege-40}} für Maßnahmen wie den Umbau der Wanne zur bodengleichen Dusche. Der Antrag gehört vor den Baubeginn.",
       "**KfW-Zuschuss 455-B:** {{f:kfw-455b}}. Der KfW-Kredit 159 für altersgerechtes Umbauen bleibt möglich: {{f:kfw-159}}.",
-      "**Steuerbonus nach § 35a EStG:** {{f:steuer-35a}}. Absetzbar sind Arbeits-, Fahrt- und Maschinenkosten, nicht das Material. Voraussetzung sind eine Rechnung und eine Überweisung; für Kosten, die bereits öffentlich gefördert werden, gilt der Bonus nicht."
+      "**Steuerbonus nach § 35a EStG:** {{f:steuer-35a}}. Absetzbar sind nur die Arbeitskosten, nicht das Material. Voraussetzung sind eine Rechnung und eine Überweisung; für Kosten, die bereits öffentlich gefördert werden, gilt der Bonus nicht."
     ] },
     { "type": "p", "text": "Was für ein Bad überhaupt gefördert wird, erklärt die Seite [Förderung Badsanierung](/foerderung/foerderung-badsanierung). Alle Programme finden Sie im Überblick unter [Förderung für Heizung und Bad](/foerderung). Wird bei der Sanierung auch die Heizung im Bad erneuert, lohnt ein Blick auf die passenden [Badheizkörper](/ratgeber/bad/badheizkoerper)." },
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { buttonClass } from "@/components/ui/Button";
 import type { RechnerParams } from "@/lib/data/rechner-schema";
 import { berechneFliesen } from "@/lib/rechner/fliesen";
 import { fmtNumber, parseDe } from "@/lib/rechner/format";
@@ -108,14 +109,14 @@ export function FliesenbedarfRechner({ params, stand }: { params: RechnerParams;
                   <button
                     type="button"
                     onClick={() => setOeffnungen((list) => list.filter((x) => x.key !== o.key))}
-                    className="rounded-chip border border-ink px-4 py-2.5 text-sm font-semibold hover:bg-ink hover:text-keramik active:scale-[0.96]"
+                    className={buttonClass("outline", undefined, "sm")}
                   >
                     Entfernen<span className="sr-only"> (Öffnung {i + 1})</span>
                   </button>
                 </li>
               ))}
             </ul>
-            <button type="button" onClick={addOeffnung} className="mt-4 rounded-chip bg-ink px-5 py-2.5 text-sm font-semibold text-keramik hover:bg-ink-700 active:scale-[0.96]">
+            <button type="button" onClick={addOeffnung} className={buttonClass("dark", "mt-4", "sm")}>
               + Tür oder Fenster hinzufügen
             </button>
           </fieldset>

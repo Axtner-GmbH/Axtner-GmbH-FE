@@ -1,7 +1,7 @@
 "use client";
 
 import { RoundedBox, useGLTF } from "@react-three/drei";
-import { Component, Suspense, useMemo, type ReactNode } from "react";
+import { Component, createContext, Suspense, useContext, useMemo, type ReactNode } from "react";
 import * as THREE from "three";
 import type { PrimitiveShape } from "@/lib/data/types";
 import { PlanarMirror } from "./PlanarMirror";
@@ -25,7 +25,11 @@ export type ModelProps = {
   glb?: string;
   /** Stable number so decor (plant leaves, art) differs per item */
   seed?: number;
+  /** Finish of the taps that belong to the product (washbasin, shower, bathtub); chrome when left out */
+  metal?: string;
 };
+/** Tap finish for all metal parts of the product that have no colour of their own. */
+const Finish = createContext<string | undefined>(undefined);
 
 /** Draco decoder folder; the Frappe Desk preview serves it from the app assets and sets window.__AXTNER_DRACO__. */
 const DRACO_PATH: string = (typeof window !== "undefined" && (window as unknown as { __AXTNER_DRACO__?: string }).__AXTNER_DRACO__) || "/draco/";
@@ -43,7 +47,9 @@ function Ceramic({ color = CERAMIC_WHITE }: { color?: string }) {
   const dark = new THREE.Color(color).getHSL({ h: 0, s: 0, l: 0 }).l < 0.3;
   return <meshPhysicalMaterial color={color} roughness={dark ? 0.35 : 0.12} clearcoat={dark ? 0.2 : 1} clearcoatRoughness={0.06} />;
 }
-function Metal({ color = CHROME }: { color?: string }) {
+function Metal({ color: own }: { color?: string }) {
+  const finish = useContext(Finish);
+  const color = own ?? finish ?? CHROME;
   const dark = new THREE.Color(color).getHSL({ h: 0, s: 0, l: 0 }).l < 0.25;
   return <meshStandardMaterial color={color} metalness={dark ? 0.4 : 1} roughness={dark ? 0.45 : 0.12} />;
 }
@@ -183,7 +189,7 @@ function RB({ size, pos, r = 0.01, children, rot }: { size: [number, number, num
 }
 
 /* ───────── fittings ───────── */
-function Faucet({ x = 0, z, y, finish = CHROME, reach = 0.13, tall = 0.16 }: { x?: number; z: number; y: number; finish?: string; reach?: number; tall?: number }) {
+function Faucet({ x = 0, z, y, finish, reach = 0.13, tall = 0.16 }: { x?: number; z: number; y: number; finish?: string; reach?: number; tall?: number }) {
   const spout = useMemo(
     () =>
       tube(
@@ -321,7 +327,7 @@ function Basin({ w, d, h, color }: { w: number; d: number; h: number; color: str
 
 function Vanity({ w, d, h, color }: { w: number; d: number; h: number; color: string }) {
   const topT = 0.045;
-  const double = w >= 1.0;
+  const double = w >= 1.15;
   const bowls = double ? [-w / 4, w / 4] : [0];
   const bowlA = Math.min(0.2, (double ? w / 2 : w) * 0.36);
   const bowlB = d * 0.3;
@@ -459,7 +465,8 @@ function Bathtub({ w, d, h, color, freestanding }: { w: number; d: number; h: nu
 }
 
 function Shower({ w, d, h, color }: { w: number; d: number; h: number; color: string }) {
-  const profile = color;
+  const finish = useContext(Finish);
+  const profile = finish ?? color;
   const glassH = Math.min(h, 2.0);
   const tray = useMemo(() => slab(w, d, 0.025, 0.01), [w, d]);
   const arm = useMemo(
@@ -1241,8 +1248,12 @@ class GlbBoundary extends Component<{ fallback: ReactNode; children: ReactNode }
 }
 
 export function ProductModel(props: ModelProps) {
-  const { w, d, h, selected, hovered, glb } = props;
-  const procedural = <Procedural {...props} />;
+  const { w, d, h, selected, hovered, glb, metal } = props;
+  const procedural = (
+    <Finish.Provider value={metal}>
+      <Procedural {...props} />
+    </Finish.Provider>
+  );
   return (
     <group>
       {glb ? (

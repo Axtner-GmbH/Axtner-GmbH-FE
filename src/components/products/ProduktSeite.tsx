@@ -14,7 +14,7 @@ import { Breadcrumbs } from "@/components/layout/Chrome";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { LinkButton } from "@/components/ui/Button";
 import { AnfrageAblauf } from "./AnfrageAblauf";
-import { MerkButton, MerklistePille } from "./MerkButton";
+import { MerkButton } from "./MerkButton";
 import { ProductCard } from "./ProductCard";
 import { ProductDetailClient } from "./ProductDetailClient";
 
@@ -60,6 +60,9 @@ export function ProduktSeite({ product: p, alle }: { product: Product; alle: Pro
   const eintrag = alsEintrag(karte);
   const farbe = farbeVon(p);
   const masse = masseText(p.manufacturerDims);
+  // the manufacturer lists the same three numbers in another order: one labelled row is enough
+  const zahlen = (s: string) => (s.match(/\d+/g) ?? []).map(Number).sort((a, b) => a - b).join();
+  const masseGleich = !p.approxDimensions && zahlen(masse ?? "") === zahlen(`${p.width} ${p.depth} ${p.height}`);
   const text = einleitung(p);
   const details = angaben(p);
 
@@ -72,11 +75,11 @@ export function ProduktSeite({ product: p, alle }: { product: Product; alle: Pro
   const fakten: Zeile[] = [["Hersteller", p.brand]];
   fakten.push(["Art", p.productType ?? p.categoryLabel]);
   if (farbe) fakten.push(["Ausführung", farbe]);
-  if (masse) fakten.push(["Maße laut Hersteller", masse]);
+  if (masse && !masseGleich) fakten.push(["Maße laut Hersteller", masse]);
   fakten.push(
     p.approxDimensions
       ? ["Ungefähre Maße im 3D-Planer (B × T × H)", `ca. ${p.width} × ${p.depth} × ${p.height} mm`]
-      : ["Maße (B × T × H)", `${p.width} × ${p.depth} × ${p.height} mm`],
+      : [masseGleich ? "Maße laut Hersteller (B × T × H)" : "Maße (B × T × H)", `${p.width} × ${p.depth} × ${p.height} mm`],
   );
   if (karte.sku) fakten.push(["Artikelnummer", karte.sku]);
   if (p.manufacturerNumber) fakten.push(["Herstellernummer", p.manufacturerNumber]);
@@ -154,7 +157,6 @@ export function ProduktSeite({ product: p, alle }: { product: Product; alle: Pro
               </div>
             </section>
           )}
-          <MerklistePille />
         </div>
       </section>
 

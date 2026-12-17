@@ -8,9 +8,15 @@ import { walls } from "@/lib/planner/geometry";
 import { fitOpening, wallMaterialOf } from "@/lib/planner/rooms";
 import { useFloorPlan, usePlanner } from "@/lib/planner/store";
 import { coveringLabel } from "@/lib/planner/price";
+import { decalName, motifOf } from "@/lib/planner/decals";
+import { isBuilding } from "@/lib/planner/floors";
+import { useMediaQuery } from "@/lib/motion/hooks";
+import { StickerColors } from "../DecorSection";
+import { Joystick } from "./Joystick";
+import { wakeScene } from "./shared";
 import { cn } from "@/lib/utils";
 
-const btn = "inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-3 text-sm font-bold transition-colors hover:bg-stone-100 aria-pressed:bg-ink aria-pressed:text-paper";
+const btn = "inline-flex h-11 min-w-11 shrink-0 items-center justify-center whitespace-nowrap rounded-lg px-3 text-sm font-bold transition-colors hover:bg-stone-100 aria-pressed:bg-ink aria-pressed:text-paper";
 
 function Icon({ d }: { d: string }) {
   return (
@@ -28,16 +34,22 @@ export function SceneTools() {
   const selection = usePlanner((s) => s.selection);
   const placing = usePlanner((s) => s.placing);
   const presenting = usePlanner((s) => s.presenting);
+  const walking = usePlanner((s) => s.camera === "walk");
+  const touch = useMediaQuery("(any-pointer: coarse)");
   if (presenting) return <Presentation />;
   return (
     <>
       <ViewBar />
+      {walking && touch && !selection && !placing && <Joystick wake={() => wakeScene.current?.()} />}
+      <div className={cn(walking && touch && !selection && !placing && "hidden")}>
       <div className="pointer-events-none absolute inset-x-3 bottom-3 z-10 flex justify-center">
         <div className="pointer-events-auto max-w-full rounded-card bg-paper p-1.5 shadow-lg" key={selection ? `${selection.kind}-${selection.id}` : "none"}>
           {placing ? (
             <PlacingBar />
           ) : selection?.kind === "item" ? (
             <ItemBar id={selection.id} />
+          ) : selection?.kind === "decal" ? (
+            <DecalBar id={selection.id} />
           ) : selection?.kind === "opening" ? (
             <OpeningBar id={selection.id} />
           ) : selection && plan.rooms.some((r) => r.id === selection.id) ? (
@@ -47,6 +59,7 @@ export function SceneTools() {
           )}
         </div>
       </div>
+      </div>
     </>
   );
 }
@@ -55,43 +68,65 @@ function ViewBar() {
   const plan = useFloorPlan();
   const camera = usePlanner((s) => s.camera);
   const viewRoom = usePlanner((s) => s.viewRoom);
-  const { setCamera, commit, setPresenting, setViewRoom } = usePlanner.getState();
+  const level = usePlanner((s) => s.level);
+  const { setCamera, commit, setPresenting, setViewRoom, setLevel } = usePlanner.getState();
   const evening = plan.lighting === "abend";
+  const here = plan.rooms.find((r) => r.id === viewRoom) ?? plan.rooms[0];
   return (
-    <div className="absolute left-3 top-3 z-10 flex max-w-[calc(100%-11rem)] flex-wrap gap-2">
-      <div className="flex rounded-card bg-paper p-1 shadow-lg" role="group" aria-label="Ansicht wählen">
+    <div className="pointer-events-none absolute left-2 top-2 z-10 flex max-w-[calc(100%-4.5rem)] flex-wrap gap-2 *:pointer-events-auto lg:left-3 lg:top-3 lg:max-w-[calc(100%-12rem)]">
+      <div className="flex rounded-card bg-paper shadow-lg lg:p-1" role="group" aria-label="Ansicht wählen">
         {(
           [
-            ["orbit", "Raum"],
+            ["orbit", "Augenhöhe"],
             ["dollhouse", "Modell"],
             ["walk", "Begehen"],
           ] as const
         ).map(([k, label]) => (
-          <button key={k} type="button" className={cn(btn, "h-9")} aria-pressed={camera === k} onClick={() => setCamera(k)}>
+          <button key={k} type="button" className={cn(btn, "max-lg:px-2.5")} aria-pressed={camera === k} onClick={() => setCamera(k)}>
             {label}
           </button>
         ))}
       </div>
-      <div className="flex rounded-card bg-paper p-1 shadow-lg">
-        <button type="button" className={cn(btn, "h-9 w-9 px-0")} aria-pressed={evening} aria-label="Abendlicht" title={evening ? "Tageslicht" : "Abendlicht"} onClick={() => commit((p) => ({ ...p, lighting: evening ? "tag" : "abend" }))}>
+      <div className="flex rounded-card bg-paper shadow-lg lg:p-1">
+        <button type="button" className={cn(btn, "px-0")} aria-pressed={evening} aria-label="Abendlicht" title={evening ? "Tageslicht" : "Abendlicht"} onClick={() => commit((p) => ({ ...p, lighting: evening ? "tag" : "abend" }))}>
           <Icon d="M16.5 12A7 7 0 0 1 8 3.5 7 7 0 1 0 16.5 12z" />
         </button>
         <button
           type="button"
-          className={cn(btn, "h-9 gap-1.5")}
+          className={cn(btn, "gap-1.5 max-lg:px-0")}
+          aria-label="Präsentieren"
+          title="Präsentieren"
           onClick={() => {
             setCamera("orbit");
             setPresenting(true);
           }}
         >
           <Icon d="M6 4l10 6-10 6z" />
-          Präsentieren
+          <span className="max-lg:hidden">Präsentieren</span>
         </button>
       </div>
+      {plan.floors.length > 1 && (
+        <label className="flex rounded-card bg-paper shadow-lg lg:p-1">
+          <span className="sr-only">Stockwerk ansehen</span>
+          <select className="h-11 rounded-lg bg-transparent px-2 text-sm font-bold" value={level} onChange={(e) => setLevel(Number(e.target.value))}>
+            {plan.floors.map((name, i) => (
+              <option key={name} value={i}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {camera === "walk" && plan.rooms.length > 1 && here && (
+        <p className="flex h-11 items-center rounded-card bg-paper px-3.5 text-sm font-bold shadow-lg lg:h-[3.25rem]" aria-live="polite">
+          <span className="sr-only">Sie sind hier: </span>
+          {here.name || roomLabels[here.type]}
+        </p>
+      )}
       {camera === "orbit" && plan.rooms.length > 1 && (
-        <label className="flex rounded-card bg-paper p-1 shadow-lg">
+        <label className="flex rounded-card bg-paper shadow-lg lg:p-1">
           <span className="sr-only">Raum ansehen</span>
-          <select className="h-9 rounded-lg bg-transparent px-2 text-sm font-bold" value={viewRoom ?? plan.rooms[0].id} onChange={(e) => setViewRoom(e.target.value)}>
+          <select className="h-11 rounded-lg bg-transparent px-2 text-sm font-bold" value={viewRoom ?? plan.rooms[0].id} onChange={(e) => setViewRoom(e.target.value)}>
             {plan.rooms.map((r) => (
               <option key={r.id} value={r.id}>
                 {r.name || roomLabels[r.type]}
@@ -106,6 +141,7 @@ function ViewBar() {
 
 function StartBar() {
   const setPlacing = usePlanner((s) => s.setPlacing);
+  const walking = usePlanner((s) => s.camera === "walk");
   return (
     <div className="flex flex-wrap items-center justify-center gap-1">
       <button type="button" className={cn(btn, "gap-1.5")} onClick={() => setPlacing({ kind: "door" })}>
@@ -116,7 +152,11 @@ function StartBar() {
         <Icon d={WINDOW} />
         Fenster setzen
       </button>
-      <p className="hidden px-3 text-xs text-schiefer md:block">Wand, Boden oder Objekt anklicken und direkt ändern. Ziehen dreht die Ansicht, Mausrad zoomt.</p>
+      <p className="hidden px-3 text-xs text-schiefer md:block">
+        {walking
+          ? "Mit W A S D oder den Pfeiltasten gehen, mit gedrückter Maus umsehen."
+          : "Wand, Boden oder Objekt anklicken und direkt ändern. Ziehen dreht die Ansicht, das Mausrad zoomt."}
+      </p>
     </div>
   );
 }
@@ -164,7 +204,7 @@ function Head({ title, detail, children }: { title: string; detail?: string; chi
         {detail && <span className="ml-2 text-schiefer">{detail}</span>}
       </p>
       {children}
-      <button type="button" className={cn(btn, "w-10 px-0")} aria-label="Auswahl schließen" onClick={() => usePlanner.getState().select(null)}>
+      <button type="button" className={cn(btn, "px-0")} aria-label="Auswahl schließen" onClick={() => usePlanner.getState().select(null)}>
         <Icon d="M5 5l10 10M15 5L5 15" />
       </button>
     </div>
@@ -186,17 +226,17 @@ function SurfaceBar({ roomId, wall }: { roomId: string; wall?: number }) {
         {isWall && (
           <>
             <div className="flex rounded-lg border border-stone-300" role="group" aria-label="Belag gilt für">
-              <button type="button" className={cn(btn, "h-9")} aria-pressed={all} onClick={() => setAll(true)}>
+              <button type="button" className={btn} aria-pressed={all} onClick={() => setAll(true)}>
                 Alle Wände
               </button>
-              <button type="button" className={cn(btn, "h-9")} aria-pressed={!all} onClick={() => setAll(false)}>
+              <button type="button" className={btn} aria-pressed={!all} onClick={() => setAll(false)}>
                 Nur diese
               </button>
             </div>
-            <button type="button" className={cn(btn, "w-10 px-0")} aria-label="Tür setzen" title="Tür setzen" onClick={() => setPlacing({ kind: "door" })}>
+            <button type="button" className={cn(btn, "px-0")} aria-label="Tür setzen" title="Tür setzen" onClick={() => setPlacing({ kind: "door" })}>
               <Icon d={DOOR} />
             </button>
-            <button type="button" className={cn(btn, "w-10 px-0")} aria-label="Fenster setzen" title="Fenster setzen" onClick={() => setPlacing({ kind: "window" })}>
+            <button type="button" className={cn(btn, "px-0")} aria-label="Fenster setzen" title="Fenster setzen" onClick={() => setPlacing({ kind: "window" })}>
               <Icon d={WINDOW} />
             </button>
           </>
@@ -211,13 +251,13 @@ function SurfaceBar({ roomId, wall }: { roomId: string; wall?: number }) {
 function Stepper({ label, value, step, min, max, onChange }: { label: string; value: number; step: number; min: number; max: number; onChange: (v: number) => void }) {
   return (
     <div className="flex items-center rounded-lg border border-stone-300" role="group" aria-label={label}>
-      <button type="button" className={cn(btn, "h-9 w-9 px-0")} disabled={value <= min} aria-label={`${label} verkleinern`} onClick={() => onChange(Math.max(min, value - step))}>
+      <button type="button" className={cn(btn, "px-0")} disabled={value <= min} aria-label={`${label} verkleinern`} onClick={() => onChange(Math.max(min, value - step))}>
         −
       </button>
       <span className="px-1 text-center text-xs">
         {label} <strong className="tabular-nums">{Math.round(value / 10)} cm</strong>
       </span>
-      <button type="button" className={cn(btn, "h-9 w-9 px-0")} disabled={value >= max} aria-label={`${label} vergrößern`} onClick={() => onChange(Math.min(max, value + step))}>
+      <button type="button" className={cn(btn, "px-0")} disabled={value >= max} aria-label={`${label} vergrößern`} onClick={() => onChange(Math.min(max, value + step))}>
         +
       </button>
     </div>
@@ -254,6 +294,42 @@ function OpeningBar({ id }: { id: string }) {
   );
 }
 
+/* ───────── picture or sticker ───────── */
+function DecalBar({ id }: { id: string }) {
+  const plan = useFloorPlan();
+  const { updateDecal, duplicateDecal, deleteSelection } = usePlanner.getState();
+  const d = plan.decals.find((x) => x.id === id);
+  if (!d) return <StartBar />;
+  const scale = (k: number) => updateDecal(id, { width: Math.max(80, Math.min(5000, Math.round(d.width * k))), height: Math.max(80, Math.min(4500, Math.round(d.height * k))) });
+  const tilt = (by: number) => updateDecal(id, { rotation: ((d.rotation + by + 540) % 360) - 180 });
+  return (
+    <div className="max-w-full" role="toolbar" aria-label={`${decalName(d)} bearbeiten`}>
+      <Head title={decalName(d)} detail={`${Math.round(d.width / 10)} × ${Math.round(d.height / 10)} cm`} />
+      <div className="flex flex-wrap items-center gap-1 p-1">
+        {motifOf(d.source)?.color && <StickerColors value={d.color} onPick={(color) => updateDecal(id, { color })} />}
+        <button type="button" className={btn} onClick={() => scale(1 / 1.15)} aria-label="Kleiner">
+          <Icon d="M4 10h12" />
+        </button>
+        <button type="button" className={btn} onClick={() => scale(1.15)} aria-label="Größer">
+          <Icon d="M4 10h12M10 4v12" />
+        </button>
+        <button type="button" className={btn} onClick={() => tilt(-5)} aria-label="Nach links neigen" title="Links neigen (Umschalt+R)">
+          ↺
+        </button>
+        <button type="button" className={btn} onClick={() => tilt(5)} aria-label="Nach rechts neigen" title="Rechts neigen (R)">
+          ↻
+        </button>
+        <button type="button" className={btn} onClick={() => duplicateDecal(id)}>
+          Duplizieren
+        </button>
+        <button type="button" className={cn(btn, "text-red hover:bg-red-50")} onClick={deleteSelection} title="Löschen (Entf)">
+          Löschen
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /* ───────── product ───────── */
 function ItemBar({ id }: { id: string }) {
   const plan = useFloorPlan();
@@ -265,7 +341,7 @@ function ItemBar({ id }: { id: string }) {
   const product = item && productMap.get(item.productSlug);
   if (!item || !product) return <StartBar />;
   const rot = (d: number) => updateItem(id, { rotation: (((item.rotation + d) % 360) + 360) % 360 });
-  const similar = products.filter((p) => !p.hidden && p.category === product.category);
+  const similar = isBuilding(item.productSlug) ? [] : products.filter((p) => !p.hidden && p.category === product.category);
   return (
     <div className="w-[44rem] max-w-full" role="toolbar" aria-label={`${product.name} bearbeiten`}>
       <Head title={product.name} detail={`${Math.round(product.width / 10)} × ${Math.round(product.depth / 10)} cm`} />
@@ -285,13 +361,13 @@ function ItemBar({ id }: { id: string }) {
                 title={v.label}
                 aria-pressed={item.variant === v.id}
                 onClick={() => updateItem(id, { variant: v.id })}
-                className="size-8 rounded-full border border-stone-300 outline-2 outline-offset-2 outline-transparent aria-pressed:outline-red"
+                className="size-9 rounded-full border border-stone-300 outline-2 pointer-coarse:size-11 outline-offset-2 outline-transparent aria-pressed:outline-red"
                 style={{ background: v.color }}
               />
             ))}
           </span>
         )}
-        <span className="ml-auto flex">
+        <span className="ml-auto flex flex-wrap">
           <button type="button" className={btn} onClick={() => rot(-15)} title="Links drehen (Umschalt+R)" aria-label="15 Grad nach links drehen">
             ↺
           </button>
@@ -301,9 +377,11 @@ function ItemBar({ id }: { id: string }) {
           <button type="button" className={btn} onClick={() => rot(90)} aria-label="Um 90 Grad drehen">
             90°
           </button>
-          <button type="button" className={btn} onClick={() => duplicateItem(id)} title="Duplizieren (Strg+D)">
-            Duplizieren
-          </button>
+          {!isBuilding(item.productSlug) && (
+            <button type="button" className={btn} onClick={() => duplicateItem(id)} title="Duplizieren (Strg+D)">
+              Duplizieren
+            </button>
+          )}
           <button type="button" className={cn(btn, "text-red hover:bg-red-50")} onClick={deleteSelection} title="Löschen (Entf)">
             Löschen
           </button>
@@ -317,7 +395,7 @@ function ItemBar({ id }: { id: string }) {
                 <span className="block aspect-square overflow-hidden rounded bg-white">
                   <ProductThumb product={p} sizes="96px" />
                 </span>
-                <span className="mt-1 line-clamp-2 block h-8 text-[11px] font-bold leading-4">{p.name}</span>
+                <span className="mt-1 line-clamp-2 block h-9 text-xs font-bold leading-[1.125rem]">{p.name}</span>
               </button>
             </li>
           ))}

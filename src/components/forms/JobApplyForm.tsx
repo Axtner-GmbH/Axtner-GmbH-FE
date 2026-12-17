@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { experienceOptions, jobSchema, startOptions, type JobValues } from "@/lib/validation/forms";
-import { Celebration } from "./Celebration";
+import { Danke } from "./Danke";
 import { ChoiceCards, ConsentField, FormMessage, Honeypot, TextField } from "./fields";
 import { useLeadSubmit } from "./useLeadSubmit";
 import { WizardShell } from "./WizardShell";
@@ -29,9 +29,9 @@ export function JobApplyForm({ jobTitle }: { jobTitle?: string }) {
 
   if (done)
     return (
-      <Celebration title="Bewerbung gesendet!">
+      <Danke title="Bewerbung gesendet!">
         Danke für Ihr Interesse. Wir behandeln Ihre Bewerbung vertraulich und melden uns zeitnah bei Ihnen.
-      </Celebration>
+      </Danke>
     );
 
   const next = async () => {

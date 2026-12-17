@@ -95,6 +95,9 @@
     text-rendering: optimizeLegibility;
     scroll-padding-top: 7rem;
   }
+  /* the one offset below the sticky header is the scroll padding (keyboard focus needs it too); a scroll-mt-* on a target
+     would be added on top of it */
+  main [id] { scroll-margin-top: 0 !important; }
   body {
     @apply bg-keramik font-sans text-ink antialiased;
     font-feature-settings: "kern", "liga";

@@ -103,35 +103,30 @@ export const haustechnikPages: ServicePage[] = [
         ],
       },
       {
-        type: "ablauf",
-        accent: "schiefer",
-        layout: "wechsel",
+        // no process: four areas that work together, so no numbered steps
+        type: "photoCards",
         eyebrow: "Zusammenspiel",
         heading: "Haustechnik, die zusammenspielt",
         intro: "Wasser, Strom und Wärme – geplant als ein System und betreut vom selben Betrieb, der es gebaut hat.",
-        steps: [
+        items: [
           {
             title: "Wasser",
             text: "Saubere Leitungen, Filter und Enthärtung für Ihr Trinkwasser – hygienisch geplant, ohne Totleitungen.",
-            points: ["Trinkwasserinstallation", "Filter und Enthärtung"],
             image: img("ratgeber-haustechnik", "Hausanschluss mit Trinkwasserfilter und Druckminderer an der Wand", "4:3"),
           },
           {
             title: "Strom",
             text: "Photovoltaik erzeugt Ihren eigenen Strom – mit Speicher auch am Abend.",
-            points: ["Photovoltaik", "Stromspeicher"],
             image: img("stromspeicher", "Batteriespeicher im Hauswirtschaftsraum neben der Waschmaschine", "4:3"),
           },
           {
             title: "Wärme",
             text: "Heizung, Warmwasser und Solarstrom werden aufeinander abgestimmt – damit die Wärmepumpe läuft, wenn die Sonne scheint.",
-            points: ["Abgestimmte Regelung", "Weniger Energie"],
             image: img("news-kit65", "Technikraum mit Heizgerät, Wärmepumpen-Inneneinheit und Kupferleitungen", "4:3"),
           },
           {
             title: "Betreuung",
             text: "Wartung, Kundendienst und Gebäudemanagement halten alles am Laufen – über viele Jahre.",
-            points: ["Wartung", "Gebäudemanagement"],
             image: img("ueber-uns", "Werkbank mit Werkzeug und Rohrstücken in der Werkstatt", "4:3"),
           },
         ],

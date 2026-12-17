@@ -8,7 +8,7 @@ import { SpamSchutz, turnstileErneuern, turnstileToken } from "@/components/form
 import { CONSENT_TEXT } from "@/lib/validation/forms";
 import { KLIMA_PARAMS, berechneRaum, kw, m2, zusammenfassung, type KlimaRaum, type Sonne } from "@/lib/klima/kuehllast";
 import { useIdle, useReducedMotion } from "@/lib/motion/hooks";
-import { Button } from "@/components/ui/Button";
+import { Button, iconButton } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 /**
@@ -151,13 +151,13 @@ export function KlimaPlaner() {
           <div className="flex items-center justify-between gap-4">
             <p className="text-sm font-semibold">Personen im Raum</p>
             <div className="flex items-center gap-1">
-              <button type="button" aria-label="Eine Person weniger" disabled={raum.personen <= 1} onClick={() => patch({ personen: raum.personen - 1 })} className="grid size-10 place-items-center rounded-chip border border-schiefer text-lg font-semibold hover:border-ink disabled:opacity-40">
+              <button type="button" aria-label="Eine Person weniger" disabled={raum.personen <= 1} onClick={() => patch({ personen: raum.personen - 1 })} className={cn(iconButton, "border border-schiefer text-lg font-semibold hover:border-ink disabled:opacity-40")}>
                 −
               </button>
               <output className="figure w-8 text-center tabular-nums" aria-live="polite">
                 {raum.personen}
               </output>
-              <button type="button" aria-label="Eine Person mehr" disabled={raum.personen >= 12} onClick={() => patch({ personen: raum.personen + 1 })} className="grid size-10 place-items-center rounded-chip border border-schiefer text-lg font-semibold hover:border-ink disabled:opacity-40">
+              <button type="button" aria-label="Eine Person mehr" disabled={raum.personen >= 12} onClick={() => patch({ personen: raum.personen + 1 })} className={cn(iconButton, "border border-schiefer text-lg font-semibold hover:border-ink disabled:opacity-40")}>
                 +
               </button>
             </div>

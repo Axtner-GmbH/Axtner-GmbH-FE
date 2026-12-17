@@ -109,7 +109,6 @@ export default async function KontaktPage() {
                 </span>
               ))}
             </address>
-            <p className="measure mt-4 text-schiefer">Für eine Beratung vereinbaren Sie bitte vorher einen Termin, dann nehmen wir uns Zeit für Sie.</p>
             {/* a plain link: nothing is sent to Google before the visitor follows it */}
             <LinkButton href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ziel)}`} variant="dark" className="mt-6">
               Route in Google Maps öffnen

@@ -3,8 +3,16 @@ import { shadowOnly } from "@/lib/three/surfaces";
 
 export type CameraMode = "orbit" | "dollhouse" | "walk";
 
+/** Name of meshes showing the visitor's own pictures: left out of images that go to an outside service. */
+export const OWN_PICTURE = "eigenes-bild";
+
+/** Light colour of the room's lamps: about 2700 K and 4000 K as they look to an adapted eye. */
+export const LAMP_COLOR = { warm: "#ffd8ab", neutral: "#fff4e8" };
+
 /** Joystick of the walk mode, −1 to 1 (x = sideways, y = forwards). Read by the camera in every frame. */
 export const walkStick = { x: 0, y: 0 };
+/** Asks the scene for a new frame from outside the canvas (set by the camera). */
+export const wakeScene: { current: (() => void) | null } = { current: null };
 
 /** Set to a point to glide the orbit camera's target there (double-click on an item or floor). */
 export const focusTarget: { current: THREE.Vector3 | null } = { current: null };

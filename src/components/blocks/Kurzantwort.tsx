@@ -1,4 +1,5 @@
 ﻿import type { Block, ServicePage } from "@/lib/data/types";
+import { buttonClass } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { RichText, plainText } from "@/components/content/RichText";
 
@@ -126,7 +127,7 @@ function KurzHeizung({ answer, list, id }: { answer: NonNullable<ServicePage["an
           <nav aria-label="Auf dieser Seite" className="mt-12 hidden flex-wrap items-center gap-2 border-t border-keramik/15 pt-8 lg:flex">
             <p className="mr-3 text-xs font-bold uppercase tracking-[0.16em] text-keramik/60">Auf dieser Seite</p>
             {list.map((c) => (
-              <a key={c.id} href={`#${c.id}`} className="min-h-11 content-center rounded-full border border-keramik/20 px-4 py-2 text-sm font-semibold transition-colors duration-(--duration-short) hover:border-kupfer hover:text-kupfer">
+              <a key={c.id} href={`#${c.id}`} className={buttonClass("outline-light", "border-keramik/30 text-sm", "sm")}>
                 {c.label}
               </a>
             ))}

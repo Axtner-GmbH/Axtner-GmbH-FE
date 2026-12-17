@@ -3,8 +3,7 @@
 import type { RechnerParams } from "@/lib/data/rechner-schema";
 import { berechneFoerderung } from "@/lib/rechner/foerderung";
 import { fmtEuro, isValidPositive } from "@/lib/rechner/format";
-import { paramOrNull } from "@/lib/rechner/params";
-import { BigValue, CalcForm, Disclaimer, Group, Missing, NumberField, ParamNote, ResultPanel, useNumber } from "./fields";
+import { BigValue, CalcForm, Disclaimer, Group, Missing, NumberField, ResultPanel, useNumber } from "./fields";
 import { FoerderErgebnisView, useFoerderFields } from "./FoerderFields";
 
 export function HeizungsfoerderungRechner({ params, stand }: { params: RechnerParams; stand: string }) {
@@ -21,7 +20,7 @@ export function HeizungsfoerderungRechner({ params, stand }: { params: RechnerPa
             unit="€"
             state={kosten}
             hint="Bruttobetrag aus Ihrem Angebot, inklusive Montage, Umfeldmaßnahmen und Entsorgung der alten Heizung."
-            note={<ParamNote param={paramOrNull(params, "beg-kosten-max")} />}
+            note={ergebnis.ok ? `Die KfW rechnet für Ihr Haus höchstens ${fmtEuro(ergebnis.kostenGrenze)} an.` : undefined}
             className="sm:col-span-2"
           />
         </Group>

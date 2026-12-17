@@ -33,15 +33,15 @@ function Inline({ text }: { text: string }) {
   let last = 0;
   let key = 0;
   for (const m of text.matchAll(TOKEN)) {
-    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m.index > last) out.push(keepUnits(text.slice(last, m.index)));
     last = m.index + m[0].length;
     const k = key++;
     if (m[1] !== undefined) out.push(<Pruefen key={k} note={m[1].trim()} />);
-    else if (m[2]) out.push(<FactValue key={k} id={m[2]} />);
+    else if (m[2] !== undefined) out.push(<FactValue key={k} id={m[2].trim()} />);
     else if (m[3]) out.push(<InlineLink key={k} label={m[3]} href={m[4]} />);
-    else if (m[5]) out.push(<strong key={k}>{m[5]}</strong>);
+    else if (m[5]) out.push(<strong key={k}><Inline text={m[5]} /></strong>);
   }
-  if (last < text.length) out.push(text.slice(last));
+  if (last < text.length) out.push(keepUnits(text.slice(last)));
   return <>{out}</>;
 }
 
@@ -69,8 +69,8 @@ export function OffenePunkte({ notes }: { notes: string[] }) {
   );
 }
 
-/** A number and its unit stay on one line ("70 %", "55 °C", "30 kWp", "8 m²"). */
-const keepUnits = (v: string) => v.replace(/(\d) (?=%|°C|€|kWp|kW|m²|Jahre|Wochen|Tage)/g, "$1 ");
+/** A number and its unit stay on one line ("50.000 €", "15 %", "55 °C", "8 m²", "2 cm"), in facts and in plain text. */
+const keepUnits = (v: string) => v.replace(/(\d) (?=(?:%|°C|€|Euro|ct|kWp|kWh|kW|Watt|W|K|dB|m²|m³|mm|cm|m|km|kg|Liter|l|bar|Jahren?|Wochen|Tagen?|Monaten?|Stunden|Minuten)(?![\p{L}\d]))/gu, "$1\u00a0");
 
 function FactValue({ id }: { id: string }) {
   const fact = getFacts()[id];
@@ -88,16 +88,20 @@ function FactValue({ id }: { id: string }) {
   );
 }
 
-function InlineLink({ label, href }: { label: string; href: string }) {
+/** Links in running text are underlined everywhere, also where no prose style applies (intro, calculators, dark bands). */
+const LINK = "underline decoration-1 underline-offset-4 hover:decoration-2";
+
+function InlineLink({ label: text, href }: { label: string; href: string }) {
+  const label = <Inline text={text} />;
   if (/^https?:\/\//.test(href))
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer">
+      <a href={href} target="_blank" rel="noopener noreferrer" className={LINK}>
         {label}
         <span className="sr-only"> (externer Link)</span>
       </a>
     );
-  if (href.startsWith("#") || href.startsWith("tel:") || href.startsWith("mailto:")) return <a href={href}>{label}</a>;
+  if (href.startsWith("#") || href.startsWith("tel:") || href.startsWith("mailto:")) return <a href={href} className={LINK}>{label}</a>;
   // Target of a later content wave: plain text until the page is published (no broken links, no orphans).
   if (!isPublishedPath(href)) return <>{label}</>;
-  return <Link href={href}>{label}</Link>;
+  return <Link href={href} className={LINK}>{label}</Link>;
 }

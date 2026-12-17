@@ -11,7 +11,10 @@ import type { Plan } from "@/lib/planner/schema";
 import { placeItem } from "@/lib/planner/shapes";
 import { currentFloorPlan, usePlanner } from "@/lib/planner/store";
 import { useReducedMotion } from "@/lib/motion/hooks";
-import { FLOOR, focusTarget, isHidden, type CameraMode } from "./shared";
+import { isStairs, isWell, SLAB } from "@/lib/planner/floors";
+import { FITTING_COLORS } from "@/lib/planner/start";
+import { StairModel, StairShaft, StairWell } from "./Stairs";
+import { FLOOR, focusTarget, isHidden, LAMP_COLOR, type CameraMode } from "./shared";
 
 /* ───────── items: hover, select, drag on the floor ───────── */
 type ItemDrag = {
@@ -102,6 +105,13 @@ export function Items({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMode; 
         const room = plan.rooms.find((r) => pointInPolygon([it.x, it.y], r.points as Pt[]));
         if (mode === "orbit" && plan.rooms.length > 1 && room && room.id !== viewRoom) return null;
         const roomH = (room?.height ?? 2500) / 1000;
+        if (isWell(it.productSlug))
+          return (
+            <group key={it.id} position={[it.x / 1000, 0, it.y / 1000]} rotation={[0, (-it.rotation * Math.PI) / 180, 0]}>
+              <StairWell item={it} />
+            </group>
+          );
+        const stairs = isStairs(it.productSlug);
         const h = p.height / 1000;
         const y = p.mount === "ceiling" ? roomH - h - (p.shape === "lamp-pendant" ? 0.6 : 0) : (p.elevation ?? 0) / 1000;
         const color = p.variants.find((v) => v.id === it.variant)?.color ?? "#f4f2ee";
@@ -109,7 +119,7 @@ export function Items({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMode; 
         if (isLight) lights++;
         const selected = selection?.kind === "item" && selection.id === it.id;
         const toilet = p.shape === "toilet";
-        const near = p.mount === "wall" && (toilet || (p.elevation ?? 0) >= 600) && room ? nearestWall(room, [it.x, it.y]) : null;
+        const near = p.mount === "wall" && !stairs && (toilet || (p.elevation ?? 0) >= 600) && room ? nearestWall(room, [it.x, it.y]) : null;
         const wallKey = room && near && near.dist < p.depth / 2 + 150 ? `${room.id}-${near.wall.index}` : null;
         const showLabel = !presenting && ((hover === it.id && !dragging && !selected) || dragging === it.id);
         return (
@@ -126,8 +136,10 @@ export function Items({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMode; 
             onPointerDown={(e) => {
               if (e.button !== 0 || placing || presenting) return;
               e.stopPropagation();
+              // while walking, pressing looks around; only a click selects
+              if (mode === "walk") return;
               usePlanner.getState().select({ kind: "item", id: it.id });
-              if (mode === "walk" || !e.ray.intersectPlane(FLOOR, hit)) return;
+              if (!e.ray.intersectPlane(FLOOR, hit)) return;
               (e.target as Element).setPointerCapture(e.pointerId);
               const at: [number, number] = [hit.x * 1000, hit.z * 1000];
               drag.current = {
@@ -162,6 +174,13 @@ export function Items({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMode; 
                 items: pl.items.map((i) => (i.id === it.id ? { ...i, ...next } : i)),
               }));
             }}
+            onClick={(e) => {
+              if (placing || presenting) return;
+              // otherwise the wall behind the object would take over the selection
+              e.stopPropagation();
+              if (mode !== "walk" || e.delta > 5) return;
+              usePlanner.getState().select({ kind: "item", id: it.id });
+            }}
             onPointerUp={endDrag}
             onPointerCancel={endDrag}
             onDoubleClick={(e) => {
@@ -170,7 +189,14 @@ export function Items({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMode; 
             }}
           >
             <group ref={(g) => void (g ? groups.current.set(it.id, g) : groups.current.delete(it.id))}>
-            <ProductModel shape={p.shape} w={p.width / 1000} d={p.depth / 1000} h={h} color={color} selected={selected && !presenting} hovered={!presenting && (hover === it.id || dragging === it.id)} glb={p.glb} seed={[...it.id].reduce((n, ch) => n + ch.charCodeAt(0), 0)} />
+            {stairs ? (
+              <>
+                <StairModel kind={it.productSlug} rise={roomH + SLAB / 1000} selected={(selected || hover === it.id) && !presenting} />
+                {mode !== "dollhouse" && <StairShaft kind={it.productSlug} roomH={roomH} />}
+              </>
+            ) : (
+            <ProductModel metal={FITTING_COLORS[plan.fittings]} shape={p.shape} w={p.width / 1000} d={p.depth / 1000} h={h} color={color} selected={selected && !presenting} hovered={!presenting && (hover === it.id || dragging === it.id)} glb={p.glb} seed={[...it.id].reduce((n, ch) => n + ch.charCodeAt(0), 0)} />
+            )}
             </group>
             {isLight && (
               <pointLight
@@ -178,12 +204,12 @@ export function Items({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMode; 
                 intensity={(p.light!.lumen / 1000) * 0.8}
                 distance={6}
                 decay={2}
-                color={p.light!.kelvin <= 3000 ? "#ffdfbd" : "#fff3e4"}
+                color={LAMP_COLOR[plan.lampTone]}
               />
             )}
             {showLabel && (
               <Html position={[0, h + 0.12, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
-                <span className="flex items-center gap-2 whitespace-nowrap rounded-lg bg-ink/85 py-1 pl-1 pr-2.5 text-xs font-bold text-paper shadow">
+                <span className="flex w-max items-center gap-2 whitespace-nowrap rounded-lg bg-ink/85 py-1 pl-1 pr-2.5 text-xs font-bold text-paper shadow">
                   {/* eslint-disable-next-line @next/next/no-img-element -- tiny label inside the WebGL overlay */}
                   {p.image && !dragging && <img src={p.image.src} alt="" width={36} height={36} className="size-9 rounded bg-white object-contain" />}
                   {p.name}
@@ -216,9 +242,24 @@ export function ItemKeys({ walk }: { walk: boolean }) {
       const s = usePlanner.getState();
       const sel = s.selection;
       if (e.key === "Escape" && s.placing) return s.setPlacing(null);
-      if (sel?.kind === "opening" && (e.key === "Delete" || e.key === "Backspace")) {
+      if ((sel?.kind === "opening" || sel?.kind === "decal") && (e.key === "Delete" || e.key === "Backspace")) {
         e.preventDefault();
         return s.deleteSelection();
+      }
+      if (sel?.kind === "decal") {
+        const d = currentFloorPlan()?.decals.find((x) => x.id === sel.id);
+        const by = e.shiftKey ? 100 : 10;
+        const patch = { ArrowLeft: { offset: -by }, ArrowRight: { offset: by }, ArrowUp: { y: by }, ArrowDown: { y: -by } }[e.key] as { offset?: number; y?: number } | undefined;
+        if (e.key === "Escape") s.select(null);
+        else if (d && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") {
+          e.preventDefault();
+          s.duplicateDecal(d.id);
+        } else if (d && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === "r") s.updateDecal(d.id, { rotation: ((d.rotation + (e.shiftKey ? -5 : 5) + 180 + 360) % 360) - 180 });
+        else if (d && patch && !walk) {
+          e.preventDefault();
+          s.updateDecal(d.id, { offset: Math.max(0, d.offset + (patch.offset ?? 0)), y: Math.max(0, d.y + (patch.y ?? 0)) });
+        }
+        return;
       }
       if (sel?.kind !== "item") return;
       const it = currentFloorPlan()?.items.find((i) => i.id === sel.id);

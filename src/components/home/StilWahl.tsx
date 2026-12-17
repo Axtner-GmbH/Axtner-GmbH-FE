@@ -57,7 +57,7 @@ export function StilWahl({ items, planHref, planLabel, allHref, allLabel, childr
   };
 
   return (
-    <div className="container-x grid gap-x-16 gap-y-6 lg:grid-cols-[0.82fr_1.3fr] lg:items-center">
+    <div className="container-x grid grid-cols-1 gap-x-16 gap-y-6 lg:grid-cols-[0.82fr_1.3fr] lg:items-center">
       <div>
         {children}
 

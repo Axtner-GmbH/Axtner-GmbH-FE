@@ -73,7 +73,7 @@ export function Merkliste({ leer }: { leer: ReactNode }) {
                   {e.marke}
                   {e.farbe && `, ${e.farbe}`}
                 </p>
-                {e.nummer && <p className="text-sm tabular-nums text-schiefer [overflow-wrap:anywhere]">Artikelnummer {e.nummer}</p>}
+                {e.nummer && <p className="text-sm tabular-nums text-schiefer hyphens-none [overflow-wrap:anywhere]">Artikelnummer {e.nummer}</p>}
               </div>
               <button
                 type="button"
@@ -83,7 +83,7 @@ export function Merkliste({ leer }: { leer: ReactNode }) {
                   setVorher({ liste, text: `${e.name} entfernt.` });
                   merken(e);
                 }}
-                className="grid size-11 shrink-0 place-items-center rounded-chip text-schiefer hover:bg-kalk hover:text-ink"
+                className="grid size-11 shrink-0 place-items-center rounded-card text-schiefer hover:bg-kalk hover:text-ink"
               >
                 <Icon name="close" className="size-5" />
               </button>
