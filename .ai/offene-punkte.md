@@ -13,9 +13,8 @@ Round 1 (sections A to E) was coded by five agents and reviewed together on a pr
 ## Frappe: state on 2026-12-17
 - [x] New and changed content of round 1 imported (three-way: only fields nobody had edited in Desk; database backup made first). Seed files on the server match the repo; the previous ones are in `~/axtner_seed.before-1217`.
 - [x] All website forms, the planner (save, reopen, enquiry) and the honeypot tested against the real Frappe, every field compared, test records deleted.
-- [ ] Deploy `axtner_news_article.py`: until then saving the news post `vigour_smart` in Desk turns its address into `vigour-smart` (old link breaks).
-- [ ] Deploy the new material fields (2026-12-17, needs SSH access from the owner). Order: database backup, keep a copy of the app, upload `backend/axtner_web`, `bench migrate`, `bench build --app axtner_web`, restart, then `bench --site axtner.local execute axtner_web.setup.import_materials.run`. Until then the planner offers only the standard pattern of each material and shows the 5 photographed tiles as plain colours.
-  - After it: create one irregular test tile in Desk (photo upload, preview, save), check it in the planner, delete it.
+- [x] News address correction deployed 2026-12-17: `vigour_smart` keeps its address when saved.
+- [x] New material fields deployed 2026-12-17 (23 materials; backup `20261217_142002`, old app in `~/axtner_web.before-1217b`). An irregular test tile was uploaded, saved, shown in the planner and deleted.
   - `Axtner Planner Material`: shape, photo, joint, patterns, parts (`Axtner Material Part`), live preview. Code shared with the planner: `src/lib/tiles`; after a change there run `node backend/tools/build-material.mjs`.
 - [ ] `lead_notification_email` is empty in Axtner Website Settings: nobody is notified of new enquiries. Needs the address, and a check that the server can send mail.
 - [ ] Axtner Service Area is empty: enquiries from outside are not flagged.
