@@ -293,7 +293,7 @@ function bereinigeBlock(b: Block, k: Kontext, offen: string[]): Block | null {
   }
 }
 
-/** A service page ready to render. Await ladeZiele() first. */
+/** A service page ready to render. */
 export function bereinigeSeite(page: ServicePage): { page: ServicePage; offen: string[] } {
   const offen: string[] = [];
   const k = kontextVon(page.slug, page.blocks.some((b) => b.type === "anfrage" || b.type === "form"));
@@ -310,7 +310,7 @@ export function bereinigeSeite(page: ServicePage): { page: ServicePage; offen: s
   };
 }
 
-/** An article ready to render (table of contents, word count and structured data use the same version). Await ladeZiele() first. */
+/** An article ready to render (table of contents, word count and structured data use the same version). */
 export function bereinigeArtikel(a: Article): { article: Article; offen: string[] } {
   const offen: string[] = [];
   const { nodes } = bereinigeNodes(a.body, kontextVon(a.slug), offen);

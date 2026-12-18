@@ -1,5 +1,4 @@
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
-import { ladeZiele } from "@/components/content/ziele";
 import { pageMeta } from "@/content/pages/misc";
 import { heizungSteps } from "@/lib/validation/forms";
 import { PlanningTools } from "@/components/blocks/PlanningTools";
@@ -17,7 +16,6 @@ export const metadata = pageMetadata({ ...pageMeta.heizungsanfrage, path: "/leis
 
 /** The assistant is the hero: the page opens on the first question (dark tone, copper heat line). */
 export default async function HeizungsanfragePage() {
-  await ladeZiele();
   const crumbs = [
     { name: "Home", href: "/" },
     { name: "Planungshilfen", href: "/leistungen/planungshilfen" },

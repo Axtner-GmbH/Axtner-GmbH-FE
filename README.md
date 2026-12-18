@@ -40,7 +40,7 @@ src/
     (site)/             website pages (header, footer, smooth scroll)
     (planner)/          full-screen 3D planner (/leistungen/planungshilfen/3d-planer)
     actions/            server actions: lead.ts (forms), plan.ts (save/load/submit plans)
-    api/                /api/revalidate (Frappe webhook), /api/track (heatmap after consent → Frappe app oekovolt_heatmap), /api/heatmap (visual heatmap view), /api/vitals
+    api/                /api/track (heatmap after consent → Frappe app oekovolt_heatmap), /api/heatmap (visual heatmap view), /api/vitals
     sitemap.ts, robots.ts, opengraph-image.tsx, icon.svg, not-found.tsx
   proxy.ts              real 404 for unknown slugs of dynamic routes (see src/lib/routes.ts)
   components/           blocks, layout, motion, forms, consent, products, planner, three, …
@@ -106,34 +106,20 @@ Prices, rates and legal rules are kept once in `src/content/seed/facts.json` and
 
 `src/content/seed/funding-programs.json`: `id`, `name`, `provider` (`KfW` · `BAFA` · `Pflegekasse` · `Finanzamt` · `Land` · `Kommune`), `bundesland` (or `null`), `topic` (`heizung` · `effizienz` · `barrierefrei` · `steuer` · `beratung`), `amounts` and `conditions` (may use `{{f:…}}`), `status`, `sourceUrl`, `lastVerified` (`YYYY-MM-DD`, `null` = never checked). Show programmes in an article with a `{ "type": "programs", "ids": [...] }` node. Keep the rates themselves in `facts.json`, so they change in one place.
 
-### Revalidation
+### Where content comes from
 
-Only news, jobs, Ratgeber, products and the planner catalogue are read from Frappe. Service pages, homepage, settings, menu, Förderung and budget prices are fixed content in `src/content` and change with a new build; `/foerderung` and the service pages are listed in `src/lib/fixed-pages.ts`.
-
-Frappe calls the revalidation route after a change (tags of fixed content are accepted and have no effect):
-
-```bash
-curl -X POST https://<domain>/api/revalidate \
-  -H "x-revalidate-secret: $REVALIDATE_SECRET" \
-  -H "Content-Type: application/json" \
-  -d '{"tags":["articles","article:ratgeber/bad"]}'
-```
-
-- Auth: header `x-revalidate-secret` must match `REVALIDATE_SECRET` (server env, see `.env.example`); otherwise `401`.
-- Tags (1–50 per call): `settings`, `pages`, `news`, `jobs`, `products`, `planner`, `budget`, `articles`, `funding`, `facts`, or a single item `page:<slug>`, `news:<slug>`, `job:<slug>`, `product:<slug>`, `article:<slug>`. Anything else returns `400`.
-- Articles, clusters and authors are cached under `articles`, funding programmes under `funding`. Fact values are rendered inside those pages, so after a fact change revalidate `articles` and `pages`.
+All content is part of the website and changes with a new build only: pages, news, jobs, Ratgeber, Förderung, products and the planner catalogue live in `src/content`. Nothing is read from Frappe.
 
 ### Content QA
 
 `npm run qa:content` runs `scripts/content-qa.mjs` and writes the QA report (`npm run qa:content -- <baseUrl> --out docs/seo/qa/wave-N.md`): open `[PRÜFEN]` markers, unverified facts, links to pages of later waves, title/description lengths.
 
-## Connecting Frappe later
+## Frappe: enquiries and saved plans only
 
-1. Set `FRAPPE_URL` and one token per module, `FRAPPE_TOKEN_INHALTE`, `_RATGEBER`, `_NEWS`, `_PLANER`, `_ANFRAGEN`, `_HEATMAP` (server only, never `NEXT_PUBLIC_`; see `.env.example`). Each token belongs to its own Frappe API user that may only call its module (`backend/axtner_web/axtner_web/api_access.py`); create them with `bench --site <site> execute axtner_web.setup.install.create_api_users`.
-2. Write `src/lib/data/adapters/frappe.ts` with the same functions as `mock.ts` and switch `source` in `src/lib/data/index.ts`.
-3. `submitLead` and `savePlan` / `loadPlan` / `submitPlan` already call `axtner_web.api.*` as soon as the variables are set.
-4. Make Frappe call `POST /api/revalidate` with the header `x-revalidate-secret: $REVALIDATE_SECRET` and the body `{"tags":["news","news:<slug>"]}` after changes.
-5. Replace the slug list in `src/lib/routes.ts` with a cached API call.
+Frappe receives what visitors send; it delivers no content.
+
+1. Set `FRAPPE_URL` and the tokens `FRAPPE_TOKEN_ANFRAGEN`, `FRAPPE_TOKEN_PLANER` and `FRAPPE_TOKEN_HEATMAP` (server only, never `NEXT_PUBLIC_`; see `.env.example`). Each token belongs to its own Frappe API user that may only call its module (`backend/axtner_web/axtner_web/api_access.py`); create them with `bench --site <site> execute axtner_web.setup.install.create_api_users`.
+2. `submitLead` and `savePlan` / `loadPlan` / `submitPlan` (`src/app/actions`) call `axtner_web.api.*` as soon as the variables are set. Without them enquiries are only logged and plans stay in the browser.
 
 ## Images (Gemini workflow)
 

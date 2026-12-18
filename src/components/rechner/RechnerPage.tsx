@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import type { Block, FaqItem } from "@/lib/data/types";
 import { getSettings } from "@/lib/data";
 import { bereinigeFaq } from "@/components/content/bereinigen";
-import { ladeZiele } from "@/components/content/ziele";
 import { getRechnerParameter, RECHNER_STAND } from "@/lib/data/rechner";
 import { breadcrumbLd, webAppLd } from "@/lib/seo";
 import { rechnerBySlug, type RechnerSlug } from "@/lib/rechner/katalog";
@@ -50,7 +49,7 @@ export async function RechnerPage({
   related: { label: string; href: string; text?: string }[];
   cta: Extract<Block, { type: "cta" }>;
 }) {
-  const [settings] = await Promise.all([getSettings(), ladeZiele()]);
+  const settings = await getSettings();
   const offen: string[] = [];
   const fragen = bereinigeFaq(faq, offen);
   const r = rechnerBySlug(slug);

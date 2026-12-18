@@ -22,7 +22,6 @@ import { WegDesWassers } from "@/components/signature/WegDesWassers";
 import { WaermepumpeSignatur } from "@/components/home/waermepumpe/WaermepumpeSignatur";
 import { bereinigeSeite } from "@/components/content/bereinigen";
 import { OffenePunkte } from "@/components/content/RichText";
-import { ladeZiele } from "@/components/content/ziele";
 import { Blocks } from "./Blocks";
 import { Kurzantwort } from "./Kurzantwort";
 import { Quellen } from "./Quellen";
@@ -72,7 +71,7 @@ export async function servicePageMetadata(slug: string): Promise<Metadata> {
 
 /** Renders a Service Page (hero + content blocks) – used by the catch-all and dedicated routes. */
 export async function ServicePageView({ slug }: { slug: string }) {
-  const [raw] = await Promise.all([getPage(slug), ladeZiele()]);
+  const raw = await getPage(slug);
   if (!raw) notFound();
   // open values, the gaps they leave and links to pages that do not exist are sorted out once, before anything renders
   const { page, offen } = bereinigeSeite(raw);

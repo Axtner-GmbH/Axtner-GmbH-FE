@@ -4,7 +4,6 @@ import { pageMetadata } from "@/lib/seo";
 import { produktBeschreibung, produktTitel } from "@/lib/produkte/meta";
 import { kategorienMit, kategorieVonSlug } from "@/content/catalog-kategorien";
 import { isIndexable } from "@/lib/produkte/oeffentlich";
-import { ladeZiele } from "@/components/content/ziele";
 import { KategorieSeite } from "@/components/products/KategorieSeite";
 import { PlanerObjekt } from "@/components/products/PlanerObjekt";
 import { ProduktSeite } from "@/components/products/ProduktSeite";
@@ -30,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/produkte/[slug]">
 }
 export default async function ProductPage({ params }: PageProps<"/produkte/[slug]">) {
   const { slug } = await params;
-  const [alle] = await Promise.all([getProducts(), ladeZiele()]);
+  const alle = await getProducts();
   const k = kategorieVonSlug(slug);
   if (k) {
     const kategorien = kategorienMit(alle);

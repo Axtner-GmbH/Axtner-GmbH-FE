@@ -2,29 +2,17 @@ import "server-only";
 
 /**
  * Server-side client for Frappe (never imported by client components).
- * FRAPPE_URL (env) is the address of the Frappe server; without it the website uses the local content.
+ * FRAPPE_URL (env) is the address of the Frappe server. It only receives enquiries, saved plans and the heatmap; content is never read from it.
  * Every module of axtner_web has its own API user and token (backend: axtner_web/api_access.py), and so does
  * the heatmap app. The token of a call is picked from the method: FRAPPE_TOKEN_<MODUL>=api_key:api_secret.
  * Create or renew them: bench --site <site> execute axtner_web.setup.install.create_api_users
  */
 export const frappeEnabled = () => Boolean(process.env.FRAPPE_URL);
 
-export type FrappeModul = "inhalte" | "ratgeber" | "news" | "planer" | "anfragen" | "heatmap";
+export type FrappeModul = "planer" | "anfragen" | "heatmap";
 
 /** Which module (and so which token) each axtner_web.api method belongs to – the same table as api.py's @module_api. */
 const MODUL_VON_METHODE: Record<string, FrappeModul> = {
-  get_paths: "inhalte",
-  get_jobs: "inhalte",
-  get_article: "ratgeber",
-  get_articles: "ratgeber",
-  get_glossary: "ratgeber",
-  get_authors: "ratgeber",
-  get_clusters: "ratgeber",
-  get_news: "news",
-  get_news_article: "news",
-  get_products: "planer",
-  get_product: "planer",
-  get_planner_catalog: "planer",
   save_plan: "planer",
   load_plan: "planer",
   submit_lead: "anfragen",

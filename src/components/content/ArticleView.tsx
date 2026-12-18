@@ -16,7 +16,6 @@ import { img } from "@/content/images";
 import { absoluteUrl, formatDate, vtName } from "@/lib/utils";
 import { OffenePunkte, RichText, plainText } from "./RichText";
 import { bereinigeArtikel } from "./bereinigen";
-import { ladeZiele } from "./ziele";
 import { RichNodes } from "./RichNodes";
 import { Leitung, type Flow } from "@/components/signature/Leitung";
 
@@ -176,7 +175,7 @@ async function ArticleSignature({ slug }: { slug: string }) {
 }
 
 export async function ArticleView({ slug }: { slug: string }) {
-  const [raw, authors, settings, clusters] = await Promise.all([getArticle(slug), getAuthors(), getSettings(), getClusters(), ladeZiele()]);
+  const [raw, authors, settings, clusters] = await Promise.all([getArticle(slug), getAuthors(), getSettings(), getClusters()]);
   if (!raw) notFound();
   // without open values, empty rows and sections, or cards to missing pages (table of contents and FAQ data use the same version)
   const { article: a, offen } = bereinigeArtikel(raw);

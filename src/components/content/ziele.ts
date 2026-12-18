@@ -1,19 +1,7 @@
 import "server-only";
-import { getArticles, getJobs, getNews } from "@/lib/data";
-import { frappeEnabled } from "@/lib/frappe";
-import { isPublishedPath, setLivePaths } from "@/lib/routes";
+import { isPublishedPath } from "@/lib/routes";
 
-/**
- * Link check for everything that is rendered from content.
- * Call `await ladeZiele()` once at the top of a page before its content renders. With Frappe connected it hands
- * routes.ts the addresses the data layer really serves (an article that only exists locally would be a 404 there);
- * when Frappe is down the data layer answers with the local content, so the check follows it automatically.
- */
-export async function ladeZiele() {
-  if (!frappeEnabled()) return;
-  const [articles, news, jobs] = await Promise.all([getArticles(), getNews(1, 500), getJobs()]);
-  setLivePaths([...articles.map((a) => a.slug), ...news.items.map((n) => `news/${n.slug}`), ...jobs.map((j) => j.slug)].map((s) => `/${s}`));
-}
+/** Link check for everything that is rendered from content. */
 
 type Ziel = { label: string; href: string };
 

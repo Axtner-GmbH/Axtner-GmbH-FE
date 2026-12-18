@@ -71,3 +71,8 @@ Round 1 (sections A to E) was coded by five agents and reviewed together on a pr
 ## Planer: nur noch Bad und Heizung (2026-12-18)
 - Erledigt: Möbel und Küchenmodule (9 Produkte) und die vier Stilpakete für Wohnen, Schlafen, Kinder, Küche sind aus dem Katalog entfernt; gespeicherte Planungen verlieren sie beim Öffnen (Schema 6); 3D und „Einrichten“ starten im Bad.
 - Offen (Server, braucht Freigabe): dieselben 9 Produkte und 4 Stilpakete in Frappe löschen. Bis dahin filtert die Website sie heraus.
+
+## Zweig `alles-statisch` (2026-12-18)
+- Alle Inhalte kommen aus `src/content`: auch News, Jobs, Ratgeber, Produkte und der Planer-Katalog. Aus Frappe wird nichts mehr gelesen.
+- Frappe empfängt weiterhin Anfragen, Bewerbungen, gespeicherte Planungen und die Heatmap.
+- Stand der Inhalte: am 2026-12-18 mit Frappe verglichen, gleiche Einträge (201 Produkte, 14 News, 8 Jobs, 33 Ratgeber-Artikel, 23 Materialien).

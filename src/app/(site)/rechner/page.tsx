@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { RECHNER_STAND } from "@/lib/data/rechner";
-import { ladeZiele } from "@/components/content/ziele";
 import { RECHNER } from "@/lib/rechner/katalog";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/utils";
@@ -25,7 +24,6 @@ const BAD_BUDGET = {
 };
 
 export default async function RechnerHubPage() {
-  await ladeZiele();
   const crumbs = [
     { name: "Home", href: "/" },
     { name: "Rechner", href: "/rechner" },

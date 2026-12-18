@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { getSettings } from "@/lib/data";
-import { ladeZiele } from "@/components/content/ziele";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { pageMeta, partners } from "@/content/pages/misc";
 import { styleLabels } from "@/content/catalog";
@@ -32,7 +31,7 @@ const styles: { id: Style; text: string; image: ImageRef }[] = [
 const BAD_MARKEN = ["Geberit", "GROHE", "Ideal Standard", "SCHELL", "VIGOUR", "Viega", "Grünbeck", "KEMPER"];
 
 export default async function VirtualShowroomPage() {
-  const [s] = await Promise.all([getSettings(), ladeZiele()]);
+  const s = await getSettings();
   const crumbs = [
     { name: "Home", href: "/" },
     { name: "Planungshilfen", href: "/leistungen/planungshilfen" },

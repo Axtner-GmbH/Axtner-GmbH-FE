@@ -9,7 +9,6 @@ import { Icon } from "@/components/ui/Icon";
 import { formatDate, vtName } from "@/lib/utils";
 import { RichNodes } from "@/components/content/RichNodes";
 import { RichText } from "@/components/content/RichText";
-import { ladeZiele } from "@/components/content/ziele";
 import type { NewsArticle } from "@/lib/data/types";
 import { KEIN_EINTRAG, mindestensEins } from "@/lib/static-params";
 
@@ -70,7 +69,7 @@ export async function generateMetadata({ params }: PageProps<"/news/[slug]">) {
 
 export default async function NewsArticlePage({ params }: PageProps<"/news/[slug]">) {
   const { slug } = await params;
-  const [article, settings, { items }] = await Promise.all([getNewsArticle(slug), getSettings(), getNews(1, 100), ladeZiele()]);
+  const [article, settings, { items }] = await Promise.all([getNewsArticle(slug), getSettings(), getNews(1, 100)]);
   if (!article) notFound();
   const crumbs = [
     { name: "Home", href: "/" },

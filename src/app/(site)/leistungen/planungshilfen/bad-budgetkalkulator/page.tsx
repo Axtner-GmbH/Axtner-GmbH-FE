@@ -1,5 +1,4 @@
 import { getBudgetRules } from "@/lib/data";
-import { ladeZiele } from "@/components/content/ziele";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { pageMeta } from "@/content/pages/misc";
 import { badSteps } from "@/lib/validation/forms";
@@ -18,7 +17,7 @@ export const metadata = pageMetadata({ ...pageMeta.badBudget, path: "/leistungen
 
 /** The calculator is the hero: the page opens on the first question (light limestone tone, water line). */
 export default async function BadBudgetPage() {
-  const [rules] = await Promise.all([getBudgetRules(), ladeZiele()]);
+  const rules = await getBudgetRules();
   const crumbs = [
     { name: "Home", href: "/" },
     { name: "Planungshilfen", href: "/leistungen/planungshilfen" },
