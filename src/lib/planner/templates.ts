@@ -122,7 +122,7 @@ export const templates: Template[] = [
         { id: "r2", name: "Schlafzimmer", type: "schlafen", points: rectRoom(5120, 0, 3600, 4200), height: 2500, floorMaterial: "eiche-hell", wallMaterial: "farbe-greige" },
         { id: "r3", name: "Küche", type: "kueche", points: rectRoom(0, 4320, 2600, 2600), height: 2500, floorMaterial: "fliese-sand-30", wallMaterial: "farbe-weiss" },
         { id: "r4", name: "Flur", type: "flur", points: rectRoom(2720, 4320, 3400, 2600), height: 2500, floorMaterial: "eiche-natur", wallMaterial: "farbe-weiss" },
-        { id: "r5", name: "Bad", type: "bad", points: rectRoom(6240, 4320, 2480, 2600), height: 2500, floorMaterial: "fliese-weiss-60", wallMaterial: "fliese-weiss-60" },
+        { id: "r5", name: "Bad", type: "bad", points: rectRoom(6240, 4320, 2480, 2600), height: 2500, floorMaterial: "fliese-anthrazit-60", wallMaterial: "fliese-sand-30" },
       ],
       openings: [
         { id: "o1", roomId: "r1", wall: 0, kind: "window", offset: 2500, width: 1800, height: 1400, sill: 800 },

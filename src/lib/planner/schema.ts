@@ -1,11 +1,12 @@
 import { z } from "zod";
+import { REMOVED_PRODUCTS } from "./offer";
 
 /**
  * Plan format (stored as JSON in Frappe "Planner Project", in localStorage and in share codes).
  * Units: millimetres, degrees. Y axis of the 2D plan = Z axis in 3D.
  * Every change to the shape bumps SCHEMA_VERSION and adds a migration below.
  */
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 const roomType = z.enum(["bad", "wc", "kueche", "wohnen", "schlafen", "flur", "kinder", "abstell", "balkon"]);
 const point = z.tuple([z.number().finite(), z.number().finite()]);
@@ -131,6 +132,8 @@ const migrations: Record<number, (p: Raw) => Raw> = {
   3: (p) => ({ ...p, schemaVersion: 4 }),
   // v5 added the opening direction of doors; without it a door opens as before
   4: (p) => ({ ...p, schemaVersion: 5 }),
+  // v6: the planner is for bathrooms and heating; furniture and kitchen units of older plans are taken out
+  5: (p) => ({ ...p, schemaVersion: 6, items: ((p.items as Raw[]) ?? []).filter((it) => !REMOVED_PRODUCTS.has(String(it.productSlug))) }),
 };
 
 /** Parses unknown JSON (storage, share code, Frappe) into a current plan, or returns null. */

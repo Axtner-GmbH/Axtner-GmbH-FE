@@ -14,7 +14,7 @@ import type { Room } from "@/lib/planner/schema";
 import { flattestCorner, longestWall, removeCorner, roomBox, setRoomPoints, shapePoints, SHAPES, splitWall, type ShapeId } from "@/lib/planner/shapes";
 import { sceneCapture, useFloorPlan, usePlanner } from "@/lib/planner/store";
 import { isBuilding, isStairs } from "@/lib/planner/floors";
-import { offered, offeredPackages } from "@/lib/planner/offer";
+import { isBathroom, mainRoom, offered, offeredPackages } from "@/lib/planner/offer";
 import { priceLabel } from "@/lib/planner/price";
 import { materialOf, tileNeeds, WASTE_NOTE } from "@/lib/planner/covering";
 import { DoorSwingPicker } from "./DoorSwingPicker";
@@ -85,14 +85,16 @@ export function SmallButton({ children, onClick, variant = "default", disabled }
 
 const isRect = (r: Room) => r.points.length === 4 && walls(r).every((w) => Math.abs(Math.sin(w.angle * 2)) < 1e-6);
 
-function RoomPicker() {
-  const plan = useFloorPlan();
+/** Room chips. With `bathrooms` only bathrooms and guest WCs: nothing else is furnished. */
+function RoomPicker({ bathrooms = false }: { bathrooms?: boolean }) {
+  const all = useFloorPlan().rooms;
+  const rooms = bathrooms ? all.filter((r) => isBathroom(r.type)) : all;
   const selection = usePlanner((s) => s.selection);
   const select = usePlanner((s) => s.select);
-  if (plan.rooms.length < 2) return null;
+  if (rooms.length < 2) return null;
   return (
     <div className="flex flex-wrap gap-2">
-      {plan.rooms.map((r) => (
+      {rooms.map((r) => (
         <button
           key={r.id}
           type="button"
@@ -112,7 +114,7 @@ function useCurrentRoom() {
   const selection = usePlanner((s) => s.selection);
   const viewRoom = usePlanner((s) => (s.view === "3d" ? s.viewRoom : null));
   const id = selection?.kind === "room" || selection?.kind === "wall" ? selection.id : viewRoom;
-  return plan.rooms.find((r) => r.id === id) ?? plan.rooms[0];
+  return plan.rooms.find((r) => r.id === id) ?? mainRoom(plan.rooms)!;
 }
 
 /* ───────── Step 1: Grundriss ───────── */
@@ -467,7 +469,9 @@ export function PanelEinrichten() {
     }
     return m;
   }, [catalog.products, q, onlyRoom, room]);
-  const packages = room ? offeredPackages(catalog.stylePackages, room.type) : [];
+  // only bathrooms are furnished: with another room selected the box still furnishes the bathroom
+  const bath = room && isBathroom(room.type) ? room : plan.rooms.find((r) => isBathroom(r.type));
+  const packages = bath ? offeredPackages(catalog.stylePackages, bath.type) : [];
 
   return (
     <>
@@ -541,13 +545,13 @@ export function PanelEinrichten() {
         </Section>
       )}
 
-      {room && packages.length > 0 && (
-        <Section title="Automatisch einrichten">
-          <RoomPicker />
+      {bath && packages.length > 0 && (
+        <Section title={plan.rooms.length > 1 ? `${bath.name || roomLabels[bath.type]} automatisch einrichten` : "Automatisch einrichten"}>
+          <RoomPicker bathrooms />
           <p className="text-xs text-schiefer">Wählen Sie einen Stil. Wir stellen passende Produkte an sinnvolle Stellen. Vorhandene Objekte im Raum werden ersetzt.</p>
           <div className="grid grid-cols-2 gap-2">
             {packages.map((p) => (
-              <SmallButton key={p.id} onClick={() => furnish(room.id, p.id)}>
+              <SmallButton key={p.id} onClick={() => furnish(bath.id, p.id)}>
                 {p.name}
               </SmallButton>
             ))}

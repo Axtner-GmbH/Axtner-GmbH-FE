@@ -9,6 +9,7 @@ import { useReducedMotion } from "@/lib/motion/hooks";
 import { planBounds, pointInPolygon, type Pt } from "@/lib/planner/geometry";
 import type { Plan } from "@/lib/planner/schema";
 import { bestShots } from "@/lib/planner/shapes";
+import { mainRoom } from "@/lib/planner/offer";
 import { usePlanner } from "@/lib/planner/store";
 import { barriers, EYE, eyeShot, walkStep } from "@/lib/planner/view";
 import { focusTarget, wakeScene, walkStick, type CameraMode } from "./shared";
@@ -66,7 +67,7 @@ export function CameraRig({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMo
       return;
     }
     const camera = get().camera;
-    const firstRoom = plan.rooms.find((r) => r.id === usePlanner.getState().viewRoom) ?? plan.rooms[0];
+    const firstRoom = plan.rooms.find((r) => r.id === usePlanner.getState().viewRoom) ?? mainRoom(plan.rooms)!;
     const aspect = get().size.width / Math.max(1, get().size.height);
     const fov = mode === "dollhouse" ? 38 : presenting ? 58 : fovFor(aspect);
     (camera as THREE.PerspectiveCamera).fov = fov;
@@ -200,7 +201,7 @@ export function CameraRig({ plan, mode, viewRoom }: { plan: Plan; mode: CameraMo
     // Presentation: slow travelling shots through every room, one after another
     if (presenting && mode === "orbit") {
       const SHOT = 7;
-      const room = plan.rooms.find((r) => r.id === viewRoom) ?? plan.rooms[0];
+      const room = plan.rooms.find((r) => r.id === viewRoom) ?? mainRoom(plan.rooms)!;
       if (!room) return;
       const shots = bestShots(plan, room, usePlanner.getState().productMap).slice(0, 2);
       tour.current += dt;

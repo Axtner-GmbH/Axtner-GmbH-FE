@@ -3,7 +3,7 @@ import { products, stylePackages } from "@/content/catalog";
 import { DOOR_SWINGS, doorLeaf, opensInto, swingOf, swingPatch } from "@/lib/planner/doors";
 import { autoFurnish } from "@/lib/planner/furnish";
 import { openingsOnWall, pointInPolygon, rectRoom, walls, type Pt } from "@/lib/planner/geometry";
-import { offered, offeredPackages } from "@/lib/planner/offer";
+import { mainRoom, offered, offeredPackages } from "@/lib/planner/offer";
 import { estimatePlan, estimateText, priceLabel, priceOf } from "@/lib/planner/price";
 import { itemsInFront, planIssues } from "@/lib/planner/rooms";
 import { parsePlan, SCHEMA_VERSION, type Plan } from "@/lib/planner/schema";
@@ -116,19 +116,28 @@ test.describe("Regeln", () => {
     expect(estimatePlan(single, catalog, map).complete).toBe(true);
   });
 
-  test("Angebot: keine Möbel und keine Küchen, alte Planungen kennen sie noch", () => {
+  test("Angebot: keine Möbel und keine Küchen, auch nicht in alten Planungen", () => {
     const list = products.filter(offered).map((p) => p.slug);
     const gone = ["bett-180", "bett-90", "kleiderschrank-200", "sofa-3", "esstisch-160", "stuhl", "teppich", "pendelleuchte", "kueche-unterschrank-60", "kueche-oberschrank-60"];
-    for (const slug of gone) {
-      expect(list, slug).not.toContain(slug);
-      expect(map.has(slug), slug).toBe(true);
-    }
+    for (const slug of gone.filter((g) => g !== "pendelleuchte")) expect(map.has(slug), slug).toBe(false);
+    for (const slug of gone) expect(list, slug).not.toContain(slug);
     for (const slug of ["regal", "pflanze", "deckenleuchte", "flachheizkoerper", "waschtisch-doppel-120"]) expect(list).toContain(slug);
     // every real product stays
     expect(products.filter((p) => !p.placeholder && !p.hidden && !offered(p))).toEqual([]);
     for (const slug of ["regal", "pflanze", "deckenleuchte"]) expect(priceLabel(map.get(slug))).toBe("Preis auf Anfrage");
     expect(priceLabel(map.get("flachheizkoerper"))).toContain("Beispielpreis");
     for (const type of ["wohnen", "schlafen", "kinder", "kueche", "flur"] as const) expect(offeredPackages(stylePackages, type)).toEqual([]);
+    expect(stylePackages.every((s) => s.roomType === "bad" || s.roomType === "wc")).toBe(true);
+    // a flat saved before: the furniture goes, the bathroom and the rooms stay
+    const flat = templates.find((t) => t.mode === "wohnung")!.build("alt");
+    const old = { ...flat, schemaVersion: 5, items: [...flat.items, { id: "x1", productSlug: "sofa-3", variant: "anthrazit", x: 480, y: 2100, rotation: -90 }, { id: "x2", productSlug: "kueche-unterschrank-60", variant: "weiss", x: 305, y: 4625, rotation: 0 }] };
+    const opened = parsePlan(old)!;
+    expect(opened.schemaVersion).toBe(SCHEMA_VERSION);
+    expect(opened.rooms).toHaveLength(flat.rooms.length);
+    expect(opened.items.map((i) => i.id)).toEqual(flat.items.map((i) => i.id));
+    // 3D and the panels start in the bathroom
+    expect(mainRoom(flat.rooms)?.type).toBe("bad");
+    expect(autoFurnish(flat, flat.rooms.find((r) => r.type === "wohnen")!, stylePackages[0], map, () => "n")).toEqual([]);
     expect(offeredPackages(stylePackages, "bad").length).toBeGreaterThan(2);
     for (const t of templates) for (const i of t.build("x").items) expect(offered(map.get(i.productSlug)!), i.productSlug).toBe(true);
   });

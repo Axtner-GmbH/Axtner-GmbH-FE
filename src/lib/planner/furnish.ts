@@ -1,6 +1,7 @@
 import type { PlacementRule, Product, Style, StylePackage } from "@/lib/data/types";
 import { isBuilding } from "./floors";
 import { inwardNormal, openingsOnWall, pointInPolygon, polygonArea, walls, type Pt, type Wall } from "./geometry";
+import { isBathroom } from "./offer";
 import type { Plan, PlanItem, Room } from "./schema";
 import { band, blocksWalking, closedStretches, doorZones, footprint, frontZone, insideRoom, overlap, standingPoint, takesSpace, spaceInFront, walkable } from "./space";
 
@@ -293,26 +294,6 @@ function middle(s: Space): { at: Pt; rotation: number } {
   return { at: [Math.round(at[0]), Math.round(at[1])], rotation: Math.round(rotationFacing(inwardNormal(s.room, long))) };
 }
 
-/** Free-standing pieces (tables, rugs) around the middle of the room, in both directions. */
-function floorSpots(s: Space, piece: Piece, placed: Placed[], ring: number, focus?: Pt): Placed[] {
-  const pts = s.room.points as Pt[];
-  const { at, rotation } = middle(s);
-  const c0 = focus ?? at;
-  const out: Placed[] = [];
-  const { p } = piece;
-  for (let x = Math.min(...pts.map((q) => q[0])); x <= Math.max(...pts.map((q) => q[0])); x += 150)
-    for (let y = Math.min(...pts.map((q) => q[1])); y <= Math.max(...pts.map((q) => q[1])); y += 150)
-      for (const r of [rotation, rotation + 90]) {
-        const spot = { x: Math.round(x), y: Math.round(y), rotation: ((r % 360) + 360) % 360 };
-        const grown = footprint(spot, { width: p.width + ring * 2, depth: p.depth + ring * 2 });
-        if (!insideRoom(ring ? grown : footprint(spot, p), s.room)) continue;
-        if (ring && placed.some((o) => blocksWalking(o.piece.p) && overlap(grown, o.box, 10))) continue;
-        const c = s.fit({ ...piece, p: { ...p, clearance: undefined } }, spot, placed);
-        if (c) out.push({ ...c, piece });
-      }
-  return out.sort((a, b) => dist(center(a.box), c0) - dist(center(b.box), c0));
-}
-
 /* ───────── rooms ───────── */
 
 function furnishBath(s: Space, pkg: StylePackage, catalog: Map<string, Product>): Placed[] {
@@ -354,104 +335,8 @@ function furnishBath(s: Space, pkg: StylePackage, catalog: Map<string, Product>)
   return placed;
 }
 
-/** Base units side by side on the best wall, wall units above them where no window is in the way. */
-function kitchenRun(s: Space, placed: Placed[], base: Piece, upper: Piece | undefined, wanted: number) {
-  const { p } = base;
-  let best: Placed[] = [];
-  for (const w of s.ws)
-    for (const from of [5, w.length - 5]) {
-      const run: Placed[] = [];
-      const dir = from === 5 ? 1 : -1;
-      for (let i = 0; i < Math.max(wanted, s.area >= 9 ? 4 : 3); i++) {
-        const along = from + dir * (p.width * (i + 0.5));
-        const [lo, hi] = band(p);
-        if (along < p.width / 2 || along > w.length - p.width / 2) break;
-        if (closedStretches(s.plan, s.room, w, lo, hi).some(([a, b]) => along + p.width / 2 > a && along - p.width / 2 < b)) break;
-        const c = s.fit(base, placeOnWall(s.room, w, along, p.depth), [...placed, ...run], { wall: w.index, along });
-        if (!c) break;
-        run.push(c);
-      }
-      if (run.length > best.length && comfort(s, [...placed, ...run]) !== null) best = run;
-    }
-  placed.push(...best);
-  if (!upper) return;
-  for (const b of best) {
-    const w = s.ws[b.wall!];
-    const [lo, hi] = band(upper.p);
-    const half = upper.p.width / 2;
-    if (closedStretches(s.plan, s.room, w, lo, hi).some(([a, c]) => b.along! + half > a && b.along! - half < c)) continue;
-    const c = s.fit(upper, placeOnWall(s.room, w, b.along!, upper.p.depth), placed, { wall: w.index, along: b.along });
-    if (c) placed.push(c);
-  }
-}
-
-function furnishOther(s: Space, pkg: StylePackage, catalog: Map<string, Product>): Placed[] {
-  const placed: Placed[] = [];
-  const pieces = pkg.items.flatMap((e): Piece[] => (catalog.has(e.productSlug) ? [{ p: catalog.get(e.productSlug)!, variant: e.variant, rule: e.rule }] : []));
-  const bases = pieces.filter((e) => e.p.shape === "kitchen-base");
-  if (bases.length)
-    kitchenRun(
-      s,
-      placed,
-      bases[0],
-      pieces.find((e) => e.p.shape === "kitchen-wall"),
-      bases.length,
-    );
-  const rest = pieces.filter((e) => !e.p.shape.startsWith("kitchen"));
-  // large pieces first, rugs and lamps last
-  const order = (e: Piece) => (e.p.mount === "ceiling" ? 9 : e.p.shape === "rug" ? 8 : e.p.mount === "wall" ? 6 : -(e.p.width * e.p.depth) / 1e7);
-  for (const piece of [...rest].sort((a, b) => order(a) - order(b))) {
-    const { p } = piece;
-    const seat = placed.find((c) => c.piece.p.shape === "sofa" || c.piece.p.shape === "bed");
-    if (p.mount === "ceiling") {
-      const m = middle(s);
-      const table = placed.find((c) => c.piece.p.shape === "table");
-      const at = table && p.shape === "lamp-pendant" ? center(table.box) : m.at;
-      placed.push({ piece, spot: { x: Math.round(at[0]), y: Math.round(at[1]), rotation: m.rotation }, box: [], front: null });
-    } else if (p.shape === "rug") {
-      const focus = seat && standingPoint(seat.spot, seat.piece.p);
-      const spot = floorSpots(s, piece, placed, 0, focus).find((c) => !s.doors.some((d) => overlap(c.box, d.zone, 20)) && !placed.some((o) => ["table", "chair", "cabinet"].includes(o.piece.p.shape) && overlap(c.box, o.box, 20)));
-      if (spot) placed.push(spot);
-    } else if (p.shape === "table") {
-      // at the window, and clear of the sofa and the rug in front of it
-      const ring = 650;
-      const bright = s.ws.flatMap((w) => openingsOnWall(s.plan, s.room, w).flatMap((o): Pt[] => (o.kind === "window" ? [[w.a[0] + Math.cos(w.angle) * o.offset, w.a[1] + Math.sin(w.angle) * o.offset]] : [])))[0];
-      const sofa = placed.find((c) => c.piece.p.shape === "sofa");
-      const from = (c: Placed) => (sofa ? -dist(center(sofa.box), center(c.box)) : 0) + (bright ? dist(bright, center(c.box)) * 0.6 : 0) + dist(middle(s).at, center(c.box)) * 0.2;
-      const ranked = floorSpots(s, piece, placed, ring)
-        .map((c) => ({ c, r: from(c) }))
-        .sort((a, b) => a.r - b.r);
-      const spot = ranked.slice(0, 20).find(({ c }) => comfort(s, [...placed, c]) !== null)?.c;
-      if (!spot) continue;
-      placed.push(spot);
-      const chair = catalog.get("stuhl");
-      if (!chair) continue;
-      const a = (spot.spot.rotation * Math.PI) / 180;
-      for (const side of [1, -1])
-        for (const x of p.width >= 1400 ? [-380, 380] : [0]) {
-          const y = side * (p.depth / 2 + chair.depth / 2 + 20);
-          const c = s.fit(
-            { p: chair, rule: "any-wall" },
-            { x: Math.round(spot.spot.x + x * Math.cos(a) - y * Math.sin(a)), y: Math.round(spot.spot.y + x * Math.sin(a) + y * Math.cos(a)), rotation: (spot.spot.rotation + (side > 0 ? 180 : 0)) % 360 },
-            placed,
-          );
-          if (c) placed.push(c);
-        }
-    } else {
-      const long = piece.rule === "longest-wall";
-      const corner = p.shape === "cabinet" || p.shape === "plant";
-      addOne(s, placed, piece, wallSpots(s, piece, placed), (c) => {
-        const w = s.ws[c.wall!];
-        const off = Math.abs(c.along! - w.length / 2) / 1000;
-        return (long ? w.length / 1500 : 0) + (corner ? off : -off) - (s.hasWindow(w) && p.height > 900 ? 0.5 : 0) + Math.min(...s.doors.map((d) => dist(d.step, center(c.box))), 4000) / 2500;
-      });
-    }
-  }
-  return placed;
-}
-
 /**
- * Auto-furnishing with a style package. Bathrooms get what their size allows: bathtub and shower together and a double
+ * Auto-furnishing with a style package, for bathrooms and guest WCs only. Bathrooms get what their size allows: bathtub and shower together and a double
  * washbasin in large rooms, shower, washbasin and WC in small ones. Nothing overlaps, every door opens, and every
  * fixture can be reached and used.
  */
@@ -461,7 +346,7 @@ export function autoFurnish(plan: Plan, room: Room, pkg: StylePackage, catalog: 
     return p ? [{ piece: { p, rule: "any-wall" }, spot: { x: it.x, y: it.y, rotation: it.rotation }, box: footprint(it, p), front: null }] : [];
   });
   const space = new Space(plan, room, fixed);
-  const placed = room.type === "bad" || room.type === "wc" ? furnishBath(space, pkg, catalog) : furnishOther(space, pkg, catalog);
+  const placed = isBathroom(room.type) ? furnishBath(space, pkg, catalog) : [];
   return placed.map(({ piece, spot }) => ({ id: newId(), productSlug: piece.p.slug, variant: piece.variant ?? piece.p.variants[0]?.id, ...spot }));
 }
 

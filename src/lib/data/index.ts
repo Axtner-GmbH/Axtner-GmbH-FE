@@ -3,6 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import * as frappe from "./adapters/frappe";
 import * as mock from "./adapters/mock";
 import { isFixedPath } from "@/lib/fixed-pages";
+import { isBathroom, REMOVED_PRODUCTS } from "@/lib/planner/offer";
 import type { ProductFilters } from "./types";
 
 /**
@@ -83,7 +84,7 @@ export async function getProduct(slug: string) {
   "use cache";
   cacheTag("products", `product:${slug}`);
   cacheLife("hours");
-  return load("getProduct", slug);
+  return REMOVED_PRODUCTS.has(slug) ? null : load("getProduct", slug);
 }
 
 /** Planner catalogue payload (products + materials + style packages). */
@@ -91,7 +92,9 @@ export async function getPlannerCatalog() {
   "use cache";
   cacheTag("products", "planner");
   cacheLife("minutes"); // a tile added in Frappe shows up within minutes, also without the webhook
-  return load("getPlannerCatalog");
+  const c = await load("getPlannerCatalog");
+  // furniture that Frappe may still list
+  return { ...c, products: c.products.filter((p) => !REMOVED_PRODUCTS.has(p.slug)), stylePackages: c.stylePackages.filter((s) => isBathroom(s.roomType)) };
 }
 
 /* ───────── Ratgeber (the Förderung articles among them are fixed content) ───────── */

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { RealMirrors } from "@/components/three/PlanarMirror";
 import { planBounds } from "@/lib/planner/geometry";
+import { mainRoom } from "@/lib/planner/offer";
 import { useFloorPlan, usePlanner } from "@/lib/planner/store";
 import { ItemKeys, Items } from "./scene/Items";
 import { Light } from "./scene/Light";
@@ -47,7 +48,7 @@ export default function Scene3D() {
   const cz = (b.minY + b.maxY) / 2000;
   const center = useMemo<[number, number]>(() => [cx, cz], [cx, cz]);
   const span = Math.max(b.maxX - b.minX, b.maxY - b.minY) / 1000;
-  const room = plan.rooms.find((r) => r.id === viewId) ?? plan.rooms[0];
+  const room = plan.rooms.find((r) => r.id === viewId) ?? mainRoom(plan.rooms)!;
   const mirrors = useMemo(() => (strong ? { resolution: 1024, wrap: withWholeRoom } : null), [strong]);
 
   // picking a room (list, floor, wall) at eye level takes you there

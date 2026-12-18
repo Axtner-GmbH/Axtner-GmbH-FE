@@ -7,6 +7,7 @@ import { decalName, fitDecal, suggestDecal } from "./decals";
 import { FLOOR_NAMES, floorView, isBuilding, MAX_FLOORS, mergeFloor, STAIRS, WELLS } from "./floors";
 import { autoFurnish } from "./furnish";
 import { pointInPolygon, roomAt, snap, type Pt } from "./geometry";
+import { mainRoom } from "./offer";
 import { placeNewRoom, resizeRoom } from "./rooms";
 import { findFreeSpot, keepDecals, placeItem } from "./shapes";
 import { MAX_IMAGES, type Decal, type Opening, type Plan, type PlanItem, type Room } from "./schema";
@@ -247,12 +248,12 @@ export const usePlanner = create<State & Actions>()((set, get) => ({
       // dropped at a point: wall products still snap to the nearest wall
       spot = placeItem(plan, product, snap(at[0], 10), snap(at[1], 10), 0);
     } else {
-      // from the catalogue: the selected room (or the room of the selected item), else the first room; a free spot, never on top of another item
+      // from the catalogue: the selected room (or the room of the selected item), else the bathroom; a free spot, never on top of another item
       const selItem = selection?.kind === "item" ? plan.items.find((i) => i.id === selection.id) : undefined;
       const room =
         (selection && (selection.kind === "room" || selection.kind === "wall") && plan.rooms.find((r) => r.id === selection.id)) ||
         (selItem && plan.rooms.find((r) => pointInPolygon([selItem.x, selItem.y], r.points as Pt[]))) ||
-        plan.rooms[0];
+        mainRoom(plan.rooms);
       spot = room ? findFreeSpot(plan, room, product, productMap) : { x: 1000, y: 1000, rotation: 0 };
     }
     const id = newId();

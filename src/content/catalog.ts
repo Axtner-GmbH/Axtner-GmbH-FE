@@ -44,19 +44,10 @@ const seeds: Seed[] = [
   { key: "flachheizkoerper", name: "Flachheizkörper 100 × 60", category: "heizkoerper", roomTypes: ["wohnen", "schlafen", "kinder", "kueche", "flur"], styles: ["modern", "klassisch"], price: 380, description: "Flachheizkörper mit glatter Front.", width: 1000, depth: 100, height: 600, mount: "wall", elevation: 150, shape: "radiator", variants: [white] },
   { key: "hochschrank-bad", name: "Hochschrank Bad 40", category: "accessoire", roomTypes: ["bad"], styles: ["modern", "natuerlich", "klassisch"], price: 520, description: "Schmaler Hochschrank für Handtücher und Pflegeprodukte.", width: 400, depth: 350, height: 1700, mount: "floor", shape: "cabinet", variants: [white, oak, sage] },
   // Möbel
-  { key: "bett-180", name: "Doppelbett 180 × 200", category: "moebel", roomTypes: ["schlafen"], styles: ["modern", "natuerlich"], price: 1290, description: "Polsterbett mit Kopfteil.", width: 1800, depth: 2100, height: 1000, mount: "floor", shape: "bed", variants: [sand, anthracite], clearance: 600 },
-  { key: "bett-90", name: "Einzelbett 90 × 200", category: "moebel", roomTypes: ["kinder", "schlafen"], styles: ["modern", "natuerlich", "abwechslungsreich"], price: 590, description: "Einzelbett aus Massivholz.", width: 900, depth: 2050, height: 800, mount: "floor", shape: "bed", variants: [oak, white], clearance: 600 },
-  { key: "kleiderschrank-200", name: "Kleiderschrank 200", category: "moebel", roomTypes: ["schlafen", "kinder", "flur"], styles: ["modern", "klassisch"], price: 990, description: "Kleiderschrank mit Schiebetüren.", width: 2000, depth: 600, height: 2200, mount: "floor", shape: "cabinet", variants: [white, oak], clearance: 800 },
-  { key: "sofa-3", name: "Sofa 3-Sitzer", category: "moebel", roomTypes: ["wohnen"], styles: ["modern", "natuerlich", "abwechslungsreich"], price: 1490, description: "Bequemes 3-Sitzer-Sofa mit Stoffbezug.", width: 2200, depth: 950, height: 850, mount: "floor", shape: "sofa", variants: [sand, sage, anthracite], clearance: 600 },
-  { key: "esstisch-160", name: "Esstisch 160", category: "moebel", roomTypes: ["wohnen", "kueche"], styles: ["natuerlich", "modern", "klassisch"], price: 890, description: "Massivholztisch für sechs Personen.", width: 1600, depth: 900, height: 750, mount: "floor", shape: "table", variants: [oak, anthracite], clearance: 800 },
-  { key: "stuhl", name: "Stuhl", category: "moebel", roomTypes: ["wohnen", "kueche"], styles: ["natuerlich", "modern"], price: 160, description: "Stuhl mit Holzgestell.", width: 460, depth: 520, height: 820, mount: "floor", shape: "chair", variants: [oak, black] },
   { key: "regal", name: "Wandregal 120", category: "moebel", roomTypes: ["wohnen", "kinder", "flur", "bad"], styles: ["natuerlich", "abwechslungsreich"], price: 190, description: "Schlankes Wandregal.", width: 1200, depth: 250, height: 300, mount: "wall", elevation: 1200, shape: "shelf", variants: [oak, white] },
-  { key: "teppich", name: "Teppich 200 × 300", category: "moebel", roomTypes: ["wohnen", "schlafen", "kinder"], styles: ["natuerlich", "abwechslungsreich"], price: 340, description: "Flachgewebter Teppich.", width: 2000, depth: 3000, height: 10, mount: "floor", shape: "rug", variants: [sand, sage] },
   { key: "pflanze", name: "Zimmerpflanze groß", category: "deko", roomTypes: ["wohnen", "bad", "flur", "schlafen"], styles: ["natuerlich", "abwechslungsreich"], price: 89, description: "Große Zimmerpflanze im Keramiktopf.", width: 500, depth: 500, height: 1500, mount: "floor", shape: "plant", variants: [white] },
   { key: "bild-90", name: "Wandbild 90 × 60", category: "deko", roomTypes: ["wohnen", "schlafen", "flur", "bad"], styles: ["modern", "abwechslungsreich"], price: 120, description: "Kunstdruck im schlanken Rahmen.", width: 900, depth: 30, height: 600, mount: "wall", elevation: 1300, shape: "picture", variants: [black, oak] },
   // Küche
-  { key: "kueche-unterschrank-60", name: "Küchen-Unterschrank 60", category: "kueche", roomTypes: ["kueche"], styles: ["modern", "klassisch", "natuerlich"], price: 420, description: "Unterschrank mit Arbeitsplatte und Auszügen.", width: 600, depth: 600, height: 900, mount: "floor", shape: "kitchen-base", variants: [white, anthracite, oak] },
-  { key: "kueche-oberschrank-60", name: "Küchen-Oberschrank 60", category: "kueche", roomTypes: ["kueche"], styles: ["modern", "klassisch", "natuerlich"], price: 280, description: "Oberschrank mit Klappe.", width: 600, depth: 350, height: 700, mount: "wall", elevation: 1450, shape: "kitchen-wall", variants: [white, anthracite, oak] },
   // Licht
   { key: "deckenleuchte", name: "Deckenleuchte rund", category: "licht", roomTypes: ["bad", "wohnen", "schlafen", "kinder", "flur", "kueche", "wc"], styles: ["modern", "klassisch"], price: 149, description: "LED-Deckenleuchte, dimmbar.", width: 400, depth: 400, height: 80, mount: "ceiling", shape: "lamp-ceiling", variants: [white], light: { lumen: 2400, kelvin: 3000 } },
   { key: "pendelleuchte", name: "Pendelleuchte", category: "licht", roomTypes: ["wohnen", "kueche", "schlafen"], styles: ["natuerlich", "abwechslungsreich"], price: 229, description: "Pendelleuchte mit Stoffschirm.", width: 450, depth: 450, height: 600, mount: "ceiling", shape: "lamp-pendant", variants: [sand, black], light: { lumen: 1600, kelvin: 2700 } },
@@ -144,45 +135,6 @@ export const stylePackages: StylePackage[] = [
       { productSlug: "wcs-geberit-one", rule: "any-wall" },
       { productSlug: "bild-90", rule: "any-wall" },
       { productSlug: "pendelleuchte", rule: "centered", variant: "schwarz" },
-    ],
-  },
-  {
-    id: "wohnen-modern", name: "Modern", style: "modern", roomType: "wohnen", floorMaterial: "eiche-natur", wallMaterial: "farbe-weiss",
-    items: [
-      { productSlug: "sofa-3", rule: "longest-wall", variant: "anthrazit" },
-      { productSlug: "teppich", rule: "centered" },
-      { productSlug: "esstisch-160", rule: "next-to-window" },
-      { productSlug: "regal", rule: "any-wall" },
-      { productSlug: "pendelleuchte", rule: "centered" },
-    ],
-  },
-  {
-    id: "schlafen-natuerlich", name: "Natürlich", style: "natuerlich", roomType: "schlafen", floorMaterial: "eiche-hell", wallMaterial: "farbe-greige",
-    items: [
-      { productSlug: "bett-180", rule: "longest-wall", variant: "sand" },
-      { productSlug: "kleiderschrank-200", rule: "any-wall", variant: "eiche" },
-      { productSlug: "pflanze", rule: "corner" },
-      { productSlug: "deckenleuchte", rule: "centered" },
-    ],
-  },
-  {
-    id: "kinder-abwechslungsreich", name: "Abwechslungsreich", style: "abwechslungsreich", roomType: "kinder", floorMaterial: "eiche-hell", wallMaterial: "farbe-salbei",
-    items: [
-      { productSlug: "bett-90", rule: "longest-wall" },
-      { productSlug: "regal", rule: "any-wall" },
-      { productSlug: "teppich", rule: "centered", variant: "salbei" },
-      { productSlug: "deckenleuchte", rule: "centered" },
-    ],
-  },
-  {
-    id: "kueche-modern", name: "Modern", style: "modern", roomType: "kueche", floorMaterial: "fliese-anthrazit-60", wallMaterial: "farbe-weiss",
-    items: [
-      { productSlug: "kueche-unterschrank-60", rule: "longest-wall" },
-      { productSlug: "kueche-unterschrank-60", rule: "longest-wall" },
-      { productSlug: "kueche-unterschrank-60", rule: "longest-wall" },
-      { productSlug: "kueche-oberschrank-60", rule: "longest-wall" },
-      { productSlug: "esstisch-160", rule: "centered" },
-      { productSlug: "einbauspot", rule: "centered" },
     ],
   },
 ];

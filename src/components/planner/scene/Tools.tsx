@@ -7,7 +7,7 @@ import { walls } from "@/lib/planner/geometry";
 import { fitOpening, wallMaterialOf } from "@/lib/planner/rooms";
 import { useFloorPlan, usePlanner } from "@/lib/planner/store";
 import { materialOf } from "@/lib/planner/covering";
-import { offered } from "@/lib/planner/offer";
+import { mainRoom, offered } from "@/lib/planner/offer";
 import { DoorSwingPicker } from "../DoorSwingPicker";
 import { coveringsFor, LayingOptions, Swatches } from "../CoveringPicker";
 import { decalName, motifOf } from "@/lib/planner/decals";
@@ -73,7 +73,7 @@ function ViewBar() {
   const level = usePlanner((s) => s.level);
   const { setCamera, commit, setPresenting, setViewRoom, setLevel } = usePlanner.getState();
   const evening = plan.lighting === "abend";
-  const here = plan.rooms.find((r) => r.id === viewRoom) ?? plan.rooms[0];
+  const here = plan.rooms.find((r) => r.id === viewRoom) ?? mainRoom(plan.rooms)!;
   return (
     <div className="pointer-events-none absolute left-2 top-2 z-10 flex max-w-[calc(100%-4.5rem)] flex-wrap gap-2 *:pointer-events-auto lg:left-3 lg:top-3 lg:max-w-[calc(100%-12rem)]">
       <div className="flex rounded-card bg-paper shadow-lg lg:p-1" role="group" aria-label="Ansicht wählen">
@@ -128,7 +128,7 @@ function ViewBar() {
       {camera === "orbit" && plan.rooms.length > 1 && (
         <label className="flex rounded-card bg-paper shadow-lg lg:p-1">
           <span className="sr-only">Raum ansehen</span>
-          <select className="h-11 rounded-lg bg-transparent px-2 text-sm font-bold" value={viewRoom ?? plan.rooms[0].id} onChange={(e) => setViewRoom(e.target.value)}>
+          <select className="h-11 rounded-lg bg-transparent px-2 text-sm font-bold" value={viewRoom ?? mainRoom(plan.rooms)!.id} onChange={(e) => setViewRoom(e.target.value)}>
             {plan.rooms.map((r) => (
               <option key={r.id} value={r.id}>
                 {r.name || roomLabels[r.type]}
@@ -402,7 +402,7 @@ function Presentation() {
   const plan = useFloorPlan();
   const viewRoom = usePlanner((s) => s.viewRoom);
   const setPresenting = usePlanner((s) => s.setPresenting);
-  const room = plan.rooms.find((r) => r.id === viewRoom) ?? plan.rooms[0];
+  const room = plan.rooms.find((r) => r.id === viewRoom) ?? mainRoom(plan.rooms)!;
   useEffect(() => {
     const root = document.querySelector<HTMLElement>("[data-planner-stage]");
     void root?.requestFullscreen?.().catch(() => {});
