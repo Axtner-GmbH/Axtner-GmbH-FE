@@ -284,6 +284,8 @@ export type Product = {
   light?: { lumen: number; kelvin: number };
   placeholder: boolean;
   glb?: string;
+  /** Day of the last change in Frappe (YYYY-MM-DD), for the sitemap */
+  updatedOn?: string;
   /** Product photo (cut-out on white), shown in the catalogue, planner and product page */
   image?: { src: string; alt: string };
   /** Further photos (file name + _2, _3 …) */

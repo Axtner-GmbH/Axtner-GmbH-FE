@@ -164,6 +164,8 @@ function toProduct(p: Doc): Product {
     manufacturerDims: str(p.manufacturer_dims),
     manufacturerNumber: str(p.manufacturer_number),
     hasProductData: bool(p.has_product_data) || undefined,
+    // missing until the server sends it
+    updatedOn: str(p.modified)?.slice(0, 10),
   }) as Product;
 }
 

@@ -68,7 +68,7 @@ function codeInAddress() {
 /** Once read, the parameters go: a reload must not start the plan from the link again. */
 const cleanAddress = () => window.history.replaceState(window.history.state, "", window.location.pathname);
 
-export function Planner({ catalog, phone }: { catalog: Catalog; phone: string }) {
+export function Planner({ catalog, phone, info }: { catalog: Catalog; phone: string; /** server-rendered text under the start screen */ info?: ReactNode }) {
   const plan = usePlanner((s) => s.plan);
   const step = usePlanner((s) => s.step);
   const view = usePlanner((s) => s.view);
@@ -199,7 +199,7 @@ export function Planner({ catalog, phone }: { catalog: Catalog; phone: string })
   if (!plan)
     return (
       <>
-        <StartScreen products={catalog.products} last={saved.last} before={saved.before} notice={notice} />
+        <StartScreen products={catalog.products} last={saved.last} before={saved.before} notice={notice} info={info} />
         {asking && saved.last && (
           <ChoiceDialog
             choices={asking}

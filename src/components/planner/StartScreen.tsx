@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useState, useTransition, type ReactNode } from "react";
+import { Breadcrumbs } from "@/components/layout/Chrome";
 import { Logo } from "@/components/layout/Logo";
+import { planerCrumbs } from "@/content/planer";
 import { loadPlan } from "@/app/actions/plan";
 import { floorView } from "@/lib/planner/floors";
 import { rectRoom } from "@/lib/planner/geometry";
@@ -17,7 +19,7 @@ import { PlannerLegal } from "./PlannerLegal";
 import { PlanPreview } from "./PlanPreview";
 
 /** Start: new bathroom / apartment, templates, floor-plan wizard, load by code, resume the last plans. */
-export function StartScreen({ last, before, notice, products }: { last: Plan | null; before: Plan | null; notice: string | null; products: Product[] }) {
+export function StartScreen({ last, before, notice, products, info }: { last: Plan | null; before: Plan | null; notice: string | null; products: Product[]; info?: ReactNode }) {
   const map = useMemo(() => new Map(products.map((p) => [p.slug, p])), [products]);
   const previews = useMemo(() => templates.map((t) => t.build(t.id)), []);
   const load = usePlanner((s) => s.load);
@@ -62,7 +64,8 @@ export function StartScreen({ last, before, notice, products }: { last: Plan | n
       </div>
     </header>
     <main className="mx-auto max-w-6xl px-5 py-10 lg:py-14">
-      <h1 data-hero-settle className="text-display font-bold">3D-Badplaner</h1>
+      <Breadcrumbs items={planerCrumbs} />
+      <h1 data-hero-settle className="mt-4 text-display font-bold">3D-Badplaner</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink-700">Bad zeichnen, Türen und Fenster setzen, einrichten und in 3D ansehen: kostenlos und ohne Anmeldung. Ihre Planung wird in diesem Browser gespeichert. Sie können sie uns am Ende direkt senden.</p>
 
       {notice && (
@@ -170,6 +173,7 @@ export function StartScreen({ last, before, notice, products }: { last: Plan | n
       <p role="alert" className="mt-4 text-sm font-semibold text-signal empty:hidden">
         {msg}
       </p>
+      {info}
       <PlannerLegal className="mt-12" />
     </main>
     </>

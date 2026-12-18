@@ -12,7 +12,7 @@ import { ModernisierungHero } from "@/components/hero/ModernisierungHero";
 import { BarrierefreiHero } from "@/components/hero/BarrierefreiHero";
 import { InspirationHero } from "@/components/hero/InspirationHero";
 import { heroWoerter } from "@/content/hero-woerter";
-import { breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbLd, pageMetadata, serviceLd } from "@/lib/seo";
 import { breadcrumbsFor } from "@/lib/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { vtName } from "@/lib/utils";
@@ -102,6 +102,7 @@ export async function ServicePageView({ slug }: { slug: string }) {
     hours: settings.openingHours,
   };
   const t = trade(slug);
+  const ld = [breadcrumbLd(crumbs), serviceLd(page, settings)];
   // background right above the first block: the answer box (per trade) or the hero
   const above = page.answer ? (t === "heizung" ? "ink" : "keramik") : "kalk";
   // subpages with a hero of their own (one idea per topic); overviews keep the word hero
@@ -129,7 +130,7 @@ export async function ServicePageView({ slug }: { slug: string }) {
   if (unique)
     return (
       <>
-        <JsonLd data={breadcrumbLd(crumbs)} />
+        <JsonLd data={ld} />
         {unique}
         {page.answer && <Kurzantwort variant={trade(slug)} answer={page.answer} blocks={blocks} id={base.id} />}
         <Blocks blocks={blocks} end={1} prev={above} trade={t} />
@@ -140,7 +141,7 @@ export async function ServicePageView({ slug }: { slug: string }) {
     );
   return (
     <>
-      <JsonLd data={breadcrumbLd(crumbs)} />
+      <JsonLd data={ld} />
       {wort ? (
         // service pages: the word hero in the homepage style (HOMEPAGE-STIL, content/hero-woerter.ts)
         <WortHero

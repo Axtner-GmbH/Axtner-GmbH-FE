@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { FaqItem, JobOpening, NewsArticle, Product, SiteSettings } from "@/lib/data/types";
+import type { FaqItem, JobOpening, NewsArticle, Product, ServicePage, SiteSettings } from "@/lib/data/types";
 import { absoluteUrl } from "@/lib/utils";
 
 /**
@@ -27,18 +27,23 @@ export function pageMetadata({
     description,
     alternates: { canonical: path },
     robots: noindex ? { index: false, follow: true } : { index: true, follow: true },
-    openGraph: { title, description, url: path, type, images: [{ url: ogImage, width: 1200, height: 630, alt: title }] },
+    // a page's openGraph replaces the one of the root layout as a whole: locale and site name are repeated here
+    openGraph: { title, description, url: path, type, locale: "de_DE", siteName: "Axtner GmbH, Heizung & Bad", images: [{ url: ogImage, width: 1200, height: 630, alt: title }] },
     twitter: { card: "summary_large_image", title, description, images: [ogImage] },
   };
 }
 
 /* ───────── JSON-LD builders ───────── */
 
+/** Where Axtner works on site (the real service area; also on the service pages). */
+const SERVICE_AREA = ["Bad Wörishofen", "Unterallgäu", "Kaufbeuren", "Memmingen", "Mindelheim"];
+const BUSINESS_ID = absoluteUrl("/#business");
+
 export function localBusinessLd(s: SiteSettings) {
   return {
     "@context": "https://schema.org",
     "@type": ["HVACBusiness", "Plumber"],
-    "@id": absoluteUrl("/#business"),
+    "@id": BUSINESS_ID,
     name: s.companyName,
     url: absoluteUrl("/"),
     telephone: s.phone,
@@ -59,8 +64,42 @@ export function localBusinessLd(s: SiteSettings) {
     openingHoursSpecification: s.openingHours
       .filter((o) => o.opens)
       .map((o) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: o.dayOfWeek, opens: o.opens, closes: o.closes })),
-    areaServed: ["Bad Wörishofen", "Unterallgäu", "Kaufbeuren", "Memmingen", "Mindelheim"],
+    areaServed: SERVICE_AREA,
     sameAs: [s.socials.instagram].filter(Boolean),
+  };
+}
+
+/** One service page = one Service, offered by the business on the homepage, in the real service area only. */
+export function serviceLd(page: ServicePage, s: SiteSettings) {
+  const name = page.navLabel || page.hero.heading;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    serviceType: name,
+    description: page.description,
+    url: absoluteUrl(`/${page.slug}`),
+    ...(page.hero.image ? { image: absoluteUrl(page.hero.image.src) } : {}),
+    provider: { "@type": ["HVACBusiness", "Plumber"], "@id": BUSINESS_ID, name: s.companyName, url: absoluteUrl("/") },
+    areaServed: SERVICE_AREA.map((n) => ({ "@type": "AdministrativeArea", name: n })),
+  };
+}
+
+/** A free tool that runs in the browser: the calculators and the 3D planner. */
+export function webAppLd({ name, description, path, category = "UtilitiesApplication" }: { name: string; description: string; path: string; category?: string }, s: SiteSettings) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name,
+    description,
+    url: absoluteUrl(path),
+    inLanguage: "de-DE",
+    applicationCategory: category,
+    operatingSystem: "Alle (im Webbrowser)",
+    browserRequirements: "Erfordert JavaScript",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+    provider: { "@type": "Organization", name: s.companyName, url: absoluteUrl("/") },
   };
 }
 

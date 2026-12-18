@@ -4,10 +4,9 @@ import { getSettings } from "@/lib/data";
 import { bereinigeFaq } from "@/components/content/bereinigen";
 import { ladeZiele } from "@/components/content/ziele";
 import { getRechnerParameter, RECHNER_STAND } from "@/lib/data/rechner";
-import { breadcrumbLd } from "@/lib/seo";
+import { breadcrumbLd, webAppLd } from "@/lib/seo";
 import { rechnerBySlug, type RechnerSlug } from "@/lib/rechner/katalog";
 import { fmtNumber } from "@/lib/rechner/format";
-import { absoluteUrl } from "@/lib/utils";
 import { img } from "@/content/images";
 import { PageHero } from "@/components/blocks/PageHero";
 import { Blocks } from "@/components/blocks/Blocks";
@@ -61,20 +60,7 @@ export async function RechnerPage({
     { name: "Rechner", href: "/rechner" },
     { name: r.title, href: path },
   ];
-  const webApp = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: r.title,
-    description,
-    url: absoluteUrl(path),
-    inLanguage: "de-DE",
-    applicationCategory: "UtilitiesApplication",
-    operatingSystem: "Alle (im Webbrowser)",
-    browserRequirements: "Erfordert JavaScript",
-    isAccessibleForFree: true,
-    offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
-    provider: { "@type": "Organization", name: settings.companyName, url: absoluteUrl("/") },
-  };
+  const webApp = webAppLd({ name: r.title, description, path }, settings);
   const params = [...new Set(annahmen)].map((id) => getRechnerParameter(id)); // a value used for two systems is listed once
 
   return (

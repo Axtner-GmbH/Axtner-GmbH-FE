@@ -1,10 +1,25 @@
 import { expect, test, type Page } from "@playwright/test";
+import { getProducts } from "@/lib/data/adapters/mock";
+import { BESCHREIBUNG_MAX, produktBeschreibung, produktTitel, TITEL_MAX } from "@/lib/produkte/meta";
+import { isIndexable } from "@/lib/produkte/oeffentlich";
 
 async function rejectCookies(page: Page) {
   // the banner appears after hydration: wait for it (it may also be absent, e.g. after an earlier choice)
   const btn = page.getByRole("button", { name: "Alle ablehnen" });
   await btn.waitFor({ state: "visible", timeout: 5000 }).then(() => btn.click(), () => {});
 }
+
+test("Produkte: Titel und Beschreibung passen in ein Suchergebnis und sind eindeutig", () => {
+  const products = getProducts({}).filter(isIndexable);
+  const titles = products.map(produktTitel);
+  const texts = products.map(produktBeschreibung);
+  expect(titles.filter((t) => t.length > TITEL_MAX)).toEqual([]);
+  expect(texts.filter((t) => t.length > BESCHREIBUNG_MAX)).toEqual([]);
+  expect(new Set(titles).size).toBe(titles.length);
+  expect(new Set(texts).size).toBe(texts.length);
+  // the brand stays in every title
+  for (const p of products) expect(produktTitel(p), p.slug).toContain(p.brand);
+});
 
 test("Startseite: genau eine H1 und Hauptnavigation", async ({ page }) => {
   await page.goto("/");

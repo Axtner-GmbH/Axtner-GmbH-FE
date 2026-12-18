@@ -145,6 +145,7 @@ def _product(doc):
 	d["features"] = [x.strip() for x in (doc.features or "").splitlines() if x.strip()]
 	d["gallery"] = [{"image": r.image, "alt": r.alt or ""} for r in doc.gallery if r.image]
 	d.pop("preview_html", None)
+	d["modified"] = str(doc.modified)[:10]  # sitemap: day of the last change
 	return d
 
 

@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import { getProduct, getProducts } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
+import { produktBeschreibung, produktTitel } from "@/lib/produkte/meta";
 import { kategorienMit, kategorieVonSlug } from "@/content/catalog-kategorien";
-import { farbeVon } from "@/lib/produkte/katalog";
 import { isIndexable } from "@/lib/produkte/oeffentlich";
 import { ladeZiele } from "@/components/content/ziele";
 import { KategorieSeite } from "@/components/products/KategorieSeite";
@@ -26,15 +26,8 @@ export async function generateMetadata({ params }: PageProps<"/produkte/[slug]">
   if (!p || p.hidden) return {};
   if (p.placeholder)
     return pageMetadata({ title: `${p.name} im 3D-Planer | Axtner`, description: "Beispielobjekt für die Einrichtung im 3D-Planer.", path: `/produkte/${p.slug}`, noindex: true });
-  const farbe = farbeVon(p);
-  return pageMetadata({
-    title: `${p.name} | Axtner Bad Wörishofen`,
-    description: `${p.name}${farbe ? `, ${farbe}` : ""}: Angaben zum Produkt, Beratung und Angebot mit Montage vom Fachbetrieb Axtner in Bad Wörishofen.`,
-    path: `/produkte/${p.slug}`,
-    noindex: !isIndexable(p),
-  });
+  return pageMetadata({ title: produktTitel(p), description: produktBeschreibung(p), path: `/produkte/${p.slug}`, noindex: !isIndexable(p) });
 }
-
 export default async function ProductPage({ params }: PageProps<"/produkte/[slug]">) {
   const { slug } = await params;
   const [alle] = await Promise.all([getProducts(), ladeZiele()]);

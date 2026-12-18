@@ -61,6 +61,9 @@ Round 1 (sections A to E) was coded by five agents and reviewed together on a pr
 
 - [x] **Fixed pages are static (2026-12-17):** service pages, homepage, settings, menu, Förderung and budget prices come only from `src/content`; news, jobs, Ratgeber, products and planner materials still come from Frappe. The eight unused DocTypes were deleted from Frappe the same day (backup `20261217_160635` with files, old app in `~/axtner_web.before-1217c`); `Axtner Glossary Term` and `Axtner Reference Project` stay for planned content.
 
+- [x] **SEO round (2026-12-18):** 3D planner page with breadcrumbs, WebApplication and FAQ; Service data on 19 service pages; `og:locale` on every page; sitemap with images and real change dates; product titles at most 60 characters (`src/lib/produkte/meta.ts`). After changing a text in `src/content` run `npx tsx scripts/content-dates.ts`.
+  - [ ] Product dates in the sitemap need the small backend change in `api.py` (`modified`) on the Frappe server; not deployed, the server was not reachable on 2026-12-18.
+
 ## How to test
 - Build and tests with local content: `FRAPPE_URL= NEXT_DIST_DIR=.next-check npx next build`, then `FRAPPE_URL= NEXT_DIST_DIR=.next-check E2E_PORT=3200 npx playwright test --workers=1`
 - Always build once with Frappe content too: `NEXT_DIST_DIR=.next-check npx next build`
