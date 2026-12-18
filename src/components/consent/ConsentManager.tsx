@@ -13,7 +13,7 @@ import {
   useConsentSettingsOpen,
   type ConsentCategory,
 } from "@/lib/consent/store";
-import { buttonClass } from "@/components/ui/Button";
+import { buttonClass, iconButton } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
@@ -21,6 +21,8 @@ import { cn } from "@/lib/utils";
 /**
  * Own consent manager (no third-party CMP).
  * "Alle ablehnen" and "Alle akzeptieren" have the same visual weight (as on the old site, kept compliant).
+ * No floating button: the settings open from the footer link, the mobile menu and the contact bar in the page margin,
+ * so nothing covers the content.
  */
 export function ConsentManager() {
   const consent = useConsent();
@@ -31,14 +33,6 @@ export function ConsentManager() {
     <>
       <AnimatePresence>{showBanner && <Banner key="banner" />}</AnimatePresence>
       <AnimatePresence>{settingsOpen && <Settings key="settings" />}</AnimatePresence>
-      <button
-        type="button"
-        onClick={() => openConsentSettings(true)}
-        className="fixed bottom-20 left-4 z-40 md:bottom-4 grid size-11 place-items-center rounded-chip border border-fuge bg-keramik text-ink shadow-2 transition-colors hover:border-ink"
-        aria-label="Cookie-Dialog öffnen"
-      >
-        <Icon name="cookie" className="size-5" />
-      </button>
     </>
   );
 }
@@ -60,8 +54,8 @@ function Banner() {
       </h2>
       <p className="mt-3 text-sm leading-relaxed text-ink-700">
         Wir verwenden nur notwendige Cookies, solange Sie nichts anderes wählen. Mit Ihrer Zustimmung laden wir zusätzlich
-        externe Inhalte wie Google Maps und messen anonym die Ladezeiten. Sie können Ihre Auswahl jederzeit über das
-        Cookie-Symbol unten links ändern. Mehr in der{" "}
+        externe Inhalte wie Google Maps und messen auf unserem eigenen Server die Ladezeiten. Sie können Ihre Auswahl jederzeit unten
+        auf jeder Seite unter „Cookie-Einstellungen“ ändern. Mehr in der{" "}
         <Link href="/datenschutz" className="font-semibold underline underline-offset-4">
           Datenschutzerklärung
         </Link>{" "}
@@ -135,7 +129,7 @@ function Settings() {
           <h2 id={titleId} className="text-2xl font-bold">
             Datenschutz-Einstellungen
           </h2>
-          <button type="button" onClick={() => openConsentSettings(false)} aria-label="Schließen" className="rounded-chip p-2 hover:bg-kalk">
+          <button type="button" onClick={() => openConsentSettings(false)} aria-label="Schließen" className={cn(iconButton, "-mr-2 -mt-1 hover:bg-kalk")}>
             <Icon name="close" />
           </button>
         </div>

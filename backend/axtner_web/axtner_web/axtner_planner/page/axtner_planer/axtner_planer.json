@@ -1,0 +1,22 @@
+{
+ "content": null,
+ "creation": "2026-12-15 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "layout",
+ "modified": "2026-12-15 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Axtner Planner",
+ "name": "axtner-planer",
+ "owner": "Administrator",
+ "page_name": "axtner-planer",
+ "roles": [
+  { "role": "System Manager" },
+  { "role": "Website Manager" },
+  { "role": "Axtner Vertrieb" }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "title": "3D-Planer"
+}

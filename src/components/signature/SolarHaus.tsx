@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useId, useState } from "react";
+import { buttonClass } from "@/components/ui/Button";
 import { useIdle, useReducedMotion } from "@/lib/motion/hooks";
 import { cn } from "@/lib/utils";
 
@@ -115,12 +116,12 @@ export function SolarHaus() {
                   if (step >= SCHRITTE.length - 1) setStep(0);
                   setAuto(true);
                 }}
-                className="rounded-chip border border-ink px-4 py-2.5 text-sm font-semibold transition-colors duration-(--duration-short) hover:bg-ink hover:text-keramik"
+                className={buttonClass("outline", undefined, "sm")}
               >
                 {playing ? "Anhalten" : step >= SCHRITTE.length - 1 ? "Noch einmal abspielen" : "Ablauf abspielen"}
               </button>
               {step < SCHRITTE.length - 1 && (
-                <button type="button" onClick={() => (setAuto(false), setStep(step + 1))} className="rounded-chip bg-ink px-4 py-2.5 text-sm font-semibold text-keramik active:scale-[0.96]">
+                <button type="button" onClick={() => (setAuto(false), setStep(step + 1))} className={buttonClass("dark", undefined, "sm")}>
                   Nächster Schritt
                 </button>
               )}

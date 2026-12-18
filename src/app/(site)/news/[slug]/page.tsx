@@ -8,7 +8,10 @@ import { NewsCard } from "@/components/news/NewsCard";
 import { Icon } from "@/components/ui/Icon";
 import { formatDate, vtName } from "@/lib/utils";
 import { RichNodes } from "@/components/content/RichNodes";
+import { RichText } from "@/components/content/RichText";
+import { ladeZiele } from "@/components/content/ziele";
 import type { NewsArticle } from "@/lib/data/types";
+import { KEIN_EINTRAG, mindestensEins } from "@/lib/static-params";
 
 /** Related Ratgeber/service pages per news category (wave 1: news link into the topic clusters). Unpublished targets are skipped. */
 const RELATED_BY_CATEGORY: Record<NewsArticle["category"], { label: string; href: string; text?: string }[]> = {
@@ -36,16 +39,19 @@ const RELATED_BY_SLUG: Record<string, { label: string; href: string; text?: stri
     { label: "Heizen mit Gas und Hybrid", href: "/leistungen/heizung/heizen-mit-gas", text: "Brennwert und Hybrid vom Fachbetrieb" },
     { label: "Hybridheizung erklärt", href: "/ratgeber/heizung/hybridheizung", text: "Wärmepumpe und Gas kombiniert" },
   ],
-  "broetje_waermepumpe_eco1": [{ label: "Wärmepumpe: der große Ratgeber", href: "/ratgeber/waermepumpe", text: "Technik, Kosten und Eignung" }],
+  "broetje_waermepumpe_eco1": [
+    { label: "Wärmepumpe: der große Ratgeber", href: "/ratgeber/waermepumpe", text: "Technik, Kosten und Eignung" },
+    { label: "Wärmepumpe vom Fachbetrieb", href: "/leistungen/heizung/waermepumpe", text: "Planung, Einbau und Förderantrag" },
+  ],
   "froeling-die-kombiheizung-fuer-pellets-und-holz": [
-    { label: "Pelletheizung", href: "/ratgeber/heizung/pelletheizung", text: "Heizen mit Holz" },
-    { label: "Regenerativ heizen", href: "/leistungen/heizung/regenerativ-heizen", text: "Wärmepumpe, Pellets, Solar" },
+    { label: "Pelletheizung vom Fachbetrieb", href: "/leistungen/heizung/pelletheizung", text: "Kessel, Lager und Speicher aus einer Hand" },
+    { label: "Regenerativ heizen", href: "/leistungen/heizung/regenerativ-heizen", text: "Wärmepumpe, Pellets, Solar im Überblick" },
   ],
 };
 
 export async function generateStaticParams() {
   const { items } = await getNews(1, 1000);
-  return items.map((n) => ({ slug: n.slug }));
+  return mindestensEins(items.map((n) => ({ slug: n.slug })), { slug: KEIN_EINTRAG });
 }
 
 /** Keyword map: news titles ≤ 65 chars, brand suffix only when it fits. */
@@ -64,7 +70,7 @@ export async function generateMetadata({ params }: PageProps<"/news/[slug]">) {
 
 export default async function NewsArticlePage({ params }: PageProps<"/news/[slug]">) {
   const { slug } = await params;
-  const [article, settings, { items }] = await Promise.all([getNewsArticle(slug), getSettings(), getNews(1, 100)]);
+  const [article, settings, { items }] = await Promise.all([getNewsArticle(slug), getSettings(), getNews(1, 100), ladeZiele()]);
   if (!article) notFound();
   const crumbs = [
     { name: "Home", href: "/" },
@@ -78,7 +84,7 @@ export default async function NewsArticlePage({ params }: PageProps<"/news/[slug
       <JsonLd data={[newsLd(article, settings), breadcrumbLd(crumbs)]} />
       <PageHero eyebrow={article.category} heading={article.h1} image={article.cover} breadcrumbs={crumbs} transitionName={vtName(`/news/${article.slug}`)} compact />
       <article className="section-y">
-        <div className="container-x grid gap-12 lg:grid-cols-[14rem_1fr]">
+        <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-[14rem_1fr]">
           <aside className="text-sm">
             <dl className="space-y-4 border-t border-fuge pt-4">
               <div>
@@ -104,11 +110,17 @@ export default async function NewsArticlePage({ params }: PageProps<"/news/[slug
                 return (
                   <ul key={i}>
                     {n.items.map((it) => (
-                      <li key={it}>{it}</li>
+                      <li key={it}>
+                        <RichText text={it} />
+                      </li>
                     ))}
                   </ul>
                 );
-              return <p key={i}>{n.text}</p>;
+              return (
+                <p key={i}>
+                  <RichText text={n.text} />
+                </p>
+              );
             })}
             {article.manufacturerLinks.length > 0 && (
               <>

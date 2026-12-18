@@ -5,15 +5,16 @@ import type { ImageRef } from "@/lib/data/types";
 import { Img } from "@/components/ui/Img";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { cn } from "@/lib/utils";
+import { Marke, Rohr } from "./Schritte";
 
 export type AblaufStep = { title: string; text: string; points: string[]; image: ImageRef };
 export type AblaufAccent = "wasser" | "kupfer" | "schiefer";
 
 /** The colour of the trade: water for Bad, copper for Heizung, slate-blue for Haustechnik (HOMEPAGE-STIL). */
-const ACCENT: Record<AblaufAccent, { stroke: string; border: string; text: string; bg: string; ring: string; fade: string; label: string }> = {
-  wasser: { stroke: "[-webkit-text-stroke:1.5px_var(--color-wasser)]", border: "lg:border-wasser", text: "text-wasser", bg: "bg-wasser", ring: "ring-wasser", fade: "from-wasser", label: "text-wasser" },
-  kupfer: { stroke: "[-webkit-text-stroke:1.5px_var(--color-kupfer)]", border: "lg:border-kupfer", text: "text-kupfer", bg: "bg-kupfer", ring: "ring-kupfer", fade: "from-kupfer", label: "text-kupfer" },
-  schiefer: { stroke: "[-webkit-text-stroke:1.5px_#8fa3b5]", border: "lg:border-[#8fa3b5]", text: "text-[#8fa3b5]", bg: "bg-[#8fa3b5]", ring: "ring-[#8fa3b5]", fade: "from-[#8fa3b5]", label: "text-schiefer" },
+const ACCENT: Record<AblaufAccent, { border: string; text: string; bg: string; fade: string }> = {
+  wasser: { border: "lg:border-wasser", text: "text-wasser", bg: "bg-wasser", fade: "from-wasser" },
+  kupfer: { border: "lg:border-kupfer", text: "text-kupfer", bg: "bg-kupfer", fade: "from-kupfer" },
+  schiefer: { border: "lg:border-[#8fa3b5]", text: "text-[#8fa3b5]", bg: "bg-[#8fa3b5]", fade: "from-[#8fa3b5]" },
 };
 
 type Props = { eyebrow: string; heading: string; intro: string; steps: AblaufStep[]; accent?: AblaufAccent };
@@ -30,13 +31,15 @@ export function Ablauf({ layout, ...props }: Props & { layout?: AblaufLayout }) 
   return <Buehne {...props} />;
 }
 
-const pad = (n: number) => String(n).padStart(2, "0");
+/** Phones: the photo is a small picture beside the text, the pipe with the numbered joint runs down on the left. */
+const KLEIN = "max-lg:float-right max-lg:mb-2 max-lg:ml-4 max-lg:w-24 max-lg:rounded-chip sm:max-lg:w-40";
 
+/** Plain ticks on phones, chips from lg. */
 function Points({ points, className, check }: { points: string[]; className?: string; check: string }) {
   return (
-    <ul className={cn("flex flex-wrap gap-2", className)}>
+    <ul className={cn("flex flex-wrap gap-x-4 gap-y-1 lg:gap-2", className)}>
       {points.map((p) => (
-        <li key={p} className="flex items-center gap-2 rounded-full border border-current/20 px-3 py-1.5 text-sm">
+        <li key={p} className="flex items-center gap-2 text-sm lg:rounded-full lg:border lg:border-current/20 lg:px-3 lg:py-1.5">
           <svg viewBox="0 0 16 16" aria-hidden className={cn("size-3.5", check)}>
             <path d="M3 8.5l3 3 7-7" stroke="currentColor" strokeWidth="2" fill="none" />
           </svg>
@@ -66,19 +69,18 @@ function Zeitleiste({ eyebrow, heading, intro, steps, accent = "kupfer" }: Props
         </div>
       </div>
       <ol
-        className="mx-auto mt-12 flex max-w-[90rem] snap-x snap-mandatory scroll-px-[clamp(1.25rem,4vw,4rem)] gap-5 overflow-x-auto px-[clamp(1.25rem,4vw,4rem)] pb-4 lg:mt-16 lg:grid lg:snap-none lg:gap-6 lg:overflow-visible lg:pb-0"
+        className="mx-auto mt-8 flex max-w-[90rem] snap-x snap-mandatory scroll-px-[clamp(1.25rem,4vw,4rem)] gap-5 overflow-x-auto px-[clamp(1.25rem,4vw,4rem)] pb-4 lg:mt-16 lg:grid lg:snap-none lg:gap-6 lg:overflow-visible lg:pb-0"
         style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}
       >
         {steps.map((s, i) => (
-          <li key={s.title} className="group relative w-[78%] shrink-0 snap-start pt-10 sm:w-[46%] lg:w-auto">
+          <li key={s.title} className="group relative w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-auto">
             {/* the line with the station */}
-            <span aria-hidden className={cn("absolute left-0 right-[-1.25rem] top-[0.6rem] h-[3px] lg:right-[-1.5rem]", i === steps.length - 1 ? cn("bg-gradient-to-r to-transparent", a.fade) : a.bg)} />
-            <span aria-hidden className={cn("absolute left-0 top-0 grid size-[1.4rem] place-items-center rounded-full border-[3px] border-kalk ring-2", a.ring, a.bg)} />
-            <p className={cn("figure text-sm font-bold", a.label)}>Schritt {pad(i + 1)}</p>
-            <div className="mt-4 overflow-hidden rounded-card shadow-2">
-              <Img image={s.image} className="aspect-[4/5]" imgClassName="transition-transform duration-700 ease-(--ease-flow) group-hover:scale-105" sizes="(min-width: 1024px) 25vw, 80vw" />
+            <span aria-hidden className={cn("absolute left-9 right-[-1.25rem] top-[1.0625rem] h-[2px] lg:right-[-1.5rem]", i === steps.length - 1 ? cn("bg-gradient-to-r to-transparent", a.fade) : a.bg)} />
+            <Marke nr={i + 1} ton={accent} />
+            <div className="mt-5 overflow-hidden rounded-card shadow-2">
+              <Img image={s.image} className="aspect-[4/3] lg:aspect-[4/5]" imgClassName="transition-transform duration-700 ease-(--ease-flow) group-hover:scale-105" sizes="(min-width: 1024px) 25vw, 80vw" />
             </div>
-            <h3 className="mt-6 text-xl font-bold">{s.title}</h3>
+            <h3 className="mt-5 text-xl font-bold">{s.title}</h3>
             <p className="mt-3 text-ink-700">{s.text}</p>
             <Points points={s.points} className="mt-5 text-ink-700" check={a.text} />
           </li>
@@ -90,7 +92,7 @@ function Zeitleiste({ eyebrow, heading, intro, steps, accent = "kupfer" }: Props
 
 /*
  * Haustechnik "Wechsel": photo and text change sides from row to row, held together by a thin slate line;
- * a large outlined number marks each row. Phones: photo on top, text below.
+ * the numbered joint sits on the line. Phones: compact rows with a small photo.
  */
 function Wechsel({ eyebrow, heading, intro, steps, accent = "schiefer" }: Props) {
   const a = ACCENT[accent];
@@ -107,24 +109,19 @@ function Wechsel({ eyebrow, heading, intro, steps, accent = "schiefer" }: Props)
           </div>
           <p className="max-w-xl text-lead text-ink-700">{intro}</p>
         </div>
-        <ol className="relative mt-14 grid gap-14 lg:mt-20 lg:gap-24">
+        <ol className="relative mt-10 grid lg:mt-20 lg:gap-24">
           <span aria-hidden className={cn("absolute bottom-0 left-1/2 top-0 hidden w-px opacity-40 lg:block", a.bg)} />
           {steps.map((s, i) => (
-            <li key={s.title} className="relative grid items-center gap-8 lg:grid-cols-2 lg:gap-24">
-              <span aria-hidden className={cn("absolute left-1/2 top-1/2 hidden size-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-8 ring-keramik lg:block", a.bg)} />
-              <div className={cn("overflow-hidden rounded-card", i % 2 && "lg:order-2")}>
-                <Img image={s.image} className="aspect-[4/3]" sizes="(min-width: 1024px) 45vw, 100vw" />
+            <li key={s.title} className="relative pl-[3.25rem] max-lg:pb-8 max-lg:last:pb-0 lg:grid lg:grid-cols-2 lg:items-center lg:gap-24 lg:pl-0">
+              {i < steps.length - 1 && <Rohr ton={accent} className="lg:hidden" />}
+              <Marke nr={i + 1} ton={accent} className="absolute left-0 top-0 lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2" />
+              <div className={cn("overflow-hidden rounded-card", KLEIN, i % 2 && "lg:order-2")}>
+                <Img image={s.image} className="aspect-square lg:aspect-[4/3]" sizes="(min-width: 1024px) 45vw, 10rem" />
               </div>
               <div className={cn(i % 2 && "lg:order-1 lg:text-right")}>
-                <p aria-hidden className={cn("figure text-[clamp(3.5rem,2.5rem+3vw,6rem)] font-bold leading-none text-transparent", a.stroke)}>
-                  {pad(i + 1)}
-                </p>
-                <h3 className="mt-4 text-h3 font-bold lg:text-3xl">
-                  <span className="sr-only">Schritt {i + 1}: </span>
-                  {s.title}
-                </h3>
-                <p className={cn("mt-4 max-w-md text-lg text-ink-700", i % 2 && "lg:ml-auto")}>{s.text}</p>
-                <Points points={s.points} className={cn("mt-6 text-ink-700", i % 2 && "lg:justify-end")} check={a.text} />
+                <h3 className="pt-1 text-xl font-bold lg:pt-0 lg:text-3xl">{s.title}</h3>
+                <p className={cn("mt-2 max-w-md text-ink-700 lg:mt-4 lg:text-lg", i % 2 && "lg:ml-auto")}>{s.text}</p>
+                <Points points={s.points} className={cn("mt-3 text-ink-700 lg:mt-6", i % 2 && "lg:justify-end")} check={a.text} />
               </div>
             </li>
           ))}
@@ -137,7 +134,7 @@ function Wechsel({ eyebrow, heading, intro, steps, accent = "schiefer" }: Props)
 /*
  * Bad "Bühne": dark stage.
  * Desktop (lg): steps scroll on the left, the photo column on the right stays sticky and crossfades to the
- * active step; a line in the colour of the trade shows the progress. Phone/tablet: every step is a card with its own photo.
+ * active step; a line in the colour of the trade shows the progress. Phone/tablet: compact rows on the pipe, each with a small photo.
  * Without JS (or before hydration) step 1 is active, and every step still has its photo on small screens.
  */
 function Buehne({ eyebrow, heading, intro, steps, accent = "wasser" }: Props) {
@@ -160,8 +157,6 @@ function Buehne({ eyebrow, heading, intro, steps, accent = "wasser" }: Props) {
     return () => io.disconnect();
   }, []);
 
-  const total = String(steps.length).padStart(2, "0");
-
   return (
     <section className="section-y bg-ink text-keramik" aria-labelledby={titleId}>
       <div className="container-x">
@@ -175,8 +170,8 @@ function Buehne({ eyebrow, heading, intro, steps, accent = "wasser" }: Props) {
           <p className="max-w-xl text-lead text-keramik/75">{intro}</p>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-20">
-          <ol className="grid gap-6 lg:gap-0">
+        <div className="mt-10 grid gap-6 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-20">
+          <ol className="grid">
             {steps.map((s, i) => (
               <li
                 key={s.title}
@@ -185,35 +180,20 @@ function Buehne({ eyebrow, heading, intro, steps, accent = "wasser" }: Props) {
                 }}
                 data-index={i}
                 className={cn(
-                  "overflow-hidden rounded-float bg-keramik/[0.06] ring-1 ring-keramik/10 lg:flex lg:min-h-[78svh] lg:flex-col lg:justify-center lg:rounded-none lg:bg-transparent lg:ring-0",
+                  "relative pl-[3.25rem] max-lg:pb-8 max-lg:last:pb-0 lg:flex lg:min-h-[78svh] lg:flex-col lg:justify-center",
                   "lg:border-l-2 lg:pl-10 lg:transition-[border-color,opacity] lg:duration-(--duration-short)",
                   active === i ? cn(a.border, "lg:opacity-100") : "lg:border-keramik/15 lg:opacity-45",
                 )}
               >
+                {i < steps.length - 1 && <Rohr ton={accent} className="lg:hidden" />}
+                <Marke nr={i + 1} ton={accent} dunkel className="absolute left-0 top-0 lg:static" />
                 {/* phone/tablet: every step carries its own photo */}
-                <div className="relative lg:hidden">
-                  <Img image={s.image} className="aspect-[4/3]" sizes="(min-width: 640px) 90vw, 100vw" />
-                  <span className="figure absolute left-4 top-4 rounded-full bg-ink/80 px-3 py-1 text-sm text-keramik backdrop-blur">
-                    {String(i + 1).padStart(2, "0")} / {total}
-                  </span>
+                <div className={cn("overflow-hidden lg:hidden", KLEIN)}>
+                  <Img image={s.image} className="aspect-square" sizes="10rem" />
                 </div>
-                <div className="p-6 sm:p-8 lg:p-0">
-                  <p className="figure hidden text-sm text-keramik/60 lg:block">
-                    {String(i + 1).padStart(2, "0")} / {total}
-                  </p>
-                  <h3 className="text-h3 font-bold lg:mt-4 lg:text-[clamp(2.25rem,1.5rem+2vw,3.5rem)] lg:leading-tight">{s.title}</h3>
-                  <p className="mt-4 max-w-md text-lg text-keramik/80">{s.text}</p>
-                  <ul className="mt-6 flex flex-wrap gap-2">
-                    {s.points.map((p) => (
-                      <li key={p} className="flex items-center gap-2 rounded-full border border-keramik/20 px-3 py-1.5 text-sm text-keramik/90">
-                        <svg viewBox="0 0 16 16" aria-hidden className={cn("size-3.5", a.text)}>
-                          <path d="M3 8.5l3 3 7-7" stroke="currentColor" strokeWidth="2" fill="none" />
-                        </svg>
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <h3 className="pt-1 text-xl font-bold lg:mt-4 lg:pt-0 lg:text-[clamp(2.25rem,1.5rem+2vw,3.5rem)] lg:leading-tight">{s.title}</h3>
+                <p className="mt-2 max-w-md text-keramik/80 lg:mt-4 lg:text-lg">{s.text}</p>
+                <Points points={s.points} className="mt-3 text-keramik/90 lg:mt-6" check={a.text} />
               </li>
             ))}
           </ol>
@@ -234,12 +214,7 @@ function Buehne({ eyebrow, heading, intro, steps, accent = "wasser" }: Props) {
                   />
                 ))}
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent p-8 pt-24">
-                  <div className="flex items-end justify-between gap-6">
-                    <p className="text-2xl font-bold">{steps[active].title}</p>
-                    <p className="figure text-sm text-keramik/75">
-                      {String(active + 1).padStart(2, "0")} / {total}
-                    </p>
-                  </div>
+                  <p className="text-2xl font-bold">{steps[active].title}</p>
                   <div className="mt-4 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
                     {steps.map((s, i) => (
                       <span key={s.title} className={cn("h-1 rounded-full transition-colors duration-500", i <= active ? a.bg : "bg-keramik/25")} />

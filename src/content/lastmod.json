@@ -1,0 +1,118 @@
+{
+ "/": {
+  "hash": "8ef99af529c7",
+  "date": "2026-12-16"
+ },
+ "/leistungen": {
+  "hash": "f0d2dd097db0",
+  "date": "2026-12-17"
+ },
+ "/leistungen/bad": {
+  "hash": "1246ee525de4",
+  "date": "2026-12-16"
+ },
+ "/leistungen/bad/badinspiration-und-musterbaeder": {
+  "hash": "0241108ccc84",
+  "date": "2026-12-16"
+ },
+ "/leistungen/bad/badmodernisierung": {
+  "hash": "08cf495e4f97",
+  "date": "2026-12-16"
+ },
+ "/leistungen/bad/barrierefreies-bad": {
+  "hash": "a946fa5c9df8",
+  "date": "2026-12-16"
+ },
+ "/leistungen/haustechnik": {
+  "hash": "b6b1d12986fc",
+  "date": "2026-12-17"
+ },
+ "/leistungen/haustechnik/gebaeudemanagement": {
+  "hash": "72c4092096df",
+  "date": "2026-12-17"
+ },
+ "/leistungen/haustechnik/photovoltaik": {
+  "hash": "37b840fc749d",
+  "date": "2026-12-17"
+ },
+ "/leistungen/haustechnik/wasser-trinkwasser": {
+  "hash": "c4393268a1a3",
+  "date": "2026-12-17"
+ },
+ "/leistungen/heizung": {
+  "hash": "4d8f4bbd0993",
+  "date": "2026-12-17"
+ },
+ "/leistungen/heizung/foerderung-heizung": {
+  "hash": "7aa30a6a0749",
+  "date": "2026-12-17"
+ },
+ "/leistungen/heizung/heizen-mit-gas": {
+  "hash": "12c25fc2d5a8",
+  "date": "2026-12-17"
+ },
+ "/leistungen/heizung/heizungsmodernisierung": {
+  "hash": "5a71a1acb250",
+  "date": "2026-12-17"
+ },
+ "/leistungen/heizung/pelletheizung": {
+  "hash": "dc1dafdd376a",
+  "date": "2026-12-17"
+ },
+ "/leistungen/heizung/regenerativ-heizen": {
+  "hash": "697c46d527e3",
+  "date": "2026-12-17"
+ },
+ "/leistungen/heizung/solarthermie": {
+  "hash": "b29746e247c7",
+  "date": "2026-12-17"
+ },
+ "/leistungen/heizung/waermepumpe": {
+  "hash": "c0f1b50fcbf2",
+  "date": "2026-12-17"
+ },
+ "/leistungen/heizung/wartung-und-service": {
+  "hash": "d16fb302bd36",
+  "date": "2026-12-17"
+ },
+ "/leistungen/lueftung-klima-und-kaeltetechnik": {
+  "hash": "fba671692a9d",
+  "date": "2026-12-17"
+ },
+ "/leistungen/planungshilfen": {
+  "hash": "8b8cfd354fd4",
+  "date": "2026-12-17"
+ },
+ "/leistungen/planungshilfen/3d-planer": {
+  "hash": "de6075b2809e",
+  "date": "2026-12-18"
+ },
+ "/rechner/fliesenbedarf": {
+  "hash": "7c878e19d749",
+  "date": "2026-12-17"
+ },
+ "/rechner/heizkostenvergleich": {
+  "hash": "b80785728105",
+  "date": "2026-12-17"
+ },
+ "/rechner/heizlast-schaetzung": {
+  "hash": "5fa4e588e7ea",
+  "date": "2026-12-17"
+ },
+ "/rechner/heizungsfoerderung": {
+  "hash": "c5343a9df2e6",
+  "date": "2026-12-17"
+ },
+ "/rechner/waermepumpe-kosten": {
+  "hash": "b3d228f30949",
+  "date": "2026-12-17"
+ },
+ "/samsung-klimaanlage": {
+  "hash": "197e7fb03cd8",
+  "date": "2026-12-17"
+ },
+ "/ueber-uns": {
+  "hash": "cd6e8315fc13",
+  "date": "2026-12-17"
+ }
+}

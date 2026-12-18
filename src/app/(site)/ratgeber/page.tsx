@@ -8,6 +8,7 @@ import { LinkButton } from "@/components/ui/Button";
 import { RatgeberSuche, type SuchEintrag } from "@/components/ratgeber/RatgeberSuche";
 import { articleWordCount } from "@/components/content/ArticleView";
 import { RichText } from "@/components/content/RichText";
+import { ladeZiele } from "@/components/content/ziele";
 import { Img } from "@/components/ui/Img";
 import { img } from "@/content/images";
 import { absoluteUrl, formatDate } from "@/lib/utils";
@@ -38,7 +39,7 @@ const TONES = {
 const minuten = (words: number) => Math.max(1, Math.round(words / 200));
 
 export default async function RatgeberHubPage() {
-  const [articles, clusters, settings] = await Promise.all([getArticles(), getClusters(), getSettings()]);
+  const [articles, clusters, settings] = await Promise.all([getArticles(), getClusters(), getSettings(), ladeZiele()]);
   const crumbs = [
     { name: "Home", href: "/" },
     { name: "Ratgeber", href: "/ratgeber" },

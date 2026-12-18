@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Albert_Sans, Literata } from "next/font/google";
+import { Albert_Sans, Barlow_Condensed, Literata } from "next/font/google";
 import { ConsentManager } from "@/components/consent/ConsentManager";
 import { WebVitals } from "@/components/consent/WebVitals";
+import { HeatmapTracker } from "@/components/analytics/HeatmapTracker";
+import { HeatmapOverlay } from "@/components/analytics/HeatmapOverlay";
 import { SITE_URL } from "@/lib/utils";
 import "./globals.css";
 
@@ -10,6 +12,14 @@ import "./globals.css";
 const albert = Albert_Sans({
   subsets: ["latin", "latin-ext"],
   variable: "--font-albert",
+  display: "swap",
+});
+/* Chapter titles on the homepage ("Bad", "Heizung", "Wartung"): a narrow, technical display face like the lettering on
+   fittings and type plates – used only very large, so it stays a signature and never a body font. */
+const kapitel = Barlow_Condensed({
+  subsets: ["latin", "latin-ext"],
+  weight: ["700"],
+  variable: "--font-barlow",
   display: "swap",
 });
 const literata = Literata({
@@ -45,11 +55,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="de" className={`${albert.variable} ${literata.variable}`} suppressHydrationWarning>
+    <html lang="de" className={`${albert.variable} ${literata.variable} ${kapitel.variable}`} suppressHydrationWarning>
       <body className="min-h-svh">
         {children}
         <ConsentManager />
         <WebVitals />
+        <HeatmapTracker />
+        <HeatmapOverlay />
       </body>
     </html>
   );

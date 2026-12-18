@@ -41,12 +41,13 @@ const PFLEGE: { value: "ja" | "nein"; label: string }[] = [
 /** Which programmes can come into question. Rules follow the programme pages linked on each card. */
 function match(v: Vorhaben, n: Nutzung, pflege: boolean): { id: string; why: string }[] {
   const steuer35c = n === "selbst" ? [{ id: "steuer-35c", why: "Steuerbonus statt Zuschuss, nur bei selbst genutztem Wohneigentum" }] : [];
-  const steuer35a = { id: "steuer-35a", why: "Für den Arbeitslohn, wenn keine andere Förderung genutzt wird" };
+  // § 35a EStG: only work in the taxpayer's own household, so never for landlords
+  const steuer35a = n === "selbst" ? [{ id: "steuer-35a", why: "Für den Arbeitslohn, wenn keine andere Förderung genutzt wird" }] : [];
   switch (v) {
     case "heizung":
-      return [{ id: "kfw-458", why: "Zuschuss für den Heizungstausch" }, ...steuer35c, { id: "bafa-energieberatung", why: "Sinnvoll vor größeren Sanierungen" }, steuer35a];
+      return [{ id: "kfw-458", why: "Zuschuss für den Heizungstausch" }, ...steuer35c, { id: "bafa-energieberatung", why: "Sinnvoll vor größeren Sanierungen" }, ...steuer35a];
     case "optimierung":
-      return [{ id: "bafa-heizungsoptimierung", why: "Hydraulischer Abgleich, Pumpentausch und Ähnliches" }, ...steuer35c, steuer35a];
+      return [{ id: "bafa-heizungsoptimierung", why: "Hydraulischer Abgleich, Pumpentausch und Ähnliches" }, ...steuer35c, ...steuer35a];
     case "huelle":
       return [{ id: "bafa-em", why: "Zuschuss für Maßnahmen an der Gebäudehülle" }, ...steuer35c, { id: "bafa-energieberatung", why: "Mit Sanierungsfahrplan oft höhere Förderung" }];
     case "bad":
@@ -54,7 +55,7 @@ function match(v: Vorhaben, n: Nutzung, pflege: boolean): { id: string; why: str
         ...(pflege ? [{ id: "pflegekasse-40", why: "Zuschuss bei Pflegegrad für den Umbau der Wohnung" }] : []),
         { id: "kfw-455b", why: "Zuschuss für barrierereduzierende Maßnahmen" },
         { id: "kfw-159", why: "Kredit für altersgerechtes Umbauen" },
-        steuer35a,
+        ...steuer35a,
       ];
   }
 }
@@ -148,7 +149,7 @@ export function FoerderFinder({ programs, stand }: { programs: FinderProgram[]; 
                     <a href={p!.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-wasser underline underline-offset-4">
                       Offizielle Programmseite<span className="sr-only"> von {p!.name} (externer Link)</span>
                     </a>
-                    <span className="text-schiefer">{p!.lastVerified ? `Geprüft am ${p!.lastVerified}` : "Noch nicht gegen die Quelle geprüft"}</span>
+                    <span className="text-schiefer">{p!.lastVerified ? `Geprüft am ${p!.lastVerified}` : `Stand ${stand}. Bitte vor dem Antrag die aktuellen Bedingungen dort nachlesen.`}</span>
                   </p>
                 </li>
               ))}

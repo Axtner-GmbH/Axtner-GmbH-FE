@@ -1,0 +1,93 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-12-15 14:00:00.000000",
+ "description": "",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_type",
+  "heading",
+  "anchor",
+  "text",
+  "items",
+  "table_data",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_type",
+   "fieldtype": "Select",
+   "label": "Art",
+   "options": "Text\nÜberschrift\nHinweis\nTipp\nAchtung\nAus der Praxis\nCheckliste\nSchritte\nTabelle\nLinks\nFörderprogramme\nGrafik",
+   "reqd": 1,
+   "default": "Text",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "heading",
+   "fieldtype": "Data",
+   "label": "Überschrift / Titel",
+   "in_list_view": 1,
+   "columns": 3,
+   "depends_on": "eval:doc.section_type!='Text' && doc.section_type!='Förderprogramme'",
+   "description": "Kapitelüberschrift, Titel des Kastens oder Beschriftung der Tabelle"
+  },
+  {
+   "fieldname": "anchor",
+   "fieldtype": "Data",
+   "label": "Sprungmarke",
+   "depends_on": "eval:doc.section_type=='Überschrift'",
+   "description": "Optional. Leer = aus der Überschrift gebildet"
+  },
+  {
+   "fieldname": "text",
+   "fieldtype": "Text Editor",
+   "label": "Text",
+   "in_list_view": 1,
+   "columns": 5,
+   "depends_on": "eval:['Text','Hinweis','Tipp','Achtung','Aus der Praxis'].includes(doc.section_type)",
+   "description": "„Aus der Praxis“ nur mit einem echten Axtner-Projekt füllen; leer = Kasten wird nicht gezeigt."
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Small Text",
+   "label": "Punkte (einer pro Zeile)",
+   "depends_on": "eval:['Checkliste','Schritte','Links','Förderprogramme','Grafik'].includes(doc.section_type)",
+   "description": "Checkliste: ein Punkt pro Zeile · Schritte: Titel | Text | Dauer · Links: Linktext | /pfad | Kurztext · Förderprogramme: eine Programm-Kennung pro Zeile · Grafik: waermepumpe-kreislauf"
+  },
+  {
+   "fieldname": "table_data",
+   "fieldtype": "Small Text",
+   "label": "Tabelle",
+   "depends_on": "eval:doc.section_type=='Tabelle'",
+   "description": "Erste Zeile = Spaltenköpfe. Spalten mit | trennen, eine Zeile pro Tabellenzeile."
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "Hinweis unter der Tabelle",
+   "depends_on": "eval:doc.section_type=='Tabelle'"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-15 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Axtner Ratgeber",
+ "name": "Axtner Article Section",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "quick_entry": 0
+}

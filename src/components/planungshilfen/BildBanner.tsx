@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { ImageRef, IconName } from "@/lib/data/types";
+import { ziel } from "@/components/content/ziele";
 import { Img } from "@/components/ui/Img";
 import { Icon } from "@/components/ui/Icon";
 
@@ -69,7 +70,7 @@ export function BildBanner({
         </div>
 
         <ul className={`-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:mt-12 ${cards.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
-          {cards.map((c, i) => (
+          {cards.map((card) => ({ ...card, href: ziel({ label: card.action, href: card.href })?.href ?? "/kontakt" })).map((c, i) => (
             <li key={c.title} className="w-[78%] shrink-0 snap-start sm:w-auto">
               <Link href={c.href} className="group relative isolate block overflow-hidden rounded-card">
                 <Img
@@ -89,7 +90,7 @@ export function BildBanner({
                 <span className="absolute inset-x-0 bottom-0 p-5">
                   <span className="block text-2xl font-bold leading-tight">{c.title}</span>
                   <span className="mt-1.5 block text-sm text-keramik/85">{c.text}</span>
-                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#e8cfb0]">
+                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-keramik underline decoration-signal decoration-2 underline-offset-[6px]">
                     {c.action}
                     <svg viewBox="0 0 16 16" className="size-4 transition-transform duration-(--duration-short) ease-(--ease-flow) group-hover:translate-x-1" aria-hidden>
                       <path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" strokeWidth="1.75" fill="none" />

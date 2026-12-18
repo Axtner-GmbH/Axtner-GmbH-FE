@@ -1,0 +1,8 @@
+# Copyright (c) 2026, Axtner GmbH and contributors
+# For license information, please see license.txt
+
+from axtner_web.leads import AxtnerLead
+
+
+class AxtnerPlanerAnfrage(AxtnerLead):
+	pass

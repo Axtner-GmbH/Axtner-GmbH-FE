@@ -1,0 +1,55 @@
+{
+ "app": "axtner_web",
+ "creation": "2026-12-17 16:30:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "email-envelope-soft",
+   "link_to": "Anfragen",
+   "link_type": "Sidebar",
+   "title": "Anfragen"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "printing-printer-soft",
+   "link_to": "News",
+   "link_type": "Sidebar",
+   "title": "News"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "studio-soft",
+   "link_to": "Ratgeber",
+   "link_type": "Sidebar",
+   "title": "Ratgeber"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "website-browser-soft",
+   "link_to": "Website-Inhalte",
+   "link_type": "Sidebar",
+   "title": "Website-Inhalte"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "data-table-soft",
+   "link_to": "3D-Planer",
+   "link_type": "Sidebar",
+   "title": "3D-Planer"
+  }
+ ],
+ "modified": "2026-12-17 16:30:00.000000",
+ "modified_by": "Administrator",
+ "name": "axtner_web",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}

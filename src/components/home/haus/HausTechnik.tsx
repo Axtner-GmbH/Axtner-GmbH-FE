@@ -110,12 +110,12 @@ export function HausTechnik() {
     <section ref={rootRef} aria-labelledby="haus-titel" data-assembled="true" data-near="false" className={cn("section-y bg-keramik", styles.root)}>
       <div ref={trackRef} className={styles.track}>
         <div className={styles.stage}>
-          <div className="container-x grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start xl:gap-x-16">
-            <header className="lg:col-start-2 lg:row-start-1">
+          <div className="container-x grid gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start xl:gap-x-16">
+            <header data-anim="right" className="lg:col-start-2 lg:row-start-1">
               <h2 id="haus-titel" className="text-h2 font-bold">
                 {haus.title}
               </h2>
-              <p className="measure mt-4 text-ink-700">{haus.intro}</p>
+              <p className="measure mt-3 text-ink-700">{haus.intro}</p>
             </header>
 
             <figure data-zeichnung className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
@@ -181,12 +181,12 @@ export function HausTechnik() {
           </div>
         </div>
       </div>
-      <div className="container-x mt-10">
+      <div className="container-x mt-6 lg:mt-8">
         <p className="text-lg text-ink-700">{haus.services.text}</p>
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {haus.services.links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="group flex min-h-16 items-center justify-between gap-3 rounded-card bg-white px-5 py-4 font-bold shadow-1 ring-1 ring-fuge transition-shadow duration-(--duration-short) hover:shadow-2 hover:ring-ink">
+              <Link href={l.href} className="group flex min-h-12 items-center justify-between gap-3 rounded-card bg-white px-5 py-3 sm:min-h-14 font-bold shadow-1 ring-1 ring-fuge transition-shadow duration-(--duration-short) hover:shadow-2 hover:ring-ink">
                 {l.label}
                 <svg viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" className="size-4 shrink-0 text-signal transition-transform duration-(--duration-short) group-hover:translate-x-1">
                   <path d="M5 12h14M13 6l6 6-6 6" />

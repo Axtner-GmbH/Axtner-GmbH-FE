@@ -10,7 +10,7 @@ export const RECHNER = [
     slug: "heizungsfoerderung",
     title: "Heizungsförderung-Rechner",
     text: "Grundförderung und Boni der KfW-Heizungsförderung auswählen und den Zuschuss schätzen.",
-    image: { name: "foerderung-heizung", alt: "Förderunterlagen und Taschenrechner auf einem Holztisch" },
+    image: { name: "foerderung-heizung", alt: "Neu installierte Wärmepumpen-Inneneinheit im Technikraum, daneben ein Ordner mit Unterlagen für den Förderantrag" },
   },
   {
     slug: "heizkostenvergleich",

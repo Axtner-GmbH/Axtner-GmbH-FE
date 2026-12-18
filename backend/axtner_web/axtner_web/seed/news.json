@@ -1,0 +1,784 @@
+{
+ "doctype": "Axtner News Article",
+ "key": "slug",
+ "docs": [
+  {
+   "slug": "vigourvoguedoppelwaschtischschale",
+   "published": 1,
+   "title": "Elegante Doppelwaschtischschale | VIGOUR",
+   "card_title": "Elegante Doppelwaschtischschale | VIGOUR",
+   "h1": "Vigour vogue Doppelwaschtischschale",
+   "description": "Die VIGOUR vogue Doppelwaschtischschale verbindet Platz für zwei mit formvollendeter Ästhetik – Haute Couture für Ihr Bad. Jetzt bei Axtner GmbH beraten lassen.",
+   "excerpt": "Platz für zwei und eine Form wie aus dem Atelier: Haute Couture für das Bad.",
+   "published_on": "2026-10-15",
+   "category": "Bad",
+   "brand": "VIGOUR",
+   "cover_src": "/images/news-doppelwaschtisch.webp",
+   "cover_alt": "Doppelwaschtischschale auf einem Holzwaschtisch",
+   "body": [
+    {
+     "block_type": "h2",
+     "heading": "Haute Couture für das Bad",
+     "data": "{\"type\":\"h2\",\"text\":\"Haute Couture für das Bad\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Eine Doppelwaschtischschale schafft morgens Platz für zwei – ohne Gedränge am Waschplatz. Die schlanke Form wirkt dabei leicht und elegant.",
+     "data": "{\"type\":\"p\",\"text\":\"Eine Doppelwaschtischschale schafft morgens Platz für zwei – ohne Gedränge am Waschplatz. Die schlanke Form wirkt dabei leicht und elegant.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Formvollendete Ästhetik",
+     "data": "{\"type\":\"h3\",\"text\":\"Formvollendete Ästhetik\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Feine Kanten, eine großzügige Beckenform und eine pflegeleichte Oberfläche machen die Schale zum Blickfang auf jedem Waschtisch.",
+     "data": "{\"type\":\"p\",\"text\":\"Feine Kanten, eine großzügige Beckenform und eine pflegeleichte Oberfläche machen die Schale zum Blickfang auf jedem Waschtisch.\"}"
+    }
+   ],
+   "manufacturer_links": [
+    {
+     "label": "VIGOUR vogue",
+     "href": "https://www.vigour.de/designlinien/vigour-vogue"
+    },
+    {
+     "label": "VIGOUR bei ELEMENTS",
+     "href": "https://www.elements-show.de/marken/vigour"
+    }
+   ]
+  },
+  {
+   "slug": "dusch-wc-nachruesten",
+   "published": 1,
+   "title": "Dusch-WC: Hygienisch. Pflegeleicht. Barrierefrei.",
+   "card_title": "Dusch-WC – mehr Komfort | VIGOUR",
+   "h1": "Das Dusch-WC: hygienisch, pflegeleicht, barrierefrei",
+   "description": "Dusch-WC nachrüsten mit VIGOUR derby AQUAWASH: hygienisch, pflegeleicht und barrierefrei – passend für fast jede Badsituation. Beratung bei Axtner GmbH.",
+   "excerpt": "Mehr Komfort und Hygiene – und nachrüstbar für fast jede Badsituation.",
+   "published_on": "2026-09-20",
+   "category": "Bad",
+   "brand": "VIGOUR",
+   "cover_src": "/images/news-dusch-wc.webp",
+   "cover_alt": "Wandhängendes Dusch-WC in einem hellen Bad",
+   "body": [
+    {
+     "block_type": "h2",
+     "heading": "VIGOUR derby AQUAWASH",
+     "data": "{\"type\":\"h2\",\"text\":\"VIGOUR derby AQUAWASH\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Ein Dusch-WC reinigt sanft mit warmem Wasser. Das ist hygienisch, umweltfreundlich und besonders angenehm – auch für Menschen mit eingeschrä",
+     "data": "{\"type\":\"p\",\"text\":\"Ein Dusch-WC reinigt sanft mit warmem Wasser. Das ist hygienisch, umweltfreundlich und besonders angenehm – auch für Menschen mit eingeschränkter Beweglichkeit.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Vorteile unserer Renovierungsplatte:",
+     "data": "{\"type\":\"h3\",\"text\":\"Vorteile unserer Renovierungsplatte:\"}"
+    },
+    {
+     "block_type": "ul",
+     "heading": "",
+     "data": "{\"type\":\"ul\",\"items\":[\"Nachrüstbar für jede Badsituation\",\"Kein großer Umbau nötig\",\"Saubere Optik ohne sichtbare Leitungen\"]}"
+    }
+   ],
+   "manufacturer_links": [
+    {
+     "label": "Einfach zum WC-Upgrade",
+     "href": "https://www.elements-show.de/einfach-zum-wc-upgrade"
+    },
+    {
+     "label": "Dusch-WC AQUAWASH derby",
+     "href": "https://www.elements-show.de/bad/toiletten/dusch-wcs/dusch-wc-aquawash-derby"
+    }
+   ]
+  },
+  {
+   "slug": "barrierefreies-bad",
+   "published": 1,
+   "title": "Barrierefreies Bad",
+   "seo_title": "Barrierefreies Bad: Komfort, Sicherheit, Design",
+   "card_title": "Barrierefreies Bad",
+   "h1": "Barrierefreies Bad",
+   "description": "Traumbäder ohne Grenzen: Wie ein barrierefreies Bad Komfort, Sicherheit und Design verbindet – geplant und umgesetzt von Axtner GmbH in Bad Wörishofen.",
+   "excerpt": "Traumbäder ohne Grenzen – Traumbäder fürs Leben.",
+   "published_on": "2026-08-28",
+   "category": "Bad",
+   "cover_src": "/images/news-barrierefrei.webp",
+   "cover_alt": "Barrierefreies Bad mit bodengleicher Dusche in Holz und Weiß",
+   "body": [
+    {
+     "block_type": "h2",
+     "heading": "Traumbäder ohne Grenzen – Traumbäder fürs Leben",
+     "data": "{\"type\":\"h2\",\"text\":\"Traumbäder ohne Grenzen – Traumbäder fürs Leben\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Ein barrierefreies Bad ist kein Krankenhausbad. Mit bodengleichen Duschen, durchdachten Griffen und warmen Materialien entsteht ein Raum, de",
+     "data": "{\"type\":\"p\",\"text\":\"Ein barrierefreies Bad ist kein Krankenhausbad. Mit bodengleichen Duschen, durchdachten Griffen und warmen Materialien entsteht ein Raum, der heute gefällt und morgen noch passt.\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Auf unserer Seite zum barrierefreien Bad erfahren Sie, worauf es bei der Planung ankommt.",
+     "data": "{\"type\":\"p\",\"text\":\"Auf unserer Seite zum barrierefreien Bad erfahren Sie, worauf es bei der Planung ankommt.\"}"
+    }
+   ],
+   "manufacturer_links": [
+    {
+     "label": "Barrierefrei bei ELEMENTS",
+     "href": "https://www.elements-show.de/barrierefrei"
+    }
+   ]
+  },
+  {
+   "slug": "grohebluesprudelgenussdirektausderarmatur",
+   "published": 1,
+   "title": "Sprudelgenuss direkt aus der Armatur | GROHE Blue",
+   "card_title": "Sprudelgenuss direkt aus der Armatur | GROHE Blue",
+   "h1": "GROHE Blue – Sprudelgenuss direkt aus der Armatur",
+   "description": "GROHE Blue liefert gefiltertes, gekühltes und sprudelndes Wasser direkt aus der Küchenarmatur – ohne Kistenschleppen. Installation durch Axtner GmbH.",
+   "excerpt": "Gefiltert, gekühlt und auf Wunsch mit Kohlensäure – direkt aus dem Hahn.",
+   "published_on": "2026-07-30",
+   "category": "Küche",
+   "brand": "GROHE",
+   "cover_src": "/images/news-grohe-blue.webp",
+   "cover_alt": "Glas mit sprudelndem Wasser unter einer Küchenarmatur",
+   "body": [
+    {
+     "block_type": "h2",
+     "heading": "Erfrischend einfach: GROHE Blue ELEMENTS-Edition",
+     "data": "{\"type\":\"h2\",\"text\":\"Erfrischend einfach: GROHE Blue ELEMENTS-Edition\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Kein Kistenschleppen mehr: Das Wassersystem filtert Leitungswasser und gibt es still, medium oder sprudelnd aus.",
+     "data": "{\"type\":\"p\",\"text\":\"Kein Kistenschleppen mehr: Das Wassersystem filtert Leitungswasser und gibt es still, medium oder sprudelnd aus.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Intuitive Bedienung",
+     "data": "{\"type\":\"h3\",\"text\":\"Intuitive Bedienung\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Ein Hebel für normales Leitungswasser, ein zweiter für gefiltertes Wasser – klar getrennt und einfach zu bedienen.",
+     "data": "{\"type\":\"p\",\"text\":\"Ein Hebel für normales Leitungswasser, ein zweiter für gefiltertes Wasser – klar getrennt und einfach zu bedienen.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Der Clou mit dem Filter",
+     "data": "{\"type\":\"h3\",\"text\":\"Der Clou mit dem Filter\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Der Filter reduziert Kalk und Geschmacksstoffe und wird einfach getauscht, wenn das System es anzeigt.",
+     "data": "{\"type\":\"p\",\"text\":\"Der Filter reduziert Kalk und Geschmacksstoffe und wird einfach getauscht, wenn das System es anzeigt.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Einfache Installation und Wartung",
+     "data": "{\"type\":\"h3\",\"text\":\"Einfache Installation und Wartung\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Wir montieren Armatur und Kühler im Unterschrank und zeigen Ihnen den Filterwechsel.",
+     "data": "{\"type\":\"p\",\"text\":\"Wir montieren Armatur und Kühler im Unterschrank und zeigen Ihnen den Filterwechsel.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Alle Vorteile auf einen Blick",
+     "data": "{\"type\":\"h3\",\"text\":\"Alle Vorteile auf einen Blick\"}"
+    },
+    {
+     "block_type": "ul",
+     "heading": "",
+     "data": "{\"type\":\"ul\",\"items\":[\"Weniger Plastikmüll\",\"Immer frisches Wasser\",\"Platzsparend im Unterschrank\"]}"
+    }
+   ],
+   "manufacturer_links": [
+    {
+     "label": "GROHE Trinkwasseraufbereitung",
+     "href": "https://www.grohe.de/de_de/kueche/design-trends-trinkwasseraufbereitung.html"
+    },
+    {
+     "label": "GROHE Blue bei ELEMENTS",
+     "href": "https://www.elements-show.de/grohe-blue"
+    }
+   ]
+  },
+  {
+   "slug": "gas-hybridheizung",
+   "published": 1,
+   "title": "Was ist eine Gas-Hybridheizung?",
+   "card_title": "Was ist eine Gas-Hybridheizung?",
+   "h1": "Gas-Hybridheizung",
+   "description": "Was ist eine Gas-Hybridheizung? So arbeiten Wärmepumpe und Gas-Brennwertkessel zusammen, welche Vorteile das bringt und welche Förderungen möglich sind.",
+   "excerpt": "Wärmepumpe und Gas-Brennwertkessel im Team – effizient und versorgungssicher.",
+   "published_on": "2026-06-18",
+   "category": "Heizung",
+   "cover_src": "/images/news-gas-hybrid.webp",
+   "cover_alt": "Wärmepumpe und Gasheizung in einem Technikraum",
+   "body": [
+    {
+     "block_type": "p",
+     "heading": "Eine Gas-Hybridheizung kombiniert eine Wärmepumpe mit einem Gas-Brennwertkessel. Die Wärmepumpe deckt den Großteil des Bedarfs, der Kessel s",
+     "data": "{\"type\":\"p\",\"text\":\"Eine Gas-Hybridheizung kombiniert eine Wärmepumpe mit einem Gas-Brennwertkessel. Die Wärmepumpe deckt den Großteil des Bedarfs, der Kessel springt an sehr kalten Tagen ein.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Förderungen mitnehmen",
+     "data": "{\"type\":\"h3\",\"text\":\"Förderungen mitnehmen\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Der Wärmepumpenanteil kann gefördert werden. Wir prüfen, welche Zuschüsse für Ihr Haus infrage kommen.",
+     "data": "{\"type\":\"p\",\"text\":\"Der Wärmepumpenanteil kann gefördert werden. Wir prüfen, welche Zuschüsse für Ihr Haus infrage kommen.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Ihre Vorteile einer Gas-Hybridheizung:",
+     "data": "{\"type\":\"h3\",\"text\":\"Ihre Vorteile einer Gas-Hybridheizung:\"}"
+    },
+    {
+     "block_type": "ul",
+     "heading": "",
+     "data": "{\"type\":\"ul\",\"items\":[\"Hohe Versorgungssicherheit\",\"Geringere Heizkosten\",\"Schrittweiser Umstieg auf erneuerbare Energie\"]}"
+    }
+   ],
+   "manufacturer_links": []
+  },
+  {
+   "slug": "froeling-die-kombiheizung-fuer-pellets-und-holz",
+   "published": 1,
+   "title": "Kombiheizung für Pellets und Holz | Fröling",
+   "card_title": "Kombiheizung für Pellets und Holz | Fröling",
+   "h1": "Fröling: Die Kombiheizung für Pellets und Holz",
+   "description": "Die Fröling Kombiheizung für Pellets und Scheitholz: flexibel heizen mit nachwachsenden Rohstoffen, lange Garantie und App-Steuerung. Beratung bei Axtner GmbH.",
+   "excerpt": "Flexibel heizen mit Pellets und Scheitholz – in einem Kessel.",
+   "published_on": "2026-05-22",
+   "category": "Heizung",
+   "brand": "Fröling",
+   "cover_src": "/images/news-froeling.webp",
+   "cover_alt": "Holzscheite und Pellets neben einem modernen Heizkessel",
+   "body": [
+    {
+     "block_type": "p",
+     "heading": "Mit einer Kombiheizung entscheiden Sie selbst, ob Sie mit Pellets oder Scheitholz heizen. Der Kessel wechselt bei Bedarf automatisch auf Pel",
+     "data": "{\"type\":\"p\",\"text\":\"Mit einer Kombiheizung entscheiden Sie selbst, ob Sie mit Pellets oder Scheitholz heizen. Der Kessel wechselt bei Bedarf automatisch auf Pelletbetrieb.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "NEU: Bis zu 10 Jahre Garantie inkl. Verschleißteile",
+     "data": "{\"type\":\"h3\",\"text\":\"NEU: Bis zu 10 Jahre Garantie inkl. Verschleißteile\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Die Garantiebedingungen erklären wir Ihnen im Beratungsgespräch.",
+     "data": "{\"type\":\"p\",\"text\":\"Die Garantiebedingungen erklären wir Ihnen im Beratungsgespräch.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Jederzeit alles im Überblick mit der neuen Fröling-App",
+     "data": "{\"type\":\"h3\",\"text\":\"Jederzeit alles im Überblick mit der neuen Fröling-App\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Temperaturen, Betriebszustand und Meldungen sehen Sie bequem auf dem Smartphone.",
+     "data": "{\"type\":\"p\",\"text\":\"Temperaturen, Betriebszustand und Meldungen sehen Sie bequem auf dem Smartphone.\"}"
+    }
+   ],
+   "manufacturer_links": [
+    {
+     "label": "Fröling SP Dual compact",
+     "href": "https://www.froeling.com/at/produkte/kombikessel/sp-dual-compact.html"
+    }
+   ]
+  },
+  {
+   "slug": "vigour_individual_wandverkleidungen",
+   "published": 1,
+   "title": "Elegante schwarze Badarmaturen | VIGOUR",
+   "card_title": "Elegante schwarze Badarmaturen | VIGOUR",
+   "h1": "VIGOUR individual Grace",
+   "description": "VIGOUR individual Grace: elegante schwarze Badarmaturen in zweierlei Gewand für Waschtisch, Dusche und Wanne. Jetzt bei Axtner GmbH in Bad Wörishofen beraten lassen.",
+   "excerpt": "Elegante Badarmaturen in zweierlei Gewand.",
+   "published_on": "2026-04-24",
+   "category": "Bad",
+   "brand": "VIGOUR",
+   "cover_src": "/images/news-schwarze-armaturen.webp",
+   "cover_alt": "Mattschwarze Waschtischarmatur vor heller Wand",
+   "body": [
+    {
+     "block_type": "p",
+     "heading": "Mattschwarze Armaturen setzen einen klaren Akzent – besonders vor hellen Wänden und warmen Holztönen.",
+     "data": "{\"type\":\"p\",\"text\":\"Mattschwarze Armaturen setzen einen klaren Akzent – besonders vor hellen Wänden und warmen Holztönen.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "In zweierlei Gewand",
+     "data": "{\"type\":\"h3\",\"text\":\"In zweierlei Gewand\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Die Serie ist in mehreren Oberflächen erhältlich, sodass sie zu modernen wie zu klassischen Bädern passt.",
+     "data": "{\"type\":\"p\",\"text\":\"Die Serie ist in mehreren Oberflächen erhältlich, sodass sie zu modernen wie zu klassischen Bädern passt.\"}"
+    }
+   ],
+   "manufacturer_links": [
+    {
+     "label": "VIGOUR individual Grace",
+     "href": "https://www.vigour.de/armaturen/individual-grace"
+    },
+    {
+     "label": "VIGOUR bei ELEMENTS",
+     "href": "https://www.elements-show.de/marken/vigour"
+    }
+   ]
+  },
+  {
+   "slug": "broetje_kit65",
+   "published": 1,
+   "title": "Hybridheizung: Schnittstelle zwischen Gas-Brennwertkessel und Wärmepumpe mit dem Kit 65 | BRÖTJE",
+   "seo_title": "Hybridheizung mit BRÖTJE Kit 65: Gas + Wärmepumpe",
+   "card_title": "Hybridheizung: Schnittstelle zwischen Gas-Brennwertkessel und Wärmepumpe mit dem Kit 65",
+   "h1": "Hybrid – einfach erklärt",
+   "description": "Hybridheizung einfach erklärt: Mit dem BRÖTJE Kit 65 arbeiten Gas-Brennwertkessel und Wärmepumpe optimal zusammen. Vorteile und Beratung bei Axtner GmbH.",
+   "excerpt": "So funktioniert die Kombination aus Brennwerttechnik und Wärmepumpe.",
+   "published_on": "2026-03-26",
+   "category": "Heizung",
+   "brand": "BRÖTJE",
+   "cover_src": "/images/news-kit65.webp",
+   "cover_alt": "Hydraulikmodul zwischen Kessel und Wärmepumpe",
+   "body": [
+    {
+     "block_type": "h2",
+     "heading": "So funktioniert die Kombination aus Brennwerttechnik und Wärmepumpe",
+     "data": "{\"type\":\"h2\",\"text\":\"So funktioniert die Kombination aus Brennwerttechnik und Wärmepumpe\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Die Wärmepumpe übernimmt den Großteil der Heizarbeit. An kalten Tagen oder für viel Warmwasser hilft der Brennwertkessel.",
+     "data": "{\"type\":\"p\",\"text\":\"Die Wärmepumpe übernimmt den Großteil der Heizarbeit. An kalten Tagen oder für viel Warmwasser hilft der Brennwertkessel.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Schnittstelle zwischen Gas-Brennwertkessel und Wärmepumpe: Kit 65",
+     "data": "{\"type\":\"h3\",\"text\":\"Schnittstelle zwischen Gas-Brennwertkessel und Wärmepumpe: Kit 65\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Das Kit verbindet beide Wärmeerzeuger hydraulisch und regelungstechnisch.",
+     "data": "{\"type\":\"p\",\"text\":\"Das Kit verbindet beide Wärmeerzeuger hydraulisch und regelungstechnisch.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Vorteile von Kit 65",
+     "data": "{\"type\":\"h3\",\"text\":\"Vorteile von Kit 65\"}"
+    },
+    {
+     "block_type": "ul",
+     "heading": "",
+     "data": "{\"type\":\"ul\",\"items\":[\"Einfache Nachrüstung bestehender Anlagen\",\"Optimale Aufteilung der Heizlast\",\"Kompakte Bauweise\"]}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Gute Gründe für eine Hybridheizung von BRÖTJE",
+     "data": "{\"type\":\"h3\",\"text\":\"Gute Gründe für eine Hybridheizung von BRÖTJE\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Brötje – der zuverlässige Partner für Ihre neue Heizung: 5 Jahre System-Garantie sicher.",
+     "data": "{\"type\":\"p\",\"text\":\"Brötje – der zuverlässige Partner für Ihre neue Heizung: 5 Jahre System-Garantie sicher.\"}"
+    }
+   ],
+   "manufacturer_links": [
+    {
+     "label": "BRÖTJE Kit 65",
+     "href": "https://www.broetje.de/produkte/kit-65"
+    }
+   ]
+  },
+  {
+   "slug": "kuechenarmaturen-mit-funktion",
+   "published": 1,
+   "title": "Küchenarmaturen mit Funktion: Was ist sinnvoll?",
+   "card_title": "Küchenarmaturen mit Funktion: Was ist sinnvoll?",
+   "h1": "Küchenarmaturen mit Funktion: Von kochend bis filternd – was ist sinnvoll?",
+   "description": "Küchenarmaturen mit Funktion im Überblick: kochendes Wasser, Filter, Sensor und Kombi-Modelle. Was sinnvoll ist und worauf Sie achten sollten – von Axtner GmbH.",
+   "excerpt": "Kochend, filternd, berührungslos – welche Funktion lohnt sich wirklich?",
+   "published_on": "2026-02-26",
+   "category": "Küche",
+   "cover_src": "/images/news-kuechenarmaturen.webp",
+   "cover_alt": "Moderne Küchenarmatur über einer Spüle aus Naturstein",
+   "body": [
+    {
+     "block_type": "h2",
+     "heading": "Mehr als nur Wasser: Moderne Funktionen im Überblick",
+     "data": "{\"type\":\"h2\",\"text\":\"Mehr als nur Wasser: Moderne Funktionen im Überblick\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "1. Armaturen mit kochendem Wasser: Komfort mit Sicherheitsplus",
+     "data": "{\"type\":\"h3\",\"text\":\"1. Armaturen mit kochendem Wasser: Komfort mit Sicherheitsplus\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Kochendes Wasser auf Knopfdruck spart Zeit. Eine Kindersicherung verhindert Verbrühungen.",
+     "data": "{\"type\":\"p\",\"text\":\"Kochendes Wasser auf Knopfdruck spart Zeit. Eine Kindersicherung verhindert Verbrühungen.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "2. Filterarmaturen: Frisches Wasser ohne Plastikflaschen",
+     "data": "{\"type\":\"h3\",\"text\":\"2. Filterarmaturen: Frisches Wasser ohne Plastikflaschen\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Gefiltertes Wasser direkt aus dem Hahn – ideal für Tee, Kaffee und zum Trinken.",
+     "data": "{\"type\":\"p\",\"text\":\"Gefiltertes Wasser direkt aus dem Hahn – ideal für Tee, Kaffee und zum Trinken.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "3. Sensorarmaturen: Hygienisch und sparsam",
+     "data": "{\"type\":\"h3\",\"text\":\"3. Sensorarmaturen: Hygienisch und sparsam\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Berührungslos bedienbar, besonders praktisch mit schmutzigen Händen.",
+     "data": "{\"type\":\"p\",\"text\":\"Berührungslos bedienbar, besonders praktisch mit schmutzigen Händen.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "4. Kombi-Modelle: Alles in einem",
+     "data": "{\"type\":\"h3\",\"text\":\"4. Kombi-Modelle: Alles in einem\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Mehrere Funktionen in einer Armatur sparen Platz an der Spüle.",
+     "data": "{\"type\":\"p\",\"text\":\"Mehrere Funktionen in einer Armatur sparen Platz an der Spüle.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Fazit: Welche Funktionen lohnen sich wirklich?",
+     "data": "{\"type\":\"h3\",\"text\":\"Fazit: Welche Funktionen lohnen sich wirklich?\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Das hängt von Ihren Gewohnheiten ab. Wir beraten Sie gerne zur passenden Lösung.",
+     "data": "{\"type\":\"p\",\"text\":\"Das hängt von Ihren Gewohnheiten ab. Wir beraten Sie gerne zur passenden Lösung.\"}"
+    }
+   ],
+   "manufacturer_links": []
+  },
+  {
+   "slug": "broetje_waermepumpe_eco1",
+   "published": 1,
+   "title": "Neue Monoblock-Wärmepumpe mit viel Leistung | Brötje",
+   "card_title": "Neue Monoblock-Wärmepumpe mit viel Leistung | Brötje",
+   "h1": "BLW Eco.1 Luft-/Wasser-Wärmepumpe",
+   "description": "Die BRÖTJE BLW Eco.1 ist eine leistungsstarke Monoblock-Luft-/Wasser-Wärmepumpe für Neubau und Modernisierung. Vorteile und technische Daten bei Axtner GmbH.",
+   "excerpt": "Leistungsstarke Monoblock-Wärmepumpe für Neubau und Modernisierung.",
+   "published_on": "2026-01-29",
+   "category": "Heizung",
+   "brand": "BRÖTJE",
+   "cover_src": "/images/news-waermepumpe-eco1.webp",
+   "cover_alt": "Monoblock-Wärmepumpe neben einer Hauswand",
+   "body": [
+    {
+     "block_type": "h2",
+     "heading": "Ihre Vorteile",
+     "data": "{\"type\":\"h2\",\"text\":\"Ihre Vorteile\"}"
+    },
+    {
+     "block_type": "ul",
+     "heading": "",
+     "data": "{\"type\":\"ul\",\"items\":[\"Monoblock-Bauweise ohne Kältemittelarbeiten im Haus\",\"Geeignet für Neubau und Modernisierung\",\"Kombinierbar mit Photovoltaik\"]}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Technische Daten",
+     "data": "{\"type\":\"h3\",\"text\":\"Technische Daten\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Die technischen Daten für Ihre Anlagengröße stellen wir Ihnen im Angebot zusammen.",
+     "data": "{\"type\":\"p\",\"text\":\"Die technischen Daten für Ihre Anlagengröße stellen wir Ihnen im Angebot zusammen.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Schnittstelle zwischen Gas-Brennwertkessel und Wärmepumpe: Kit 65",
+     "data": "{\"type\":\"h3\",\"text\":\"Schnittstelle zwischen Gas-Brennwertkessel und Wärmepumpe: Kit 65\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Im Hybridbetrieb lässt sich die Wärmepumpe mit einem Brennwertkessel kombinieren.",
+     "data": "{\"type\":\"p\",\"text\":\"Im Hybridbetrieb lässt sich die Wärmepumpe mit einem Brennwertkessel kombinieren.\"}"
+    }
+   ],
+   "manufacturer_links": [
+    {
+     "label": "BRÖTJE BLW Eco",
+     "href": "https://www.broetje.de/produkte/waermepumpen/Luft-Wasser-Waermepumpen/blw-eco"
+    },
+    {
+     "label": "BRÖTJE Kit 65",
+     "href": "https://www.broetje.de/produkte/kit-65"
+    }
+   ]
+  },
+  {
+   "slug": "vigour-waterchampion",
+   "published": 1,
+   "title": "Innovative Multifunktionale Küchenarmatur | VIGOUR Waterchampion",
+   "card_title": "Innovative Multifunktionale Küchenarmatur | VIGOUR Waterchampion",
+   "h1": "Wasser wie gewünscht, Komfort wie noch nie",
+   "description": "VIGOUR Waterchampion: die multifunktionale Küchenarmatur für gefiltertes, gekühltes, sprudelndes und kochendes Wasser. Jetzt bei Axtner GmbH beraten lassen.",
+   "excerpt": "Eine Armatur für alle Wasserwünsche in der Küche.",
+   "published_on": "2025-12-18",
+   "category": "Küche",
+   "brand": "VIGOUR",
+   "cover_src": "/images/news-waterchampion.webp",
+   "cover_alt": "Multifunktionale Küchenarmatur in heller Küche",
+   "body": [
+    {
+     "block_type": "h2",
+     "heading": "Gewinner können alles.",
+     "data": "{\"type\":\"h2\",\"text\":\"Gewinner können alles.\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Gefiltert, gekühlt, sprudelnd oder kochend – die Armatur liefert genau das Wasser, das Sie gerade brauchen.",
+     "data": "{\"type\":\"p\",\"text\":\"Gefiltert, gekühlt, sprudelnd oder kochend – die Armatur liefert genau das Wasser, das Sie gerade brauchen.\"}"
+    },
+    {
+     "block_type": "h2",
+     "heading": "Ein Wasserhahn, mit dem Sie Geld sparen.",
+     "data": "{\"type\":\"h2\",\"text\":\"Ein Wasserhahn, mit dem Sie Geld sparen.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Weniger Verpackungsmüll. Gut für Sie.",
+     "data": "{\"type\":\"h3\",\"text\":\"Weniger Verpackungsmüll. Gut für Sie.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Drehen & drücken für Ihren neuen Lieblingsmoment.",
+     "data": "{\"type\":\"h3\",\"text\":\"Drehen & drücken für Ihren neuen Lieblingsmoment.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Sicherheit im Fokus.",
+     "data": "{\"type\":\"h3\",\"text\":\"Sicherheit im Fokus.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Farbcodes, die helfen.",
+     "data": "{\"type\":\"h3\",\"text\":\"Farbcodes, die helfen.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Die Wasserfunktionen im Überblick",
+     "data": "{\"type\":\"h3\",\"text\":\"Die Wasserfunktionen im Überblick\"}"
+    },
+    {
+     "block_type": "ul",
+     "heading": "",
+     "data": "{\"type\":\"ul\",\"items\":[\"Leitungswasser kalt und warm\",\"Gefiltertes Wasser\",\"Gekühltes und sprudelndes Wasser\",\"Kochendes Wasser mit Kindersicherung\"]}"
+    }
+   ],
+   "manufacturer_links": [
+    {
+     "label": "VIGOUR Waterchampion",
+     "href": "https://www.vigour.de/waterchampion"
+    },
+    {
+     "label": "VIGOUR bei ELEMENTS",
+     "href": "https://www.elements-show.de/marken/vigour"
+    }
+   ]
+  },
+  {
+   "slug": "elements-sunshower-kampagne",
+   "published": 1,
+   "title": "ELEMENTS Sunshower Kampagne",
+   "card_title": "ELEMENTS Sunshower Kampagne",
+   "h1": "Sunshower: Wärme und Wellness für Ihr Zuhause",
+   "description": "Sunshower bringt Wärme und Wellness in Ihr Bad: Infrarot- und UV-Licht in der Dusche, jetzt auch in der Farbe Espresso. Beratung und Einbau durch Axtner GmbH.",
+   "excerpt": "Wärme und Wellness – neu und exklusiv in der Farbe Espresso.",
+   "published_on": "2025-11-20",
+   "category": "Bad",
+   "cover_src": "/images/news-sunshower.webp",
+   "cover_alt": "Warm beleuchtete Dusche mit Wellness-Licht",
+   "body": [
+    {
+     "block_type": "p",
+     "heading": "Ein Sunshower kombiniert wohltuende Wärme und Licht – für einen Wellnessmoment im eigenen Bad.",
+     "data": "{\"type\":\"p\",\"text\":\"Ein Sunshower kombiniert wohltuende Wärme und Licht – für einen Wellnessmoment im eigenen Bad.\"}"
+    },
+    {
+     "block_type": "h2",
+     "heading": "Neu und exklusiv bei ELEMENTS: Farbe Espresso",
+     "data": "{\"type\":\"h2\",\"text\":\"Neu und exklusiv bei ELEMENTS: Farbe Espresso\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Die neue Farbvariante fügt sich harmonisch in warme, natürliche Badkonzepte ein.",
+     "data": "{\"type\":\"p\",\"text\":\"Die neue Farbvariante fügt sich harmonisch in warme, natürliche Badkonzepte ein.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Was Sie auf der ELEMENTS-Website erwartet:",
+     "data": "{\"type\":\"h3\",\"text\":\"Was Sie auf der ELEMENTS-Website erwartet:\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Weitere Informationen und Ausstellungen in Ihrer Nähe finden Sie beim Hersteller.",
+     "data": "{\"type\":\"p\",\"text\":\"Weitere Informationen und Ausstellungen in Ihrer Nähe finden Sie beim Hersteller.\"}"
+    }
+   ],
+   "manufacturer_links": [
+    {
+     "label": "Sunshower bei ELEMENTS",
+     "href": "https://www.elements-show.de/sunshower"
+    }
+   ]
+  },
+  {
+   "slug": "vigour_smart",
+   "published": 1,
+   "title": "Volldigitale Duschpaneel | VIGOUR Smart",
+   "card_title": "Volldigitale Duschpaneel | VIGOUR Smart",
+   "h1": "Smartes Bundle zum Duschglück gönnen",
+   "description": "VIGOUR SMART: das volldigitale Duschpaneel mit Bedienpaneel, Unterputz-Box und Handbrause. Pakete, Vorteile und Fakten – Beratung bei Axtner GmbH.",
+   "excerpt": "Digital duschen mit Bedienpaneel, Unterputz-Box und Handbrause.",
+   "published_on": "2025-10-23",
+   "category": "Bad",
+   "brand": "VIGOUR",
+   "cover_src": "/images/news-vigour-smart.webp",
+   "cover_alt": "Digitales Duschbedienfeld an einer gefliesten Wand",
+   "body": [
+    {
+     "block_type": "h2",
+     "heading": "Zwischen diesen Paketen können Sie wählen:",
+     "data": "{\"type\":\"h2\",\"text\":\"Zwischen diesen Paketen können Sie wählen:\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Verschiedene Pakete kombinieren Bedienpaneel, Unterputz-Box und Brausen – passend zu Ihrer Dusche.",
+     "data": "{\"type\":\"p\",\"text\":\"Verschiedene Pakete kombinieren Bedienpaneel, Unterputz-Box und Brausen – passend zu Ihrer Dusche.\"}"
+    },
+    {
+     "block_type": "h2",
+     "heading": "Sie bestimmen Temperatur und Wassermenge",
+     "data": "{\"type\":\"h2\",\"text\":\"Sie bestimmen Temperatur und Wassermenge\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Beides stellen Sie per Fingertipp ein – präzise und intuitiv.",
+     "data": "{\"type\":\"p\",\"text\":\"Beides stellen Sie per Fingertipp ein – präzise und intuitiv.\"}"
+    },
+    {
+     "block_type": "h2",
+     "heading": "Upgrade für Ihre Dusche",
+     "data": "{\"type\":\"h2\",\"text\":\"Upgrade für Ihre Dusche\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Die Vorteile von VIGOUR SMART",
+     "data": "{\"type\":\"h3\",\"text\":\"Die Vorteile von VIGOUR SMART\"}"
+    },
+    {
+     "block_type": "ul",
+     "heading": "",
+     "data": "{\"type\":\"ul\",\"items\":[\"Exakte Temperatur\",\"Einfache Bedienung\",\"Klares, reduziertes Design\"]}"
+    },
+    {
+     "block_type": "h2",
+     "heading": "Smarte Fakten zum außergewöhnlichen Duschvergnügen",
+     "data": "{\"type\":\"h2\",\"text\":\"Smarte Fakten zum außergewöhnlichen Duschvergnügen\"}"
+    },
+    {
+     "block_type": "ul",
+     "heading": "",
+     "data": "{\"type\":\"ul\",\"items\":[\"VIGOUR SMART Bedienpaneel\",\"VIGOUR SMART Unterputz-Box\",\"VIGOUR individual Handbrause\"]}"
+    }
+   ],
+   "manufacturer_links": [
+    {
+     "label": "VIGOUR – einfach geil",
+     "href": "https://www.vigour.de/einfachgeil"
+    },
+    {
+     "label": "VIGOUR bei ELEMENTS",
+     "href": "https://www.elements-show.de/marken/vigour"
+    }
+   ]
+  },
+  {
+   "slug": "geberit-caluna",
+   "published": 1,
+   "title": "Geberit Caluna: Qualität, Auswahl und Ästhetik",
+   "card_title": "Geberit Caluna: Qualität, Auswahl und Ästhetik",
+   "h1": "Geberit Caluna: Qualität, Auswahl und Ästhetik",
+   "description": "Geberit Caluna verbindet Design und Komfort: feine Linien, ein stimmiges Gesamtbild und MIX & MATCH-Kompatibilität für Ihr Bad. Beratung bei Axtner GmbH.",
+   "excerpt": "Design, das Ästhetik und Komfort verbindet.",
+   "published_on": "2025-09-25",
+   "category": "Bad",
+   "brand": "Geberit",
+   "cover_src": "/images/news-caluna.webp",
+   "cover_alt": "Badkeramik mit feinen Linien in hellem Bad",
+   "body": [
+    {
+     "block_type": "h2",
+     "heading": "Design, das Ästhetik und Komfort verbindet",
+     "data": "{\"type\":\"h2\",\"text\":\"Design, das Ästhetik und Komfort verbindet\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Die Serie bietet aufeinander abgestimmte Keramik und Möbel mit einer klaren, ruhigen Formensprache.",
+     "data": "{\"type\":\"p\",\"text\":\"Die Serie bietet aufeinander abgestimmte Keramik und Möbel mit einer klaren, ruhigen Formensprache.\"}"
+    },
+    {
+     "block_type": "h2",
+     "heading": "Feine Linien, stimmiges Gesamtbild",
+     "data": "{\"type\":\"h2\",\"text\":\"Feine Linien, stimmiges Gesamtbild\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Schmale Kanten und harmonische Proportionen sorgen für ein ruhiges Gesamtbild.",
+     "data": "{\"type\":\"p\",\"text\":\"Schmale Kanten und harmonische Proportionen sorgen für ein ruhiges Gesamtbild.\"}"
+    },
+    {
+     "block_type": "h2",
+     "heading": "MIX & MATCH kompatibel – alles passt zusammen",
+     "data": "{\"type\":\"h2\",\"text\":\"MIX & MATCH kompatibel – alles passt zusammen\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Elemente lassen sich frei kombinieren und an Ihr Bad anpassen.",
+     "data": "{\"type\":\"p\",\"text\":\"Elemente lassen sich frei kombinieren und an Ihr Bad anpassen.\"}"
+    },
+    {
+     "block_type": "h3",
+     "heading": "Online 3D-Badplaner",
+     "data": "{\"type\":\"h3\",\"text\":\"Online 3D-Badplaner\"}"
+    },
+    {
+     "block_type": "p",
+     "heading": "Probieren Sie Ihr neues Bad direkt in unserem 3D-Planer aus.",
+     "data": "{\"type\":\"p\",\"text\":\"Probieren Sie Ihr neues Bad direkt in unserem 3D-Planer aus.\"}"
+    }
+   ],
+   "manufacturer_links": [
+    {
+     "label": "Geberit",
+     "href": "https://www.geberit.de/home/"
+    },
+    {
+     "label": "Caluna bei ELEMENTS",
+     "href": "https://www.elements-show.de/caluna"
+    }
+   ]
+  }
+ ]
+}

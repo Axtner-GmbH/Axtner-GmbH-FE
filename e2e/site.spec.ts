@@ -1,14 +1,30 @@
 import { expect, test, type Page } from "@playwright/test";
+import { getProducts } from "@/lib/data/adapters/mock";
+import { BESCHREIBUNG_MAX, produktBeschreibung, produktTitel, TITEL_MAX } from "@/lib/produkte/meta";
+import { isIndexable } from "@/lib/produkte/oeffentlich";
 
 async function rejectCookies(page: Page) {
+  // the banner appears after hydration: wait for it (it may also be absent, e.g. after an earlier choice)
   const btn = page.getByRole("button", { name: "Alle ablehnen" });
-  if (await btn.isVisible().catch(() => false)) await btn.click();
+  await btn.waitFor({ state: "visible", timeout: 5000 }).then(() => btn.click(), () => {});
 }
+
+test("Produkte: Titel und Beschreibung passen in ein Suchergebnis und sind eindeutig", () => {
+  const products = getProducts({}).filter(isIndexable);
+  const titles = products.map(produktTitel);
+  const texts = products.map(produktBeschreibung);
+  expect(titles.filter((t) => t.length > TITEL_MAX)).toEqual([]);
+  expect(texts.filter((t) => t.length > BESCHREIBUNG_MAX)).toEqual([]);
+  expect(new Set(titles).size).toBe(titles.length);
+  expect(new Set(texts).size).toBe(texts.length);
+  // the brand stays in every title
+  for (const p of products) expect(produktTitel(p), p.slug).toContain(p.brand);
+});
 
 test("Startseite: genau eine H1 und Hauptnavigation", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.locator("h1")).toContainText("seit 1975");
+  await expect(page.locator("h1")).toContainText("Wir planen und bauen");
   await expect(page.getByRole("link", { name: "Zum Seiteninhalt springen" })).toBeAttached();
 });
 
@@ -37,8 +53,8 @@ test("Kontaktformular: Pflichtfelder und erfolgreicher Versand", async ({ page }
 test("Bad-Budgetkalkulator zeigt einen Preisrahmen", async ({ page }) => {
   await page.goto("/leistungen/planungshilfen/bad-budgetkalkulator");
   await rejectCookies(page);
-  await expect(page.locator("h1")).toHaveText("Ihr Badanfrage-Assistent");
-  const result = page.getByRole("heading", { name: "Ihr geschätzter Preisrahmen" });
+  await expect(page.locator("h1")).toHaveText("Was kostet Ihr neues Bad?");
+  const result = page.getByRole("heading", { name: "Ihr Preisrahmen zur Orientierung" });
   // Each answer auto-advances to the next question
   for (let i = 0; i < 12 && !(await result.isVisible()); i++) {
     const legend = await page.locator("form legend").first().textContent();
@@ -52,7 +68,7 @@ test("Bad-Budgetkalkulator zeigt einen Preisrahmen", async ({ page }) => {
 test("Produkte: Filter über die URL", async ({ page }) => {
   await page.goto("/produkte?category=wc");
   await rejectCookies(page);
-  await expect(page.getByText(/\d+ Produkte?/)).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: /von \d+ Produkten/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /WC/ }).first()).toBeVisible();
 });
 
@@ -76,6 +92,7 @@ test.describe("Startseite", () => {
 
   test("Situationswahl, Zeitleiste und Kurzformular funktionieren", async ({ page }) => {
     await page.goto("/");
+    await rejectCookies(page); // on small screens the banner covers the form
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.getByRole("link", { name: /Meine Heizung ist alt oder defekt/ })).toHaveAttribute("href", "/leistungen/planungshilfen/heizungsanfrage-assistent");
     await expect(page.getByRole("link", { name: /Es eilt/ })).toHaveAttribute("href", /^tel:/);

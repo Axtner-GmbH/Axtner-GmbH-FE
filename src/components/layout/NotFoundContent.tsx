@@ -36,17 +36,17 @@ const PATHS = [
 
 export function NotFoundContent() {
   return (
-    <section className="grid min-h-[70svh] place-items-center bg-kalk pb-24 pt-24">
+    <section className="grid min-h-[70svh] place-items-center bg-kalk pb-24 pt-24" data-heatmap-404>
       <div className="container-x grid items-center gap-12 md:grid-cols-[auto_1fr]">
         <DrippingTap />
         <div>
           <p className="label text-schiefer">Fehler 404</p>
           <h1 className="mt-3 max-w-2xl text-display font-bold">Diese Seite ist leider versickert.</h1>
           <p className="measure mt-5 text-lg text-ink-700">Die Adresse gibt es nicht (mehr). Vielleicht finden Sie hier, was Sie suchen:</p>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          <ul className="mt-4 flex flex-wrap gap-x-6">
             {PATHS.map((p) => (
               <li key={p.href}>
-                <Link href={p.href} className="font-semibold text-wasser underline underline-offset-4 hover:decoration-2">
+                <Link href={p.href} className="inline-flex min-h-11 items-center font-semibold text-wasser underline underline-offset-4 hover:decoration-2">
                   {p.label}
                 </Link>
               </li>

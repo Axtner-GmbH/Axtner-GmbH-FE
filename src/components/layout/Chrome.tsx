@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { SiteSettings } from "@/lib/data/types";
+import { CookieSettingsIcon } from "@/components/consent/ConsentSettingsButton";
 import { Icon } from "@/components/ui/Icon";
 import { OpenStatus } from "./OpenStatus";
 
@@ -22,8 +23,8 @@ export function SkipLink() {
 export function TopBar({ settings }: { settings: SiteSettings }) {
   return (
     <div className="relative z-[51] border-b border-fuge bg-kalk text-ink">
-      <div className="container-x flex min-h-11 items-center gap-x-6 text-sm">
-        <a href={settings.phoneHref} className="order-2 ml-auto inline-flex min-h-11 items-center gap-2 font-semibold tabular-nums underline-offset-4 hover:underline md:order-none md:ml-0">
+      <div className="container-x flex min-h-11 items-center gap-x-6 text-sm max-[379px]:gap-x-3 max-[379px]:text-xs">
+        <a href={settings.phoneHref} className="order-2 ml-auto inline-flex min-h-11 items-center whitespace-nowrap gap-2 font-semibold tabular-nums underline-offset-4 hover:underline md:order-none md:ml-0">
           <Icon name="phone" className="size-4" />
           {settings.phone}
         </a>
@@ -40,7 +41,11 @@ export function TopBar({ settings }: { settings: SiteSettings }) {
   );
 }
 
-/** Floating contact bar (left): phone, e-mail, map. */
+/**
+ * Floating contact bar (right): phone, e-mail, map and the cookie settings. Only from 1280 px on, where the page margin
+ * is wide enough for it; below that it would lie on the content. There the top bar, the menu and the footer carry the
+ * same entries.
+ */
 export function SideContactBar({ settings }: { settings: SiteSettings }) {
   const items = [
     { href: settings.phoneHref, label: `Anrufen: ${settings.phone}`, icon: "phone" as const },
@@ -48,19 +53,22 @@ export function SideContactBar({ settings }: { settings: SiteSettings }) {
     { href: "/kontakt#anfahrt", label: "Anfahrt und Karte", icon: "pin" as const },
   ];
   return (
-    <aside aria-label="Schnellkontakt" className="fixed left-0 top-1/2 z-40 hidden -translate-y-1/2 md:block">
-      <ul className="flex flex-col overflow-hidden rounded-r-card border border-l-0 border-fuge bg-keramik text-ink shadow-2">
+    <aside aria-label="Schnellkontakt" className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 xl:block">
+      <ul className="flex flex-col overflow-hidden rounded-l-card border border-r-0 border-fuge bg-keramik text-ink shadow-1">
         {items.map((i) => (
           <li key={i.icon}>
             <a
               href={i.href}
               aria-label={i.label}
-              className="flex size-12 items-center justify-center transition-colors duration-(--duration-micro) hover:bg-kalk"
+              className="flex size-11 items-center justify-center transition-colors duration-(--duration-micro) hover:bg-kalk"
             >
               <Icon name={i.icon} className="size-5" />
             </a>
           </li>
         ))}
+        <li className="border-t border-fuge">
+          <CookieSettingsIcon className="flex size-11 items-center justify-center transition-colors duration-(--duration-micro) hover:bg-kalk" />
+        </li>
       </ul>
     </aside>
   );
@@ -76,7 +84,7 @@ export function Breadcrumbs({ items, light = false }: { items: { name: string; h
             {i === items.length - 1 ? (
               <span aria-current="page" className={light ? "text-keramik" : "text-ink"}>{it.name}</span>
             ) : (
-              <Link href={it.href} className="hover:underline">
+              <Link href={it.href} className="-my-2 py-2 underline-offset-4 hover:underline">
                 {it.name}
               </Link>
             )}

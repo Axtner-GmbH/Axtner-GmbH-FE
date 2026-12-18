@@ -1,0 +1,351 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-12-15 14:00:00.000000",
+ "description": "Ratgeber-Artikel, Förderseiten und Übersichtsseiten. Neue Artikel erscheinen nach dem Speichern automatisch auf der Website.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "h1",
+  "cluster",
+  "kind",
+  "slug",
+  "art_col",
+  "published",
+  "published_on",
+  "updated_on",
+  "preview_html",
+  "lead_section",
+  "lead",
+  "lead_col",
+  "image",
+  "image_alt",
+  "image_name",
+  "body_section",
+  "sections",
+  "body",
+  "faq_section",
+  "faq",
+  "sources_section",
+  "sources",
+  "related",
+  "eeat_section",
+  "author",
+  "eeat_col",
+  "reviewer",
+  "seo_section",
+  "title",
+  "description",
+  "nav_label",
+  "eyebrow",
+  "cluster_key",
+  "seo_col",
+  "primary_keyword",
+  "secondary_keywords",
+  "intent",
+  "cta",
+  "disclaimer",
+  "haeufig",
+  "noindex"
+ ],
+ "fields": [
+  {
+   "fieldname": "h1",
+   "fieldtype": "Data",
+   "label": "Überschrift (H1)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Die große Überschrift auf der Seite, z. B. „Wärmepumpe im Altbau: Wann lohnt sie sich?“"
+  },
+  {
+   "fieldname": "cluster",
+   "fieldtype": "Link",
+   "label": "Thema",
+   "options": "Axtner Topic Cluster",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Leer bei Förderseiten"
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Seitentyp",
+   "options": "cluster\npillar\nfunding\nhub",
+   "reqd": 1,
+   "default": "cluster",
+   "in_standard_filter": 1,
+   "description": "cluster = Einzelartikel · pillar = Hauptartikel eines Themas · funding = Förderung · hub = Übersicht"
+  },
+  {
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "label": "Adresse (Pfad)",
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "Leer lassen: wird aus Thema und Überschrift gebildet, z. B. ratgeber/waermepumpe/altbau"
+  },
+  {
+   "fieldname": "art_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "published",
+   "fieldtype": "Check",
+   "label": "Veröffentlicht",
+   "default": "0",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Erst anhaken, wenn der Artikel fertig ist. Dann erscheint er sofort auf der Website."
+  },
+  {
+   "fieldname": "published_on",
+   "fieldtype": "Date",
+   "label": "Veröffentlicht am"
+  },
+  {
+   "fieldname": "updated_on",
+   "fieldtype": "Date",
+   "label": "Zuletzt aktualisiert",
+   "description": "Wird beim Speichern eines veröffentlichten Artikels auf heute gesetzt, wenn leer."
+  },
+  {
+   "fieldname": "preview_html",
+   "fieldtype": "HTML",
+   "label": "Vorschau",
+   "options": ""
+  },
+  {
+   "fieldname": "lead_section",
+   "fieldtype": "Section Break",
+   "label": "Einstieg"
+  },
+  {
+   "fieldname": "lead",
+   "fieldtype": "Small Text",
+   "label": "Kurz beantwortet (2–3 Sätze)",
+   "reqd": 1,
+   "description": "Beantwortet die Hauptfrage gleich am Anfang."
+  },
+  {
+   "fieldname": "lead_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Titelbild",
+   "description": "Querformat, mindestens 1600 px breit. Ohne eigenes Bild wird das Bild aus „Bild der Website“ verwendet."
+  },
+  {
+   "fieldname": "image_alt",
+   "fieldtype": "Data",
+   "label": "Bildbeschreibung (Alt-Text)",
+   "description": "Was ist auf dem Bild zu sehen? Für Screenreader und Google."
+  },
+  {
+   "fieldname": "image_name",
+   "fieldtype": "Data",
+   "label": "Bild der Website (Name)",
+   "description": "Nur für Bilder, die schon in der Website liegen, z. B. ratgeber-waermepumpe"
+  },
+  {
+   "fieldname": "body_section",
+   "fieldtype": "Section Break",
+   "label": "Inhalt"
+  },
+  {
+   "fieldname": "sections",
+   "fieldtype": "Table",
+   "label": "Abschnitte",
+   "options": "Axtner Article Section",
+   "description": "Der Artikel von oben nach unten. „Überschrift“ beginnt ein neues Kapitel (erscheint im Inhaltsverzeichnis), „Text“ enthält Absätze und Listen. Kästen: Hinweis, Tipp, Achtung, Aus der Praxis, Checkliste, Schritte, Tabelle. Zahlen aus „Fakten & Zahlen“ mit {{f:kennung}} einfügen."
+  },
+  {
+   "fieldname": "body",
+   "fieldtype": "Table",
+   "label": "Inhalt aus dem Import (technisch)",
+   "options": "Axtner Content Block",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "faq_section",
+   "fieldtype": "Section Break",
+   "label": "Häufige Fragen",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "faq",
+   "fieldtype": "Table",
+   "label": "Fragen und Antworten",
+   "options": "Axtner FAQ"
+  },
+  {
+   "fieldname": "sources_section",
+   "fieldtype": "Section Break",
+   "label": "Quellen und Weiterlesen",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "sources",
+   "fieldtype": "Table",
+   "label": "Quellen",
+   "options": "Axtner Source",
+   "description": "Jede Zahl und jede Regel braucht eine Quelle."
+  },
+  {
+   "fieldname": "related",
+   "fieldtype": "Table",
+   "label": "Weiterlesen",
+   "options": "Axtner Link"
+  },
+  {
+   "fieldname": "eeat_section",
+   "fieldtype": "Section Break",
+   "label": "Autor und fachliche Prüfung"
+  },
+  {
+   "fieldname": "author",
+   "fieldtype": "Link",
+   "label": "Autor",
+   "options": "Axtner Author"
+  },
+  {
+   "fieldname": "eeat_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reviewer",
+   "fieldtype": "Link",
+   "label": "Fachlich geprüft von",
+   "options": "Axtner Author"
+  },
+  {
+   "fieldname": "seo_section",
+   "fieldtype": "Section Break",
+   "label": "Google & Einstellungen",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Titel bei Google (30–65 Zeichen)",
+   "reqd": 1,
+   "length": 65
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Beschreibung bei Google (120–165 Zeichen)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "nav_label",
+   "fieldtype": "Data",
+   "label": "Kurzname (Menü und Karten)"
+  },
+  {
+   "fieldname": "eyebrow",
+   "fieldtype": "Data",
+   "label": "Dachzeile über der Überschrift"
+  },
+  {
+   "fieldname": "cluster_key",
+   "fieldtype": "Data",
+   "label": "Themen-Kennung",
+   "read_only": 1,
+   "description": "Automatisch aus dem Thema; „foerderung“ bei Förderseiten"
+  },
+  {
+   "fieldname": "seo_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "primary_keyword",
+   "fieldtype": "Data",
+   "label": "Haupt-Suchbegriff"
+  },
+  {
+   "fieldname": "secondary_keywords",
+   "fieldtype": "Table",
+   "label": "Weitere Suchbegriffe",
+   "options": "Axtner Keyword"
+  },
+  {
+   "fieldname": "intent",
+   "fieldtype": "Data",
+   "label": "Suchabsicht",
+   "description": "z. B. informieren, Kosten vergleichen"
+  },
+  {
+   "fieldname": "cta",
+   "fieldtype": "Select",
+   "label": "Nächster Schritt am Ende",
+   "options": "kontakt\nheizung-assistent\nbad-budget\n3d-planer",
+   "default": "kontakt"
+  },
+  {
+   "fieldname": "disclaimer",
+   "fieldtype": "Check",
+   "label": "Hinweis „keine Rechts-/Steuerberatung“ zeigen"
+  },
+  {
+   "fieldname": "haeufig",
+   "fieldtype": "Check",
+   "label": "Auf der Ratgeber-Übersicht unter „Kurz beantwortet“ zeigen"
+  },
+  {
+   "fieldname": "noindex",
+   "fieldtype": "Check",
+   "label": "Nicht bei Google anzeigen (noindex)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-15 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Axtner Ratgeber",
+ "name": "Axtner Ratgeber Article",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "slug,title",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "h1",
+ "track_changes": 0,
+ "quick_entry": 0
+}

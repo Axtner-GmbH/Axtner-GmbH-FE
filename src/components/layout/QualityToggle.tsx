@@ -19,14 +19,14 @@ export function QualityToggle({ className }: { className?: string }) {
       <span id={id} className="font-semibold text-ink">
         Qualität
       </span>
-      <div className="inline-flex rounded-chip border border-fuge bg-keramik p-0.5">
+      <div className="inline-flex rounded-card border border-fuge bg-keramik p-0.5">
         {options.map((o) => (
           <button
             key={o.value}
             type="button"
             aria-pressed={quality === o.value}
             onClick={() => setQuality(o.value)}
-            className="min-h-11 rounded-chip px-3 font-semibold text-schiefer transition-colors duration-(--duration-micro) hover:text-ink aria-pressed:bg-ink aria-pressed:text-keramik"
+            className="min-h-11 rounded-[4px] px-3 font-semibold text-schiefer transition-colors duration-(--duration-micro) hover:text-ink aria-pressed:bg-ink aria-pressed:text-keramik"
           >
             {o.label}
           </button>

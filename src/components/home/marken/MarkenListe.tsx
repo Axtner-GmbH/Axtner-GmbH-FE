@@ -117,12 +117,12 @@ export function MarkenListe({ brands }: { brands: MarkenBrands }) {
       <dl className="border-t border-ink">
         {TRADES.map((t) =>
           brands[t.id].length === 0 ? null : (
-            <div key={t.id} className="grid gap-2 border-b border-fuge py-6 lg:grid-cols-[12rem_1fr] lg:items-baseline">
+            <div key={t.id} className="grid gap-2 border-b border-fuge py-4 lg:grid-cols-[12rem_1fr] lg:items-baseline">
               <dt className="label flex items-center gap-3 text-schiefer">
                 <span aria-hidden className={cn(styles.inline, t.swatch)} />
                 {t.label}
               </dt>
-              <dd className="flex flex-wrap items-baseline text-[clamp(1.35rem,1rem+1.4vw,2.25rem)] font-bold leading-snug tracking-[-0.01em]">
+              <dd className="flex flex-wrap items-baseline text-[clamp(1.15rem,0.9rem+1.15vw,1.9rem)] font-bold leading-snug tracking-[-0.01em]">
                 {brands[t.id].map((br, i) => {
                   const chars = Array.from(br.name);
                   return (
@@ -138,7 +138,7 @@ export function MarkenListe({ brands }: { brands: MarkenBrands }) {
                         </span>
                       </Link>
                       {i < brands[t.id].length - 1 && (
-                        <span aria-hidden className="mx-3 font-normal text-fuge">
+                        <span aria-hidden className="mx-2 font-normal text-fuge sm:mx-3">
                           /
                         </span>
                       )}

@@ -2,18 +2,19 @@ import type { NavItem, SiteSettings } from "@/lib/data/types";
 
 /**
  * Website Settings Axtner (Single DocType in Frappe later).
- * Values marked VERIFY are not in the audit and must be confirmed by Axtner.
+ * Address, register data and chamber are taken from Axtner's own Impressum (axtner-gmbh.de/impressum, read 15.12.2026).
+ * Values marked VERIFY must still be confirmed by Axtner.
  */
 export const settings: SiteSettings = {
   companyName: "Axtner GmbH",
   owner: "Luca La Gaipa",
   tagline: "Heizung & Bad in Bad Wörishofen",
-  street: "", // VERIFY: street address is not in the audit
+  street: "Hochstr. 1",
   zip: "86825",
   city: "Bad Wörishofen",
   phone: "+49 8247 5830",
   phoneHref: "tel:+4982475830",
-  email: "info@axtner-gmbh.de", // VERIFY: e-mail address is not in the audit
+  email: "info@axtner-gmbh.de",
   openingHours: [
     { days: "Mo – Do", hours: "08:00 – 17:00 Uhr", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "08:00", closes: "17:00" },
     { days: "Fr", hours: "08:00 – 14:00 Uhr", dayOfWeek: ["Friday"], opens: "08:00", closes: "14:00" },
@@ -27,6 +28,21 @@ export const settings: SiteSettings = {
     { name: "ELEMENTS Ausstellung Kaufbeuren", city: "Kaufbeuren", url: "https://www.elements-show.de/Kaufbeuren" },
     { name: "ELEMENTS Ausstellung Memmingen", city: "Memmingen" },
   ],
+  legal: {
+    registerCourt: "Amtsgericht Memmingen",
+    registerNumber: "HRB 5215",
+    vatId: "DE129090897",
+    chamber: {
+      name: "Handwerkskammer für Schwaben",
+      address: "Siebentischstraße 52–58, 86161 Augsburg",
+      phone: "0821 32590",
+      email: "info@hwk-schwaben.de",
+      url: "https://www.hwk-schwaben.de",
+    },
+    contentResponsible: "Luca La Gaipa, Hochstr. 1, 86825 Bad Wörishofen",
+    dataProtectionOfficer: "", // VERIFY: is a Datenschutzbeauftragte/r appointed (§ 38 BDSG: required from 20 people regularly processing personal data)?
+    hostingProvider: "", // VERIFY: hosting company of the Next.js site and the Frappe server (name, address, AV-Vertrag)
+  },
 };
 
 export const mainNav: NavItem[] = [
@@ -48,10 +64,13 @@ export const mainNav: NavItem[] = [
       {
         label: "Heizung",
         href: "/leistungen/heizung",
-        description: "Modernisierung, regenerativ, Förderung, Service",
+        description: "Wärmepumpe, Pellets, Solar, Förderung, Service",
         children: [
           { label: "Heizungsmodernisierung", href: "/leistungen/heizung/heizungsmodernisierung" },
-          { label: "Regenerativ heizen", href: "/leistungen/heizung/regenerativ-heizen" },
+          { label: "Wärmepumpe", href: "/leistungen/heizung/waermepumpe" },
+          { label: "Pelletheizung", href: "/leistungen/heizung/pelletheizung" },
+          { label: "Solarthermie", href: "/leistungen/heizung/solarthermie" },
+          { label: "Regenerativ heizen: Überblick", href: "/leistungen/heizung/regenerativ-heizen" },
           { label: "Förderung Heizung", href: "/leistungen/heizung/foerderung-heizung" },
           { label: "Wartung und Service", href: "/leistungen/heizung/wartung-und-service" },
           { label: "Heizen mit Gas", href: "/leistungen/heizung/heizen-mit-gas" },
@@ -88,8 +107,8 @@ export const mainNav: NavItem[] = [
     label: "Planungshilfen",
     href: "/leistungen/planungshilfen",
     children: [
-      { label: "3D Planer", href: "/leistungen/planungshilfen/3d-planer", description: "Bad und Wohnung in 3D planen" },
-      { label: "Heizungsanfrage-Assistent", href: "/leistungen/planungshilfen/heizungsanfrage-assistent", description: "In 3 Schritten zur Heizungsanfrage" },
+      { label: "3D-Planer", href: "/leistungen/planungshilfen/3d-planer", description: "Bad und Wohnung in 3D planen" },
+      { label: "Heizungsanfrage-Assistent", href: "/leistungen/planungshilfen/heizungsanfrage-assistent", description: "Mit 3 Fragen zur Heizungsanfrage" },
       { label: "Bad-Budgetkalkulator", href: "/leistungen/planungshilfen/bad-budgetkalkulator", description: "Preisrahmen für Ihr neues Bad" },
       { label: "Virtueller Showroom", href: "/leistungen/planungshilfen/elements-plus", description: "Stile und Marken entdecken" },
     ],

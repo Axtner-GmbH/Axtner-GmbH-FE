@@ -725,7 +725,44 @@ Eigene Motive für die vier Schritte. Bis die Bilder da sind, zeigt die Seite `s
   - Done: 1440x1080
 
 ## Startseite – Hero „Bad | Heizung“ (geteiltes Bild mit Ventil-Regler)
-- [ ] *home-hero-heizung* → /public/images/home-hero-heizung.webp
+- [-] *home-hero-heizung* (nicht mehr benötigt, siehe .ai/wave3.md) → /public/images/home-hero-heizung.webp
   - Ratio: 16:9 · Min width: 1920 · Used in: src/app/(site)/page.tsx <HeroVentil /> (right half, next to home-hero.webp)
   - Alt (German): Wohnraum am Abend mit warmem Licht und flachem Heizkörper unter dem Fenster
   - Prompt: The same mood as home-hero.webp (evening, 2700–3000 K, dark and calm): a lived-in German living room at dusk, a slim white flat-panel radiator under a large window with a deep blue evening sky outside, a wooden bench with a folded wool blanket, oak floor, limestone-coloured walls lit by a single warm lamp. The radiator and the warm light sit in the right half of the frame; the left third is dark and quiet. Photorealistic editorial interior photography, shallow depth of field. Generic, unbranded radiator and fittings. No text, logos, brand names or watermarks; no people.
+
+## Homepage chapters ("Die Leitung") – still lifes as art (one series: same light, same dark stone ground)
+- [x] *kapitel-bad* (→ .ai/wave3.md, Abschnitt D) → /public/images/kapitel-bad.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/app/(site)/page.tsx <Kapitel nr="01" wort="Bad" />
+  - Alt (German): Armaturen, Brausekopf und Fittings aus Messing und Chrom, als Stillleben auf dunklem Stein angeordnet
+  - Prompt: Studio still life seen from above, like a product-art photograph: generic, unbranded bathroom fittings – a single-lever basin mixer body, a round rain shower head, short chrome and brushed brass pipe elbows, a few rubber seals and a coiled shower hose – arranged in a calm, precise grid on a near-black (#070604) honed stone slab. One thin water-blue accent (a short blue-coated pipe) as the only colour. Soft warm key light from the upper left, gentle long shadows, crisp metal reflections. Photorealistic, minimal, gallery-like. No text, logos, brand marks or recognisable manufacturer designs.
+  - Done: 1440x1080
+- [x] *kapitel-heizung* (→ .ai/wave3.md, Abschnitt D) → /public/images/kapitel-heizung.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/app/(site)/page.tsx <Kapitel nr="02" wort="Heizung" />
+  - Alt (German): Heizkörperventil, Thermostatkopf und Kupferbögen als Stillleben auf dunklem Grund
+  - Prompt: Same series and light as kapitel-bad: generic, unbranded heating parts – a radiator valve body, a white thermostatic head without markings, polished copper pipe bends and press fittings, a short section of a flat panel radiator in white – laid out as art on the same near-black stone slab. One red accent (#CB241E): a red handwheel on a small ball valve. Warm key light from the upper left, soft shadows, copper glowing. Photorealistic, minimal. No text, numbers, logos or brand marks.
+  - Done: 1440x1080
+- [x] *kapitel-wartung* (→ .ai/wave3.md, Abschnitt D) → /public/images/kapitel-wartung.webp
+  - Ratio: 4:3 · Min width: 1440 · Used in: src/app/(site)/page.tsx <Kapitel nr="03" wort="Wartung" />
+  - Alt (German): Manometer, Rohrzange und Dichtungen als Stillleben auf dunklem Grund
+  - Prompt: Same series and light as kapitel-bad: an analogue pressure gauge with a plain dial (no brand, no readable numbers), a well-used pipe wrench, a set of fibre and rubber seals, a small brass filter cartridge and a bleed key for radiators, arranged in a tidy composition on the near-black stone slab. Warm key light from the upper left, soft shadows. Photorealistic, calm, craftsmanlike. No text, logos or brand marks.
+  - Done: 1440x1080
+
+## Förderung und Heizungstausch – eigene Titelbilder (4 Seiten)
+Bis die Bilder da sind, zeigen die Seiten vorhandene Motive (`ueber-uns-foerderung`, `bad-ablauf-3`, `barrierefrei-beratung`, `heizung-zeitpunkt`). Danach tauscht Claude `image.name` und `image.alt` in den vier Artikeln.
+
+- [ ] *foerderung-heizungsfoerderung* → /public/images/foerderung-heizungsfoerderung.webp
+  - Ratio: 16:9 · Min width: 1920 · Used in: src/content/seed/articles/foerderung-heizungsfoerderung.json <ArtikelHero />
+  - Alt (German): Paar sitzt mit Unterlagen am Küchentisch, im Garten steht eine Wärmepumpe
+  - Prompt: A couple in their fifties seen from behind at an oak kitchen table, going through a few printed sheets (illegible) and a calculator; through the large window behind them a generic unbranded air-source heat pump stands beside the house wall in a lived-in garden. Soft natural morning light, limestone and oak tones, faces not visible. Photorealistic editorial photography, shallow depth of field; no readable text, logos, brand names or watermarks.
+- [ ] *foerderung-foerderung-badsanierung* → /public/images/foerderung-foerderung-badsanierung.webp
+  - Ratio: 16:9 · Min width: 1920 · Used in: src/content/seed/articles/foerderung-foerderung-badsanierung.json <ArtikelHero />
+  - Alt (German): Fliesenmuster, Zollstock und Angebot auf der Fensterbank eines Bades vor der Sanierung
+  - Prompt: The windowsill of an older, clean bathroom before renovation: three stone and sand coloured tile samples, a folding ruler, a pencil and a folded quotation (illegible), the dated beige bathroom softly blurred behind. Calm daylight from the left, warm neutral palette. No people. Photorealistic editorial photography, shallow depth of field; no readable text, logos, brand names or watermarks.
+- [ ] *foerderung-zuschuss-barrierefreies-bad* → /public/images/foerderung-zuschuss-barrierefreies-bad.webp
+  - Ratio: 16:9 · Min width: 1920 · Used in: src/content/seed/articles/foerderung-zuschuss-barrierefreies-bad.json <ArtikelHero />
+  - Alt (German): Ältere Person hält sich beim Betreten einer bodengleichen Dusche an einem Haltegriff fest
+  - Prompt: Close view of an older person's hand resting on a matt black grab rail at the entrance of a level-access shower in a warm, home-like bathroom with limestone tiles and an oak shower seat; a linen towel within reach. Face out of frame, dignified and calm, no hospital look. Soft daylight, about 3000 K accents. Photorealistic editorial photography, shallow depth of field; no readable text, logos, brand names or watermarks.
+- [ ] *ratgeber-heizung-heizung-tauschen-ablauf* → /public/images/ratgeber-heizung-heizung-tauschen-ablauf.webp
+  - Ratio: 16:9 · Min width: 1920 · Used in: src/content/seed/articles/ratgeber-heizung-heizung-tauschen-ablauf.json <ArtikelHero />
+  - Alt (German): Monteur schließt im Keller einen neuen Speicher an, daneben steht der ausgebaute alte Kessel
+  - Prompt: A heating installer in dark workwear, seen from behind, connects insulated copper pipes to a new white storage cylinder in a tidy basement; the old dismantled boiler stands on a hand truck near the stairs, floor protected with sheets. Warm work light mixed with daylight from a small cellar window. Generic unbranded equipment, face not visible. Photorealistic editorial photography, shallow depth of field; no readable text, logos, brand names or watermarks.

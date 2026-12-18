@@ -12,11 +12,12 @@ import {
 } from "react";
 import type { NavItem, SiteSettings } from "@/lib/data/types";
 import { Icon } from "@/components/ui/Icon";
-import { buttonClass } from "@/components/ui/Button";
+import { buttonClass, iconButton } from "@/components/ui/Button";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { useReducedMotion } from "@/lib/motion/hooks";
 import { ease } from "@/lib/motion/tokens";
 import { cn } from "@/lib/utils";
+import { KopfMerkliste } from "./KopfMerkliste";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { SearchButton } from "@/components/search/SiteSearch";
@@ -173,10 +174,14 @@ export function Header({
   const items = nav.filter((n) => n.href !== "/");
   const left = items.slice(0, 3);
   const right = items.slice(3);
+  // exactly one entry is marked: the closest one. /leistungen/planungshilfen/… lies below /leistungen too, but belongs to "Planungshilfen"
+  const activeHref = items
+    .map((i) => i.href)
+    .filter((href) => pathname === href || pathname.startsWith(href + "/"))
+    .sort((a, b) => b.length - a.length)[0];
 
   const renderItem = (item: NavItem) => {
-    const active =
-      pathname === item.href || pathname.startsWith(item.href + "/");
+    const active = item.href === activeHref;
     if (!item.children)
       return (
         <li key={item.href}>
@@ -278,20 +283,23 @@ export function Header({
             shrunk && "-translate-y-2",
           )}
         >
-          <nav aria-label="Hauptnavigation links" className="hidden lg:block">
-            <ul className="flex flex-nowrap items-center gap-0 xl:gap-1">
-              {left.map(renderItem)}
-            </ul>
-          </nav>
-          <button
-            type="button"
-            className="justify-self-start rounded-chip p-2 lg:hidden"
-            aria-label="Mobilmenü öffnen und schließen"
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen(true)}
-          >
-            <Icon name="menu" />
-          </button>
+          <div className="flex flex-nowrap items-center">
+            <nav aria-label="Hauptnavigation links" className="hidden lg:block">
+              <ul className="flex flex-nowrap items-center gap-0 xl:gap-1">
+                {left.map(renderItem)}
+              </ul>
+            </nav>
+            <button
+              type="button"
+              className={cn(iconButton, "-ml-2.5 lg:hidden")}
+              aria-label="Menü öffnen"
+              aria-expanded={mobileOpen}
+              onClick={() => setMobileOpen(true)}
+            >
+              <Icon name="menu" />
+            </button>
+            <KopfMerkliste />
+          </div>
 
           <Link
             href="/"
@@ -319,7 +327,8 @@ export function Header({
                 href="/kontakt"
                 className={buttonClass(
                   "primary",
-                  "whitespace-nowrap px-4 py-3 xl:px-5",
+                  "whitespace-nowrap xl:px-5",
+                  "sm",
                 )}
               >
                 Anfrage senden
@@ -327,7 +336,7 @@ export function Header({
             </Magnetic>
             <a
               href={settings.phoneHref}
-              className="rounded-chip p-2 sm:hidden"
+              className={cn(iconButton, "-mr-2.5 sm:hidden")}
               aria-label={`Anrufen: ${settings.phone}`}
             >
               <Icon name="phone" />
@@ -519,9 +528,9 @@ function MegaPanel({ item, reduced }: { item: NavItem; reduced: boolean }) {
           </p>
           <Link
             href="/leistungen/planungshilfen/3d-planer"
-            className={buttonClass("primary", "mt-5 px-5 py-3")}
+            className={buttonClass("primary", "mt-5", "sm")}
           >
-            Zum 3D Planer
+            Zum 3D-Planer
           </Link>
         </div>
       </div>

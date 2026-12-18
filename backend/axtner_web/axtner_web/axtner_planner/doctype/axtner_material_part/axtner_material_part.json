@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-12-15 14:00:00.000000",
+ "description": "",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "shape",
+  "photo",
+  "color",
+  "part_col",
+  "part_width",
+  "part_height",
+  "pos_x",
+  "pos_y",
+  "rotation"
+ ],
+ "fields": [
+  {
+   "fieldname": "shape",
+   "fieldtype": "Select",
+   "label": "Form",
+   "options": "Rechteck\nSechseck\nAchteck\nRaute\nFischschuppe\nUmriss aus dem Foto",
+   "reqd": 1,
+   "default": "Rechteck",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "Foto",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Ohne Foto zeigt der Planer die Farbe."
+  },
+  {
+   "fieldname": "color",
+   "fieldtype": "Color",
+   "label": "Farbe",
+   "description": "Leer = Farbe des Materials"
+  },
+  {
+   "fieldname": "part_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "part_width",
+   "fieldtype": "Float",
+   "label": "Breite (m)",
+   "reqd": 1,
+   "precision": "4",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "part_height",
+   "fieldtype": "Float",
+   "label": "Höhe (m)",
+   "reqd": 1,
+   "precision": "4",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "pos_x",
+   "fieldtype": "Float",
+   "label": "Von links (m)",
+   "precision": "4",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "pos_y",
+   "fieldtype": "Float",
+   "label": "Von oben (m)",
+   "precision": "4",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "rotation",
+   "fieldtype": "Float",
+   "label": "Drehung (°)",
+   "precision": "1",
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-15 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Axtner Planner",
+ "name": "Axtner Material Part",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "quick_entry": 0
+}

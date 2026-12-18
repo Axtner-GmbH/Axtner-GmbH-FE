@@ -39,6 +39,7 @@
   --font-display: var(--font-albert), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-albert), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-literata), ui-serif, Georgia, serif;
+  --font-kapitel: var(--font-barlow), var(--font-albert), ui-sans-serif, sans-serif;
 
   --text-display-xl: clamp(2.6rem, 1.7rem + 3.7vw, 5.6rem);
   --text-display-xl--line-height: 0.98;
@@ -53,6 +54,8 @@
   --text-h3--line-height: 1.25;
   --text-lead: clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem);
   --text-lead--line-height: 1.55;
+  --text-xs: 0.8125rem;     /* 13 px: the smallest text on the site */
+  --text-xs--line-height: 1.4;
   --text-label: 0.875rem;
   --text-label--line-height: 1.4;
 
@@ -92,6 +95,9 @@
     text-rendering: optimizeLegibility;
     scroll-padding-top: 7rem;
   }
+  /* the one offset below the sticky header is the scroll padding (keyboard focus needs it too); a scroll-mt-* on a target
+     would be added on top of it */
+  main [id] { scroll-margin-top: 0 !important; }
   body {
     @apply bg-keramik font-sans text-ink antialiased;
     font-feature-settings: "kern", "liga";
@@ -117,14 +123,36 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
 
 /* ───────────────────────── Utilities ───────────────────────── */
+/* the page margin, shared by container-x and full-bleed pieces inside it */
+:root {
+  --pad-x: clamp(1.25rem, 4vw, 4rem);
+}
 @utility container-x {
   width: 100%;
   max-width: 90rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 4rem);
+  padding-inline: var(--pad-x);
 }
 @utility section-y {
-  padding-block: clamp(3rem, 2rem + 3vw, 5rem);
+  padding-block: clamp(2.5rem, 1.75rem + 2.4vw, 4.25rem);
+}
+/* Swipe row on phones: the items sit side by side, the next one peeks in, the row runs to the
+   screen edges. From the breakpoint on the class does nothing and the grid classes next to it take over. */
+@media (max-width: 767.98px) {
+  .wisch {
+    display: flex;
+    gap: 0.875rem;
+    margin-inline: calc(var(--pad-x) * -1);
+    padding-inline: var(--pad-x);
+    padding-block: 0.25rem 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad-x);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .wisch::-webkit-scrollbar { display: none; }
+  .wisch > * { flex: 0 0 var(--wisch, 82%); scroll-snap-align: start; }
 }
 /* Sentence-case label (replaces the ALL-CAPS eyebrow). Only where it carries information. */
 @utility label {
@@ -217,6 +245,8 @@ html.lenis, html.lenis body { height: auto; }
     .rise > *:nth-child(3) { animation-range: entry 16% entry 76%; }
     .rise > *:nth-child(4) { animation-range: entry 24% entry 84%; }
     .rise > *:nth-child(n + 5) { animation-range: entry 30% entry 90%; }
+    /* taken over by the item-by-item entrances (Entrances.tsx) */
+    html.ax-motion .rise[data-stagger] > * { animation: none; }
     .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 32%; }
     .reveal img { animation: reveal-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
     .leitung-draw { transform-origin: left; animation: leitung-draw linear both; animation-timeline: view(); animation-range: entry 30% cover 40%; }
@@ -243,6 +273,60 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes leitung-draw { from { transform: scaleX(0); } }
 @keyframes leitung-drop { from { transform: scaleY(0); } }
 
+/* ───────────────────────── Entrances (components/motion/Entrances.tsx, homepage) ─────────────────────────
+   Scroll triggered: an element waits hidden until it scrolls in, then fades up (or scales in) on the spring curve;
+   children of [data-stagger] follow one after another (--i). Only elements the script put on hold ([data-wait], below the visible area)
+   are hidden: without JS, and above the fold, everything is simply there. Reduced motion: a short plain fade, no movement. */
+@media (prefers-reduced-motion: no-preference) {
+  /* the entrance transition lives only while an element waits (Entrances.tsx drops data-wait once it has arrived),
+     so its own transitions (hover, rolling digits, toggles) are untouched afterwards */
+  html.ax-motion [data-anim][data-wait] {
+    transition: opacity 650ms var(--ease-flow), transform 1000ms var(--ease-spring);
+    transition-delay: calc(var(--i, 0) * 130ms);
+  }
+  html.ax-motion [data-anim][data-wait]:not([data-in]) { opacity: 0; }
+  html.ax-motion [data-anim="up"][data-wait]:not([data-in]) { transform: translate3d(0, 2.25rem, 0); }
+  html.ax-motion [data-anim="scale"][data-wait]:not([data-in]) { transform: scale(0.92); }
+  /* from the side only where the page margin has room for the shift; on narrow screens it would push the page wider than
+     the screen while the element waits, so it rises there */
+  html.ax-motion :is([data-anim="left"], [data-anim="right"])[data-wait]:not([data-in]) { transform: translate3d(0, 2.25rem, 0); }
+  @media (min-width: 1280px) {
+    html.ax-motion [data-anim="left"][data-wait]:not([data-in]) { transform: translate3d(-2.5rem, 0, 0); }
+    html.ax-motion [data-anim="right"][data-wait]:not([data-in]) { transform: translate3d(2.5rem, 0, 0); }
+  }
+  /* chapter words: the word itself stays, its letters spring up one by one with a slight tilt */
+  html.ax-motion [data-anim="letters"] { opacity: 1; transition: none; }
+  html.ax-motion [data-anim="letters"] [data-letter] { display: inline-block; }
+  html.ax-motion [data-anim="letters"][data-wait] [data-letter] {
+    transition: opacity 500ms var(--ease-flow), transform 1100ms var(--ease-spring);
+    transition-delay: calc(var(--i, 0) * 55ms);
+  }
+  html.ax-motion [data-anim="letters"][data-wait]:not([data-in]) [data-letter] { opacity: 0; transform: translate3d(0, 0.45em, 0) rotate(7deg); }
+
+  /* parallax: the photo drifts slower than the page inside its frame (Chromium; elsewhere it simply stands still) */
+  @supports (animation-timeline: view()) {
+    .parallax-img { animation: parallax-y linear both; animation-timeline: view(); animation-range: cover; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.ax-motion [data-anim][data-wait]:not([data-in]):not([data-anim="letters"]) { opacity: 0; }
+  html.ax-motion [data-anim][data-wait] { transition: opacity 300ms linear !important; }
+}
+/* Die Leitung measures its targets where they will end up (Leitung.tsx sets this for one frame) */
+html.ax-measure [data-anim],
+html.ax-measure [data-letter],
+html.ax-measure [data-schritt] { transform: none !important; translate: none !important; transition: none !important; }
+@keyframes parallax-y { from { transform: translate3d(0, -6%, 0) scale(1.14); } to { transform: translate3d(0, 6%, 0) scale(1.14); } }
+
+/* Hover lift: clickable cards rise under the pointer and spring back (pointer devices only) */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .lift, [data-lift] {
+    transition: translate 520ms var(--ease-spring), box-shadow var(--duration-short) var(--ease-flow),
+      color var(--duration-short) var(--ease-flow), background-color var(--duration-short) var(--ease-flow), border-color var(--duration-short) var(--ease-flow);
+  }
+  .lift:hover, [data-lift]:hover { translate: 0 -6px; }
+}
+
 /* ───────────────────────── Home: three trades as expanding panels ───────────────────────── */
 .gewerk-zoom img { transition: transform var(--duration-scene) var(--ease-flow); }
 .group:hover .gewerk-zoom img, .group:focus-within .gewerk-zoom img { transform: scale(1.05); }
@@ -263,6 +347,7 @@ html.lenis, html.lenis body { height: auto; }
   header, footer, aside, dialog, [data-noprint], .fixed, .sticky { display: none !important; }
   body { background: white; }
   .rise > *, .reveal, .reveal img { animation: none !important; }
+  html.ax-motion [data-anim], html.ax-motion [data-letter] { opacity: 1 !important; transform: none !important; }
 }
 
 /* ───────────────────────── View transitions ───────────────────────── */
@@ -391,4 +476,58 @@ html.lenis, html.lenis body { height: auto; }
 /* Editorial [PRÜFEN] markers stay in the markup for the content QA report but never show on the page (user rule). */
 [data-pruefen] {
   display: none !important;
+}
+
+/* ───────── Die Leitung (homepage signature, components/home/leitung/Leitung.tsx): a red and a blue line snake
+   from one point of interest to the next. Joints light up when the line reaches them (transform/opacity only). ───────── */
+.leitung-punkt {
+  fill: #fff;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--duration-medium) var(--ease-snap), fill var(--duration-short) linear;
+}
+.leitung-stub {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform var(--duration-medium) var(--ease-settle);
+}
+.leitung-marke[data-an] .leitung-punkt { fill: var(--color-signal); transform: scale(1.35); }
+.leitung-marke[data-an] .leitung-stub { transform: scaleX(1); }
+/* a stub pointing left grows from its right end */
+.leitung-marke .leitung-stub[x2^="-"] { transform-origin: right center; }
+.leitung-puls {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.25;
+  animation: leitung-puls 1.6s var(--ease-settle) infinite;
+}
+@keyframes leitung-puls {
+  0% { transform: scale(0.6); opacity: 0.35; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leitung-puls { animation: none; opacity: 0; }
+  .leitung-punkt, .leitung-stub { transition: none; }
+}
+html[data-quality="reduziert"] .leitung-puls { animation: none; opacity: 0; }
+
+/* Wärmepumpe scene (components/home/waermepumpe): flow, fan and frost run at a speed set by the temperature lift
+   (--wp-tempo); all of it stops with reduced motion or "Reduziert". */
+.wp-szene .wp-fluss { animation: wp-fluss var(--wp-tempo, 1.6s) linear infinite; }
+.wp-szene .wp-luefter { animation: wp-dreh calc(var(--wp-tempo, 1.6s) * 0.6) linear infinite; }
+.wp-szene .wp-flocke > path { animation: wp-flocke 6s ease-in-out infinite; animation-delay: inherit; transform-box: fill-box; transform-origin: center; }
+@keyframes wp-fluss { to { stroke-dashoffset: -28; } }
+@keyframes wp-dreh { to { transform: rotate(360deg); } }
+@keyframes wp-flocke { 0%, 100% { transform: translateY(-6px) rotate(0deg); } 50% { transform: translateY(6px) rotate(30deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .wp-szene .wp-fluss, .wp-szene .wp-luefter, .wp-szene .wp-flocke > path { animation: none; }
+}
+html[data-quality="reduziert"] .wp-szene .wp-fluss,
+html[data-quality="reduziert"] .wp-szene .wp-luefter,
+html[data-quality="reduziert"] .wp-szene .wp-flocke > path { animation: none; }
+
+/* One photo treatment for the whole site: warm and slightly darkened, so every image reads as one series. */
+.foto {
+  filter: saturate(0.88) sepia(0.07) brightness(0.93) contrast(1.04);
 }

@@ -30,7 +30,7 @@ export const home: HomeContent = {
     { text: "Meine Heizung ist alt oder defekt", next: "Drei kurze Fragen, dann melden wir uns mit einem Termin.", href: "/leistungen/planungshilfen/heizungsanfrage-assistent", flow: "waerme", action: "Heizungsanfrage starten", image: img("heizung-zeitpunkt", "Alter Heizkessel mit Rohrleitungen in einem Kellerraum", "4:3") },
     { text: "Ich brauche eine Wartung", next: "Sie fragen Ihren Wartungstermin online an.", href: "/leistungen/heizung/wartung-und-service", flow: "waerme", action: "Wartung anfragen", image: img("wartung-service", "Fachmann prüft eine Heizungsanlage im Hauswirtschaftsraum", "4:3") },
     { text: "Ich möchte erst selbst planen", next: "Sie zeichnen Ihr Bad im Browser, richten es ein und sehen es in 3D.", href: "/leistungen/planungshilfen/3d-planer", flow: "wasser", action: "3D-Planer öffnen", image: img("showroom-virtuell", "Virtueller Rundgang durch eine Badausstellung auf einem Bildschirm", "4:3") },
-    { text: "Ich möchte mich erst informieren", next: "Ratgeber, Rechner und Förderung zu Heizung und Bad.", href: "/ratgeber", flow: "beide", action: "Zu den Ratgebern", image: img("ratgeber", "Aufgeschlagener Ordner mit Grundriss auf einem Holztisch", "4:3") },
+    { text: "Ich möchte mich erst informieren", next: "Ratgeber, Rechner und Förderung zu Heizung und Bad.", href: "/ratgeber", flow: "beide", action: "Zu den Ratgebern", image: img("ratgeber", "Leseecke mit Sessel und Leselampe, durch die offene Tür ein Blick ins helle Bad", "4:3") },
     { text: "Es eilt: Heizung oder Wasser", next: "Rufen Sie uns an. Während der Öffnungszeiten erreichen Sie uns direkt.", href: "tel", flow: "signal", action: "Jetzt anrufen", phone: true },
   ],
   planner: {

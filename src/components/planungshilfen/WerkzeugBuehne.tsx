@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { zielOk } from "@/components/content/ziele";
 
 /**
  * The working area of a Planungshilfen tool page, right under the banner.
@@ -39,7 +40,7 @@ export function WerkzeugBuehne({
 }) {
   const dark = tone === "dunkel";
   const c: Record<string, string> = dark
-    ? { section: "bg-ink text-keramik", muted: "text-keramik/75", line: "bg-kupfer", dot: "border-keramik/30 bg-ink", pipe: "bg-keramik/20", link: "text-[#e8cfb0]", rule: "border-keramik/15" }
+    ? { section: "bg-ink text-keramik", muted: "text-keramik/75", line: "bg-kupfer", dot: "border-keramik/30 bg-ink", pipe: "bg-keramik/20", link: "text-keramik", rule: "border-keramik/15" }
     : { section: "bg-kalk text-ink", muted: "text-ink-700", line: "bg-wasser", dot: "border-ink/25 bg-white", pipe: "bg-fuge", link: "text-wasser", rule: "border-fuge" };
 
   if (flow) c.line = flow;
@@ -96,7 +97,7 @@ export function WerkzeugBuehne({
             <div className={`mt-10 border-t pt-8 ${c.rule}`}>
               <h3 className="text-lg font-bold">Weiterlesen</h3>
               <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2">
-                {links.map((l) => (
+                {links.filter((l) => zielOk(l.href)).map((l) => (
                   <li key={l.href}>
                     <Link href={l.href} className={`font-semibold underline underline-offset-4 hover:decoration-2 ${c.link}`}>
                       {l.label}

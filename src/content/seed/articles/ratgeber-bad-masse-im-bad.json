@@ -15,7 +15,7 @@
   "reviewer": "fachpruefer",
   "publishedOn": "2026-12-07",
   "updatedOn": "2026-12-07",
-  "image": { "name": "ratgeber-bad-masse-im-bad", "alt": "Helles Bad mit wandhängendem WC, Waschtisch mit Unterschrank und bodengleicher Dusche, aufgenommen in ruhiger Frontalansicht" },
+  "image": { "name": "ratgeber-bad-masse-im-bad", "alt": "Helles Bad von vorn: Wand-WC, Waschtisch und bodengleiche Dusche, ein Zollstock am Boden zeigt die Bewegungsfläche" },
   "body": [
     { "type": "h2", "id": "grundlagen", "text": "Welche Regeln gelten für Maße im Bad?" },
     { "type": "p", "text": "Für Abstände und Bewegungsflächen im Wohnungsbad wurde lange nach DIN 18022 geplant. Diese Norm wurde 2007 ersatzlos zurückgezogen; in der Praxis werden ihre Werte aber weiterhin als Planungsgrundlage verwendet. Für barrierefreie Bäder gilt dagegen die DIN 18040-2 mit eigenen, größeren Maßen. Für die Elektroinstallation sind die Schutzbereiche nach DIN VDE 0100-701 verbindlich." },

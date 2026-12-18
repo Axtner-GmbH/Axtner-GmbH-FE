@@ -1,10 +1,11 @@
 ﻿import Link from "next/link";
 import { Checklist } from "./Checklist";
 import type { RichNode } from "@/lib/data/content-schema";
-import { getFundingPrograms } from "@/lib/data/adapters/mock";
-import { isPublishedPath } from "@/lib/routes";
+import { getFacts, getFundingPrograms } from "@/lib/data/adapters/mock";
+import { Schritte } from "@/components/blocks/Schritte";
 import { cn } from "@/lib/utils";
-import { RichText } from "./RichText";
+import { RichText, plainText } from "./RichText";
+import { zielOk } from "./ziele";
 import { WaermepumpeKreislauf } from "./Diagrams";
 
 /** Renders long-form seed content (Ratgeber, Förderung, service-page prose). Everything is server-rendered. */
@@ -76,9 +77,9 @@ function Node({ node: n }: { node: RichNode }) {
                         <td
                           key={ci}
                           data-label={n.head[ci]}
-                          className="px-4 py-3 max-sm:block max-sm:py-1.5 max-sm:before:mb-0.5 max-sm:before:block max-sm:before:text-xs max-sm:before:font-bold max-sm:before:uppercase max-sm:before:tracking-[0.12em] max-sm:before:text-schiefer max-sm:before:content-[attr(data-label)]"
+                          className={cn(!c && "max-sm:hidden", "px-4 py-3 max-sm:block max-sm:py-1.5 max-sm:before:mb-0.5 max-sm:before:block max-sm:before:text-xs max-sm:before:font-bold max-sm:before:uppercase max-sm:before:tracking-[0.12em] max-sm:before:text-schiefer max-sm:before:content-[attr(data-label)]")}
                         >
-                          <RichText text={c} />
+                          {c ? <RichText text={c} /> : <span className="text-schiefer">–</span>}
                         </td>
                       ),
                     )}
@@ -107,23 +108,9 @@ function Node({ node: n }: { node: RichNode }) {
     }
     case "steps":
       return (
-        <ol className="not-prose space-y-0">
-          {n.items.map((s, i) => (
-            <li key={s.title} className="relative grid grid-cols-[2.75rem_1fr] gap-4 pb-8 last:pb-0">
-              {i < n.items.length - 1 && <span aria-hidden className="absolute left-[1.35rem] top-11 h-[calc(100%-2.75rem)] w-[3px] -translate-x-1/2 bg-fuge" />}
-              <span className="grid size-11 place-items-center rounded-chip border-2 border-ink bg-keramik font-display text-lg font-bold tabular-nums text-ink">{i + 1}</span>
-              <div className="pt-1.5">
-                <p className="font-display text-lg font-bold text-ink">
-                  {s.title}
-                  {s.duration && <span className="ml-3 rounded-chip bg-kalk px-2 py-0.5 align-middle text-xs font-semibold text-schiefer">{s.duration}</span>}
-                </p>
-                <p className="mt-1.5">
-                  <RichText text={s.text} />
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className="not-prose font-sans">
+          <Schritte titel="p" items={n.items.map((s) => ({ title: s.title, dauer: s.duration, text: s.text ? <RichText text={s.text} /> : undefined }))} />
+        </div>
       );
     case "praxis":
       // Never invent a project: without a real Axtner example nothing is shown. The empty marker is counted by the QA report.
@@ -147,7 +134,7 @@ function Node({ node: n }: { node: RichNode }) {
     case "programs":
       return <Programs ids={n.ids} />;
     case "links": {
-      const items = n.items.filter((l) => /^https?:/.test(l.href) || isPublishedPath(l.href));
+      const items = n.items.filter((l) => zielOk(l.href));
       if (items.length === 0) return null;
       return (
         <nav className="not-prose" aria-label={n.title ?? "Weiterführende Seiten"}>
@@ -176,40 +163,69 @@ function Node({ node: n }: { node: RichNode }) {
   }
 }
 
+/** "12/2026" of the newest fact a programme text uses. */
+function standVon(...texte: string[]) {
+  const facts = getFacts();
+  const monat = (s: string) => Number(s.slice(3)) * 12 + Number(s.slice(0, 2));
+  return [...texte.join(" ").matchAll(/\{\{f:([a-z0-9-]+)\}\}/g)]
+    .flatMap((m) => facts[m[1]]?.stand ?? [])
+    .sort((a, b) => monat(b) - monat(a))[0];
+}
+
+/** Status texts of a programme nobody can apply for at the moment ("Mittel für 2026 ausgeschöpft, derzeit keine Anträge möglich"). */
+const GESCHLOSSEN = /ausgeschöpft|aufgebraucht|keine (?:neuen )?Anträge|nicht (?:mehr )?(?:beantragbar|möglich)|beendet|ausgelaufen|eingestellt/i;
+
+/** Funding programmes: name, provider and amount at a glance; conditions and status fold out (native details, in the server HTML). */
 function Programs({ ids }: { ids: string[] }) {
   const all = getFundingPrograms();
   const programs = ids.map((id) => all.find((p) => p.id === id)).filter((p) => p !== undefined);
   return (
-    <ul className="not-prose grid gap-4">
-      {programs.map((p) => (
-        <li key={p.id} className="rounded-chip border border-schiefer/40 bg-keramik p-6 font-sans">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <p className="font-display text-lg font-bold text-ink">{p.name}</p>
-            <span className="rounded-chip bg-kalk px-2 py-0.5 text-sm font-semibold text-schiefer">{p.provider}</span>
-          </div>
-          <dl className="mt-4 grid gap-3 text-[0.95rem] sm:grid-cols-[9rem_1fr]">
-            <dt className="font-semibold text-schiefer">Höhe</dt>
-            <dd>
+    <ul className="not-prose grid gap-3">
+      {programs.map((p) => {
+        const stand = standVon(p.amounts, p.conditions, p.status);
+        const zu = GESCHLOSSEN.test(plainText(p.status));
+        return (
+          <li key={p.id} className="rounded-chip border border-schiefer/40 bg-keramik p-4 font-sans sm:p-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <p className="font-display text-lg font-bold text-ink">{p.name}</p>
+              <span className="rounded-chip bg-kalk px-2 py-0.5 text-sm font-semibold text-schiefer">{p.provider}</span>
+            </div>
+            {zu && (
+              <p className="mt-3 border-l-4 border-signal bg-kalk px-3 py-2 text-[0.95rem] text-ink">
+                <strong>Derzeit nicht zu beantragen.</strong> <RichText text={p.status} />
+              </p>
+            )}
+            <p className="mt-2 text-[0.95rem] text-ink">
               <RichText text={p.amounts} />
-            </dd>
-            <dt className="font-semibold text-schiefer">Voraussetzungen</dt>
-            <dd>
-              <RichText text={p.conditions} />
-            </dd>
-            <dt className="font-semibold text-schiefer">Status</dt>
-            <dd>
-              <RichText text={p.status} />
-            </dd>
-          </dl>
-          <p className="mt-4 text-sm">
-            <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-wasser underline underline-offset-4">
-              Offizielle Programmseite
-              <span className="sr-only"> von {p.name} (externer Link)</span>
-            </a>
-            <span className="ml-3 text-schiefer">{p.lastVerified ? `Geprüft am ${p.lastVerified}` : "Noch nicht gegen die Quelle geprüft"}</span>
-          </p>
-        </li>
-      ))}
+            </p>
+            <details className="group mt-2 text-[0.95rem]">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                Voraussetzungen<span className="sr-only"> für {p.name}</span>
+                <svg viewBox="0 0 16 16" aria-hidden className="size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none">
+                  <path d="M3 6l5 5 5-5" stroke="currentColor" strokeWidth="1.75" fill="none" />
+                </svg>
+              </summary>
+              <p className="pb-2 text-ink-700">
+                <RichText text={p.conditions} />
+              </p>
+              {!zu && (
+                <p className="pb-2 text-ink-700">
+                  Status: <RichText text={p.status} />
+                </p>
+              )}
+            </details>
+            <p className="mt-1 text-sm text-schiefer">
+              {p.lastVerified ? `Geprüft am ${p.lastVerified.split("-").reverse().join(".")}. ` : stand ? `Stand ${stand}. ` : ""}
+              Bedingungen ändern sich: Lesen Sie vor dem Antrag die{" "}
+              <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-wasser underline underline-offset-4">
+                offizielle Programmseite
+                <span className="sr-only"> von {p.name} (externer Link)</span>
+              </a>
+              .
+            </p>
+          </li>
+        );
+      })}
     </ul>
   );
 }

@@ -23,7 +23,10 @@ export const heroWoerter: Record<string, HeroWort> = {
   // Heizung
   "leistungen/heizung": { word: "Wärme", statement: ["Planung, Einbau, Service.", "Ihre Heizung vom Fachbetrieb."], flow: "waerme" },
   "leistungen/heizung/heizungsmodernisierung": { word: "Wechsel", statement: ["Die alte Heizung geht.", "Die passende neue kommt."], flow: "waerme" },
-  "leistungen/heizung/regenerativ-heizen": { word: "Umweltwärme", statement: ["Wärmepumpe, Pellets, Solar.", "Heizen mit erneuerbarer Energie."], flow: "waerme" },
+  "leistungen/heizung/regenerativ-heizen": { word: "Erneuerbar", statement: ["Wärmepumpe, Pellets, Solar.", "Heizen mit erneuerbarer Energie."], flow: "waerme" },
+  "leistungen/heizung/waermepumpe": { word: "Umweltwärme", statement: ["Geplant, eingebaut, eingestellt.", "Ihre Wärmepumpe vom Fachbetrieb."], flow: "waerme" },
+  "leistungen/heizung/pelletheizung": { word: "Pellets", statement: ["Hohe Temperaturen aus Holz.", "Kessel, Lager und Speicher aus einer Hand."], flow: "waerme" },
+  "leistungen/heizung/solarthermie": { word: "Sonne", statement: ["Sonnenwärme vom Dach.", "Für Warmwasser und Heizung."], flow: "waerme" },
   "leistungen/heizung/foerderung-heizung": { word: "Förderung", statement: ["Zuschuss für Ihre Heizung.", "Wir begleiten Ihren Antrag."], flow: "waerme" },
   "leistungen/heizung/wartung-und-service": { word: "Service", statement: ["Wartung und Kundendienst.", "Damit Ihre Heizung läuft."], flow: "waerme" },
   "leistungen/heizung/heizen-mit-gas": { word: "Gas", statement: ["Brennwerttechnik und Hybrid.", "Effizient heizen mit Gas."], flow: "waerme" },

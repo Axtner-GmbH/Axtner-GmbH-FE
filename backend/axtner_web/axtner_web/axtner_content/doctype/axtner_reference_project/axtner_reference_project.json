@@ -1,0 +1,177 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-12-15 14:00:00.000000",
+ "description": "Nur echte Projekte. Kundenzitate nur mit schriftlicher Einwilligung.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "slug",
+  "town",
+  "scope",
+  "completed_on",
+  "published",
+  "rp_text",
+  "summary",
+  "description",
+  "products",
+  "rp_images",
+  "before_image",
+  "after_image",
+  "images",
+  "rp_quote",
+  "customer_quote",
+  "quote_consent",
+  "consent_document"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "label": "Pfad",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "town",
+   "fieldtype": "Data",
+   "label": "Ort (nur Ort, keine Adresse)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "scope",
+   "fieldtype": "Select",
+   "label": "Bereich",
+   "options": "Bad\nHeizung\nHaustechnik\nBad und Heizung",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "completed_on",
+   "fieldtype": "Date",
+   "label": "Fertiggestellt"
+  },
+  {
+   "fieldname": "published",
+   "fieldtype": "Check",
+   "label": "Veröffentlicht"
+  },
+  {
+   "fieldname": "rp_text",
+   "fieldtype": "Section Break",
+   "label": "Projekt"
+  },
+  {
+   "fieldname": "summary",
+   "fieldtype": "Small Text",
+   "label": "Kurzbeschreibung"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Beschreibung"
+  },
+  {
+   "fieldname": "products",
+   "fieldtype": "Small Text",
+   "label": "Eingebaute Produkte"
+  },
+  {
+   "fieldname": "rp_images",
+   "fieldtype": "Section Break",
+   "label": "Bilder"
+  },
+  {
+   "fieldname": "before_image",
+   "fieldtype": "Attach Image",
+   "label": "Vorher"
+  },
+  {
+   "fieldname": "after_image",
+   "fieldtype": "Attach Image",
+   "label": "Nachher"
+  },
+  {
+   "fieldname": "images",
+   "fieldtype": "Table",
+   "label": "Weitere Bilder",
+   "options": "Axtner Image"
+  },
+  {
+   "fieldname": "rp_quote",
+   "fieldtype": "Section Break",
+   "label": "Kundenstimme"
+  },
+  {
+   "fieldname": "customer_quote",
+   "fieldtype": "Small Text",
+   "label": "Zitat"
+  },
+  {
+   "fieldname": "quote_consent",
+   "fieldtype": "Check",
+   "label": "Schriftliche Einwilligung liegt vor",
+   "mandatory_depends_on": "customer_quote"
+  },
+  {
+   "fieldname": "consent_document",
+   "fieldtype": "Attach",
+   "label": "Einwilligung (Dokument)",
+   "mandatory_depends_on": "customer_quote"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-15 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Axtner Content",
+ "name": "Axtner Reference Project",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 0,
+ "quick_entry": 0
+}

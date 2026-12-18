@@ -1,0 +1,431 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "BAD-.YYYY.-.#####",
+ "creation": "2026-12-15 14:00:00.000000",
+ "description": "Bad-Budgetkalkulator: sechs Fragen, Kostenrahmen, dann die Kontaktdaten.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "bad_head",
+  "status",
+  "assigned_to_user",
+  "next_contact_on",
+  "next_step",
+  "quote_amount",
+  "lost_reason",
+  "bad_head_col",
+  "outside_service_area",
+  "landing_page",
+  "lead_title",
+  "first_response_on",
+  "closed_on",
+  "bad_notes",
+  "notizen",
+  "status_log",
+  "bad_s1",
+  "eigentum",
+  "vorhaben",
+  "anzahl",
+  "bad_s1_col",
+  "budget",
+  "groesse",
+  "zeitraum",
+  "bad_s2",
+  "price_min",
+  "bad_s2_col",
+  "price_max",
+  "bad_s3",
+  "anrede",
+  "vorname",
+  "nachname",
+  "email",
+  "telefon",
+  "bad_s3_col",
+  "strasse",
+  "plz",
+  "stadt",
+  "bad_s4",
+  "nachricht",
+  "bad_consent",
+  "datenschutz",
+  "consent_timestamp",
+  "bad_consent_col",
+  "consent_text_version",
+  "consent_text",
+  "bad_origin",
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "bad_origin_col",
+  "answers_json"
+ ],
+ "fields": [
+  {
+   "fieldname": "bad_head",
+   "fieldtype": "Section Break",
+   "label": "Bearbeitung"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Neu\nKontaktiert\nTermin vereinbart\nAngebot erstellt\nAuftrag erhalten\nVerloren",
+   "default": "Neu",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "assigned_to_user",
+   "fieldtype": "Link",
+   "label": "Zuständig",
+   "options": "User",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "next_contact_on",
+   "fieldtype": "Date",
+   "label": "Nächster Schritt am",
+   "in_list_view": 1,
+   "description": "Wann melden wir uns wieder? Erscheint auf der Übersicht unter „Heute fällig“."
+  },
+  {
+   "fieldname": "next_step",
+   "fieldtype": "Data",
+   "label": "Nächster Schritt",
+   "description": "z. B. Termin vor Ort bestätigen"
+  },
+  {
+   "fieldname": "quote_amount",
+   "fieldtype": "Currency",
+   "label": "Angebotssumme",
+   "options": "EUR",
+   "depends_on": "eval:['Angebot erstellt','Auftrag erhalten','Verloren'].includes(doc.status)"
+  },
+  {
+   "fieldname": "lost_reason",
+   "fieldtype": "Small Text",
+   "label": "Grund",
+   "depends_on": "eval:doc.status=='Verloren'",
+   "mandatory_depends_on": "eval:doc.status=='Verloren'"
+  },
+  {
+   "fieldname": "bad_head_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "outside_service_area",
+   "fieldtype": "Check",
+   "label": "Außerhalb des Einzugsgebiets",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "landing_page",
+   "fieldtype": "Data",
+   "label": "Gesendet von Seite",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lead_title",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "first_response_on",
+   "fieldtype": "Datetime",
+   "label": "Erste Reaktion am",
+   "read_only": 1,
+   "description": "Automatisch, wenn der Status zum ersten Mal weitergesetzt wird"
+  },
+  {
+   "fieldname": "closed_on",
+   "fieldtype": "Datetime",
+   "label": "Abgeschlossen am",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bad_notes",
+   "fieldtype": "Section Break",
+   "label": "Notizen und Verlauf",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "notizen",
+   "fieldtype": "Text Editor",
+   "label": "Interne Notizen"
+  },
+  {
+   "fieldname": "status_log",
+   "fieldtype": "Table",
+   "label": "Statusverlauf",
+   "options": "Axtner Lead Status Log",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bad_s1",
+   "fieldtype": "Section Break",
+   "label": "Ihr Bad",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "eigentum",
+   "fieldtype": "Select",
+   "label": "Sind Sie Eigentümer oder Mieter?",
+   "options": "\nEigentümer\nMieter",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vorhaben",
+   "fieldtype": "Select",
+   "label": "Planen Sie eine Sanierung oder einen Neubau?",
+   "options": "\nSanierung\nNeubau",
+   "reqd": 1
+  },
+  {
+   "fieldname": "anzahl",
+   "fieldtype": "Select",
+   "label": "In wie vielen Bädern wollen Sie etwas erneuern?",
+   "options": "\n1 Bad\nmehrere Bäder",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bad_s1_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "budget",
+   "fieldtype": "Select",
+   "label": "Mit welchem Budget planen Sie?",
+   "options": "\nbis 10.000 €\n10.000–20.000 €\n20.000 € und mehr",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "groesse",
+   "fieldtype": "Select",
+   "label": "Wie groß ist Ihr Badezimmer?",
+   "options": "\nbis 8 m²\n8–15 m²\n> 15 m²",
+   "reqd": 1
+  },
+  {
+   "fieldname": "zeitraum",
+   "fieldtype": "Select",
+   "label": "Wann soll die Ausführung erfolgen?",
+   "options": "\n1–3 Monate\n4–6 Monate\nSpäter",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bad_s2",
+   "fieldtype": "Section Break",
+   "label": "Geschätzter Kostenrahmen",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "price_min",
+   "fieldtype": "Currency",
+   "label": "Von",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bad_s2_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "price_max",
+   "fieldtype": "Currency",
+   "label": "Bis",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bad_s3",
+   "fieldtype": "Section Break",
+   "label": "Kontaktdaten",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "anrede",
+   "fieldtype": "Select",
+   "label": "Anrede",
+   "options": "\nHerr\nFrau"
+  },
+  {
+   "fieldname": "vorname",
+   "fieldtype": "Data",
+   "label": "Vorname",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "nachname",
+   "fieldtype": "Data",
+   "label": "Nachname",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "E-Mail",
+   "reqd": 1,
+   "options": "Email",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "telefon",
+   "fieldtype": "Data",
+   "label": "Telefon",
+   "reqd": 1,
+   "options": "Phone"
+  },
+  {
+   "fieldname": "bad_s3_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "strasse",
+   "fieldtype": "Data",
+   "label": "Straße"
+  },
+  {
+   "fieldname": "plz",
+   "fieldtype": "Data",
+   "label": "PLZ",
+   "reqd": 0,
+   "length": 5,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "stadt",
+   "fieldtype": "Data",
+   "label": "Stadt"
+  },
+  {
+   "fieldname": "bad_s4",
+   "fieldtype": "Section Break",
+   "label": "Ihre Nachricht",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "nachricht",
+   "fieldtype": "Text",
+   "label": "Nachricht"
+  },
+  {
+   "fieldname": "bad_consent",
+   "fieldtype": "Section Break",
+   "label": "Einwilligung",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "datenschutz",
+   "fieldtype": "Check",
+   "label": "Datenschutzerklärung zugestimmt",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "consent_timestamp",
+   "fieldtype": "Datetime",
+   "label": "Zeitpunkt der Zustimmung",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bad_consent_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "consent_text_version",
+   "fieldtype": "Data",
+   "label": "Version des Einwilligungstexts",
+   "read_only": 1
+  },
+  {
+   "fieldname": "consent_text",
+   "fieldtype": "Small Text",
+   "label": "Einwilligungstext",
+   "read_only": 1,
+   "default": "Ich habe die Datenschutzerklärung zur Kenntnis genommen. Ich stimme zu, dass meine Angaben zur Kontaktaufnahme und für Rückfragen gespeichert werden."
+  },
+  {
+   "fieldname": "bad_origin",
+   "fieldtype": "Section Break",
+   "label": "Herkunft",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "utm_source",
+   "fieldtype": "Data",
+   "label": "utm_source",
+   "read_only": 1
+  },
+  {
+   "fieldname": "utm_medium",
+   "fieldtype": "Data",
+   "label": "utm_medium",
+   "read_only": 1
+  },
+  {
+   "fieldname": "utm_campaign",
+   "fieldtype": "Data",
+   "label": "utm_campaign",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bad_origin_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "answers_json",
+   "fieldtype": "JSON",
+   "label": "Alle Angaben, wie gesendet",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-15 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Axtner Leads",
+ "name": "Axtner Bad Budget Anfrage",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Axtner Vertrieb",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "lead_title",
+ "track_changes": 1,
+ "quick_entry": 0
+}

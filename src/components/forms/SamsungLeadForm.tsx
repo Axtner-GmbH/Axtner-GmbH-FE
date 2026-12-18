@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { samsungSchema, type SamsungValues } from "@/lib/validation/forms";
 import { Button } from "@/components/ui/Button";
-import { Celebration } from "./Celebration";
+import { Danke } from "./Danke";
 import { ConsentField, FormMessage, Honeypot, RequiredNote, TextField } from "./fields";
 import { useLeadSubmit } from "./useLeadSubmit";
 
@@ -15,9 +15,9 @@ export function SamsungLeadForm() {
 
   if (done)
     return (
-      <Celebration title="Anfrage gesendet!">
+      <Danke title="Anfrage gesendet!">
         Wir melden uns innerhalb von 24 Stunden mit Ihrem persönlichen Angebot für eine Samsung Split-Klimaanlage.
-      </Celebration>
+      </Danke>
     );
 
   return (

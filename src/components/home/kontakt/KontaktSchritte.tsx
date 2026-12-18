@@ -7,6 +7,7 @@ import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { submitLead, type LeadResult } from "@/app/actions/lead";
+import { SpamSchutz, turnstileErneuern, turnstileToken } from "@/components/forms/SpamSchutz";
 import { Honeypot } from "@/components/forms/fields";
 import { Button } from "@/components/ui/Button";
 import { useReducedMotion } from "@/lib/motion/hooks";
@@ -100,7 +101,8 @@ export function KontaktSchritte({ className }: { className?: string }) {
     startTransition(async () => {
       const { anliegen: topic, nachricht, ...rest } = v;
       const message = [`Anliegen: ${topic}`, nachricht?.trim()].filter(Boolean).join("\n\n");
-      const res = await submitLead("home", { ...rest, nachricht: message }, { utm: utm(), path: location.pathname });
+      const res = await submitLead("home", { ...rest, nachricht: message }, { utm: utm(), path: location.pathname, turnstile: turnstileToken() });
+      turnstileErneuern();
       if (!res.ok && res.fieldErrors) {
         const keys = Object.keys(res.fieldErrors) as Field[];
         for (const k of keys) setError(k, { message: res.fieldErrors[k]?.[0] });
@@ -178,8 +180,9 @@ export function KontaktSchritte({ className }: { className?: string }) {
                     )}
                   >
                     <input type="radio" value={o} aria-describedby={described("anliegen")} className="sr-only" {...register("anliegen")} />
-                    <svg viewBox="0 0 16 16" aria-hidden className="size-4 scale-0 transition-transform duration-(--duration-short) ease-(--ease-snap) group-has-[:checked]/chip:scale-100">
-                      <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2.5" />
+                    <svg viewBox="0 0 16 16" aria-hidden className="size-4" fill="none" stroke="currentColor">
+                      <circle cx="8" cy="8" r="6.5" strokeWidth="1.5" className="opacity-70 group-has-[:checked]/chip:opacity-0" />
+                      <path d="M3 8.5l3 3 7-7" strokeWidth="2.5" className="origin-center scale-0 transition-transform duration-(--duration-short) ease-(--ease-snap) group-has-[:checked]/chip:scale-100" />
                     </svg>
                     {o}
                   </label>
@@ -265,6 +268,7 @@ export function KontaktSchritte({ className }: { className?: string }) {
                 </Link>
               </p>
               <Fehler id={id("datenschutz-e")} text={err("datenschutz")} />
+              <SpamSchutz />
             </div>
             <Honeypot {...register("fax")} />
             {result && !result.ok && (

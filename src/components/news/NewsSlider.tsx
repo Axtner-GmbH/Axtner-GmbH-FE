@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import { iconButton } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { cn } from "@/lib/utils";
 
 /** Scroll-snap slider with "Vorheriger Slide" / "Nächster Slide" buttons (keyboard + touch friendly). */
 export function NewsSlider({ children, label }: { children: ReactNode; label: string }) {
@@ -15,10 +17,10 @@ export function NewsSlider({ children, label }: { children: ReactNode; label: st
   return (
     <div>
       <div className="mb-8 flex justify-end gap-3">
-        <button type="button" aria-label="Vorheriger Slide" onClick={() => scroll(-1)} className="grid size-12 place-items-center rounded-chip border border-ink transition-colors hover:bg-ink hover:text-keramik">
+        <button type="button" aria-label="Vorheriger Slide" onClick={() => scroll(-1)} className={cn(iconButton, "border border-ink hover:bg-ink hover:text-keramik")}>
           <Icon name="arrow-up" className="size-5 -rotate-90" />
         </button>
-        <button type="button" aria-label="Nächster Slide" onClick={() => scroll(1)} className="grid size-12 place-items-center rounded-chip border border-ink transition-colors hover:bg-ink hover:text-keramik">
+        <button type="button" aria-label="Nächster Slide" onClick={() => scroll(1)} className={cn(iconButton, "border border-ink hover:bg-ink hover:text-keramik")}>
           <Icon name="arrow-up" className="size-5 rotate-90" />
         </button>
       </div>

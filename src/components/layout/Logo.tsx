@@ -7,7 +7,7 @@ export function Logo({ className }: { className?: string }) {
       <span className="text-[1.65rem] font-extrabold tracking-[-0.04em]">
         AXTNER<span className="text-signal">.</span>
       </span>
-      <span className="mt-1 text-[0.58rem] font-bold uppercase tracking-[0.32em] opacity-80">Heizung &amp; Bad</span>
+      <span className="mt-1 whitespace-nowrap text-xs font-semibold uppercase leading-none tracking-[0.07em] text-current/85">Heizung &amp; Bad</span>
     </span>
   );
 }

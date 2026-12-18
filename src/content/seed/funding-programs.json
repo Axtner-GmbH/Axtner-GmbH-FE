@@ -5,11 +5,11 @@
     "provider": "KfW",
     "bundesland": null,
     "topic": "heizung",
-    "amounts": "Grundförderung {{f:beg-heizung-grund}}, Klimageschwindigkeitsbonus {{f:beg-heizung-klimabonus}}, Einkommensbonus {{f:beg-heizung-einkommensbonus}}; zusammen höchstens {{f:beg-heizung-max-quote}} von förderfähigen Kosten bis {{f:beg-heizung-kosten-max}}.",
-    "conditions": "Neue Heizung auf Basis erneuerbarer Energien (z. B. Wärmepumpe, Biomasse, Solarthermie, Wärmenetzanschluss). Antrag mit unterschriebenem Liefer- und Leistungsvertrag mit auflösender Bedingung vor Beginn der Arbeiten.",
+    "amounts": "Grundförderung {{f:beg-heizung-grund}}, Klimageschwindigkeitsbonus {{f:beg-heizung-klimabonus}}, Einkommensbonus {{f:beg-heizung-einkommensbonus}}; zusammen höchstens {{f:beg-heizung-max-quote}} (bei sehr niedrigem Einkommen {{f:beg-heizung-max-quote-niedrig}}) von förderfähigen Kosten bis {{f:beg-heizung-kosten-max}} für die erste Wohneinheit.",
+    "conditions": "Neue Heizung auf Basis erneuerbarer Energien (z. B. Wärmepumpe, Biomasse, Solarthermie, Wärmenetzanschluss). Boni nur für selbst nutzende Eigentümer. Antrag mit abgeschlossenem Liefer- oder Leistungsvertrag, der eine aufschiebende oder auflösende Bedingung enthält, vor Beginn der Arbeiten.",
     "status": "Neu gefasst zum {{f:beg-reform-datum}}",
     "sourceUrl": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/",
-    "lastVerified": null
+    "lastVerified": "2026-12-16"
   },
   {
     "id": "bafa-em",
@@ -17,11 +17,11 @@
     "provider": "BAFA",
     "bundesland": null,
     "topic": "effizienz",
-    "amounts": "{{f:beg-em-huelle}}; förderfähig {{f:beg-em-kosten-max}}.",
+    "amounts": "{{f:beg-em-huelle}} der förderfähigen Ausgaben, {{f:beg-em-kosten-max}}.",
     "conditions": "Dämmung, Fenster, Lüftungsanlagen und andere Anlagentechnik außer dem Wärmeerzeuger. Für viele Maßnahmen ist ein Energieeffizienz-Experte nötig.",
     "status": "laufend",
     "sourceUrl": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/effiziente_gebaeude_node.html",
-    "lastVerified": null
+    "lastVerified": "2026-12-16"
   },
   {
     "id": "bafa-heizungsoptimierung",
@@ -29,11 +29,11 @@
     "provider": "BAFA",
     "bundesland": null,
     "topic": "effizienz",
-    "amounts": "{{f:beg-heizungsoptimierung}}",
-    "conditions": "Zum Beispiel hydraulischer Abgleich, Austausch von Heizungspumpen, Einbau von Flächenheizungen oder Niedertemperatur-Heizkörpern.",
+    "amounts": "{{f:beg-heizungsoptimierung}} der förderfähigen Ausgaben",
+    "conditions": "Zum Beispiel hydraulischer Abgleich, Austausch von Heizungspumpen, Einbau von Flächenheizungen oder Austausch von Heizkörpern. Gebäude mit höchstens fünf Wohneinheiten; Heizung älter als zwei Jahre, mit Gas oder Öl nicht älter als zwanzig Jahre.",
     "status": "laufend",
-    "sourceUrl": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/effiziente_gebaeude_node.html",
-    "lastVerified": null
+    "sourceUrl": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Heizungsoptimierung/heizungsoptimierung_node.html",
+    "lastVerified": "2026-12-16"
   },
   {
     "id": "bafa-energieberatung",
@@ -42,10 +42,10 @@
     "bundesland": null,
     "topic": "beratung",
     "amounts": "{{f:isfp-zuschuss}}",
-    "conditions": "Beratung durch einen gelisteten Energieeffizienz-Experten. Ein umgesetzter iSFP erhöht viele BAFA-Zuschüsse um 5 Prozentpunkte.",
+    "conditions": "Beratung durch einen gelisteten Energieeffizienz-Experten. Ein iSFP kann BAFA-Zuschüsse um {{f:isfp-bonus}} erhöhen, allerdings nur für den Teil der Kosten, der über dem Mindestinvestitionsvolumen liegt (30.000 € bei einer Wohneinheit).",
     "status": "laufend",
     "sourceUrl": "https://www.bafa.de/DE/Energie/Energieberatung/Energieberatung_Wohngebaeude/energieberatung_wohngebaeude_node.html",
-    "lastVerified": null
+    "lastVerified": "2026-12-16"
   },
   {
     "id": "pflegekasse-40",
@@ -54,10 +54,10 @@
     "bundesland": null,
     "topic": "barrierefrei",
     "amounts": "{{f:pflege-40}}",
-    "conditions": "Anerkannter Pflegegrad (1 bis 5). Antrag vor Beginn des Umbaus bei der Pflegekasse; mehrere gleichzeitig beantragte Arbeiten gelten als eine Maßnahme.",
+    "conditions": "Anerkannter Pflegegrad (1 bis 5). Die Maßnahme muss die häusliche Pflege ermöglichen, erheblich erleichtern oder eine möglichst selbstständige Lebensführung wiederherstellen. Antrag mit Kostenvoranschlag vor Baubeginn bei der Pflegekasse.",
     "status": "laufend",
-    "sourceUrl": "https://www.bundesgesundheitsministerium.de/pflege-zu-hause/zuschuesse-zur-wohnungsanpassung.html",
-    "lastVerified": null
+    "sourceUrl": "https://www.bundesgesundheitsministerium.de/pflege-zu-hause/zuschuesse-zur-wohnungsanpassung",
+    "lastVerified": "2026-12-16"
   },
   {
     "id": "kfw-455b",
@@ -65,11 +65,11 @@
     "provider": "KfW",
     "bundesland": null,
     "topic": "barrierefrei",
-    "amounts": "Zuschuss für barrierereduzierende Maßnahmen",
-    "conditions": "Für Eigentümer und Mieter, unabhängig von Alter und Pflegegrad. Steht unter dem Vorbehalt verfügbarer Bundesmittel.",
+    "amounts": "Zuschuss für barrierereduzierende Maßnahmen, derzeit nicht beantragbar",
+    "conditions": "Wird erst wieder geöffnet, wenn neue Bundesmittel bereitstehen. Ein Antrag ist dann nur möglich, wenn das Vorhaben noch nicht begonnen hat.",
     "status": "{{f:kfw-455b}}",
     "sourceUrl": "https://www.kfw.de/455-b",
-    "lastVerified": null
+    "lastVerified": "2026-12-16"
   },
   {
     "id": "kfw-159",
@@ -78,10 +78,10 @@
     "bundesland": null,
     "topic": "barrierefrei",
     "amounts": "{{f:kfw-159}}",
-    "conditions": "Zinsgünstiger Kredit über die Hausbank, ebenfalls unabhängig vom Alter. Antrag vor Beginn des Vorhabens.",
+    "conditions": "Förderkredit über Bank oder Sparkasse für Eigentümer und Mieter, unabhängig vom Alter. Antrag vor Beginn des Vorhabens, Ausführung durch ein Fachunternehmen. Nicht für Maßnahmen, die schon die Pflegeversicherung bezuschusst.",
     "status": "laufend",
     "sourceUrl": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Altersgerecht-Umbauen-(159)/",
-    "lastVerified": null
+    "lastVerified": "2026-12-16"
   },
   {
     "id": "steuer-35c",
@@ -90,10 +90,10 @@
     "bundesland": null,
     "topic": "steuer",
     "amounts": "{{f:steuer-35c}}",
-    "conditions": "Selbst genutztes Wohneigentum, mindestens zehn Jahre alt; Ausführung durch ein Fachunternehmen mit Bescheinigung nach amtlichem Muster. Nicht zusätzlich zu BEG-Zuschüssen für dieselbe Maßnahme.",
+    "conditions": "Selbst genutztes Wohneigentum, älter als zehn Jahre; Ausführung durch ein Fachunternehmen mit Bescheinigung nach amtlichem Muster. Nicht zusätzlich zu Zuschüssen oder zinsverbilligten Darlehen für dieselbe Maßnahme.",
     "status": "für Maßnahmen mit Abschluss vor dem 01.01.2030",
     "sourceUrl": "https://www.gesetze-im-internet.de/estg/__35c.html",
-    "lastVerified": null
+    "lastVerified": "2026-12-16"
   },
   {
     "id": "steuer-35a",
@@ -102,9 +102,9 @@
     "bundesland": null,
     "topic": "steuer",
     "amounts": "{{f:steuer-35a}}",
-    "conditions": "Arbeits-, Fahrt- und Maschinenkosten im eigenen Haushalt, bezahlt per Überweisung. Nicht für Kosten, die bereits öffentlich gefördert werden.",
+    "conditions": "Nur Arbeitskosten im eigenen Haushalt, mit Rechnung und Zahlung auf das Konto des Betriebs. Nicht für öffentlich geförderte Maßnahmen mit zinsverbilligten Darlehen oder steuerfreien Zuschüssen.",
     "status": "laufend",
     "sourceUrl": "https://www.gesetze-im-internet.de/estg/__35a.html",
-    "lastVerified": null
+    "lastVerified": "2026-12-16"
   }
 ]

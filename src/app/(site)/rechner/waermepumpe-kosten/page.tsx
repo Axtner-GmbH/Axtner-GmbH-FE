@@ -39,6 +39,7 @@ export default function WaermepumpeKostenPage() {
         "Die tatsächliche Jahresarbeitszahl hängt von Vorlauftemperatur, Heizflächen, Warmwasseranteil und Einstellung ab. Im Feldtest lagen einzelne Anlagen deutlich darunter oder darüber.",
         "Grundgebühren, Zählerkosten, Wartung und die Kosten einer zweiten Zählerstelle sind nicht enthalten.",
         "Der Rechner nennt keinen Anschaffungspreis: Der hängt von Haus, Wärmequelle, Heizflächen und Umfeldmaßnahmen ab und lässt sich seriös nur nach einem Termin vor Ort beziffern.",
+        "Die Förderung ändert sich 2027: Ab dem 01.02.2027 sinken Klimageschwindigkeitsbonus und förderfähige Kosten, im Laufe des 1. Quartals 2027 auch die Grundförderung für Wärmepumpen ohne Ursprung in der EU auf {{f:beg-wp-grund-2027}}. Ein genauer Starttag dafür steht noch nicht fest.",
         "Für die Auslegung der Wärmepumpe brauchen Sie eine raumweise Heizlastberechnung nach DIN EN 12831. Eine erste Orientierung gibt unser [Heizlast-Rechner](/rechner/heizlast-schaetzung).",
       ]}
       faq={[
@@ -68,7 +69,7 @@ export default function WaermepumpeKostenPage() {
         { label: "Was kostet eine Wärmepumpe?", href: "/ratgeber/waermepumpe/kosten" },
         { label: "Heizungsförderung-Rechner", href: "/rechner/heizungsfoerderung", text: "Zuschuss nach Grundförderung und Boni schätzen." },
         { label: "Heizkostenvergleich", href: "/rechner/heizkostenvergleich", text: "Wärmepumpe, Gas, Öl und Pellets mit Ihren Preisen vergleichen." },
-        { label: "Wärmepumpe vom Fachbetrieb", href: "/leistungen/heizung/regenerativ-heizen", text: "Planung, Einbau und Förderantrag im Unterallgäu." },
+        { label: "Wärmepumpe vom Fachbetrieb", href: "/leistungen/heizung/waermepumpe", text: "Planung, Einbau und Förderantrag im Unterallgäu." },
         { label: "Förderung für Heizung und Bad", href: "/foerderung" },
       ]}
       cta={{

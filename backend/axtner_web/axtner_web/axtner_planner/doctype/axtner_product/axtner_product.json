@@ -1,0 +1,348 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:slug",
+ "creation": "2026-12-15 14:00:00.000000",
+ "description": "Produkte für Katalog und 3D-Planer. Später aus dem GC-Import (DATANORM/BMEcat) befüllt.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "prod_preview",
+  "preview_html",
+  "prod_main",
+  "product_name",
+  "slug",
+  "sku",
+  "brand",
+  "category",
+  "product_type",
+  "prod_col",
+  "price",
+  "show_on_website",
+  "placeholder",
+  "hidden",
+  "room_types",
+  "styles",
+  "prod_images",
+  "image",
+  "image_alt",
+  "gallery",
+  "prod_text",
+  "description",
+  "features",
+  "prod_text_col",
+  "manufacturer_number",
+  "manufacturer_dims",
+  "has_product_data",
+  "prod_dims",
+  "width",
+  "depth",
+  "height",
+  "elevation",
+  "clearance",
+  "approx_dimensions",
+  "prod_dims_col",
+  "mount",
+  "shape",
+  "glb",
+  "light_lumen",
+  "light_kelvin",
+  "prod_variants",
+  "variants"
+ ],
+ "fields": [
+  {
+   "fieldname": "prod_preview",
+   "fieldtype": "Section Break",
+   "label": "Bilder und 3D-Ansicht"
+  },
+  {
+   "fieldname": "preview_html",
+   "fieldtype": "HTML",
+   "label": "Vorschau"
+  },
+  {
+   "fieldname": "prod_main",
+   "fieldtype": "Section Break",
+   "label": "Produkt"
+  },
+  {
+   "fieldname": "product_name",
+   "fieldtype": "Data",
+   "label": "Produkt",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "label": "Kennung (URL)",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "sku",
+   "fieldtype": "Data",
+   "label": "Artikelnummer",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Data",
+   "label": "Marke",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "label": "Kategorie",
+   "options": "badewanne\ndusche\nwaschtisch\narmatur\nbadmoebel\nspiegel\nwc\nbidet\nheizkoerper\naccessoire\nmoebel\nkueche\nlicht\ndeko",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "product_type",
+   "fieldtype": "Data",
+   "label": "Produktart",
+   "in_standard_filter": 1,
+   "description": "z. B. Aufsatzschalen, Wand-WCs (Filter auf /produkte)"
+  },
+  {
+   "fieldname": "prod_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "label": "Preis (Richtwert)",
+   "options": "EUR",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "show_on_website",
+   "fieldtype": "Check",
+   "label": "Auf der Website zeigen",
+   "default": "1"
+  },
+  {
+   "fieldname": "placeholder",
+   "fieldtype": "Check",
+   "label": "Platzhalter (noch kein echtes Produkt)"
+  },
+  {
+   "fieldname": "hidden",
+   "fieldtype": "Check",
+   "label": "Nicht im Katalog (nur für ältere Planungen)"
+  },
+  {
+   "fieldname": "room_types",
+   "fieldtype": "Small Text",
+   "label": "Räume",
+   "description": "Kommagetrennt: bad, wc, kueche, wohnen, schlafen, flur, kinder, abstell, balkon"
+  },
+  {
+   "fieldname": "styles",
+   "fieldtype": "Small Text",
+   "label": "Stile",
+   "description": "Kommagetrennt: modern, natuerlich, klassisch, abwechslungsreich"
+  },
+  {
+   "fieldname": "prod_images",
+   "fieldtype": "Section Break",
+   "label": "Bilder verwalten",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Hauptbild",
+   "description": "Freigestellt auf Weiß; erscheint in Katalog, Planer und Produktseite."
+  },
+  {
+   "fieldname": "image_alt",
+   "fieldtype": "Data",
+   "label": "Hauptbild: Bildbeschreibung",
+   "description": "Leer = Produktname"
+  },
+  {
+   "fieldname": "gallery",
+   "fieldtype": "Table",
+   "label": "Weitere Bilder",
+   "options": "Axtner Product Image",
+   "description": "Weitere Ansichten in der gewünschten Reihenfolge; ziehen zum Sortieren."
+  },
+  {
+   "fieldname": "prod_text",
+   "fieldtype": "Section Break",
+   "label": "Beschreibung und Herstellerdaten",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "Beschreibung"
+  },
+  {
+   "fieldname": "features",
+   "fieldtype": "Small Text",
+   "label": "Merkmale",
+   "description": "Ein Merkmal pro Zeile"
+  },
+  {
+   "fieldname": "prod_text_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "manufacturer_number",
+   "fieldtype": "Data",
+   "label": "Herstellernummer"
+  },
+  {
+   "fieldname": "manufacturer_dims",
+   "fieldtype": "Data",
+   "label": "Maße laut Hersteller",
+   "description": "wie angegeben, z. B. 165x600x470 mm"
+  },
+  {
+   "fieldname": "has_product_data",
+   "fieldtype": "Check",
+   "label": "Echte Produktdaten vorhanden",
+   "description": "Dann darf die Produktseite in Suchmaschinen erscheinen."
+  },
+  {
+   "fieldname": "prod_dims",
+   "fieldtype": "Section Break",
+   "label": "Maße und Planer"
+  },
+  {
+   "fieldname": "width",
+   "fieldtype": "Int",
+   "label": "Breite (mm)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "depth",
+   "fieldtype": "Int",
+   "label": "Tiefe (mm)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "height",
+   "fieldtype": "Int",
+   "label": "Höhe (mm)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "elevation",
+   "fieldtype": "Int",
+   "label": "Montagehöhe Unterkante (mm)"
+  },
+  {
+   "fieldname": "clearance",
+   "fieldtype": "Int",
+   "label": "Freifläche davor (mm)"
+  },
+  {
+   "fieldname": "approx_dimensions",
+   "fieldtype": "Check",
+   "label": "Maße sind Richtwerte",
+   "description": "Typische Maße der Produktgruppe, nicht die genauen Herstellermaße"
+  },
+  {
+   "fieldname": "prod_dims_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mount",
+   "fieldtype": "Select",
+   "label": "Montage",
+   "options": "floor\nwall\nceiling\ncorner",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shape",
+   "fieldtype": "Select",
+   "label": "3D-Grundform",
+   "options": "bathtub\nbathtub-freestanding\nshower\nshower-tray\nshower-column\nbasin\nvanity\nmirror\ntoilet\nbidet\ntap\ntap-wall\ntap-floor\naccessory\nflush-plate\nradiator\ncabinet\nbox\nbed\nsofa\ntable\nchair\nplant\nrug\nlamp-ceiling\nlamp-pendant\nlamp-wall\nspot\npicture\nshelf\nkitchen-base\nkitchen-wall",
+   "reqd": 1,
+   "description": "Wird gezeigt, solange kein 3D-Modell hochgeladen ist."
+  },
+  {
+   "fieldname": "glb",
+   "fieldtype": "Attach",
+   "label": "3D-Modell (GLB)",
+   "description": "Herstellerdatei mit passender Lizenz, als .glb. Ersetzt die Grundform und wird auf die Maße oben skaliert."
+  },
+  {
+   "fieldname": "light_lumen",
+   "fieldtype": "Int",
+   "label": "Licht: Lumen"
+  },
+  {
+   "fieldname": "light_kelvin",
+   "fieldtype": "Int",
+   "label": "Licht: Kelvin"
+  },
+  {
+   "fieldname": "prod_variants",
+   "fieldtype": "Section Break",
+   "label": "Ausführungen"
+  },
+  {
+   "fieldname": "variants",
+   "fieldtype": "Table",
+   "label": "Ausführungen",
+   "options": "Axtner Product Variant"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-15 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Axtner Planner",
+ "name": "Axtner Product",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "sku,brand,category,product_type",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "product_name",
+ "image_field": "image",
+ "track_changes": 0,
+ "quick_entry": 0
+}

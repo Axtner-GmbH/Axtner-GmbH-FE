@@ -28,7 +28,7 @@ export const heroAction = (cta?: LinkT) => cta ?? { label: "Beratung anfragen", 
  * The text every page hero shares, so all heroes read as one site even when their composition differs:
  * breadcrumbs, eyebrow with the red line, H1, lead, the one red action and the phone with open status.
  * Each hero places it differently (card, title block, cover panel); `light` sets it on a dark ground,
- * `crumbs={false}` leaves the breadcrumbs to the hero, `big` sets the H1 one step larger.
+ * `contactClassName` can hide the phone block where the hero has no room (e.g. lg:hidden); `crumbs={false}` leaves the breadcrumbs to the hero, `big` sets the H1 one step larger.
  */
 export function HeroText({
   id,
@@ -47,7 +47,8 @@ export function HeroText({
   light = false,
   big = false,
   showCrumbs = true,
-}: HeroBase & { className?: string; split?: boolean; light?: boolean; big?: boolean; showCrumbs?: boolean }) {
+  contactClassName,
+}: HeroBase & { className?: string; split?: boolean; light?: boolean; big?: boolean; showCrumbs?: boolean; contactClassName?: string }) {
   const action = heroAction(cta);
   return (
     <div className={className}>
@@ -70,7 +71,7 @@ export function HeroText({
             {action.label}
           </LinkButton>
           {cta2 && <SecondLink cta={cta2} light={light} />}
-          <div className="flex flex-col">
+          <div className={cn("flex flex-col", contactClassName)}>
             <a href={phoneHref} className="figure inline-flex min-h-11 items-center gap-3 text-lg font-semibold underline decoration-transparent underline-offset-4 hover:decoration-current">
               <Icon name="phone" className="size-5 text-signal" /> {phone}
             </a>

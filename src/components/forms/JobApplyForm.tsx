@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { experienceOptions, jobSchema, startOptions, type JobValues } from "@/lib/validation/forms";
-import { Celebration } from "./Celebration";
+import { Danke } from "./Danke";
 import { ChoiceCards, ConsentField, FormMessage, Honeypot, TextField } from "./fields";
 import { useLeadSubmit } from "./useLeadSubmit";
 import { WizardShell } from "./WizardShell";
@@ -16,7 +16,7 @@ const steps: (keyof JobValues)[][] = [
   ["vorname", "nachname", "email", "telefon", "plz", "datenschutz"],
 ];
 
-/** 4.4 Job application ("Dein neuer Job") – quick apply in 4 short steps. */
+/** 4.4 Job application ("Ihr neuer Job") – quick apply in 4 short steps. */
 export function JobApplyForm({ jobTitle }: { jobTitle?: string }) {
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState<1 | -1>(1);
@@ -29,9 +29,9 @@ export function JobApplyForm({ jobTitle }: { jobTitle?: string }) {
 
   if (done)
     return (
-      <Celebration title="Bewerbung gesendet!">
+      <Danke title="Bewerbung gesendet!">
         Danke für Ihr Interesse. Wir behandeln Ihre Bewerbung vertraulich und melden uns zeitnah bei Ihnen.
-      </Celebration>
+      </Danke>
     );
 
   const next = async () => {

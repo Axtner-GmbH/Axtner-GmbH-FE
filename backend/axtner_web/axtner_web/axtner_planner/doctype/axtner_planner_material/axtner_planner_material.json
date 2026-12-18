@@ -1,0 +1,318 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:material_id",
+ "creation": "2026-12-15 14:00:00.000000",
+ "description": "",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "preview_html",
+  "mat_main",
+  "material_id",
+  "material_name",
+  "material_type",
+  "price_per_m2",
+  "mat_col",
+  "show_in_planner",
+  "sort_order",
+  "image",
+  "mat_surface",
+  "color",
+  "accent",
+  "mat_surface_col",
+  "roughness",
+  "metalness",
+  "mat_shape",
+  "tile_shape",
+  "tile_photo",
+  "mat_shape_col",
+  "tile_width",
+  "tile_height",
+  "joint_mm",
+  "outline_fit",
+  "mat_pattern",
+  "pattern_gerade",
+  "pattern_halb",
+  "pattern_drittel",
+  "pattern_wild",
+  "mat_pattern_col",
+  "pattern_hochkant",
+  "pattern_diagonal",
+  "pattern_fischgraet",
+  "default_pattern",
+  "mat_parts",
+  "parts"
+ ],
+ "fields": [
+  {
+   "fieldname": "preview_html",
+   "fieldtype": "HTML",
+   "label": "Vorschau"
+  },
+  {
+   "fieldname": "mat_main",
+   "fieldtype": "Section Break",
+   "label": "Material"
+  },
+  {
+   "fieldname": "material_id",
+   "fieldtype": "Data",
+   "label": "ID",
+   "reqd": 1,
+   "unique": 1,
+   "description": "Kurzname ohne Leerzeichen, z. B. metro-weiss. Danach nicht mehr ändern: gespeicherte Planungen verweisen darauf."
+  },
+  {
+   "fieldname": "material_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "So heißt das Material im 3D-Planer."
+  },
+  {
+   "fieldname": "material_type",
+   "fieldtype": "Select",
+   "label": "Art",
+   "options": "tile\nwood\nstone\npaint\nwallpaper",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "tile = Fliese, wood = Holz, stone = Naturstein oder Beton, paint = Wandfarbe, wallpaper = Tapete"
+  },
+  {
+   "fieldname": "price_per_m2",
+   "fieldtype": "Currency",
+   "label": "Preis je m²",
+   "options": "EUR",
+   "in_list_view": 1,
+   "description": "0 = Preis auf Anfrage"
+  },
+  {
+   "fieldname": "mat_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "show_in_planner",
+   "fieldtype": "Check",
+   "label": "Im 3D-Planer anbieten",
+   "default": "1",
+   "in_list_view": 1,
+   "description": "Ausgeschaltet bleibt das Material in gespeicherten Planungen sichtbar."
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Reihenfolge",
+   "description": "Kleine Zahl = weiter vorn"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Bild für die Auswahl",
+   "description": "Optional. Ohne Bild zeigt der Planer das Fliesenfoto oder die Farbe."
+  },
+  {
+   "fieldname": "mat_surface",
+   "fieldtype": "Section Break",
+   "label": "Farbe und Oberfläche"
+  },
+  {
+   "fieldname": "color",
+   "fieldtype": "Color",
+   "label": "Farbe",
+   "reqd": 1
+  },
+  {
+   "fieldname": "accent",
+   "fieldtype": "Color",
+   "label": "Zweitfarbe (Fuge, Maserung)",
+   "description": "Bei Fliesen die Farbe der Fuge."
+  },
+  {
+   "fieldname": "mat_surface_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "roughness",
+   "fieldtype": "Float",
+   "label": "Rauheit (0–1)",
+   "precision": "2",
+   "description": "0,15 = glänzend, 0,5 = seidenmatt, 0,9 = matt"
+  },
+  {
+   "fieldname": "metalness",
+   "fieldtype": "Float",
+   "label": "Metallisch (0–1)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "mat_shape",
+   "fieldtype": "Section Break",
+   "label": "Form und Foto der Fliese",
+   "depends_on": "eval:doc.material_type!='paint'"
+  },
+  {
+   "fieldname": "tile_shape",
+   "fieldtype": "Select",
+   "label": "Form",
+   "options": "Rechteck\nSechseck\nAchteck\nRaute\nFischschuppe\nUmriss aus dem Foto\nMehrere Teile\nGanze Musterfläche",
+   "default": "Rechteck",
+   "description": "„Umriss aus dem Foto“: für unregelmäßige Fliesen. Das Foto zeigt eine einzelne Fliese von vorn auf einfarbigem oder transparentem Hintergrund; wie die Fliesen ineinanderpassen, wird daraus berechnet. „Mehrere Teile“: verschiedene Teile mit fester Lage. „Ganze Musterfläche“: Das Foto zeigt eine verlegte Fläche, die sich nahtlos wiederholt."
+  },
+  {
+   "fieldname": "tile_photo",
+   "fieldtype": "Attach Image",
+   "label": "Foto",
+   "depends_on": "eval:doc.tile_shape!='Mehrere Teile'",
+   "mandatory_depends_on": "eval:['Umriss aus dem Foto','Ganze Musterfläche'].includes(doc.tile_shape)",
+   "description": "Nur Fotos verwenden, die Axtner nutzen darf."
+  },
+  {
+   "fieldname": "mat_shape_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tile_width",
+   "fieldtype": "Float",
+   "label": "Breite (m)",
+   "precision": "4",
+   "description": "Gesamte Breite einer Fliese; bei „Ganze Musterfläche“ die Breite der fotografierten Fläche, bei „Mehrere Teile“ die Breite, nach der sich das Muster wiederholt."
+  },
+  {
+   "fieldname": "tile_height",
+   "fieldtype": "Float",
+   "label": "Höhe (m)",
+   "precision": "4"
+  },
+  {
+   "fieldname": "joint_mm",
+   "fieldtype": "Float",
+   "label": "Fugenbreite (mm)",
+   "precision": "1",
+   "depends_on": "eval:doc.tile_shape!='Ganze Musterfläche'",
+   "description": "Leer = übliche Breite (3 mm, Mosaik 2 mm)"
+  },
+  {
+   "fieldname": "outline_fit",
+   "fieldtype": "Small Text",
+   "label": "Berechnete Passform",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "mat_pattern",
+   "fieldtype": "Section Break",
+   "label": "Mögliche Verlegemuster",
+   "depends_on": "eval:(doc.tile_shape||'Rechteck')=='Rechteck' && !['paint','wallpaper'].includes(doc.material_type)",
+   "description": "Was Kunden im 3D-Planer wählen können. Ohne Haken wird das übliche Muster gezeigt."
+  },
+  {
+   "fieldname": "pattern_gerade",
+   "fieldtype": "Check",
+   "label": "Gerade"
+  },
+  {
+   "fieldname": "pattern_halb",
+   "fieldtype": "Check",
+   "label": "Halbverband"
+  },
+  {
+   "fieldname": "pattern_drittel",
+   "fieldtype": "Check",
+   "label": "Drittelverband"
+  },
+  {
+   "fieldname": "pattern_wild",
+   "fieldtype": "Check",
+   "label": "Wilder Verband"
+  },
+  {
+   "fieldname": "mat_pattern_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pattern_hochkant",
+   "fieldtype": "Check",
+   "label": "Hochkant"
+  },
+  {
+   "fieldname": "pattern_diagonal",
+   "fieldtype": "Check",
+   "label": "Diagonal"
+  },
+  {
+   "fieldname": "pattern_fischgraet",
+   "fieldtype": "Check",
+   "label": "Fischgrät",
+   "description": "Nur wenn die lange Seite ein Vielfaches der kurzen ist, z. B. 30 × 60 oder 7,5 × 15 cm."
+  },
+  {
+   "fieldname": "default_pattern",
+   "fieldtype": "Select",
+   "label": "Muster am Anfang",
+   "options": "\nGerade\nHalbverband\nDrittelverband\nWilder Verband\nHochkant\nDiagonal\nFischgrät"
+  },
+  {
+   "fieldname": "mat_parts",
+   "fieldtype": "Section Break",
+   "label": "Teile",
+   "depends_on": "eval:doc.tile_shape=='Mehrere Teile'",
+   "description": "Jedes Teil eines Musters mit Größe und Lage. Alle Teile zusammen wiederholen sich nach „Breite“ und „Höhe“ von oben."
+  },
+  {
+   "fieldname": "parts",
+   "fieldtype": "Table",
+   "label": "Teile",
+   "options": "Axtner Material Part"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-15 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Axtner Planner",
+ "name": "Axtner Planner Material",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "material_name",
+ "image_field": "image",
+ "make_attachments_public": 1,
+ "track_changes": 0,
+ "quick_entry": 0
+}

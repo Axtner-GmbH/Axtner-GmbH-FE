@@ -43,7 +43,9 @@ export const leistungen: Gewerk[] = [
     href: "/leistungen/heizung",
     links: [
       { label: "Heizungsmodernisierung", href: "/leistungen/heizung/heizungsmodernisierung" },
-      { label: "Regenerativ heizen", href: "/leistungen/heizung/regenerativ-heizen" },
+      { label: "Wärmepumpe", href: "/leistungen/heizung/waermepumpe" },
+      { label: "Pelletheizung", href: "/leistungen/heizung/pelletheizung" },
+      { label: "Solarthermie", href: "/leistungen/heizung/solarthermie" },
       { label: "Heizen mit Gas", href: "/leistungen/heizung/heizen-mit-gas" },
       { label: "Förderung", href: "/leistungen/heizung/foerderung-heizung" },
       { label: "Wartung und Service", href: "/leistungen/heizung/wartung-und-service" },

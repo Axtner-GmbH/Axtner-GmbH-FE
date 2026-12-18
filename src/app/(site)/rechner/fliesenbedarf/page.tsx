@@ -46,7 +46,7 @@ export default function FliesenbedarfPage() {
         {
           question: "Wie viel Verschnitt sollte ich bei Fliesen einplanen?",
           answer:
-            "Für gerade Verlegung in einfachen Räumen ist ein Zuschlag von rund 10 % ein üblicher Orientierungswert [PRÜFEN: Orientierungswert ohne Quelle, Axtner-Erfahrungswert bestätigen]. Bei diagonaler Verlegung, vielen Ecken oder großen Formaten planen Sie mehr ein. Wir nennen Ihnen den passenden Wert gern für Ihr Bad.",
+            "Für gerade Verlegung in einfachen Räumen ist ein Zuschlag von rund 10 % ein üblicher Orientierungswert. [PRÜFEN: Orientierungswert ohne Quelle, Axtner-Erfahrungswert bestätigen] Bei diagonaler Verlegung, vielen Ecken oder großen Formaten planen Sie mehr ein. Wir nennen Ihnen den passenden Wert gern für Ihr Bad.",
         },
         {
           question: "Werden Türen und Fenster abgezogen?",

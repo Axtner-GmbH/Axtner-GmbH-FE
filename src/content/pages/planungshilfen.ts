@@ -191,7 +191,7 @@ export const showroomBlocks: Block[] = [
     intro: "Vom ersten Eindruck bis zum fertigen Plan – in Ihrem Tempo.",
     items: [
       { title: "Stil wählen", text: "Modern, natürlich, abwechslungsreich oder klassisch: Wählen Sie die Richtung, die Ihnen gefällt." },
-      { title: "Produkte ansehen", text: "Im Katalog sehen Sie Waschtische, WCs, Duschen und Armaturen passend zu Ihrem Stil." },
+      { title: "Produkte ansehen", text: "Im Katalog sehen Sie Waschtische, WCs, Duschen und Armaturen mit Marke und Ausführung." },
       { title: "In 3D ausprobieren", text: "Übernehmen Sie Ihre Favoriten in den 3D-Planer und sehen Sie, wie alles in Ihrem Raum wirkt." },
       { title: "Live erleben", text: "Viele Produkte zeigen wir Ihnen in der Ausstellung – mit Termin nehmen wir uns Zeit für Sie." },
     ],
@@ -215,7 +215,7 @@ export const showroomFaq: Block = {
   heading: "Fragen zum virtuellen Showroom",
   items: [
     { question: "Kostet der virtuelle Showroom etwas?", answer: "Nein. Sie können Stile, Marken und Produkte kostenlos und ohne Anmeldung ansehen." },
-    { question: "Wie komme ich vom Stil zu meiner Planung?", answer: "Wählen Sie einen Stil, sehen Sie sich die passenden Produkte an und übernehmen Sie Ihre Favoriten in den 3D-Planer. Die Planung können Sie uns direkt schicken." },
+    { question: "Wie komme ich vom Stil zu meiner Planung?", answer: "Entscheiden Sie sich für eine Richtung, suchen Sie im Katalog Produkte aus, die Ihnen dazu gefallen, und übernehmen Sie Ihre Favoriten in den 3D-Planer. Die Planung können Sie uns direkt schicken." },
     { question: "Kann ich die Produkte auch ansehen und anfassen?", answer: "Ja, viele Produkte zeigen wir Ihnen in der Ausstellung. Vereinbaren Sie vorher einen Termin, dann nehmen wir uns Zeit für Sie." },
     { question: "Kann ich mich auch persönlich beraten lassen?", answer: "Gerne – im Betrieb, in der Ausstellung oder per Video. Schreiben Sie uns oder rufen Sie an." },
   ],

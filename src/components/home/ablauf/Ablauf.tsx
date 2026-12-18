@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Img } from "@/components/ui/Img";
 import { ablauf } from "@/content/home/ablauf";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,7 @@ import styles from "./ablauf.module.css";
  * Home section "Vom ersten Anruf bis zum fertigen Bad".
  * Large screens: the photo of the current step stays in view on the left (position: sticky, normal scrolling, no pinning),
  * the six steps scroll past on the right; the step in the middle of the screen is the current one and its photo fades in.
- * Small screens: every step carries its own photo and rises into view once.
+ * Small screens: the six steps are a swipe row of cards, each with its own photo.
  * Without JavaScript and with reduced motion every step is fully readable; photos then switch without a fade.
  */
 export function Ablauf() {
@@ -60,12 +60,12 @@ export function Ablauf() {
     <section ref={rootRef} aria-labelledby="ablauf-titel" className="group/ablauf section-y relative bg-kalk">
       <div aria-hidden className={styles.raster} />
       <div className="container-x relative">
-        <h2 id="ablauf-titel" className="max-w-3xl text-h2 font-bold">
+        <h2 id="ablauf-titel" data-anim="up" className="max-w-3xl text-h2 font-bold">
           {ablauf.title}
         </h2>
-        <p className="measure mt-4 text-lead text-ink-700">{ablauf.intro}</p>
+        <p data-anim="up" style={{ "--i": 1 } as CSSProperties} className="measure mt-3 text-lg text-ink-700">{ablauf.intro}</p>
 
-        <div className="mt-10 grid gap-x-16 lg:mt-14 lg:grid-cols-[1fr_1fr]">
+        <div className="mt-6 grid gap-x-16 lg:mt-10 lg:grid-cols-[1fr_1fr]">
           {/* Photo stage (large screens): stays in view while the steps scroll past */}
           <div aria-hidden className="hidden lg:block">
             <div className="sticky top-28">
@@ -99,7 +99,7 @@ export function Ablauf() {
             </div>
           </div>
 
-          <ol className="relative grid gap-8 lg:gap-0">
+          <ol className="wisch relative min-w-0 md:grid md:grid-cols-2 md:gap-6 lg:grid-cols-1 lg:gap-0">
             {ablauf.steps.map((step, i) => (
               <li
                 key={step.title}
@@ -107,19 +107,19 @@ export function Ablauf() {
                 data-index={i}
                 data-on={i === active}
                 className={cn(
-                  "group relative flex flex-col justify-center transition-[opacity,translate] duration-(--duration-scene) ease-(--ease-settle) lg:min-h-[44svh] lg:border-l-2 lg:pl-10 motion-reduce:transition-none",
+                  "group relative flex flex-col transition-[opacity,translate] duration-(--duration-scene) ease-(--ease-settle) max-lg:rounded-card max-lg:bg-white max-lg:p-4 max-lg:ring-1 max-lg:ring-fuge lg:justify-center lg:border-l-2 lg:py-5 lg:pl-10 motion-reduce:transition-none",
                   "data-[seen=false]:translate-y-8 data-[seen=false]:opacity-0 motion-reduce:data-[seen=false]:translate-y-0 motion-reduce:data-[seen=false]:opacity-100",
                   i <= active ? "lg:border-ink" : "lg:border-fuge",
                   "lg:group-data-[ready=true]/ablauf:data-[on=false]:opacity-45 motion-reduce:lg:group-data-[ready=true]/ablauf:data-[on=false]:opacity-100",
                 )}
               >
                 {/* photo with the step (small screens) */}
-                <Img image={step.image} sizes="100vw" className="mb-5 aspect-[16/10] rounded-card lg:hidden" />
+                <Img image={step.image} sizes="100vw" className="mb-4 aspect-[16/10] rounded-chip lg:hidden" />
                 <div className="flex items-center gap-4">
                   <span
                     aria-hidden
                     className={cn(
-                      "grid size-12 shrink-0 place-items-center rounded-full border-[1.5px] transition-colors duration-(--duration-medium) lg:absolute lg:-left-[25px] lg:top-1/2 lg:-translate-y-1/2",
+                      "grid size-10 shrink-0 place-items-center rounded-full border-[1.5px] transition-colors duration-(--duration-medium) lg:absolute lg:-left-[21px] lg:top-1/2 lg:-translate-y-1/2",
                       i <= active ? "border-ink bg-ink text-keramik" : "border-ink/40 bg-keramik text-schiefer",
                       i === active && "lg:border-signal lg:bg-signal",
                     )}
@@ -130,10 +130,10 @@ export function Ablauf() {
                     Schritt {i + 1} von {total}
                   </p>
                 </div>
-                <h3 className="mt-3 text-[clamp(1.4rem,1.15rem+1vw,2rem)] font-bold leading-tight tracking-tight">{step.title}</h3>
-                <p className="mt-3 max-w-xl text-lg text-ink-700">{step.text}</p>
+                <h3 className="mt-3 text-xl font-bold leading-tight tracking-tight lg:mt-1 lg:text-2xl">{step.title}</h3>
+                <p className="mt-2 max-w-xl text-ink-700">{step.text}</p>
                 {step.link && (
-                  <p className="mt-2">
+                  <p className="mt-auto pt-1">
                     <Link href={step.link.href} className="inline-flex min-h-11 items-center gap-2 font-bold">
                       <span className="underline decoration-signal decoration-2 underline-offset-8">{step.link.label}</span>
                       <svg viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" className="size-4 text-signal">

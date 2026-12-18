@@ -1,5 +1,6 @@
 "use client";
 
+import { coveringName } from "@/lib/planner/covering";
 import { useRef, useState } from "react";
 import { sceneCapture, usePlanner } from "@/lib/planner/store";
 
@@ -20,13 +21,14 @@ export function RealRender() {
   const dialog = useRef<HTMLDialogElement>(null);
 
   const run = async () => {
-    const shot = sceneCapture.current?.();
+    // own pictures stay here: what goes to Google shows the room only
+    const shot = sceneCapture.current?.({ hideOwn: true });
     if (!shot) return;
     setBusy(true);
     setError(null);
     setBefore(shot);
-    usePlanner.getState().setSnapshot(shot);
-    const names = (key: "floorMaterial" | "wallMaterial") => [...new Set(plan.rooms.map((r) => catalog.materials.find((m) => m.id === r[key])?.name).filter((n): n is string => !!n))];
+    usePlanner.getState().setSnapshot(sceneCapture.current?.() ?? shot);
+    const names = (key: "floorMaterial" | "wallMaterial") => [...new Set(plan.rooms.map((r) => coveringName(catalog.materials, r[key])).filter((n) => n !== "–").map((n) => n.replace(/[^\p{L}\p{N} .,&()×\-/]/gu, " ").slice(0, 160)))];
     try {
       const res = await fetch("/api/planner/render", {
         method: "POST",
@@ -73,7 +75,7 @@ export function RealRender() {
         </button>
       )}
       <p role={error ? "alert" : undefined} className={error ? "text-xs font-bold text-red" : "text-xs text-schiefer"}>
-        {error ?? "Die aktuelle 3D-Ansicht wird dafür an Google (Gemini) übertragen und dort in ein fotorealistisches Bild umgerechnet. Sie enthält keine persönlichen Daten. Das Ergebnis ist eine KI-Visualisierung, keine verbindliche Darstellung."}
+        {error ?? "Die aktuelle 3D-Ansicht wird dafür an Google (Gemini) übertragen und dort in ein fotorealistisches Bild umgerechnet. Eigene Bilder an den Wänden werden dabei weggelassen, persönliche Daten sind nicht enthalten. Das Ergebnis ist eine KI-Visualisierung, keine verbindliche Darstellung."}
       </p>
 
       <dialog ref={dialog} aria-label="Fotorealistische Visualisierung" className="m-auto w-[min(72rem,calc(100vw-2rem))] max-w-none rounded-float bg-paper p-0 text-ink shadow-3 backdrop:bg-ink/70 backdrop:backdrop-blur-sm" onClick={(e) => e.target === dialog.current && dialog.current?.close()}>

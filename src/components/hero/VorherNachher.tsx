@@ -5,7 +5,7 @@ import type { ImageRef } from "@/lib/data/types";
 import { Img } from "@/components/ui/Img";
 import { cn } from "@/lib/utils";
 
-const WORD = "pointer-events-none absolute select-none font-display font-extrabold uppercase leading-[0.8] tracking-[-0.04em] text-[clamp(4rem,1rem+15vw,17rem)]";
+const WORD = "pointer-events-none absolute select-none font-display font-extrabold uppercase leading-[0.8] tracking-[-0.04em] text-[clamp(4rem,1rem+15vw,17rem)] lg:text-[clamp(4rem,1rem+12vw,14rem)]";
 
 /**
  * Badmodernisierung hero stage: the whole banner is the comparison. Left of the handle the bath as it is today
@@ -66,7 +66,7 @@ export function VorherNachher({
       {/* after: the full picture, the word NEU bottom right */}
       <Img image={after} priority sizes="100vw" className="absolute inset-0" />
       <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/70 to-transparent" />
-      <span aria-hidden className={cn(WORD, "bottom-24 right-[4%] text-keramik lg:bottom-[7%]")}>
+      <span aria-hidden className={cn(WORD, "bottom-24 right-[4%] text-keramik lg:bottom-[4%]")}>
         Neu
       </span>
 
@@ -85,7 +85,7 @@ export function VorherNachher({
           />
         )}
         <span aria-hidden className="absolute inset-0 bg-ink/35" />
-        <span aria-hidden className={cn(WORD, "left-[4%] top-16 text-transparent lg:top-auto [-webkit-text-stroke:2px_rgb(255_255_255/0.85)] lg:bottom-[7%]")}>
+        <span aria-hidden className={cn(WORD, "left-[4%] top-16 text-transparent lg:top-auto [-webkit-text-stroke:2px_rgb(255_255_255/0.85)] lg:bottom-[4%]")}>
           Heute
         </span>
       </div>

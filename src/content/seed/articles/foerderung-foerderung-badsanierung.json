@@ -1,0 +1,116 @@
+{
+  "slug": "foerderung/foerderung-badsanierung",
+  "kind": "funding",
+  "cluster": "foerderung",
+  "title": "Förderung Badsanierung: Was wird bezuschusst? | Axtner",
+  "description": "Für welche Badsanierung es Zuschüsse, Kredite oder einen Steuerbonus gibt und für welche nicht: alle Wege im Vergleich, mit Regeln zum Kombinieren.",
+  "h1": "Förderung für die Badsanierung: was wirklich geht",
+  "navLabel": "Förderung Badsanierung",
+  "eyebrow": "Förderung · Bad",
+  "lead": "Für eine Badsanierung, die nur der Optik oder dem Komfort dient, gibt es keinen Zuschuss vom Bund. Geld gibt es aber für einzelne Ziele: für den Umbau bei Pflegebedürftigkeit, für weniger Barrieren und für Arbeiten an der Heizung im Bad. In allen anderen Fällen bleibt der Steuerbonus für Handwerkerleistungen: {{f:steuer-35a}}.",
+  "primaryKeyword": "Förderung Badsanierung",
+  "secondaryKeywords": ["Zuschuss Bad renovieren", "KfW Bad", "Badsanierung steuerlich absetzen", "Badsanierung KfW Kredit"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-16",
+  "updatedOn": "2026-12-16",
+  "image": { "name": "bad-ablauf-3", "alt": "Bad im Umbau mit freigelegtem Mauerwerk, neuen Wasserleitungen und Vorwandelement für das WC" },
+  "body": [
+    { "type": "h2", "id": "ueberblick", "text": "Welche Förderung passt zu Ihrem Bad?" },
+    { "type": "p", "text": "Es gibt kein Programm, das „Badsanierung“ heißt. Entscheidend ist, warum Sie umbauen und wer im Haushalt lebt. Suchen Sie in der Tabelle die Zeile, die Ihr Vorhaben am besten beschreibt." },
+    { "type": "table", "caption": "Fördermöglichkeiten für das Bad nach Anlass", "head": ["Ihr Vorhaben", "Möglicher Weg", "Art der Förderung"], "rows": [
+      ["Neue Fliesen, neue Keramik, neue Möbel", "Steuerbonus nach § 35a EStG", "20 % der Arbeitskosten weniger Einkommensteuer"],
+      ["Umbau, weil jemand im Haushalt einen Pflegegrad hat", "Pflegekasse", "Zuschuss {{f:pflege-40}}"],
+      ["Weniger Barrieren, ohne Pflegegrad", "KfW-Kredit 159", "{{f:kfw-159}}"],
+      ["Neue Heizung im Haus, Bad wird mit umgebaut", "Heizungsförderung der KfW", "Zuschuss, auch für Heizflächen und nötige Nebenarbeiten"],
+      ["Vorhandene Heizung wird optimiert, Heizkörper im Bad getauscht", "BAFA Heizungsoptimierung", "Zuschuss von {{f:beg-heizungsoptimierung}} der förderfähigen Ausgaben"]
+    ], "note": "Stand 16.12.2026. Programme von Ländern und Gemeinden können hinzukommen." },
+    { "type": "p", "text": "Viele Bäder passen in mehr als eine Zeile. Wer zum Beispiel die Wanne durch eine ebenerdige Dusche ersetzt und dabei das ganze Bad neu fliest, kann die Arbeiten aufteilen. Wie das sauber gelingt, steht weiter unten." },
+
+    { "type": "h2", "id": "steuerbonus", "text": "Steuerbonus: der Weg für jede normale Badsanierung" },
+    { "type": "p", "text": "Den Steuerbonus für Handwerkerleistungen kann nutzen, wer im eigenen Haushalt renovieren lässt, also auch Mieter. Er mindert direkt die Einkommensteuer, nicht nur das zu versteuernde Einkommen. Ein Antrag vor Baubeginn ist nicht nötig, Sie tragen die Kosten in der Steuererklärung ein." },
+    { "type": "programs", "ids": ["steuer-35a"] },
+    { "type": "p", "text": "Den Höchstbetrag erreichen Sie mit 6.000 € Arbeitskosten im Jahr. Bei größeren Bädern liegen die Arbeitskosten oft darüber, der übersteigende Teil bringt dann keinen weiteren Steuervorteil. Haben Sie im selben Jahr schon andere Handwerker bezahlt, etwa für die Heizungswartung, zählen diese Kosten mit." },
+    { "type": "checklist", "title": "Damit das Finanzamt die Kosten anerkennt", "items": [
+      "Die Rechnung weist Arbeitskosten und Material getrennt aus.",
+      "Sie bezahlen per Überweisung auf das Konto des Betriebs, nicht bar.",
+      "Für dieselbe Maßnahme gibt es keinen steuerfreien Zuschuss und kein zinsverbilligtes Darlehen.",
+      "Die Arbeiten finden in Ihrem eigenen Haushalt statt."
+    ] },
+    { "type": "p", "text": "Ein Rechenbeispiel: Eine Rechnung enthält 5.000 € Arbeitskosten und 9.000 € für Keramik, Armaturen und Fliesen. Absetzbar ist nur der erste Teil. Die Steuer sinkt um 20 % davon, also um 1.000 €." },
+
+    { "type": "h2", "id": "barrieren", "text": "Zuschuss und Kredit für weniger Barrieren" },
+    { "type": "p", "text": "Sobald der Umbau das Bad sicherer oder leichter nutzbar macht, kommen zwei weitere Wege in Betracht. Welcher passt, hängt davon ab, ob ein Pflegegrad vorliegt." },
+    { "type": "h3", "text": "Mit Pflegegrad: Zuschuss der Pflegekasse" },
+    { "type": "p", "text": "Schon ab Pflegegrad 1 kann die Pflegekasse einen Umbau bezuschussen, wenn er die Pflege zu Hause erleichtert oder mehr Selbstständigkeit ermöglicht. Bezahlt wird der pflegegerechte Teil, nicht automatisch das ganze neue Bad. Voraussetzungen, Fristen und Antrag erklärt die Seite [Zuschuss für das barrierefreie Bad](/foerderung/zuschuss-barrierefreies-bad) Schritt für Schritt." },
+    { "type": "h3", "text": "Ohne Pflegegrad: KfW-Kredit 159" },
+    { "type": "p", "text": "Den Kredit „Altersgerecht Umbauen“ können Eigentümer und Mieter in jedem Alter beantragen. Im Bad fördert er eine geänderte Raumaufteilung, die bodengleiche Dusche samt Klappsitz sowie neue Waschtische, WCs und Badewannen. Nötige Nebenarbeiten wie neue Fliesen gehören dazu." },
+    { "type": "ul", "items": [
+      "Ein Fachunternehmen muss die Arbeiten ausführen, Eigenleistung wird nicht gefördert.",
+      "Die Ausführung muss technische Mindestanforderungen einhalten, etwa bei Türen, Bewegungsflächen und der Höhe des Duschbodens.",
+      "Sie beantragen den Kredit über Ihre Bank oder Sparkasse, bevor das Vorhaben beginnt.",
+      "Für Maßnahmen, die schon die Pflegekasse bezuschusst, gibt es den Kredit nicht. Für andere Arbeiten im selben Haus dagegen schon."
+    ] },
+    { "type": "callout", "variant": "info", "title": "KfW-Zuschuss 455-B zurzeit nicht verfügbar", "text": "Der Zuschuss zur Barrierereduzierung ist geschlossen: {{f:kfw-455b}}. Die KfW öffnet das Programm erst wieder, wenn der Bund neue Mittel bereitstellt. Wer vorher mit dem Umbau beginnt, kann ihn dafür später nicht mehr beantragen." },
+
+    { "type": "h2", "id": "heizung-im-bad", "text": "Wenn die Heizung im Bad mitgemacht wird" },
+    { "type": "p", "text": "Energetische Arbeiten fördert der Bund unabhängig davon, in welchem Raum sie stattfinden. Das Bad profitiert davon in zwei Fällen." },
+    { "type": "h3", "text": "Fall 1: Sie tauschen ohnehin die Heizung" },
+    { "type": "p", "text": "Wird im Haus eine Wärmepumpe oder eine andere förderfähige Heizung eingebaut, zählen neue Heizkörper und Flächenheizungen zu den förderfähigen Kosten. Bei einer Fußbodenheizung gehören Estrich und Bodenbelag dazu. Auch Fliesen, die wegen dieser Arbeiten erneuert werden müssen, sind förderfähig. Keramik, Armaturen und Möbel sind es nicht. Sätze und Bedingungen stehen unter [Heizungsförderung](/foerderung/heizungsfoerderung)." },
+    { "type": "h3", "text": "Fall 2: Die vorhandene Heizung wird optimiert" },
+    { "type": "p", "text": "Das BAFA bezuschusst den Austausch von Heizkörpern und den erstmaligen Einbau einer Flächenheizung mit höchstens 35 °C Vorlauftemperatur. Das gilt nur in Verbindung mit einem hydraulischen Abgleich der gesamten Anlage. Das Gebäude darf höchstens fünf Wohneinheiten haben. Die Heizung muss älter als zwei Jahre sein, mit Gas oder Öl aber nicht älter als zwanzig." },
+    { "type": "p", "text": "Für einen einzelnen Handtuchheizkörper lohnt sich der Aufwand kaum. Sinnvoll wird der Antrag, wenn mehrere Heizkörper im Haus an der Reihe sind. Welche Bauformen es gibt, zeigt der Artikel [Badheizkörper](/ratgeber/bad/badheizkoerper)." },
+
+    { "type": "h2", "id": "kombinieren", "text": "Förderwege richtig kombinieren" },
+    { "type": "p", "text": "Die Grundregel lautet: Für dieselbe Maßnahme gibt es Geld nur aus einem Topf. Für verschiedene Maßnahmen dürfen Sie verschiedene Wege nutzen. Deshalb lohnt es sich, das Bad im Angebot in klar getrennte Abschnitte aufzuteilen." },
+    { "type": "table", "caption": "Was sich im selben Bad kombinieren lässt", "head": ["Kombination", "Möglich?", "Worauf es ankommt"], "rows": [
+      ["Pflegekasse und KfW-Kredit 159", "ja, für verschiedene Maßnahmen", "Die von der Pflegekasse bezuschusste Maßnahme darf nicht im Kredit stecken"],
+      ["Pflegekasse und Steuerbonus § 35a", "nicht für dieselbe Maßnahme", "Bezuschusste Arbeiten getrennt abrechnen lassen und die Abgrenzung steuerlich klären"],
+      ["Heizungsförderung und Steuerbonus § 35a", "nicht für dieselbe Maßnahme", "Heizung und übriges Bad getrennt abrechnen lassen"],
+      ["KfW-Kredit 159 und Steuerbonus § 35a", "nicht für dieselbe Maßnahme", "Das Gesetz schließt Maßnahmen aus, für die es zinsverbilligte Darlehen gibt"]
+    ] },
+    { "type": "callout", "variant": "tip", "title": "Schon im Angebot trennen", "text": "Bitten Sie den Fachbetrieb, pflegegerechte, energetische und rein gestalterische Arbeiten als eigene Positionen auszuweisen. Das hilft beim Antrag, bei der Steuererklärung und beim Vergleich mehrerer Angebote." },
+
+    { "type": "h2", "id": "vorgehen", "text": "In dieser Reihenfolge gehen Sie vor" },
+    { "type": "steps", "items": [
+      { "title": "Anlass klären", "text": "Geht es um Pflege, um Vorsorge für später, um die Heizung oder um ein schöneres Bad? Davon hängt der Förderweg ab." },
+      { "title": "Kostenrahmen schätzen", "text": "Mit dem [Bad-Budgetkalkulator](/leistungen/planungshilfen/bad-budgetkalkulator) bekommen Sie eine erste Größenordnung. Was den Preis bestimmt, erklärt der Artikel [Was kostet eine Badsanierung?](/ratgeber/bad/badsanierung-kosten)." },
+      { "title": "Getrenntes Angebot einholen", "text": "Lassen Sie die förderfähigen Arbeiten einzeln aufführen und Arbeitskosten gesondert ausweisen." },
+      { "title": "Antrag stellen", "text": "Zuschüsse und Kredite beantragen Sie vor Beginn der Arbeiten. Nur der Steuerbonus kommt ohne vorherigen Antrag aus." },
+      { "title": "Bewilligung abwarten und umbauen", "text": "Beginnen Sie erst, wenn die Zusage vorliegt. Heben Sie Rechnungen und Überweisungsbelege auf." }
+    ] },
+    { "type": "p", "text": "Rechnen Sie das Bad zuerst ohne Förderung durch. Passt das Budget nur mit einem Zuschuss, sollten Sie die Bewilligung abwarten, bevor Sie Fliesen oder Keramik bestellen. Wie lange die Arbeiten dauern, zeigt der Artikel [Badsanierung: Ablauf und Dauer](/ratgeber/bad/badsanierung-ablauf-dauer)." },
+
+    { "type": "h2", "id": "laender", "text": "Zusätzliche Mittel von Land und Gemeinde" },
+    { "type": "p", "text": "Einige Länder und Kommunen fördern barrierefreies Wohnen mit eigenen Programmen, oft abhängig vom Einkommen oder einer Behinderung. Die Mittel sind begrenzt, und die Regeln unterscheiden sich von Ort zu Ort. Fragen Sie bei der Wohnberatungsstelle Ihrer Stadt oder Ihres Landkreises nach, bevor Sie einen Auftrag vergeben. Alle Programme des Bundes für Heizung und Bad stehen im Überblick [Förderung für Heizung und Bad](/foerderung)." },
+    { "type": "praxis", "text": null }
+  ],
+  "faq": [
+    { "question": "Gibt es einen Zuschuss für eine normale Badsanierung?", "answer": "Nein, der Bund bezuschusst eine rein optische Erneuerung nicht. Sie können aber die Arbeitskosten über den Steuerbonus für Handwerkerleistungen geltend machen: {{f:steuer-35a}}. Zuschüsse gibt es nur für bestimmte Ziele wie Pflege oder Energieeinsparung." },
+    { "question": "Welche KfW-Förderung gibt es für das Bad?", "answer": "Zurzeit nur das Programm 159 „Altersgerecht Umbauen“: {{f:kfw-159}}. Es gilt für barrierereduzierende Arbeiten wie eine bodengleiche Dusche. Der Zuschuss 455-B ist geschlossen, weil die Mittel für 2026 ausgeschöpft sind." },
+    { "question": "Kann ich als Mieter eine Förderung für das Bad bekommen?", "answer": "Ja. Der KfW-Kredit 159, der Zuschuss der Pflegekasse und der Steuerbonus stehen auch Mietern offen. Für bauliche Änderungen brauchen Sie vorab die Zustimmung des Vermieters." },
+    { "question": "Wie viel kann ich bei einer Badsanierung von der Steuer absetzen?", "answer": "Der Steuerbonus beträgt {{f:steuer-35a}}. Material wie Fliesen, Keramik und Möbel zählt nicht dazu. Voraussetzung sind eine Rechnung und die Zahlung auf das Konto des Betriebs." },
+    { "question": "Werden Badewanne und Dusche gefördert?", "answer": "Ein Austausch aus optischen Gründen nicht. Eine bodengleiche Dusche kann über den KfW-Kredit 159 oder, bei anerkanntem Pflegegrad, über die Pflegekasse gefördert werden. Beide Anträge gehören vor den Beginn der Arbeiten." },
+    { "question": "Kann ich die Förderung nachträglich beantragen?", "answer": "Beim KfW-Kredit und bei den Zuschüssen für die Heizung ist das nicht möglich. Auch den Zuschuss der Pflegekasse sollten Sie vor Baubeginn beantragen. Nur der Steuerbonus wird erst nach der Zahlung in der Steuererklärung angegeben." }
+  ],
+  "sources": [
+    { "title": "§ 35a EStG – Steuerermäßigung für Handwerkerleistungen", "url": "https://www.gesetze-im-internet.de/estg/__35a.html", "accessedOn": "2026-12-16" },
+    { "title": "KfW: Altersgerecht Umbauen – Kredit (159)", "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Altersgerecht-Umbauen-(159)/", "accessedOn": "2026-12-16" },
+    { "title": "KfW: Technische Mindestanforderungen und förderfähige Maßnahmen zum Kredit 159", "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000003991_M_159_AU_Anlage_TMA_ff_Ma%C3%9Fnahmen.pdf", "accessedOn": "2026-12-16" },
+    { "title": "KfW: Barrierereduzierung – Investitionszuschuss (455-B)", "url": "https://www.kfw.de/455-b", "accessedOn": "2026-12-16" },
+    { "title": "Bundesgesundheitsministerium: Zuschüsse zur Wohnungsanpassung", "url": "https://www.bundesgesundheitsministerium.de/pflege-zu-hause/zuschuesse-zur-wohnungsanpassung", "accessedOn": "2026-12-16" },
+    { "title": "BAFA: Heizungsoptimierung", "url": "https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Heizungsoptimierung/heizungsoptimierung_node.html", "accessedOn": "2026-12-16" },
+    { "title": "KfW/BAFA: Infoblatt zu den förderfähigen Maßnahmen und Leistungen, Version 11.1 (11/2026)", "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000004863_Infoblatt_BEG_F%C3%B6rderf%C3%A4hige_Ma%C3%9Fnahmen.pdf", "accessedOn": "2026-12-16" }
+  ],
+  "related": [
+    { "label": "Zuschuss für das barrierefreie Bad", "href": "/foerderung/zuschuss-barrierefreies-bad", "text": "Antrag bei der Pflegekasse, Schritt für Schritt" },
+    { "label": "Was kostet eine Badsanierung?", "href": "/ratgeber/bad/badsanierung-kosten", "text": "Kostentreiber und Sparmöglichkeiten" },
+    { "label": "Bad-Budgetkalkulator", "href": "/leistungen/planungshilfen/bad-budgetkalkulator", "text": "Kostenrahmen in wenigen Schritten" },
+    { "label": "Badsanierung: der große Ratgeber", "href": "/ratgeber/bad", "text": "Planung, Gestaltung und Technik" },
+    { "label": "Badmodernisierung vom Fachbetrieb", "href": "/leistungen/bad/badmodernisierung", "text": "Planung und Umbau aus einer Hand" }
+  ],
+  "cta": "bad-budget",
+  "disclaimer": true,
+  "noindex": false
+}

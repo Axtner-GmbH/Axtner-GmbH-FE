@@ -22,7 +22,7 @@ export const heizung: {
     {
       title: "Wärmepumpe",
       text: "Nutzt Umweltwärme aus Luft, Erde oder Wasser – ideal mit Photovoltaik.",
-      link: { label: "Regenerativ heizen", href: "/leistungen/heizung/regenerativ-heizen" },
+      link: { label: "Wärmepumpe vom Fachbetrieb", href: "/leistungen/heizung/waermepumpe" },
       image: img("news-waermepumpe-eco1", "Monoblock-Wärmepumpe neben einer Hauswand", "16:9"),
     },
     {
@@ -34,7 +34,7 @@ export const heizung: {
     {
       title: "Pellets und Holz",
       text: "Heizen mit dem nachwachsenden Rohstoff Holz – als Pelletkessel oder als Kombikessel für Pellets und Scheitholz.",
-      link: { label: "Heizen mit Holz und Pellets", href: "/leistungen/heizung/regenerativ-heizen" },
+      link: { label: "Pelletheizung vom Fachbetrieb", href: "/leistungen/heizung/pelletheizung" },
       image: img("news-froeling", "Holzscheite und Pellets neben einem modernen Heizkessel", "16:9"),
     },
   ],

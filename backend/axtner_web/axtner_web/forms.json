@@ -1,0 +1,502 @@
+{
+ "kontakt": {
+  "doctype": "Axtner Kontaktanfrage",
+  "label": "Kontaktanfragen",
+  "icon": "mail",
+  "pipeline": {
+   "stages": [
+    "Offen",
+    "Erledigt"
+   ],
+   "won": "Erledigt",
+   "lost": null
+  },
+  "fields": {
+   "anrede": {
+    "field": "anrede",
+    "labels": {
+     "herr": "Herr",
+     "frau": "Frau"
+    }
+   },
+   "vorname": {
+    "field": "vorname"
+   },
+   "nachname": {
+    "field": "nachname"
+   },
+   "email": {
+    "field": "email"
+   },
+   "telefon": {
+    "field": "telefon"
+   },
+   "strasse": {
+    "field": "strasse"
+   },
+   "hausnummer": {
+    "field": "hausnummer"
+   },
+   "plz": {
+    "field": "plz"
+   },
+   "ort": {
+    "field": "ort"
+   },
+   "betreff": {
+    "field": "betreff"
+   },
+   "nachricht": {
+    "field": "nachricht"
+   }
+  }
+ },
+ "wartung": {
+  "doctype": "Axtner Wartungsanfrage",
+  "label": "Wartung & Service",
+  "icon": "wrench",
+  "pipeline": {
+   "stages": [
+    "Neu",
+    "Kontaktiert",
+    "Termin vereinbart",
+    "Durchgeführt",
+    "Abgeschlossen",
+    "Abgesagt"
+   ],
+   "won": "Abgeschlossen",
+   "lost": "Abgesagt"
+  },
+  "fields": {
+   "anrede": {
+    "field": "anrede",
+    "labels": {
+     "herr": "Herr",
+     "frau": "Frau"
+    }
+   },
+   "vorname": {
+    "field": "vorname"
+   },
+   "nachname": {
+    "field": "nachname"
+   },
+   "email": {
+    "field": "email"
+   },
+   "telefon": {
+    "field": "telefon"
+   },
+   "strasse": {
+    "field": "strasse"
+   },
+   "hausnummer": {
+    "field": "hausnummer"
+   },
+   "plz": {
+    "field": "plz"
+   },
+   "ort": {
+    "field": "ort"
+   },
+   "betreff": {
+    "field": "betreff"
+   },
+   "nachricht": {
+    "field": "nachricht"
+   }
+  }
+ },
+ "samsung": {
+  "doctype": "Axtner Samsung Anfrage",
+  "label": "Samsung-Klimaanlage",
+  "icon": "snowflake",
+  "pipeline": {
+   "stages": [
+    "Neu",
+    "Kontaktiert",
+    "Termin vereinbart",
+    "Angebot erstellt",
+    "Auftrag erhalten",
+    "Verloren"
+   ],
+   "won": "Auftrag erhalten",
+   "lost": "Verloren"
+  },
+  "fields": {
+   "vorname": {
+    "field": "vorname"
+   },
+   "nachname": {
+    "field": "nachname"
+   },
+   "email": {
+    "field": "email"
+   },
+   "telefon": {
+    "field": "telefon"
+   },
+   "plz": {
+    "field": "plz"
+   }
+  }
+ },
+ "heizung-assistent": {
+  "doctype": "Axtner Heizungsanfrage",
+  "label": "Heizungsanfragen",
+  "icon": "flame",
+  "pipeline": {
+   "stages": [
+    "Neu",
+    "Kontaktiert",
+    "Termin vereinbart",
+    "Angebot erstellt",
+    "Auftrag erhalten",
+    "Verloren"
+   ],
+   "won": "Auftrag erhalten",
+   "lost": "Verloren"
+  },
+  "fields": {
+   "eigentum": {
+    "field": "eigentum",
+    "labels": {
+     "eigentuemer": "Eigentümer",
+     "mieter": "Mieter"
+    }
+   },
+   "gebaeudetyp": {
+    "field": "gebaeudetyp",
+    "labels": {
+     "etagenwohnung": "Etagenwohnung",
+     "reihenhaus": "Reihenhaus",
+     "einfamilienhaus": "Einfamilienhaus (freistehend)",
+     "zweifamilienhaus": "Zweifamilienhaus",
+     "mehrfamilienhaus": "Mehrfamilienhaus"
+    }
+   },
+   "zeitraum": {
+    "field": "zeitraum",
+    "labels": {
+     "1-3": "1–3 Monate",
+     "4-6": "4–6 Monate",
+     "spaeter": "später"
+    }
+   },
+   "anrede": {
+    "field": "anrede",
+    "labels": {
+     "herr": "Herr",
+     "frau": "Frau"
+    }
+   },
+   "vorname": {
+    "field": "vorname"
+   },
+   "nachname": {
+    "field": "nachname"
+   },
+   "email": {
+    "field": "email"
+   },
+   "telefon": {
+    "field": "telefon"
+   },
+   "strasse": {
+    "field": "strasse"
+   },
+   "plz": {
+    "field": "plz"
+   },
+   "stadt": {
+    "field": "stadt"
+   },
+   "nachricht": {
+    "field": "nachricht"
+   }
+  }
+ },
+ "bad-assistent": {
+  "doctype": "Axtner Bad Budget Anfrage",
+  "label": "Bad-Budgetkalkulator",
+  "icon": "bath",
+  "pipeline": {
+   "stages": [
+    "Neu",
+    "Kontaktiert",
+    "Termin vereinbart",
+    "Angebot erstellt",
+    "Auftrag erhalten",
+    "Verloren"
+   ],
+   "won": "Auftrag erhalten",
+   "lost": "Verloren"
+  },
+  "fields": {
+   "eigentum": {
+    "field": "eigentum",
+    "labels": {
+     "eigentuemer": "Eigentümer",
+     "mieter": "Mieter"
+    }
+   },
+   "vorhaben": {
+    "field": "vorhaben",
+    "labels": {
+     "sanierung": "Sanierung",
+     "neubau": "Neubau"
+    }
+   },
+   "anzahl": {
+    "field": "anzahl",
+    "labels": {
+     "1": "1 Bad",
+     "mehrere": "mehrere Bäder"
+    }
+   },
+   "budget": {
+    "field": "budget",
+    "labels": {
+     "bis-10000": "bis 10.000 €",
+     "10000-20000": "10.000–20.000 €",
+     "ueber-20000": "20.000 € und mehr"
+    }
+   },
+   "groesse": {
+    "field": "groesse",
+    "labels": {
+     "bis-8": "bis 8 m²",
+     "8-15": "8–15 m²",
+     "ueber-15": "> 15 m²"
+    }
+   },
+   "zeitraum": {
+    "field": "zeitraum",
+    "labels": {
+     "1-3": "1–3 Monate",
+     "4-6": "4–6 Monate",
+     "spaeter": "Später"
+    }
+   },
+   "anrede": {
+    "field": "anrede",
+    "labels": {
+     "herr": "Herr",
+     "frau": "Frau"
+    }
+   },
+   "vorname": {
+    "field": "vorname"
+   },
+   "nachname": {
+    "field": "nachname"
+   },
+   "email": {
+    "field": "email"
+   },
+   "telefon": {
+    "field": "telefon"
+   },
+   "strasse": {
+    "field": "strasse"
+   },
+   "plz": {
+    "field": "plz"
+   },
+   "stadt": {
+    "field": "stadt"
+   },
+   "nachricht": {
+    "field": "nachricht"
+   }
+  }
+ },
+ "leistung": {
+  "doctype": "Axtner Leistungsanfrage",
+  "label": "Anfragen von Leistungsseiten",
+  "icon": "message-square",
+  "pipeline": {
+   "stages": [
+    "Neu",
+    "Kontaktiert",
+    "Termin vereinbart",
+    "Angebot erstellt",
+    "Auftrag erhalten",
+    "Verloren"
+   ],
+   "won": "Auftrag erhalten",
+   "lost": "Verloren"
+  },
+  "fields": {
+   "thema": {
+    "field": "thema"
+   },
+   "vorname": {
+    "field": "vorname"
+   },
+   "nachname": {
+    "field": "nachname"
+   },
+   "email": {
+    "field": "email"
+   },
+   "telefon": {
+    "field": "telefon"
+   },
+   "plz": {
+    "field": "plz"
+   },
+   "ort": {
+    "field": "ort"
+   },
+   "rueckmeldung": {
+    "field": "rueckmeldung",
+    "labels": {
+     "E-Mail": "E-Mail",
+     "Rückruf vormittags": "Rückruf vormittags",
+     "Rückruf nachmittags": "Rückruf nachmittags"
+    }
+   },
+   "nachricht": {
+    "field": "nachricht"
+   }
+  }
+ },
+ "home": {
+  "doctype": "Axtner Kurzanfrage",
+  "label": "Kurzanfragen (Startseite)",
+  "icon": "inbox",
+  "pipeline": {
+   "stages": [
+    "Neu",
+    "Kontaktiert",
+    "Termin vereinbart",
+    "Angebot erstellt",
+    "Auftrag erhalten",
+    "Verloren"
+   ],
+   "won": "Auftrag erhalten",
+   "lost": "Verloren"
+  },
+  "fields": {
+   "name": {
+    "field": "full_name"
+   },
+   "kontakt": {
+    "field": "kontakt"
+   },
+   "plz": {
+    "field": "plz"
+   },
+   "nachricht": {
+    "field": "nachricht"
+   }
+  }
+ },
+ "planner": {
+  "doctype": "Axtner Planer Anfrage",
+  "label": "3D-Planer-Anfragen",
+  "icon": "cuboid",
+  "pipeline": {
+   "stages": [
+    "Neu",
+    "Kontaktiert",
+    "Termin vereinbart",
+    "Angebot erstellt",
+    "Auftrag erhalten",
+    "Verloren"
+   ],
+   "won": "Auftrag erhalten",
+   "lost": "Verloren"
+  },
+  "fields": {
+   "room_plan": {
+    "field": "room_plan"
+   },
+   "name": {
+    "field": "full_name"
+   },
+   "email": {
+    "field": "email"
+   },
+   "telefon": {
+    "field": "telefon"
+   },
+   "plz": {
+    "field": "plz"
+   },
+   "nachricht": {
+    "field": "nachricht"
+   }
+  }
+ },
+ "jobs": {
+  "doctype": "Axtner Job Application",
+  "label": "Bewerbungen",
+  "icon": "briefcase",
+  "pipeline": {
+   "stages": [
+    "Neu",
+    "Gesichtet",
+    "Gespräch vereinbart",
+    "Probearbeiten",
+    "Zusage",
+    "Absage"
+   ],
+   "won": "Zusage",
+   "lost": "Absage"
+  },
+  "fields": {
+   "job_opening": {
+    "field": "job_opening"
+   },
+   "bewerbung_als": {
+    "field": "bewerbung_als"
+   },
+   "ausbildung_als": {
+    "field": "ausbildung_als"
+   },
+   "erfahrung": {
+    "field": "erfahrung",
+    "labels": {
+     "0-2": "0–2 Jahre",
+     "unter-5": "unter 5 Jahre",
+     "5-10": "5–10 Jahre",
+     "ueber-10": "mehr als 10 Jahre",
+     "keine": "keine Erfahrung bisher"
+    }
+   },
+   "startdatum": {
+    "field": "startdatum",
+    "labels": {
+     "sofort": "sofort",
+     "1-monat": "in 1 Monat",
+     "2-monate": "in 2 Monaten",
+     "3-monate": "in 3 Monaten",
+     "unklar": "kann ich aktuell noch nicht sagen"
+    }
+   },
+   "lebenslauf": {
+    "field": "lebenslauf"
+   },
+   "vorname": {
+    "field": "vorname"
+   },
+   "nachname": {
+    "field": "nachname"
+   },
+   "email": {
+    "field": "email"
+   },
+   "telefon": {
+    "field": "telefon"
+   },
+   "plz": {
+    "field": "plz"
+   },
+   "nachricht": {
+    "field": "nachricht"
+   }
+  }
+ }
+}

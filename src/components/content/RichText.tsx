@@ -2,38 +2,23 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { getFacts } from "@/lib/data/adapters/mock";
 import { isPublishedPath } from "@/lib/routes";
+import { offenerPunkt, saetze, TOKEN } from "./offeneWerte";
 
-/**
- * Inline markup for seed content (see src/lib/data/content-schema.ts):
- *   [Linktext](/pfad) · **fett** · {{f:fact-id}} · [PRÜFEN: Hinweis]
- * Server-only (reads the facts registry synchronously; the Frappe adapter will pass the same map).
- */
-const TOKEN = /\[PRÜFEN:([^\]]*)\]|\{\{f:([a-z0-9-]+)\}\}|\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
-
-/** Sentence boundary: end mark, space, then a capital letter or an opening quote/number (keeps "z. B. der" and "inkl. Montage" together). */
-const SENTENCE = /(?<=[.!?])\s+(?=[A-ZÄÖÜ„"0-9])/;
-
-/** Does this sentence need a value that is not confirmed yet ([PRÜFEN: …] or a fact without value)? */
-function offen(sentence: string) {
-  const facts = getFacts();
-  for (const m of sentence.matchAll(TOKEN)) {
-    if (m[1] !== undefined) return m[1].trim() || "offener Wert";
-    if (m[2] && (!facts[m[2]] || facts[m[2]].value === null)) return facts[m[2]]?.label ?? `unbekannter Fakt „${m[2]}“`;
-  }
-  return null;
-}
+export { plainText } from "./offeneWerte";
 
 /**
  * Renders seed text. Open values never show on the page (user rule): a sentence that depends on one is left out,
  * and a hidden marker keeps it countable for the content QA report. When the value is confirmed the sentence appears.
+ * Whole pages go through bereinigen.ts first, which also removes rows, columns, boxes and sections that would stay empty.
+ * Server-only (reads the facts registry synchronously).
  */
 export function RichText({ text }: { text: string }) {
   if (!text.includes("[PRÜFEN") && !text.includes("{{f:")) return <Inline text={text} />;
-  const parts = text.split(SENTENCE);
+  const parts = saetze(text);
   const out: ReactNode[] = [];
   let shown = 0;
   parts.forEach((p, i) => {
-    const note = offen(p);
+    const note = offenerPunkt(p);
     if (note) out.push(<Pruefen key={i} note={note} />);
     else {
       if (shown++ > 0) out.push(" ");
@@ -48,15 +33,15 @@ function Inline({ text }: { text: string }) {
   let last = 0;
   let key = 0;
   for (const m of text.matchAll(TOKEN)) {
-    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m.index > last) out.push(keepUnits(text.slice(last, m.index)));
     last = m.index + m[0].length;
     const k = key++;
     if (m[1] !== undefined) out.push(<Pruefen key={k} note={m[1].trim()} />);
-    else if (m[2]) out.push(<FactValue key={k} id={m[2]} />);
+    else if (m[2] !== undefined) out.push(<FactValue key={k} id={m[2].trim()} />);
     else if (m[3]) out.push(<InlineLink key={k} label={m[3]} href={m[4]} />);
-    else if (m[5]) out.push(<strong key={k}>{m[5]}</strong>);
+    else if (m[5]) out.push(<strong key={k}><Inline text={m[5]} /></strong>);
   }
-  if (last < text.length) out.push(text.slice(last));
+  if (last < text.length) out.push(keepUnits(text.slice(last)));
   return <>{out}</>;
 }
 
@@ -69,8 +54,23 @@ export function Pruefen({ note }: { note: string }) {
   );
 }
 
-/** A number and its unit stay on one line ("70 %", "55 °C", "30 kWp", "8 m²"). */
-const keepUnits = (v: string) => v.replace(/(\d) (?=%|°C|€|kWp|kW|m²|Jahre|Wochen|Tage)/g, "$1 ");
+/**
+ * Open points of a page whose sentence, row, box or section was left out (see bereinigen.ts): nothing is shown,
+ * the markers only stay in the markup so scripts/content-qa.mjs keeps counting them.
+ */
+export function OffenePunkte({ notes }: { notes: string[] }) {
+  if (notes.length === 0) return null;
+  return (
+    <div hidden data-offene-punkte>
+      {notes.map((n, i) => (
+        <Pruefen key={i} note={n} />
+      ))}
+    </div>
+  );
+}
+
+/** A number and its unit stay on one line ("50.000 €", "15 %", "55 °C", "8 m²", "2 cm"), in facts and in plain text. */
+const keepUnits = (v: string) => v.replace(/(\d) (?=(?:%|°C|€|Euro|ct|kWp|kWh|kW|Watt|W|K|dB|m²|m³|mm|cm|m|km|kg|Liter|l|bar|Jahren?|Wochen|Tagen?|Monaten?|Stunden|Minuten)(?![\p{L}\d]))/gu, "$1\u00a0");
 
 function FactValue({ id }: { id: string }) {
   const fact = getFacts()[id];
@@ -88,29 +88,20 @@ function FactValue({ id }: { id: string }) {
   );
 }
 
-function InlineLink({ label, href }: { label: string; href: string }) {
+/** Links in running text are underlined everywhere, also where no prose style applies (intro, calculators, dark bands). */
+const LINK = "underline decoration-1 underline-offset-4 hover:decoration-2";
+
+function InlineLink({ label: text, href }: { label: string; href: string }) {
+  const label = <Inline text={text} />;
   if (/^https?:\/\//.test(href))
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer">
+      <a href={href} target="_blank" rel="noopener noreferrer" className={LINK}>
         {label}
         <span className="sr-only"> (externer Link)</span>
       </a>
     );
-  if (href.startsWith("#") || href.startsWith("tel:") || href.startsWith("mailto:")) return <a href={href}>{label}</a>;
+  if (href.startsWith("#") || href.startsWith("tel:") || href.startsWith("mailto:")) return <a href={href} className={LINK}>{label}</a>;
   // Target of a later content wave: plain text until the page is published (no broken links, no orphans).
   if (!isPublishedPath(href)) return <>{label}</>;
-  return <Link href={href}>{label}</Link>;
-}
-
-/** Plain text for JSON-LD, meta tags and word counts: links → label, facts → value, markers removed. */
-export function plainText(text: string) {
-  const facts = getFacts();
-  return text
-    .replace(TOKEN, (_all, pruefen, factId, label, _href, bold) => {
-      if (pruefen !== undefined) return "";
-      if (factId) return facts[factId]?.value ?? "";
-      return label ?? bold ?? "";
-    })
-    .replace(/\s{2,}/g, " ")
-    .trim();
+  return <Link href={href} className={LINK}>{label}</Link>;
 }

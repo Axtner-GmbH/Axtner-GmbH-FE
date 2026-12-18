@@ -1,0 +1,38 @@
+{
+ "doctype": "Axtner Topic Cluster",
+ "key": "cluster_id",
+ "docs": [
+  {
+   "cluster_id": "waermepumpe",
+   "cluster_name": "Wärmepumpe",
+   "pillar": "ratgeber/waermepumpe",
+   "service": "leistungen/heizung/regenerativ-heizen",
+   "tone": "kupfer",
+   "description": "Funktion, Kosten, Eignung im Altbau, Strom, Lautstärke und Förderung der Wärmepumpe."
+  },
+  {
+   "cluster_id": "heizung",
+   "cluster_name": "Heizung",
+   "pillar": "ratgeber/heizung",
+   "service": "leistungen/heizung/heizungsmodernisierung",
+   "tone": "kupfer",
+   "description": "Heizung tauschen, Heizsysteme im Vergleich, Gesetzeslage, Optimierung und Wartung."
+  },
+  {
+   "cluster_id": "bad",
+   "cluster_name": "Bad",
+   "pillar": "ratgeber/bad",
+   "service": "leistungen/bad/badmodernisierung",
+   "tone": "wasser",
+   "description": "Badsanierung planen: Kosten, Ablauf, Maße, Dusche, Barrierefreiheit und Gestaltung."
+  },
+  {
+   "cluster_id": "haustechnik",
+   "cluster_name": "Haustechnik",
+   "pillar": "ratgeber/haustechnik",
+   "service": "leistungen/haustechnik",
+   "tone": "schiefer",
+   "description": "Trinkwasser, Warmwasser, Lüftung, Wasserenthärtung und smarte Haustechnik."
+  }
+ ]
+}

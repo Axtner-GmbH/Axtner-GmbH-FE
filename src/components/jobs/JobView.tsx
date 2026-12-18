@@ -4,6 +4,7 @@ import { breadcrumbLd, jobLd, pageMetadata } from "@/lib/seo";
 import { SektionHero } from "@/components/ueber-uns/SektionHero";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { JobApplyForm } from "@/components/forms/JobApplyForm";
+import { Schritte } from "@/components/blocks/Schritte";
 import { Icon } from "@/components/ui/Icon";
 import { img } from "@/content/images";
 
@@ -79,21 +80,15 @@ export async function JobView({ slug }: { slug: string }) {
               Seit {settings.foundedYear} arbeiten wir als Handwerksbetrieb in {settings.city}. Bei uns bewerben Sie sich ohne Anschreiben und ohne lange Wartezeit.
             </p>
           </div>
-          <ol className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
-            {[
-              { t: "Kurzbewerbung senden", d: "Formular unten ausfüllen – Lebenslauf und Zeugnisse können Sie später nachreichen." },
-              { t: "Wir melden uns", d: "Wir sehen uns Ihre Angaben an und rufen Sie für ein erstes Gespräch an." },
-              { t: "Kennenlernen", d: "Persönliches Gespräch im Betrieb in Bad Wörishofen – gern mit Blick in Werkstatt und Fahrzeug." },
-              { t: "Start", d: "Eintrittsdatum, Einarbeitung und Ausstattung besprechen wir gemeinsam." },
-            ].map((step, i) => (
-              <li key={step.t} className="relative border-t-[3px] border-fuge pt-6">
-                <span aria-hidden className="absolute -top-[9px] left-0 size-3.5 rounded-chip border-2 border-kupfer bg-keramik" />
-                <p className="figure text-sm text-schiefer">Schritt {i + 1}</p>
-                <h3 className="mt-2 text-lg font-bold">{step.t}</h3>
-                <p className="mt-2 text-ink-700">{step.d}</p>
-              </li>
-            ))}
-          </ol>
+          <Schritte
+            ton="kupfer"
+            items={[
+              { title: "Kurzbewerbung senden", text: "Formular unten ausfüllen – Lebenslauf und Zeugnisse können Sie später nachreichen." },
+              { title: "Wir melden uns", text: "Wir sehen uns Ihre Angaben an und rufen Sie für ein erstes Gespräch an." },
+              { title: "Kennenlernen", text: "Persönliches Gespräch im Betrieb in Bad Wörishofen – gern mit Blick in Werkstatt und Fahrzeug." },
+              { title: "Start", text: "Eintrittsdatum, Einarbeitung und Ausstattung besprechen wir gemeinsam." },
+            ]}
+          />
         </div>
       </section>
       <section id="bewerbung" className="section-y scroll-mt-28 bg-kalk">

@@ -16,5 +16,7 @@ export type Ratio = keyof typeof RATIOS;
 
 export function img(name: string, alt: string, ratio: Ratio = "16:9"): ImageRef {
   const [width, height] = RATIOS[ratio];
+  // a full path or URL (e.g. an image uploaded in Frappe, served via /frappe-files/…) is used as it is
+  if (name.startsWith("/") || /^https?:\/\//.test(name)) return { src: name, alt, width, height };
   return { src: `/images/${name}.webp`, alt, width, height };
 }

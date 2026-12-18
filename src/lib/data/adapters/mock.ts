@@ -5,13 +5,15 @@ import { news } from "@/content/news";
 import { badPages } from "@/content/pages/bad";
 import { haustechnikPages } from "@/content/pages/haustechnik";
 import { heizungPages } from "@/content/pages/heizung";
+import { erneuerbarPages } from "@/content/pages/heizung-erneuerbar";
 import { miscPages } from "@/content/pages/misc";
 import { mainNav, settings } from "@/content/settings";
 import { seed } from "@/content/seed";
 import { articleSchema, authorSchema, clusterSchema, factsSchema, fundingProgramSchema } from "../content-schema";
+import { isListed } from "@/lib/produkte/oeffentlich";
 import type { Product, ProductFilters } from "../types";
 
-const pages = [...haustechnikPages, ...badPages, ...heizungPages, ...miscPages];
+const pages = [...haustechnikPages, ...badPages, ...heizungPages, ...erneuerbarPages, ...miscPages];
 
 export function getHome() {
   return home;
@@ -52,11 +54,13 @@ export function getJob(slug: string) {
 }
 
 export function matchesFilters(p: Product, f: ProductFilters) {
+  if (!isListed(p)) return false;
   if (f.room && !p.roomTypes.includes(f.room)) return false;
   if (f.brand && p.brand !== f.brand) return false;
   if (f.style && !p.styles.includes(f.style)) return false;
   if (f.category && p.category !== f.category) return false;
-  if (f.maxPrice && p.price > f.maxPrice) return false;
+  // price 0 = "Preis auf Anfrage", never a low price
+  if (f.maxPrice && (p.price <= 0 || p.price > f.maxPrice)) return false;
   if (f.q) {
     const q = f.q.toLowerCase();
     if (!`${p.name} ${p.description} ${p.categoryLabel} ${p.brand}`.toLowerCase().includes(q)) return false;
@@ -70,14 +74,6 @@ export function getProducts(filters: ProductFilters) {
 
 export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug) ?? null;
-}
-
-export function getProductFacets() {
-  return {
-    brands: [...new Set(products.map((p) => p.brand))].sort(),
-    categories: [...new Set(products.map((p) => p.category))],
-    maxPrice: Math.max(...products.map((p) => p.price)),
-  };
 }
 
 export function getPlannerCatalog() {

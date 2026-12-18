@@ -2,11 +2,16 @@
 
 import type { Product } from "@/lib/data/types";
 import { roomLabels } from "@/content/catalog";
-import { areaM2, centroid, formatMm, planBounds, walls, type Pt } from "./geometry";
+import { formatEuro } from "@/lib/utils";
+import { areaM2, centroid, formatMm, inwardNormal, planBounds, walls, type Pt } from "./geometry";
+import { doorLeaf } from "./doors";
+import { coveringName, tileNeeds, WASTE_NOTE } from "./covering";
+import { wallMaterialOf } from "./rooms";
 import type { Plan } from "./schema";
-import { estimatePlan, type Catalog } from "./store";
-
-const eur = (n: number) => new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+import { isBuilding, isWell, usedFloors } from "./floors";
+import { estimatePlan, estimateText, priceLabel } from "./price";
+import { FITTING_LABELS } from "./start";
+import { decorationText, type Catalog } from "./store";
 
 type RGB = [number, number, number];
 const INK: RGB = [7, 6, 4];
@@ -20,7 +25,7 @@ const SIGNAL: RGB = [203, 36, 30];
 
 /**
  * A4 "Planungsmappe": cover with the visualisation (AI image if one was made, else the 3D snapshot),
- * key figures, floor plan on a grid, room and product tables, price estimate and the next step.
+ * key figures, floor plan on a grid (one page per further storey), room and product tables, price estimate and the next step.
  * Design follows the site: limestone paper, ink rules, the pipe line (water → copper → red) as the one accent.
  * jsPDF is loaded on demand; built-in Helvetica keeps the file small.
  */
@@ -147,10 +152,10 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
     y += 8;
   }
 
-  /* ───────── Floor plan ───────── */
-  const boxH = hero ? 74 : 120;
-  if (y + boxH + 12 > 280) newPage();
-  label("Grundriss", M, y);
+  /* ───────── Floor plans ───────── */
+  const floors = usedFloors(plan);
+  const drawFloor = (plan: Plan, title: string, boxH: number) => {
+  label(title, M, y);
   y += 4;
   fill([255, 255, 255]);
   doc.rect(M, y, CW, boxH, "F");
@@ -172,6 +177,7 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
   for (const it of plan.items) {
     const p = productMap.get(it.productSlug);
     if (!p || p.mount === "ceiling") continue;
+    const well = isWell(it.productSlug);
     const a = (it.rotation * Math.PI) / 180;
     const corners: [number, number][] = [
       [-p.width / 2, -p.depth / 2],
@@ -179,9 +185,10 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
       [p.width / 2, p.depth / 2],
       [-p.width / 2, p.depth / 2],
     ].map(([x, yy]) => P([it.x + x * Math.cos(a) - yy * Math.sin(a), it.y + x * Math.sin(a) + yy * Math.cos(a)]));
-    fill(KALK);
+    fill(well ? [255, 255, 255] : KALK);
     stroke(SCHIEFER);
     doc.setLineWidth(0.2);
+    if (well) doc.setLineDashPattern([1, 0.8], 0);
     doc.lines(
       corners.slice(1).map((c, i) => [c[0] - corners[i][0], c[1] - corners[i][1]]),
       corners[0][0],
@@ -190,6 +197,13 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
       "FD",
       true,
     );
+    doc.setLineDashPattern([], 0);
+    if (isBuilding(it.productSlug)) {
+      const c = P([it.x, it.y]);
+      font("normal", 6);
+      ink(SCHIEFER);
+      doc.text(well ? "Öffnung" : "Treppe", c[0], c[1] + 0.8, { align: "center" });
+    }
   }
   for (const r of plan.rooms) {
     stroke(INK);
@@ -200,8 +214,21 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
       doc.line(a[0], a[1], c[0], c[1]);
       const mid = P([(w.a[0] + w.b[0]) / 2, (w.a[1] + w.b[1]) / 2]);
       font("normal", 6.5);
+      // inside the room, beside its wall, on a small clear field so furniture lines do not run through the figure
+      const text = formatMm(w.length);
+      const tw = doc.getTextWidth(text);
+      if (tw + 2 > w.length * s) continue;
+      const n = inwardNormal(r, w);
+      const tx = mid[0] + n[0] * 2.6;
+      const ty = mid[1] + n[1] * 2.6;
+      // upright walls: the figure reads from bottom to top
+      const upright = Math.abs(w.b[1] - w.a[1]) > Math.abs(w.b[0] - w.a[0]);
+      fill([255, 255, 255]);
+      if (upright) doc.rect(tx - 1.4, ty - tw / 2 - 0.5, 2.8, tw + 1, "F");
+      else doc.rect(tx - tw / 2 - 0.5, ty - 1.4, tw + 1, 2.8, "F");
       ink(SCHIEFER);
-      doc.text(formatMm(w.length), mid[0], mid[1] - 1.4, { align: "center" });
+      if (upright) doc.text(text, tx + 0.8, ty + tw / 2, { angle: 90 });
+      else doc.text(text, tx - tw / 2, ty + 0.8);
     }
     const c = P(centroid(r.points as Pt[]));
     font("bold", 7.5);
@@ -222,11 +249,33 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
     const a = P([w.a[0] + dx * (o.offset - o.width / 2), w.a[1] + dy * (o.offset - o.width / 2)]);
     const c = P([w.a[0] + dx * (o.offset + o.width / 2), w.a[1] + dy * (o.offset + o.width / 2)]);
     doc.line(a[0], a[1], c[0], c[1]);
+    if (o.kind !== "door") continue;
+    // which way the leaf opens
+    const leaf = doorLeaf(r, w, o);
+    const open = Math.atan2(leaf.tip[1] - leaf.hinge[1], leaf.tip[0] - leaf.hinge[0]);
+    doc.setLineWidth(0.25);
+    let from = P(leaf.hinge);
+    for (let i = 0; i <= 12; i++) {
+      const t = open + ((leaf.sweep ? 1 : -1) * (Math.PI / 2) * i) / 12;
+      const to = P([leaf.hinge[0] + Math.cos(t) * o.width, leaf.hinge[1] + Math.sin(t) * o.width]);
+      doc.line(from[0], from[1], to[0], to[1]);
+      from = to;
+    }
+    doc.setLineWidth(1.3);
   }
   y += boxH + 4;
   font("normal", 7);
   ink(SCHIEFER);
-  doc.text("Maße in mm. Türen und Fenster farbig markiert.", M, y);
+  doc.text("Lichte Innenmaße. Türen und Fenster farbig markiert.", M, y);
+  };
+  const boxH = hero ? 74 : 120;
+  if (y + boxH + 12 > 280) newPage();
+  const ground = floors[0] ?? { name: plan.floors[0], view: plan };
+  drawFloor(ground.view, floors.length > 1 ? `Grundriss ${ground.name}` : "Grundriss", boxH);
+  for (const f of floors.slice(1)) {
+    newPage();
+    drawFloor(f.view, `Grundriss ${f.name}`, 170);
+  }
 
   /* ───────── Details ───────── */
   newPage();
@@ -240,12 +289,14 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
     y += 6;
   };
   const row = (left: string, right = "", bold = false) => {
-    ensure(8);
+    font(bold ? "bold" : "normal", 9.5);
+    const lines = doc.splitTextToSize(left, CW - 38) as string[];
+    ensure(8 + (lines.length - 1) * 4.2);
     font(bold ? "bold" : "normal", 9.5);
     ink(INK);
-    doc.text((doc.splitTextToSize(left, CW - 38) as string[])[0], M, y);
+    doc.text(lines, M, y, { lineHeightFactor: 1.25 });
     if (right) doc.text(right, W - M, y, { align: "right" });
-    y += 3;
+    y += 3 + (lines.length - 1) * 4.2;
     stroke(FUGE);
     doc.setLineWidth(0.15);
     doc.line(M, y, W - M, y);
@@ -253,11 +304,18 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
   };
 
   heading("Räume und Oberflächen");
-  for (const r of plan.rooms) {
-    const floor = catalog.materials.find((m) => m.id === r.floorMaterial)?.name ?? "–";
-    const wall = catalog.materials.find((m) => m.id === r.wallMaterial)?.name ?? "–";
-    row(`${r.name || roomLabels[r.type]}  ·  Boden: ${floor}  ·  Wand: ${wall}`, `${areaM2(r).toLocaleString("de-DE")} m²`);
+  for (const r of [...plan.rooms].sort((a, b) => (a.level ?? 0) - (b.level ?? 0))) {
+    const floor = coveringName(catalog.materials, r.floorMaterial);
+    const wall = [...new Set(walls(r).map((w) => wallMaterialOf(r, w.index)))].map((ref) => coveringName(catalog.materials, ref)).join("; ");
+    row(`${floors.length > 1 ? `${plan.floors[r.level ?? 0]}, ` : ""}${r.name || roomLabels[r.type]}. Boden: ${floor}. Wand: ${wall}`, `${areaM2(r).toLocaleString("de-DE")} m²`);
   }
+  const tiles = tileNeeds(plan, catalog.materials);
+  for (const t of tiles) row(`Fliesenbedarf ${t.name}`, `${t.pieces ? `ca. ${t.pieces.toLocaleString("de-DE")} Stück, ` : ""}${t.m2.toLocaleString("de-DE", { maximumFractionDigits: 1 })} m²`);
+  if (tiles.length) row(WASTE_NOTE);
+  if (plan.rooms.some((r) => r.type === "bad" || r.type === "wc")) row("Oberfläche der Armaturen", FITTING_LABELS[plan.fittings]);
+  if (plan.stairs.length) row("Treppen", String(plan.stairs.length));
+  const decoration = decorationText(plan);
+  if (decoration) row(`Wanddekoration: ${decoration}`);
   y += 6;
 
   heading("Produkte");
@@ -265,13 +323,15 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
   for (const it of plan.items) counts.set(it.productSlug, (counts.get(it.productSlug) ?? 0) + 1);
   for (const [slug, n] of counts) {
     const p = productMap.get(slug);
-    if (p) row(`${n} × ${p.name}  (${p.sku})`, eur(p.price * n));
+    if (p) row(`${n} × ${p.name}${p.sku && !p.placeholder ? `  (${p.sku})` : ""}`, priceLabel(p, n));
   }
   if (!counts.size) row("Noch keine Produkte ausgewählt.");
   y += 6;
 
   // estimate: a limestone box with the pipe on top
-  ensure(52);
+  ensure(66);
+  const price = estimateText(est);
+  const part = (sum: number, open: number) => (open ? `${sum > 0 ? `${formatEuro(sum)}, dazu ` : ""}${open} ohne Preis` : formatEuro(sum));
   fill(KALK);
   doc.rect(M, y, CW, 44, "F");
   pipe(M, y, CW, 1.1);
@@ -279,20 +339,21 @@ export async function exportPlanPdf(plan: Plan, catalog: Catalog, productMap: Ma
   font("normal", 9.5);
   ink(INK);
   doc.text("Produkte", M + 5, y + 18);
-  doc.text(eur(est.products), W - M - 5, y + 18, { align: "right" });
+  doc.text(part(est.products, est.openProducts), W - M - 5, y + 18, { align: "right" });
   doc.text("Boden- und Wandbeläge (Material)", M + 5, y + 25);
-  doc.text(eur(est.materials), W - M - 5, y + 25, { align: "right" });
+  doc.text(part(est.materials, est.openMaterials), W - M - 5, y + 25, { align: "right" });
   stroke(INK);
   doc.setLineWidth(0.4);
   doc.line(M + 5, y + 29, W - M - 5, y + 29);
-  font("bold", 13);
-  doc.text("Summe ohne Montage", M + 5, y + 38);
-  doc.text(eur(est.total), W - M - 5, y + 38, { align: "right" });
+  font("bold", 12);
+  doc.text(price.title, M + 5, y + 38);
+  doc.text(price.amount, W - M - 5, y + 38, { align: "right" });
   y += 49;
-  font("normal", 7.5);
-  ink(SCHIEFER);
-  doc.text(doc.splitTextToSize("Die Schätzung basiert auf Beispielpreisen und ersetzt kein Angebot. Montage, Rückbau und Installation kalkulieren wir nach einem Termin vor Ort.", CW), M, y);
-  y += 14;
+  font("normal", 8);
+  ink(est.complete ? SCHIEFER : INK);
+  const note = doc.splitTextToSize(price.note, CW) as string[];
+  doc.text(note, M, y);
+  y += note.length * 3.6 + 8;
 
   // second view, when the cover shows the AI image
   if (opts.render && opts.snapshot) {

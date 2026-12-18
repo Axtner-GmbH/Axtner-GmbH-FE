@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Axtner">
+  <rect width="128" height="128" rx="28" fill="#070604"/>
+  <!-- "A" drawn as one pipe run: up, over the bend, down -->
+  <path d="M26 98 L50 34 Q56 22 62 34 L86 98" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 74 H64" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  <!-- the red drop: water and heat -->
+  <path d="M101 44 C101 44 91 56 91 62.5 A10 10 0 0 0 111 62.5 C111 56 101 44 101 44 Z" fill="#CB241E"/>
+</svg>

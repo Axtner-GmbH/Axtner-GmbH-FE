@@ -40,7 +40,7 @@ src/
     (site)/             website pages (header, footer, smooth scroll)
     (planner)/          full-screen 3D planner (/leistungen/planungshilfen/3d-planer)
     actions/            server actions: lead.ts (forms), plan.ts (save/load/submit plans)
-    api/                /api/revalidate (Frappe webhook), /api/vitals (Web Vitals after consent)
+    api/                /api/revalidate (Frappe webhook), /api/track (heatmap after consent → Frappe app oekovolt_heatmap), /api/heatmap (visual heatmap view), /api/vitals
     sitemap.ts, robots.ts, opengraph-image.tsx, icon.svg, not-found.tsx
   proxy.ts              real 404 for unknown slugs of dynamic routes (see src/lib/routes.ts)
   components/           blocks, layout, motion, forms, consent, products, planner, three, …
@@ -108,7 +108,9 @@ Prices, rates and legal rules are kept once in `src/content/seed/facts.json` and
 
 ### Revalidation
 
-Once Frappe is connected, it calls the revalidation route after a change:
+Only news, jobs, Ratgeber, products and the planner catalogue are read from Frappe. Service pages, homepage, settings, menu, Förderung and budget prices are fixed content in `src/content` and change with a new build; `/foerderung` and the service pages are listed in `src/lib/fixed-pages.ts`.
+
+Frappe calls the revalidation route after a change (tags of fixed content are accepted and have no effect):
 
 ```bash
 curl -X POST https://<domain>/api/revalidate \
@@ -127,7 +129,7 @@ curl -X POST https://<domain>/api/revalidate \
 
 ## Connecting Frappe later
 
-1. Set `FRAPPE_URL`, `FRAPPE_API_KEY`, `FRAPPE_API_SECRET` (server only, never `NEXT_PUBLIC_`).
+1. Set `FRAPPE_URL` and one token per module, `FRAPPE_TOKEN_INHALTE`, `_RATGEBER`, `_NEWS`, `_PLANER`, `_ANFRAGEN`, `_HEATMAP` (server only, never `NEXT_PUBLIC_`; see `.env.example`). Each token belongs to its own Frappe API user that may only call its module (`backend/axtner_web/axtner_web/api_access.py`); create them with `bench --site <site> execute axtner_web.setup.install.create_api_users`.
 2. Write `src/lib/data/adapters/frappe.ts` with the same functions as `mock.ts` and switch `source` in `src/lib/data/index.ts`.
 3. `submitLead` and `savePlan` / `loadPlan` / `submitPlan` already call `axtner_web.api.*` as soon as the variables are set.
 4. Make Frappe call `POST /api/revalidate` with the header `x-revalidate-secret: $REVALIDATE_SECRET` and the body `{"tags":["news","news:<slug>"]}` after changes.

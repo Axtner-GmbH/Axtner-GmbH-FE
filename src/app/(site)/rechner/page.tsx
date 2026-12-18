@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { RECHNER_STAND } from "@/lib/data/rechner";
+import { ladeZiele } from "@/components/content/ziele";
 import { RECHNER } from "@/lib/rechner/katalog";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/utils";
@@ -23,7 +24,8 @@ const BAD_BUDGET = {
   image: { name: "bad-budget", alt: "Helles, modernes Bad mit bodengleicher Dusche und Holzwaschtisch" },
 };
 
-export default function RechnerHubPage() {
+export default async function RechnerHubPage() {
+  await ladeZiele();
   const crumbs = [
     { name: "Home", href: "/" },
     { name: "Rechner", href: "/rechner" },
@@ -50,7 +52,7 @@ export default function RechnerHubPage() {
         eyebrow="Kostenlos und ohne Anmeldung"
         heading="Rechner für Heizung und Bad"
         text="Rechnen Sie Ihr Projekt vorab durch – mit Ihren eigenen Zahlen und offen gelegten Annahmen. Ergebnisse sehen Sie sofort, ohne Kontaktdaten."
-        image={img("rechner", "Taschenrechner, Zollstock und Grundriss auf einem Eichentisch neben einem Fenster")}
+        image={img("rechner", "Zollstock, Fliesenmuster und ein Thermostatkopf auf einer Fensterbank im Morgenlicht")}
         breadcrumbs={crumbs}
         compact
       />

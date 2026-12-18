@@ -45,18 +45,18 @@
     { "type": "p", "text": "Wenn Ihr Haus heute mehr als {{f:wp-vorlauf}} braucht, ist das selten das Ende der Überlegung. Oft reichen gezielte Eingriffe. Sinnvoll ist die Reihenfolge vom günstigsten zum aufwendigsten Schritt:" },
     { "type": "table", "caption": "Maßnahmen, die eine Wärmepumpe im Altbau effizienter machen", "head": ["Maßnahme", "Wirkung", "Aufwand", "Förderung"], "rows": [
       ["[Hydraulischer Abgleich](/ratgeber/heizung/hydraulischer-abgleich)", "gleichmäßige Wärmeverteilung, oft niedrigere Vorlauftemperatur möglich", "gering, 1–2 Tage", "Heizungsoptimierung: {{f:beg-heizungsoptimierung}}"],
-      ["Einzelne Heizkörper tauschen", "mehr Heizfläche in kritischen Räumen", "gering bis mittel, je Raum etwa ein Tag", "als Umfeldmaßnahme des Heizungstauschs [PRÜFEN: Förderfähigkeit nach Neufassung]"],
+      ["Einzelne Heizkörper tauschen", "mehr Heizfläche in kritischen Räumen", "gering bis mittel, je Raum etwa ein Tag", "beim Heizungstausch als Umfeldmaßnahme förderfähig"],
       ["Gebläseunterstützte Heizkörper", "hohe Leistung bei niedriger Temperatur auf kleiner Fläche", "mittel, Stromanschluss nötig", "wie Heizkörpertausch"],
       ["Fenster erneuern", "geringere Heizlast, weniger Zugluft", "mittel bis hoch", "Gebäudehülle: {{f:beg-em-huelle}}"],
       ["Oberste Geschossdecke oder Kellerdecke dämmen", "spürbar geringere Heizlast bei überschaubaren Kosten", "mittel", "Gebäudehülle: {{f:beg-em-huelle}}"],
-      ["[Fußbodenheizung nachrüsten](/ratgeber/heizung/fussbodenheizung-nachruesten)", "große Heizfläche, sehr niedrige Vorlauftemperatur", "hoch, meist im Zuge einer Renovierung", "[PRÜFEN: Förderfähigkeit als Umfeldmaßnahme]"]
+      ["[Fußbodenheizung nachrüsten](/ratgeber/heizung/fussbodenheizung-nachruesten)", "große Heizfläche, sehr niedrige Vorlauftemperatur", "hoch, meist im Zuge einer Renovierung", "beim Heizungstausch als Umfeldmaßnahme förderfähig, samt Estrich und Bodenbelag"]
     ], "note": "Fördersätze ohne Gewähr; aktueller Stand und Bedingungen unter Heizungsförderung." },
     { "type": "p", "text": "Wie Sie Ihre Heizkörper prüfen und welche einzeln getauscht werden sollten, erklärt der Artikel [Wärmepumpe mit Heizkörpern](/ratgeber/waermepumpe/mit-heizkoerpern)." },
 
     { "type": "h2", "id": "reihenfolge", "text": "Erst dämmen oder erst die Wärmepumpe?" },
     { "type": "p", "text": "Sie müssen Ihr Haus nicht komplett sanieren, bevor eine Wärmepumpe einzieht. Eine Komplettsanierung vorab ist teuer und oft gar nicht nötig. Häufig ist es sinnvoller, die Wärmepumpe jetzt einzubauen und die Gebäudehülle in den kommenden Jahren Schritt für Schritt zu verbessern." },
     { "type": "p", "text": "Wichtig ist dabei die Planung: Eine modulierende Wärmepumpe passt ihre Leistung an den Bedarf an. Wird das Haus später gedämmt, läuft sie dann einfach in einem niedrigeren Leistungsbereich – und noch effizienter. Steht eine große Dämmmaßnahme ohnehin in den nächsten ein bis zwei Jahren an, sollte sie in die Auslegung einfließen." },
-    { "type": "callout", "variant": "info", "title": "Der Sanierungsfahrplan ordnet die Schritte", "text": "Ein individueller Sanierungsfahrplan (iSFP) von einem Energieberater zeigt, welche Maßnahmen in welcher Reihenfolge sinnvoll sind. Die Beratung wird mit {{f:isfp-zuschuss}} bezuschusst, und Maßnahmen an der Gebäudehülle erhalten mit iSFP einen Bonus." },
+    { "type": "callout", "variant": "info", "title": "Der Sanierungsfahrplan ordnet die Schritte", "text": "Ein individueller Sanierungsfahrplan (iSFP) von einem Energieberater zeigt, welche Maßnahmen in welcher Reihenfolge sinnvoll sind. Die Beratung wird mit {{f:isfp-zuschuss}} bezuschusst, und bei größeren Maßnahmen an der Gebäudehülle kann er einen Bonus von {{f:isfp-bonus}} bringen." },
 
     { "type": "h2", "id": "bauart", "text": "Welche Wärmepumpe passt in den Altbau?" },
     { "type": "p", "text": "Im Bestand wird meist eine [Luft-Wasser-Wärmepumpe](/ratgeber/waermepumpe/luft-wasser) eingebaut, weil sie ohne Bohrung auskommt. Wichtig sind eine Leistung nach Heizlastberechnung, ein modulierender Verdichter und ein Kältemittel, das die nötige Vorlauftemperatur effizient erreicht. Geräte mit Propan (R290) schaffen höhere Vorlauftemperaturen als viele ältere Modelle [PRÜFEN: typische maximale Vorlauftemperatur von R290-Geräten nach Herstellerangaben]." },

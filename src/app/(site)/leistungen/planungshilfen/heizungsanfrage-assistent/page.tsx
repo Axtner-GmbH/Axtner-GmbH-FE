@@ -1,4 +1,5 @@
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { ladeZiele } from "@/components/content/ziele";
 import { pageMeta } from "@/content/pages/misc";
 import { heizungSteps } from "@/lib/validation/forms";
 import { PlanningTools } from "@/components/blocks/PlanningTools";
@@ -15,7 +16,8 @@ import { heizungAblauf, heizungBlocks, heizungVorbereitung } from "@/content/pag
 export const metadata = pageMetadata({ ...pageMeta.heizungsanfrage, path: "/leistungen/planungshilfen/heizungsanfrage-assistent" });
 
 /** The assistant is the hero: the page opens on the first question (dark tone, copper heat line). */
-export default function HeizungsanfragePage() {
+export default async function HeizungsanfragePage() {
+  await ladeZiele();
   const crumbs = [
     { name: "Home", href: "/" },
     { name: "Planungshilfen", href: "/leistungen/planungshilfen" },
@@ -33,7 +35,7 @@ export default function HeizungsanfragePage() {
           { title: "Ihr Haus", text: "Etagenwohnung, Reihenhaus, Ein-, Zwei- oder Mehrfamilienhaus.", image: img("ratgeber-waermepumpe-altbau", "Älteres Einfamilienhaus mit Satteldach und Außeneinheit einer Wärmepumpe im Garten", "4:5"), href: "#assistent", action: "Anfrage starten" },
           { title: "Ihre Heizung heute", text: "Heizraum, Heizkörper und Verbrauch sehen wir uns vor Ort an.", image: img("gasheizung-technik", "Technikraum mit Gas-Brennwerttherme und Speicher", "4:5"), href: "#assistent", action: "Anfrage starten" },
           { title: "Ihre neue Heizung", text: "Wärmepumpe, Hybrid, Pellets oder Solarthermie – passend zum Haus.", image: img("heizungsanfrage", "Moderner Heizungsraum mit Wärmepumpen-Inneneinheit und gedämmten Leitungen", "4:5"), href: "#assistent", action: "Anfrage starten", chip: "2–3 Min.", icon: "clock" },
-          { title: "Ihre Förderung", text: "Das förderfähige Angebot und die Bestätigung zum Antrag erstellen wir.", image: img("foerderung-heizung", "Unterlagen und Taschenrechner auf einem Holztisch", "4:5"), href: "/foerderung/heizungsfoerderung", action: "Förderung ansehen" },
+          { title: "Ihre Förderung", text: "Das förderfähige Angebot und die Bestätigung zum Antrag erstellen wir.", image: img("foerderung-heizung", "Neu installierte Wärmepumpen-Inneneinheit im Technikraum, daneben ein Ordner mit Unterlagen für den Förderantrag", "4:5"), href: "/foerderung/heizungsfoerderung", action: "Förderung ansehen" },
         ]}
       >
         <LinkButton href="#assistent" arrow className="rounded-card px-6 py-3.5">

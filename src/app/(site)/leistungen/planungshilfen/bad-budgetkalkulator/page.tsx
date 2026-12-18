@@ -1,4 +1,5 @@
 import { getBudgetRules } from "@/lib/data";
+import { ladeZiele } from "@/components/content/ziele";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { pageMeta } from "@/content/pages/misc";
 import { badSteps } from "@/lib/validation/forms";
@@ -17,7 +18,7 @@ export const metadata = pageMetadata({ ...pageMeta.badBudget, path: "/leistungen
 
 /** The calculator is the hero: the page opens on the first question (light limestone tone, water line). */
 export default async function BadBudgetPage() {
-  const rules = await getBudgetRules();
+  const [rules] = await Promise.all([getBudgetRules(), ladeZiele()]);
   const crumbs = [
     { name: "Home", href: "/" },
     { name: "Planungshilfen", href: "/leistungen/planungshilfen" },
@@ -32,7 +33,7 @@ export default async function BadBudgetPage() {
         h1="Was kostet Ihr neues Bad?"
         text="Drei Dinge bestimmen den Preis Ihres Bades. Sechs kurze Fragen genügen, dann sehen Sie Ihren unverbindlichen Preisrahmen – kostenlos und ohne Anmeldung."
         cards={[
-          { title: "Größe", text: "Bis 8 m², 8 bis 15 m² oder mehr – und wie viele Bäder.", image: img("ratgeber-bad-masse-im-bad", "Helles Bad mit wandhängendem WC, Waschtisch mit Unterschrank und bodengleicher Dusche", "4:5"), href: "#rechner", action: "Angeben" },
+          { title: "Größe", text: "Bis 8 m², 8 bis 15 m² oder mehr – und wie viele Bäder.", image: img("ratgeber-bad-masse-im-bad", "Helles Bad in Frontalansicht mit wandhängendem WC, Waschtisch und bodengleicher Dusche, ein aufgeklappter Zollstock auf dem Boden zeigt die freie Bewegungsfläche", "4:5"), href: "#rechner", action: "Angeben" },
           { title: "Ausstattung", text: "Fliesen, Armaturen, Keramik und Möbel nach Ihrem Budget.", image: img("ratgeber-bad-fliesen-auswahl", "Großformatige, matte Bodenfliesen in warmem Greige neben glasierten Wandfliesen in Sandtönen", "4:5"), href: "#rechner", action: "Angeben" },
           { title: "Umfang", text: "Sanierung im Bestand oder neues Bad im Neubau.", image: img("ratgeber-bad-badsanierung-kosten", "Rohbauzustand eines Badezimmers mit neuen Wasserleitungen und Vorwandelementen", "4:5"), href: "#rechner", action: "Angeben" },
           { title: "Ihr Preisrahmen", text: "Sofort nach sechs Fragen – bevor Sie Kontaktdaten angeben.", image: img("bad-budget", "Helles, modernes Bad mit bodengleicher Dusche und Holzwaschtisch", "4:5"), href: "#rechner", action: "Jetzt berechnen", chip: "2–3 Min.", icon: "clock" },

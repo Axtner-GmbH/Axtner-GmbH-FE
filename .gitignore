@@ -17,6 +17,7 @@
 
 # next.js
 /.next/
+/.next-check/
 /out/
 
 # production
@@ -45,3 +46,8 @@ next-env.d.ts
 
 # personal Claude Code settings
 .claude/settings.local.json
+
+# Raw manufacturer CAD/3D downloads (large; converted GLBs live in public/models)
+/data/models/
+# Raw supplier product photos (source for scripts/import-product-photos.mjs; only the converted WebPs in public/images/produkte are published)
+/data/produktbilder/

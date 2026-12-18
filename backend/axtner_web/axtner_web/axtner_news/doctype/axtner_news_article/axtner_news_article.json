@@ -1,0 +1,240 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-12-15 14:00:00.000000",
+ "description": "News-Beiträge. Neue Beiträge erscheinen nach dem Speichern automatisch auf der Website (Startseite, Beitragsseite, Sitemap).",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "excerpt",
+  "category",
+  "brand",
+  "news_col",
+  "published",
+  "published_on",
+  "slug",
+  "preview_html",
+  "cover_section",
+  "cover",
+  "cover_col",
+  "cover_alt",
+  "cover_src",
+  "body_section",
+  "content",
+  "body",
+  "manufacturer_links",
+  "related",
+  "seo_section",
+  "h1",
+  "seo_title",
+  "card_title",
+  "seo_col",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Titel",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Erscheint als Überschrift und bei Google."
+  },
+  {
+   "fieldname": "excerpt",
+   "fieldtype": "Small Text",
+   "label": "Anreißer (1–2 Sätze)",
+   "reqd": 1,
+   "description": "Steht fett über dem Text und auf den News-Karten."
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "label": "Kategorie",
+   "options": "Bad\nHeizung\nKüche\nHaustechnik",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Data",
+   "label": "Marke",
+   "description": "Optional, z. B. Grohe"
+  },
+  {
+   "fieldname": "news_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "published",
+   "fieldtype": "Check",
+   "label": "Veröffentlicht",
+   "default": "0",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Erst anhaken, wenn der Beitrag fertig ist. Dann erscheint er sofort auf der Website."
+  },
+  {
+   "fieldname": "published_on",
+   "fieldtype": "Date",
+   "label": "Veröffentlicht am",
+   "in_list_view": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "label": "Adresse (Pfad)",
+   "unique": 1,
+   "description": "Leer lassen: wird aus dem Titel gebildet. Ergibt /news/<adresse>."
+  },
+  {
+   "fieldname": "preview_html",
+   "fieldtype": "HTML",
+   "label": "Vorschau",
+   "options": ""
+  },
+  {
+   "fieldname": "cover_section",
+   "fieldtype": "Section Break",
+   "label": "Titelbild"
+  },
+  {
+   "fieldname": "cover",
+   "fieldtype": "Attach Image",
+   "label": "Titelbild",
+   "description": "Querformat, mindestens 1600 px breit."
+  },
+  {
+   "fieldname": "cover_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cover_alt",
+   "fieldtype": "Data",
+   "label": "Bildbeschreibung (Alt-Text)",
+   "description": "Was ist auf dem Bild zu sehen?"
+  },
+  {
+   "fieldname": "cover_src",
+   "fieldtype": "Data",
+   "label": "Bild der Website (Pfad)",
+   "description": "Nur für Bilder, die schon in der Website liegen"
+  },
+  {
+   "fieldname": "body_section",
+   "fieldtype": "Section Break",
+   "label": "Text"
+  },
+  {
+   "fieldname": "content",
+   "fieldtype": "Text Editor",
+   "label": "Text",
+   "description": "Zwischenüberschriften mit „Überschrift 2/3“, Listen und Links sind möglich."
+  },
+  {
+   "fieldname": "body",
+   "fieldtype": "Table",
+   "label": "Inhalt aus dem Import (technisch)",
+   "options": "Axtner Content Block",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "manufacturer_links",
+   "fieldtype": "Table",
+   "label": "Mehr Infos vom Hersteller (Links)",
+   "options": "Axtner Link"
+  },
+  {
+   "fieldname": "related",
+   "fieldtype": "Table",
+   "label": "Passende Ratgeber",
+   "options": "Axtner Link"
+  },
+  {
+   "fieldname": "seo_section",
+   "fieldtype": "Section Break",
+   "label": "Google",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "h1",
+   "fieldtype": "Data",
+   "label": "Abweichende Überschrift (H1)",
+   "description": "Leer = Titel"
+  },
+  {
+   "fieldname": "seo_title",
+   "fieldtype": "Data",
+   "label": "Kürzerer Titel bei Google",
+   "description": "Nur wenn der Titel länger als ca. 55 Zeichen ist"
+  },
+  {
+   "fieldname": "card_title",
+   "fieldtype": "Data",
+   "label": "Titel auf den Karten",
+   "description": "Leer = Titel"
+  },
+  {
+   "fieldname": "seo_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Beschreibung bei Google (120–165 Zeichen)",
+   "description": "Leer = Anreißer"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-15 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Axtner News",
+ "name": "Axtner News Article",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "slug",
+ "sort_field": "published_on",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 0,
+ "quick_entry": 0
+}

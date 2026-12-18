@@ -12,13 +12,17 @@ import { ModernisierungHero } from "@/components/hero/ModernisierungHero";
 import { BarrierefreiHero } from "@/components/hero/BarrierefreiHero";
 import { InspirationHero } from "@/components/hero/InspirationHero";
 import { heroWoerter } from "@/content/hero-woerter";
-import { breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbLd, pageMetadata, serviceLd } from "@/lib/seo";
 import { breadcrumbsFor } from "@/lib/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { vtName } from "@/lib/utils";
 import { getFacts } from "@/lib/data/adapters/mock";
 import { HausSchnitt } from "@/components/signature/HausSchnitt";
 import { WegDesWassers } from "@/components/signature/WegDesWassers";
+import { WaermepumpeSignatur } from "@/components/home/waermepumpe/WaermepumpeSignatur";
+import { bereinigeSeite } from "@/components/content/bereinigen";
+import { OffenePunkte } from "@/components/content/RichText";
+import { ladeZiele } from "@/components/content/ziele";
 import { Blocks } from "./Blocks";
 import { Kurzantwort } from "./Kurzantwort";
 import { Quellen } from "./Quellen";
@@ -31,6 +35,7 @@ function ServiceSignature({ slug }: { slug: string }) {
     if (!vl?.value) return null;
     return <HausSchnitt vorlauf={vl.value} ungeprueft={!vl.verified} />;
   }
+  if (slug === "leistungen/heizung/waermepumpe") return <WaermepumpeSignatur />;
   if (slug === "leistungen/haustechnik") return <WegDesWassers />;
   if (slug === "leistungen/haustechnik/photovoltaik") return <SolarHaus />;
   if (slug === "leistungen/bad/badmodernisierung") {
@@ -67,8 +72,10 @@ export async function servicePageMetadata(slug: string): Promise<Metadata> {
 
 /** Renders a Service Page (hero + content blocks) – used by the catch-all and dedicated routes. */
 export async function ServicePageView({ slug }: { slug: string }) {
-  const page = await getPage(slug);
-  if (!page) notFound();
+  const [raw] = await Promise.all([getPage(slug), ladeZiele()]);
+  if (!raw) notFound();
+  // open values, the gaps they leave and links to pages that do not exist are sorted out once, before anything renders
+  const { page, offen } = bereinigeSeite(raw);
   const crumbs = await breadcrumbsFor(`/${slug}`, page.navLabel);
   // the hub has its own layout in the homepage style (docs/design/HOMEPAGE-STIL.md)
   if (slug === "leistungen")
@@ -76,6 +83,7 @@ export async function ServicePageView({ slug }: { slug: string }) {
       <>
         <JsonLd data={breadcrumbLd(crumbs)} />
         <LeistungenHub page={page} crumbs={crumbs} />
+        <OffenePunkte notes={offen} />
       </>
     );
   const wort = heroWoerter[slug];
@@ -94,6 +102,7 @@ export async function ServicePageView({ slug }: { slug: string }) {
     hours: settings.openingHours,
   };
   const t = trade(slug);
+  const ld = [breadcrumbLd(crumbs), serviceLd(page, settings)];
   // background right above the first block: the answer box (per trade) or the hero
   const above = page.answer ? (t === "heizung" ? "ink" : "keramik") : "kalk";
   // subpages with a hero of their own (one idea per topic); overviews keep the word hero
@@ -121,17 +130,18 @@ export async function ServicePageView({ slug }: { slug: string }) {
   if (unique)
     return (
       <>
-        <JsonLd data={breadcrumbLd(crumbs)} />
+        <JsonLd data={ld} />
         {unique}
         {page.answer && <Kurzantwort variant={trade(slug)} answer={page.answer} blocks={blocks} id={base.id} />}
         <Blocks blocks={blocks} end={1} prev={above} trade={t} />
         <ServiceSignature slug={slug} />
         <Schluss page={page} blocks={blocks} prev={above} trade={t} />
+        <OffenePunkte notes={offen} />
       </>
     );
   return (
     <>
-      <JsonLd data={breadcrumbLd(crumbs)} />
+      <JsonLd data={ld} />
       {wort ? (
         // service pages: the word hero in the homepage style (HOMEPAGE-STIL, content/hero-woerter.ts)
         <WortHero
@@ -167,6 +177,7 @@ export async function ServicePageView({ slug }: { slug: string }) {
       <Blocks blocks={page.blocks} end={1} prev={above} trade={t} />
       <ServiceSignature slug={slug} />
       <Schluss page={page} blocks={page.blocks} prev={above} trade={t} />
+      <OffenePunkte notes={offen} />
     </>
   );
 }

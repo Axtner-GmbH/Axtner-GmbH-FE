@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
+import { LinkButton } from "@/components/ui/Button";
 import { Img } from "@/components/ui/Img";
 import type { ImageRef } from "@/lib/data/types";
 import { formatDate, vtName } from "@/lib/utils";
@@ -21,7 +22,7 @@ export function NewsBlock({ items }: { items: NewsItem[] }) {
   return (
     <section className="section-y bg-kalk" aria-labelledby="news-titel">
       <div className="container-x">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <div data-stagger="up" className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-schiefer">
               <span aria-hidden className="h-0.5 w-8 bg-signal" />
@@ -31,19 +32,15 @@ export function NewsBlock({ items }: { items: NewsItem[] }) {
               Aktuelle News
             </h2>
           </div>
-          <Link
-            href="/ueber-uns/aktuelles"
-            className="group inline-flex min-h-11 items-center gap-2 rounded-chip border border-ink px-5 font-bold transition-colors duration-(--duration-short) hover:bg-ink hover:text-keramik"
-          >
+          <LinkButton href="/ueber-uns/aktuelles" variant="outline" arrow>
             Alle News
-            <Pfeil className="size-4 transition-transform duration-(--duration-short) group-hover:translate-x-1" />
-          </Link>
+          </LinkButton>
         </div>
 
-        <div className="mt-8 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+        <div data-stagger="up" className="mt-6 grid gap-4 lg:gap-5 lg:grid-cols-[1.4fr_1fr]">
           <Link
             href={`/news/${lead.slug}`}
-            className="group relative isolate flex min-h-[24rem] flex-col justify-end overflow-hidden rounded-card bg-ink p-6 text-keramik shadow-2 sm:min-h-[30rem] sm:p-9"
+            className="group relative isolate flex min-h-[20rem] flex-col justify-end overflow-hidden rounded-card bg-ink p-5 text-keramik shadow-2 sm:min-h-[26rem] sm:p-9"
           >
             <ViewTransition name={vtName(`/news/${lead.slug}`)}>
               <Img
@@ -68,12 +65,12 @@ export function NewsBlock({ items }: { items: NewsItem[] }) {
             </span>
           </Link>
 
-          <ul className="grid gap-5">
+          <ul className="grid gap-4 lg:gap-5">
             {more.map((n) => (
               <li key={n.slug} className="flex">
                 <Link
                   href={`/news/${n.slug}`}
-                  className="group grid w-full grid-cols-[38%_1fr] overflow-hidden rounded-card bg-white shadow-1 ring-1 ring-fuge transition-[box-shadow,--tw-ring-color] duration-(--duration-short) hover:shadow-2 hover:ring-ink"
+                  className="lift group grid w-full grid-cols-[38%_1fr] overflow-hidden rounded-card bg-white shadow-1 ring-1 ring-fuge transition-[box-shadow,--tw-ring-color] duration-(--duration-short) hover:shadow-2 hover:ring-ink"
                 >
                   <Img
                     image={n.cover}
@@ -81,7 +78,7 @@ export function NewsBlock({ items }: { items: NewsItem[] }) {
                     className="h-full min-h-40"
                     imgClassName="transition-transform duration-(--duration-scene) ease-(--ease-flow) group-hover:scale-[1.05]"
                   />
-                  <div className="flex flex-col p-5">
+                  <div className="flex flex-col p-4 lg:p-5">
                     <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-schiefer">
                       <span className="rounded-chip border border-ink px-2 py-0.5 text-xs font-bold uppercase tracking-[0.1em] text-ink">{n.category}</span>
                       <time dateTime={n.publishedOn}>{formatDate(n.publishedOn)}</time>

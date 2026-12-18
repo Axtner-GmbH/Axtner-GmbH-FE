@@ -20,41 +20,43 @@ export default function HeizungsfoerderungPage() {
       eyebrow="Förderung berechnen"
       heroText="Grundförderung, Klimageschwindigkeitsbonus und Einkommensbonus: Schätzen Sie Ihren Zuschuss für die neue Heizung in einer Minute."
       intro={[
-        "Die Heizungsförderung der KfW (Programm 458) setzt sich aus einer **Grundförderung von {{f:beg-heizung-grund}}** und Boni zusammen: dem **Klimageschwindigkeitsbonus von {{f:beg-heizung-klimabonus}}** und dem **Einkommensbonus von {{f:beg-heizung-einkommensbonus}}**. Zusammen sind höchstens {{f:beg-heizung-max-quote}} möglich, gerechnet auf förderfähige Kosten von bis zu {{f:beg-heizung-kosten-max}} für die erste Wohneinheit.",
-        "Geben Sie unten Ihre Kosten und Ihre Situation ein. Der Rechner zeigt sofort, welche Bausteine greifen und wie hoch der Zuschuss ungefähr ausfällt. Was dahintersteht, erklärt unser [Ratgeber Förderung](/foerderung).",
+        "Die Heizungsförderung der KfW (Programm 458) setzt sich aus einer **Grundförderung** von {{f:beg-heizung-grund}} und Boni zusammen: dem **Klimageschwindigkeitsbonus** von {{f:beg-heizung-klimabonus}} und dem **Einkommensbonus** von {{f:beg-heizung-einkommensbonus}}. Zusammen sind in der Regel höchstens {{f:beg-heizung-max-quote}} möglich, bei einem zu versteuernden Haushaltseinkommen bis 30.000 € (mit Kind unter 18 Jahren bis 40.000 €) bis zu {{f:beg-heizung-max-quote-niedrig}}. Gerechnet wird auf förderfähige Kosten von bis zu {{f:beg-heizung-kosten-max}} für die erste Wohneinheit.",
+        "Geben Sie unten Ihre Kosten und Ihre Situation ein. Der Rechner zeigt sofort, welche Bausteine greifen und wie hoch der Zuschuss ungefähr ausfällt. Was dahintersteht, erklärt unser Ratgeber [Heizungsförderung](/foerderung/heizungsfoerderung).",
+        "**Wenn Sie erst später beantragen:** Ab dem 01.02.2027 sinken der Klimageschwindigkeitsbonus auf {{f:beg-heizung-klimabonus-2027}} und die förderfähigen Kosten für die erste Wohneinheit auf {{f:beg-heizung-kosten-2027}}. Für Wärmepumpen sinkt außerdem im Laufe des 1. Quartals 2027 die Grundförderung auf {{f:beg-wp-grund-2027}}; Geräte mit Ursprung in der EU erhalten dann zusätzlich {{f:beg-wp-eu-bonus-2027}}. Der genaue Starttag dafür steht noch nicht fest. Es zählt der Tag, an dem Sie den Antrag stellen.",
       ]}
       methode={[
-        "Der Rechner addiert die Fördersätze, für die Sie nach Ihren Angaben in Frage kommen, und begrenzt die Summe auf den Höchstfördersatz. Diesen Satz wendet er auf Ihre Kosten an – höchstens bis zur Obergrenze der förderfähigen Kosten.",
-        "Den Klimageschwindigkeitsbonus rechnet er nur ein, wenn Sie das Haus selbst bewohnen und eine Öl-, Kohle-, Gasetagen- oder Nachtspeicherheizung ersetzen – oder eine Gas- oder Biomasseheizung, die mindestens das hinterlegte Mindestalter erreicht hat. Den Einkommensbonus gibt es ebenfalls nur für selbst nutzende Eigentümer.",
+        "Der Rechner addiert die Fördersätze, für die Sie nach Ihren Angaben in Frage kommen, und begrenzt die Summe auf den Höchstfördersatz. Diesen Satz wendet er auf Ihre Kosten an – höchstens bis zur Obergrenze der förderfähigen Kosten. Sie steigt mit der Zahl der Wohnungen: {{f:beg-heizung-kosten-max}} für die erste, je {{f:beg-heizung-kosten-we2}} für die zweite bis sechste und je {{f:beg-heizung-kosten-we7}} ab der siebten.",
+        "Den Klimageschwindigkeitsbonus rechnet er nur ein, wenn Sie das Haus selbst bewohnen und eine Öl-, Kohle-, Gasetagen- oder Nachtspeicherheizung ersetzen – oder eine Gas- oder Biomasseheizung, die mindestens das hinterlegte Mindestalter erreicht hat. Den Einkommensbonus gibt es ebenfalls nur für selbst nutzende Eigentümer. Lebt ein Kind unter 18 Jahren mit Kindergeldanspruch im Haushalt, liegen die Einkommensgrenzen um 10.000 € höher.",
+        "In einem Haus mit mehreren Wohnungen gilt die Grundförderung für das ganze Haus, die Boni gelten nur für die Wohnung, die Sie selbst bewohnen. Dafür verteilt der Rechner die Kosten wie die KfW gleichmäßig auf alle Wohnungen.",
       ]}
       formeln={[
-        "Fördersatz = min(Grundförderung + Klimabonus + Einkommensbonus; Höchstfördersatz)",
-        "förderfähige Kosten = min(Ihre Kosten; Kostenobergrenze)",
-        "Zuschuss = förderfähige Kosten × Fördersatz",
+        "förderfähige Kosten = min(Ihre Kosten; Kostenobergrenze des Hauses)",
+        "Bonussatz = min(Klimabonus + Einkommensbonus; Höchstfördersatz − Grundförderung)",
+        "Zuschuss = förderfähige Kosten × Grundförderung + (förderfähige Kosten ÷ Wohnungen) × Bonussatz",
         "Eigenanteil = Ihre Kosten − Zuschuss",
       ]}
       annahmen={IDS.heizungsfoerderung}
       grenzen={[
-        "Die Fördersätze stammen aus der KfW-Produktseite und Fachportalen und sind noch nicht abschließend gegen die neu gefasste Förderrichtlinie geprüft (Stand 12/2026).",
-        "Weitere Wohneinheiten, Mehrfamilienhäuser, Wohnungseigentümergemeinschaften und Unternehmen bildet der Rechner nicht ab.",
-        "Ein möglicher Effizienzbonus für Wärmepumpen und Zuschläge für Biomasseheizungen sind nicht eingerechnet, solange ihre Höhe nach der Reform nicht belegt ist.",
-        "Ob Ihre Heizung und Ihre Kosten förderfähig sind, prüft die KfW im Antrag. Der Antrag muss vor Beginn der Arbeiten gestellt werden; einen Liefer- oder Leistungsvertrag mit aufschiebender Bedingung brauchen Sie dafür bereits.",
+        "Die Fördersätze haben den Stand 12/2026 und ändern sich. Lesen Sie vor dem Antrag die aktuellen Bedingungen auf der Produktseite der KfW.",
+        "Der Rechner gilt für private Eigentümer eines ganzen Hauses. Eigentumswohnungen, bei denen der Miteigentumsanteil zählt, und Häuser im Eigentum von Unternehmen bildet er nicht ab.",
+        "Einen Effizienzbonus für Wärmepumpen enthält die geltende Richtlinie nicht mehr (Stand 12/2026). Einen möglichen Zuschlag für Biomasseheizungen rechnet der Rechner nicht ein.",
+        "Ob Ihre Heizung und Ihre Kosten förderfähig sind, prüft die KfW im Antrag. Der Antrag muss vor Beginn der Arbeiten gestellt werden; einen Liefer- oder Leistungsvertrag mit auflösender oder aufschiebender Bedingung brauchen Sie dafür bereits.",
       ]}
       faq={[
         {
           question: "Wie hoch ist die Heizungsförderung aktuell?",
           answer:
-            "Die Grundförderung beträgt {{f:beg-heizung-grund}} der förderfähigen Kosten. Dazu kommen je nach Situation der Klimageschwindigkeitsbonus ({{f:beg-heizung-klimabonus}}) und der Einkommensbonus ({{f:beg-heizung-einkommensbonus}}). Insgesamt sind höchstens {{f:beg-heizung-max-quote}} möglich.",
+            "Die Grundförderung beträgt {{f:beg-heizung-grund}} der förderfähigen Kosten. Dazu kommen je nach Situation der Klimageschwindigkeitsbonus ({{f:beg-heizung-klimabonus}}) und der Einkommensbonus ({{f:beg-heizung-einkommensbonus}}). Insgesamt sind in der Regel höchstens {{f:beg-heizung-max-quote}} möglich, bei einem zu versteuernden Haushaltseinkommen bis 30.000 € (mit Kind unter 18 Jahren bis 40.000 €) bis zu {{f:beg-heizung-max-quote-niedrig}}.",
         },
         {
           question: "Wer bekommt den Klimageschwindigkeitsbonus?",
           answer:
-            "Nur Eigentümer, die ihr Haus selbst bewohnen und eine alte fossile Heizung ersetzen – etwa eine Öl-, Kohle-, Gasetagen- oder Nachtspeicherheizung oder eine ältere Gas- oder Biomasseheizung. Laut Fachportalen sinkt der Bonus nach dem 31.01.2027 schrittweise.",
+            "Nur Eigentümer, die ihr Haus selbst bewohnen und eine noch funktionierende Öl-, Kohle-, Gasetagen- oder Nachtspeicherheizung ersetzen – oder eine Gas- oder Biomasseheizung, die seit mindestens 20 Jahren in Betrieb ist. Bei einem Antrag ab dem 01.02.2027 beträgt der Bonus noch {{f:beg-heizung-klimabonus-2027}} und sinkt dann alle sechs Monate um 4 Prozentpunkte; ab dem 01.08.2028 entfällt er.",
         },
         {
           question: "Welche Kosten sind förderfähig?",
           answer:
-            "Neben dem Wärmeerzeuger zählen in der Regel Montage, Inbetriebnahme, Demontage und Entsorgung der alten Anlage sowie notwendige Umfeldmaßnahmen wie neue Heizkörper oder ein hydraulischer Abgleich. Gefördert wird bis zu {{f:beg-heizung-kosten-max}} für die erste Wohneinheit.",
+            "Neben dem Wärmeerzeuger zählen in der Regel Montage, Inbetriebnahme, Demontage und Entsorgung der alten Anlage sowie notwendige Umfeldmaßnahmen wie neue Heizkörper oder ein hydraulischer Abgleich. Angerechnet werden bis zu {{f:beg-heizung-kosten-max}} für die erste Wohneinheit, bei einem Antrag ab dem 01.02.2027 noch {{f:beg-heizung-kosten-2027}}.",
         },
         {
           question: "Ist das Ergebnis verbindlich?",

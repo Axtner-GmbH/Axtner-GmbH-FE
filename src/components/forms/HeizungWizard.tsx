@@ -4,10 +4,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Controller, useForm, type UseFormRegister, type FieldErrors } from "react-hook-form";
 import { heizungSchema, heizungSteps, type BadValues, type HeizungValues } from "@/lib/validation/forms";
-import { Celebration } from "./Celebration";
+import { Danke } from "./Danke";
 import { ContactStep, preventEarlySubmit } from "./ContactStep";
 import { ChoiceCards, FormMessage, Honeypot } from "./fields";
 import { useLeadSubmit } from "./useLeadSubmit";
+import { meldeWerkzeug } from "@/lib/analytics/melden";
 import { WizardShell } from "./WizardShell";
 
 const questionKeys = ["eigentum", "gebaeudetyp", "zeitraum"] as const;
@@ -27,14 +28,15 @@ export function HeizungWizard() {
 
   if (done)
     return (
-      <Celebration title="Heizungsanfrage gesendet!">
+      <Danke title="Heizungsanfrage gesendet!">
         Vielen Dank. Wir prüfen Ihre Angaben und melden uns mit einem Terminvorschlag für die Beratung vor Ort.
-      </Celebration>
+      </Danke>
     );
 
   const go = (d: 1 | -1) => {
     setDir(d);
     setStep((s) => s + d);
+    meldeWerkzeug("heizungsassistent", `schritt-${step + d + 1}`);
   };
   const next = async () => {
     const keys = step < questionKeys.length ? [questionKeys[step]] : contactKeys;
@@ -43,7 +45,7 @@ export function HeizungWizard() {
 
   return (
     <form onSubmit={handleSubmit(submit)} onKeyDown={preventEarlySubmit(isLast, next)} noValidate aria-label="Heizungsanfrage-Assistent">
-      <WizardShell step={step} total={total} direction={dir} onBack={() => go(-1)} onNext={next} isLast={isLast} pending={pending}>
+      <WizardShell step={step} total={total} direction={dir} onBack={() => go(-1)} onNext={next} isLast={isLast} pending={pending} danach={["Ihre Kontaktdaten"]} labels={{ submit: "Heizung anfragen" }}>
         {step < questionKeys.length ? (
           <Controller
             key={questionKeys[step]}

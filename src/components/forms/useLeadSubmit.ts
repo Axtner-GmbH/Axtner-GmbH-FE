@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import type { FieldValues, Path, UseFormSetError } from "react-hook-form";
 import { submitLead, type LeadResult } from "@/app/actions/lead";
 import type { LeadSource } from "@/lib/validation/forms";
+import { turnstileErneuern, turnstileToken } from "./SpamSchutz";
 
 function utm() {
   const p = new URLSearchParams(location.search);
@@ -21,7 +22,8 @@ export function useLeadSubmit<T extends FieldValues>(source: LeadSource, setErro
 
   const submit = (values: T) =>
     startTransition(async () => {
-      const res = await submitLead(source, values, { utm: utm(), path: location.pathname });
+      const res = await submitLead(source, values, { utm: utm(), path: location.pathname, turnstile: turnstileToken() });
+      turnstileErneuern();
       if (!res.ok && res.fieldErrors) {
         for (const [k, msgs] of Object.entries(res.fieldErrors)) setError(k as Path<T>, { message: msgs?.[0] });
       }

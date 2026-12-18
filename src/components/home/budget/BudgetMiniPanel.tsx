@@ -127,7 +127,7 @@ export function BudgetMiniPanel({ rules }: { rules: BudgetRule[] }) {
   const marks = [size.min, ...size.classes.flatMap((k) => (k.upTo === null ? [] : [k.upTo])), size.max];
   const step = (d: number) => setM2((v) => Math.min(size.max, Math.max(size.min, v + d)));
   const stepButton =
-    "grid size-11 place-items-center rounded-full border border-ink/25 bg-white text-ink shadow-1 transition-colors duration-(--duration-short) hover:border-ink hover:bg-ink hover:text-keramik disabled:pointer-events-none disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal";
+    "grid size-11 place-items-center rounded-card border border-ink/25 bg-white text-ink shadow-1 transition-colors duration-(--duration-short) hover:border-ink hover:bg-ink hover:text-keramik disabled:pointer-events-none disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal";
 
   const a = c.actions.anfrage;
   const anfrageHref = a.prefill
@@ -135,9 +135,9 @@ export function BudgetMiniPanel({ rules }: { rules: BudgetRule[] }) {
     : a.href;
 
   return (
-    <div className={cn("mt-12 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8", s.root)}>
+    <div className={cn("mt-6 grid gap-4 lg:mt-11 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8", s.root)}>
       {/* Inputs */}
-      <form className={cn("grid gap-9 p-6 sm:p-9", s.tile)} onSubmit={(e) => e.preventDefault()} aria-label="Angaben zu Ihrem Bad">
+      <form className={cn("grid gap-5 p-5 sm:gap-7 sm:p-8", s.tile)} onSubmit={(e) => e.preventDefault()} aria-label="Angaben zu Ihrem Bad">
         <div>
           <div className="flex items-center justify-between gap-4">
             <label htmlFor={`${id}-size`} className="label text-ink">
@@ -195,7 +195,7 @@ export function BudgetMiniPanel({ rules }: { rules: BudgetRule[] }) {
       </form>
 
       {/* Result */}
-      <div className={cn("flex flex-col p-6 sm:p-9", s.tile)}>
+      <div className={cn("flex flex-col p-5 sm:p-8", s.tile)}>
         <h3 className="label text-schiefer">{c.result.label}</h3>
 
         {rule ? (
@@ -209,7 +209,7 @@ export function BudgetMiniPanel({ rules }: { rules: BudgetRule[] }) {
         )}
 
         {/* Range bar on the scale of all Richtwerte: position and length follow with a spring. */}
-        <div aria-hidden className="mt-7">
+        <div aria-hidden className="mt-5">
           <div className={cn("relative h-5 overflow-hidden rounded-full", s.well)}>
             <motion.span
               className="absolute inset-y-[3px] left-0 w-full rounded-chip bg-ink"
@@ -225,7 +225,7 @@ export function BudgetMiniPanel({ rules }: { rules: BudgetRule[] }) {
           </div>
         </div>
 
-        <p className="mt-5 text-[0.9375rem] leading-relaxed text-ink-700">
+        <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-700">
           {standardLabel}, {scopeLabel}, {sizeClass.label}. {c.result.basis}
         </p>
         {c.result.stand && <p className="mt-3 text-[0.9375rem] text-schiefer">Stand: {c.result.stand}</p>}
@@ -237,7 +237,7 @@ export function BudgetMiniPanel({ rules }: { rules: BudgetRule[] }) {
             : c.result.noRule}
         </p>
 
-        <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-8">
+        <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-5">
           <LinkButton href={anfrageHref}>{a.prefill ? a.prefillLabel : a.label}</LinkButton>
           <LinkButton href={c.actions.genau.href} variant="ghost" className="min-h-11">
             {c.actions.genau.label}

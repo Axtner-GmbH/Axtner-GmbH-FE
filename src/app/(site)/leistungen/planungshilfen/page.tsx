@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getPage, getSettings } from "@/lib/data";
+import { ladeZiele } from "@/components/content/ziele";
 import { breadcrumbLd } from "@/lib/seo";
 import { breadcrumbsFor } from "@/lib/seo/breadcrumbs";
 import { servicePageMetadata } from "@/components/blocks/ServicePageView";
@@ -18,7 +19,7 @@ import { img } from "@/content/images";
 export const generateMetadata = () => servicePageMetadata("leistungen/planungshilfen");
 
 export default async function PlanungshilfenPage() {
-  const [page, settings] = await Promise.all([getPage("leistungen/planungshilfen"), getSettings()]);
+  const [page, settings] = await Promise.all([getPage("leistungen/planungshilfen"), getSettings(), ladeZiele()]);
   if (!page) return null;
 
   const crumbs = await breadcrumbsFor("/leistungen/planungshilfen", page.navLabel);

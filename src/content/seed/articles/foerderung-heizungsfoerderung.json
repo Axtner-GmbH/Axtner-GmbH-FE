@@ -1,0 +1,131 @@
+{
+  "slug": "foerderung/heizungsfoerderung",
+  "kind": "funding",
+  "cluster": "foerderung",
+  "title": "Heizungsförderung: Zuschüsse, Boni & Antrag | Axtner",
+  "description": "Wie hoch der KfW-Zuschuss für Ihre neue Heizung ist, welche Boni sich addieren und in welcher Reihenfolge Sie Vertrag, Antrag und Einbau angehen.",
+  "h1": "Heizungsförderung: Zuschüsse für die neue Heizung",
+  "navLabel": "Heizungsförderung",
+  "eyebrow": "Förderung · Heizung",
+  "lead": "Für eine neue Heizung mit erneuerbaren Energien zahlt die KfW eine Grundförderung von {{f:beg-heizung-grund}} der förderfähigen Kosten. Wer sein Haus selbst bewohnt, kann zusätzlich einen Klimageschwindigkeitsbonus und einen Einkommensbonus erhalten; zusammen sind in der Regel höchstens {{f:beg-heizung-max-quote}} möglich. Den Antrag stellen Sie, bevor die Arbeiten beginnen, aber erst nachdem Sie einen Vertrag mit einer Förderklausel geschlossen haben.",
+  "primaryKeyword": "Heizungsförderung",
+  "secondaryKeywords": ["KfW 458", "Förderung Wärmepumpe", "Heizungstausch Zuschuss", "Klimageschwindigkeitsbonus", "Einkommensbonus Heizung"],
+  "intent": "informational",
+  "author": "redaktion",
+  "reviewer": "fachpruefer",
+  "publishedOn": "2026-12-16",
+  "updatedOn": "2026-12-16",
+  "image": { "name": "ueber-uns-foerderung", "alt": "Geöffneter Ordner mit Antragsunterlagen, Taschenrechner und Stift auf einem Schreibtisch" },
+  "body": [
+    { "type": "h2", "id": "hoehe", "text": "Wie hoch ist die Förderung?" },
+    { "type": "p", "text": "Der Zuschuss setzt sich aus bis zu drei Bausteinen zusammen, die addiert werden. Grundlage ist die Förderrichtlinie des Bundes, die seit dem {{f:beg-reform-datum}} gilt. Zuständig ist die KfW mit dem Produkt „Heizungsförderung für Privatpersonen – Wohngebäude (458)“." },
+    { "type": "table", "caption": "Bausteine der Heizungsförderung bei Antrag bis 31.01.2027", "head": ["Baustein", "Höhe", "Wer ihn bekommt"], "rows": [
+      ["Grundförderung", "{{f:beg-heizung-grund}}", "alle Eigentümer, auch Vermieter"],
+      ["Klimageschwindigkeitsbonus", "{{f:beg-heizung-klimabonus}}", "Eigentümer, die selbst im Haus wohnen und eine alte fossile Heizung oder eine alte Holzheizung ersetzen"],
+      ["Einkommensbonus bis 30.000 € Haushaltseinkommen", "40 %", "Eigentümer, die selbst im Haus wohnen"],
+      ["Einkommensbonus bis 40.000 € Haushaltseinkommen", "30 %", "Eigentümer, die selbst im Haus wohnen"],
+      ["Einkommensbonus bis 50.000 € Haushaltseinkommen", "10 %", "Eigentümer, die selbst im Haus wohnen"]
+    ], "note": "Haushaltseinkommen meint das zu versteuernde Haushaltsjahreseinkommen. Lebt mindestens ein minderjähriges Kind mit Kindergeldanspruch im Haushalt, steigen die Einkommensgrenzen einmalig um 10.000 €." },
+    { "type": "p", "text": "Die Summe ist gedeckelt: In der Regel werden höchstens {{f:beg-heizung-max-quote}} der förderfähigen Kosten übernommen. Nur wer selbst im Haus wohnt und ein zu versteuerndes Haushaltseinkommen von höchstens 30.000 € hat, mit Kind höchstens 40.000 €, kann bis zu {{f:beg-heizung-max-quote-niedrig}} erreichen." },
+    { "type": "h3", "text": "Bis zu welchen Kosten gefördert wird" },
+    { "type": "p", "text": "Der Prozentsatz bezieht sich nicht auf jede beliebige Rechnungssumme. Für die erste Wohneinheit zählen Kosten bis {{f:beg-heizung-kosten-max}}, für die zweite bis sechste jeweils {{f:beg-heizung-kosten-we2}} und für jede weitere {{f:beg-heizung-kosten-we7}}. Kostet die Heizung mehr, tragen Sie den darüberliegenden Teil selbst. Im Mehrfamilienhaus gelten die Boni nur anteilig für die Wohnung, in der der Eigentümer selbst wohnt." },
+    { "type": "table", "caption": "Rechenbeispiele für ein Einfamilienhaus mit 28.000 € förderfähigen Kosten, Antrag bis 31.01.2027", "head": ["Ausgangslage", "Fördersatz", "Zuschuss"], "rows": [
+      ["Haus ist vermietet", "30 %", "8.400 €"],
+      ["Selbst bewohnt, Klimageschwindigkeitsbonus, Einkommen über 50.000 €", "46 %", "12.880 €"],
+      ["Selbst bewohnt, Klimageschwindigkeitsbonus, Einkommen bis 50.000 €", "56 %", "15.680 €"],
+      ["Selbst bewohnt, Klimageschwindigkeitsbonus, Einkommen bis 40.000 €", "70 % (Obergrenze)", "19.600 €"],
+      ["Selbst bewohnt, Klimageschwindigkeitsbonus, Einkommen bis 30.000 €", "80 % (Obergrenze)", "22.400 €"]
+    ], "note": "Eigene Berechnung aus den Sätzen der KfW, Haushalt ohne minderjährige Kinder. Bei niedrigeren Kosten sinkt der Zuschuss im gleichen Verhältnis." },
+    { "type": "p", "text": "Ihren eigenen Fall rechnen Sie mit dem [Förderrechner für die Heizung](/rechner/heizungsfoerderung) durch. Womit Sie bei der Investition selbst rechnen müssen, steht im Artikel [Was kostet eine Wärmepumpe?](/ratgeber/waermepumpe/kosten)." },
+
+    { "type": "h2", "id": "boni", "text": "Welche Bedingungen gelten für die Boni?" },
+    { "type": "h3", "text": "Klimageschwindigkeitsbonus" },
+    { "type": "p", "text": "Den Bonus gibt es für den Austausch einer funktionierenden alten Heizung. Öl-, Kohle-, Gasetagen- und Nachtstromspeicherheizungen zählen unabhängig von ihrem Alter. Bei Gas- und Holzheizungen muss die Inbetriebnahme mindestens 20 Jahre zurückliegen. Die Altanlage muss fachgerecht ausgebaut und entsorgt werden, und danach darf die Wohnung nicht mehr mit fossilen Brennstoffen beheizt werden. Wer seinen Gaskessel als Teil einer Hybridheizung behält, erhält diesen Bonus also nicht." },
+    { "type": "h3", "text": "Einkommensbonus" },
+    { "type": "p", "text": "Maßgeblich ist nicht Ihr Bruttoeinkommen, sondern das zu versteuernde Einkommen aus dem Einkommensteuerbescheid. Gerechnet wird mit allen Eigentümern, die im Haus wohnen, und ihren Ehe- oder Lebenspartnern. Die KfW bildet den Durchschnitt aus dem zweiten und dritten Jahr vor dem Antrag: Für einen Antrag im Jahr 2026 sind das die Einkommen aus 2023 und 2024." },
+    { "type": "callout", "variant": "warn", "title": "Boni gleich mitbeantragen", "text": "Die KfW ändert die Bonusförderung nach dem Antrag grundsätzlich nicht mehr. Prüfen Sie deshalb vorher anhand Ihrer Steuerbescheide, welche Stufe für Sie gilt." },
+
+    { "type": "h2", "id": "was-gefoerdert-wird", "text": "Was wird gefördert – und was nicht?" },
+    { "type": "p", "text": "Gefördert werden Heizungen, die erneuerbare Energien nutzen, in bestehenden Wohngebäuden. Das Gebäude muss mindestens fünf Jahre alt sein. Dazu zählen:" },
+    { "type": "ul", "items": [
+      "**Wärmepumpen** mit einer Jahresarbeitszahl von mindestens {{f:beg-wp-jaz-min}}; für Luft-Wasser-Geräte gelten zusätzlich [Grenzwerte für die Lautstärke](/ratgeber/waermepumpe/lautstaerke-abstand)",
+      "**Holzheizungen** wie Pellet- und Scheitholzkessel",
+      "**Solarthermie** für Warmwasser und Heizungsunterstützung",
+      "**Anschluss** an ein Wärme- oder Gebäudenetz",
+      "**Brennstoffzellen** und innovative Heizungstechnik auf Basis erneuerbarer Energien",
+      "**Wasserstofffähige Heizungen**, allerdings nur die Mehrkosten gegenüber einem normalen Gasgerät"
+    ] },
+    { "type": "p", "text": "Reine Gas- und Ölheizungen, gebrauchte Geräte und Prototypen sind ausgeschlossen. Bei einer Kombination aus Wärmepumpe und Gaskessel zählt nur der Teil, der erneuerbare Wärme erzeugt." },
+    { "type": "h3", "text": "Diese Nebenarbeiten zählen mit" },
+    { "type": "p", "text": "Viele Eigentümer rechnen nur mit dem Gerät. Förderfähig sind aber auch die Arbeiten, die für den Einbau nötig sind. Achten Sie darauf, dass sie im Angebot einzeln stehen:" },
+    { "type": "checklist", "title": "Förderfähige Umfeldmaßnahmen", "items": [
+      "Ausbau und Entsorgung der alten Heizung, auch des Öltanks",
+      "Fundament, Wanddurchbrüche und Elektroarbeiten für das neue Gerät",
+      "Speicher, Rohrleitungen und deren Dämmung",
+      "neue Heizkörper oder eine Fußbodenheizung samt Estrich und Bodenbelag",
+      "hydraulischer Abgleich, Inbetriebnahme und Einweisung",
+      "Anpassung des Schornsteins",
+      "Wiederherstellung von Putz, Fliesen und Anstrich an den betroffenen Stellen",
+      "Miete einer provisorischen Heizung nach einem Defekt, höchstens für ein Jahr"
+    ] },
+    { "type": "p", "text": "Bei Heizungen mit Wasserkreislauf ist ein hydraulischer Abgleich Pflicht. Auch Eigenleistung ist möglich, dann werden aber nur die Materialkosten gefördert, und ein Fachbetrieb oder ein Energieeffizienz-Experte muss die Ausführung bestätigen." },
+
+    { "type": "h2", "id": "antrag", "text": "So stellen Sie den Antrag" },
+    { "type": "p", "text": "Die Reihenfolge entscheidet über das Geld. Bei der Heizungsförderung kommt der Vertrag vor dem Antrag, der Baubeginn danach." },
+    { "type": "steps", "items": [
+      { "title": "Angebot und Bestätigung zum Antrag", "text": "Ein Fachunternehmen oder ein Energieeffizienz-Experte plant die Heizung und erstellt die „Bestätigung zum Antrag“ (BzA). Sie enthält eine 15-stellige Nummer, die Sie im Antrag eingeben. Beratung und Planung dürfen Sie schon vorher beauftragen." },
+      { "title": "Vertrag mit Förderklausel", "text": "Sie schließen den Liefer- oder Leistungsvertrag. Er muss eine aufschiebende oder auflösende Bedingung enthalten, die ihn an die Zusage der KfW knüpft, und das voraussichtliche Datum der Umsetzung nennen." },
+      { "title": "Antrag bei der KfW", "text": "Sie registrieren sich im Kundenportal „Meine KfW“ und beantragen den Zuschuss. Beim Einfamilienhaus müssen Sie das als Eigentümer selbst tun, eine Vollmacht für den Handwerksbetrieb ist nicht zulässig." },
+      { "title": "Zusage und Einbau", "text": "Nach der Zusage haben Sie {{f:beg-heizung-frist}} Zeit, das Vorhaben abzuschließen." },
+      { "title": "Nachweise und Auszahlung", "text": "Das Fachunternehmen stellt die „Bestätigung nach Durchführung“ (BnD) aus. Sie weisen im Portal Ihre Identität nach und laden die Rechnungen hoch, spätestens sechs Monate nach der letzten Rechnung. Danach zahlt die KfW aus." }
+    ] },
+    { "type": "callout", "variant": "warn", "title": "Nicht ohne Bedingung unterschreiben", "text": "Ein Vertrag ohne diese Klausel gilt als Beginn des Vorhabens. Dann ist eine Förderung ausgeschlossen, und nachträglich lässt sich die Klausel nicht ergänzen. Wer nach dem Antrag, aber vor der Zusage mit den Arbeiten beginnt, trägt das Risiko einer Ablehnung selbst." },
+    { "type": "p", "text": "Welche Unterlagen ein Fachbetrieb dabei übernimmt, zeigt unsere Seite [Förderung Heizung](/leistungen/heizung/foerderung-heizung). Wie es nach der Zusage auf der Baustelle weitergeht, beschreibt der Artikel [Heizung tauschen: Ablauf](/ratgeber/heizung/heizung-tauschen-ablauf)." },
+
+    { "type": "h2", "id": "aenderungen-2027", "text": "Was sich 2027 ändert" },
+    { "type": "p", "text": "Die Richtlinie legt schon heute fest, wie die Förderung sinkt. Es zählt jeweils der Tag, an dem Sie den Antrag stellen, nicht der Tag des Einbaus." },
+    { "type": "table", "caption": "Festgelegte Änderungen der Heizungsförderung", "head": ["Baustein", "Heute", "Ab 2027"], "rows": [
+      ["Klimageschwindigkeitsbonus", "{{f:beg-heizung-klimabonus}}", "{{f:beg-heizung-klimabonus-2027}} ab 01.02.2027, danach alle sechs Monate 4 Prozentpunkte weniger; ab 01.08.2028 entfällt er"],
+      ["Förderfähige Kosten, erste Wohneinheit", "{{f:beg-heizung-kosten-max}}", "{{f:beg-heizung-kosten-2027}} ab 01.02.2027, danach alle sechs Monate 750 € weniger"],
+      ["Grundförderung für Wärmepumpen", "{{f:beg-heizung-grund}}", "{{f:beg-wp-grund-2027}} ab dem 1. Quartal 2027, plus {{f:beg-wp-eu-bonus-2027}} für Geräte mit Ursprung in der EU"]
+    ], "note": "Den genauen Starttag für die neue Grundförderung bei Wärmepumpen hat die KfW noch nicht genannt (Stand 16.12.2026)." },
+    { "type": "p", "text": "Für Wärmepumpen aus europäischer Fertigung bleibt es damit zusammen bei 30 %. Fragen Sie im Angebot nach dem Herstellungsort, wenn Sie den Antrag erst 2027 stellen. Eine überstürzte Entscheidung lohnt sich trotzdem nicht: Eine falsch ausgelegte Heizung kann über die Jahre mehr kosten, als ein früherer Antrag einbringt." },
+
+    { "type": "h2", "id": "kombinieren", "text": "Was Sie kombinieren dürfen" },
+    { "type": "ul", "items": [
+      "**Steuerbonus:** Für dieselbe Heizung gibt es nur eines von beiden, den Zuschuss oder die Steuerermäßigung nach § 35c EStG ({{f:steuer-35c}}).",
+      "**Landes- und Kommunalprogramme:** Andere öffentliche Mittel sind erlaubt, solange die gesamte Förderung 60 % der geförderten Kosten nicht übersteigt.",
+      "**Ergänzungskredit:** Den Eigenanteil können Sie mit einem Kredit der KfW finanzieren, wenn die Zusage für den Zuschuss vorliegt.",
+      "**Dämmung und Fenster:** Dafür gibt es eigene Zuschüsse des BAFA. Eine Übersicht finden Sie unter [Förderung für Heizung und Bad](/foerderung)."
+    ] },
+    { "type": "p", "text": "Einen Rechtsanspruch auf die Förderung gibt es nicht, die KfW entscheidet im Rahmen der verfügbaren Haushaltsmittel. Planen Sie die Finanzierung deshalb so, dass Sie erst nach der Zusage endgültig gebunden sind. Dafür sorgt die Bedingung im Vertrag." },
+    { "type": "praxis", "text": null }
+  ],
+  "faq": [
+    { "question": "Wie viel Förderung bekomme ich für eine neue Heizung?", "answer": "Mindestens die Grundförderung von {{f:beg-heizung-grund}} der förderfähigen Kosten. Bewohnen Sie das Haus selbst, kommen je nach Altanlage und Einkommen Boni hinzu, zusammen in der Regel höchstens {{f:beg-heizung-max-quote}}. Für die erste Wohneinheit werden Kosten bis {{f:beg-heizung-kosten-max}} berücksichtigt." },
+    { "question": "Muss ich den Antrag vor oder nach der Unterschrift stellen?", "answer": "Nach der Unterschrift, aber vor Beginn der Arbeiten. Der Vertrag muss eine aufschiebende oder auflösende Bedingung enthalten, die ihn von der Zusage der KfW abhängig macht. Ohne diese Bedingung ist eine Förderung ausgeschlossen." },
+    { "question": "Wird eine Gasheizung noch gefördert?", "answer": "Eine reine Gasheizung nicht. Bei einer Hybridheizung zählt der Anteil der Wärmepumpe. Bei einer wasserstofffähigen Heizung werden nur die Mehrkosten für die Umrüstbarkeit gefördert." },
+    { "question": "Bekommen Vermieter die Heizungsförderung?", "answer": "Ja, Vermieter erhalten die Grundförderung. Klimageschwindigkeitsbonus und Einkommensbonus sind Eigentümern vorbehalten, die selbst im Gebäude wohnen." },
+    { "question": "Welches Einkommen zählt für den Einkommensbonus?", "answer": "Das zu versteuernde Haushaltsjahreseinkommen laut Einkommensteuerbescheid, gemittelt über das zweite und dritte Jahr vor dem Antrag. Es liegt meist deutlich unter dem Bruttoeinkommen. Mit mindestens einem minderjährigen Kind im Haushalt erhöhen sich die Grenzen einmalig um 10.000 €." },
+    { "question": "Was passiert, wenn meine alte Heizung schon defekt ist?", "answer": "Die Grundförderung ist weiterhin möglich, der Antrag muss aber auch im Notfall vor dem Einbau gestellt sein. Die Miete einer provisorischen Heizung kann für höchstens ein Jahr mitgefördert werden. Der Klimageschwindigkeitsbonus setzt eine funktionstüchtige Altanlage voraus." },
+    { "question": "Wie lange habe ich nach der Zusage Zeit?", "answer": "Sie müssen das Vorhaben innerhalb von {{f:beg-heizung-frist}} abschließen. Die Nachweise reichen Sie spätestens sechs Monate nach der letzten Rechnung im Kundenportal ein." }
+  ],
+  "sources": [
+    { "title": "KfW: Merkblatt Heizungsförderung für Privatpersonen (458), Stand 09/2026", "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000005131_M_458.pdf", "accessedOn": "2026-12-16" },
+    { "title": "KfW: Heizungsförderung für Privatpersonen – Wohngebäude (458)", "url": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/", "accessedOn": "2026-12-16" },
+    { "title": "Bundesanzeiger: Richtlinie für die Bundesförderung für effiziente Gebäude – Einzelmaßnahmen vom 17.08.2026", "url": "https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf?inline", "accessedOn": "2026-12-16" },
+    { "title": "KfW/BAFA: Infoblatt zu den förderfähigen Maßnahmen und Leistungen, Version 11.1 (11/2026)", "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000004863_Infoblatt_BEG_F%C3%B6rderf%C3%A4hige_Ma%C3%9Fnahmen.pdf", "accessedOn": "2026-12-16" },
+    { "title": "KfW: Technische FAQ zur BEG Einzelmaßnahmen", "url": "https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000004864_BEG_TFAQ_EM.pdf", "accessedOn": "2026-12-16" },
+    { "title": "§ 35c EStG – Steuerermäßigung für energetische Maßnahmen", "url": "https://www.gesetze-im-internet.de/estg/__35c.html", "accessedOn": "2026-12-16" }
+  ],
+  "related": [
+    { "label": "Förderrechner Heizung", "href": "/rechner/heizungsfoerderung", "text": "Zuschuss für Ihren Fall berechnen" },
+    { "label": "Heizung tauschen: Ablauf", "href": "/ratgeber/heizung/heizung-tauschen-ablauf", "text": "Von der Planung bis zur Übergabe" },
+    { "label": "Was kostet eine Wärmepumpe?", "href": "/ratgeber/waermepumpe/kosten", "text": "Anschaffung, Einbau und Betrieb" },
+    { "label": "Neue Heizung: der große Ratgeber", "href": "/ratgeber/heizung", "text": "Alle Heizsysteme im Vergleich" },
+    { "label": "Förderung Heizung mit Fachbetrieb", "href": "/leistungen/heizung/foerderung-heizung", "text": "Angebot, Bestätigungen und Nachweise" }
+  ],
+  "cta": "heizung-assistent",
+  "disclaimer": true,
+  "noindex": false
+}
